@@ -501,6 +501,7 @@ function buildStats() {
   s.clear();   // formats too: an older layout had a date column where the counts now go
   if (s.getMaxRows() < rows.length + 1) s.insertRowsAfter(s.getMaxRows(), rows.length + 1 - s.getMaxRows());
   s.getRange(1, 1, 1, STAT_HEAD.length).setValues([STAT_HEAD]).setFontWeight('bold'); s.setFrozenRows(1);
+  s.getRange(2, 2, rows.length, 8).setNumberFormat('#,##0'); s.getRange(2, 10, rows.length, 1).setNumberFormat('@');   // counts stay counts, the time stays text
   for (let i = 0; i < rows.length; i += 5000) s.getRange(i + 2, 1, Math.min(5000, rows.length - i), STAT_HEAD.length).setValues(rows.slice(i, i + 5000));
   statsReset_();
   Logger.log(rows.length + ' monthly reports totalled into ReportStats');
@@ -516,7 +517,7 @@ function stats_() {   // Report ID -> [units, A, B, C, D, idle units, down units
   if (!s || s.getLastRow() < 2) { buildStats(); s = db_().getSheetByName('ReportStats'); }
   const m = {};
   if (s.getRange(1, 9).getValue() !== 'Lines To Fix') { buildStats(); s = db_().getSheetByName('ReportStats'); }   // older layout
-  s.getRange(2, 1, s.getLastRow() - 1, 9).getValues().forEach(r => { if (r[0]) m[r[0]] = r.slice(1, 9).map(x => x instanceof Date ? 0 : Number(x) || 0); });
+  s.getRange(2, 1, s.getLastRow() - 1, 9).getValues().forEach(r => { if (r[0]) m[r[0]] = r.slice(1, 9).map(x => x instanceof Date ? Math.round((x.getTime() - new Date(1899, 11, 30).getTime()) / 864e5) : Number(x) || 0); });
   const js = JSON.stringify(m), parts = {}; let k = 0;
   for (let i = 0; i < js.length; i += 90000) parts['stats:' + k++] = js.slice(i, i + 90000);
   parts['stats:n'] = String(k);
