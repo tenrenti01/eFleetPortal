@@ -291,6 +291,13 @@ svg.hist{width:100%;height:170px;display:block}
 .llinks{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:16px;padding-top:14px;border-top:1px solid var(--ln);font-size:13px}
 .lk{border:0;background:none;color:var(--or2);cursor:pointer;padding:0;font-weight:600;display:inline-flex;gap:6px;align-items:center}
 .lk:hover{color:#fff}
+.lks{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+.lk.trial{background:linear-gradient(180deg,#FF8A3D,#E2560A);color:#fff;border-radius:999px;padding:6px 12px;box-shadow:0 6px 16px rgba(255,107,20,.3);transition:transform .3s,box-shadow .3s}
+.lk.trial:hover{color:#fff;transform:translateY(-1px);box-shadow:0 10px 22px rgba(255,107,20,.4)}
+.lk.trial .ti{color:#fff}
+.ctx .tpill{font-size:10px;padding:1px 7px;margin-left:6px;color:#FFB27A}
+.ctx .tpill .ti{font-size:11px;color:#FFB27A}
+.tpill,.ctx .tpill{display:inline-flex;width:auto;align-items:center;gap:5px;background:#3A2414;color:#FFB27A;border:1px solid rgba(255,138,61,.45);border-radius:999px;padding:2px 9px;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;margin-left:8px;vertical-align:middle}
 .lrow{display:flex;gap:10px;margin-top:16px}
 .lrow .btn{flex:1}
 .lrow .btn.back{flex:0 0 auto}
@@ -405,7 +412,7 @@ a.btn{text-decoration:none}
   <div class="ltabs" id="lTabs"><button data-lt="in" class="on"><i class="ti ti-key"></i>Sign in</button><button data-lt="reg"><i class="ti ti-building-plus"></i>Register office</button></div>
   <div id="lBody"></div>
   <div class="err" id="lErr"></div>
-  <div class="llinks"><button class="lk" id="lBoe"><i class="ti ti-shield-check"></i>BOE · sign in by e-mail</button><span class="cap">eFleet · DPWH Bureau of Equipment</span></div>
+  <div class="llinks"><span class="lks"><button class="lk" id="lBoe"><i class="ti ti-shield-check"></i>BOE · sign in by e-mail</button><button class="lk trial" id="lTrial" hidden><i class="ti ti-flask"></i>Trial · admin sign-in</button></span><span class="cap">eFleet · DPWH Bureau of Equipment</span></div>
  </div>
 </section>
 
@@ -501,19 +508,28 @@ function signedOut() {
 }
 async function drawLogin() {
   $$('#lTabs [data-lt]').forEach(b => b.classList.toggle('on', b.dataset.lt === LS.tab));
-  $('#lTabs').hidden = LS.mode === 'mail';
+  $('#lTabs').hidden = LS.mode === 'mail' || LS.mode === 'trial';
   const el = $('#lBody');
   if (!DIR) {
     el.innerHTML = '<div class="lspin"><i class="ti ti-loader-2"></i><div>Loading the offices</div></div>';
     try { await loadDir(); } catch (e) { el.innerHTML = `<div class="lnote"><i class="ti ti-alert-triangle"></i><div>${esc(e.message)}<br><button class="btn sm" id="lRetry">Try again</button></div></div>`; $('#lRetry').onclick = () => drawLogin(); return; }
   }
+  lLinks();
   el.style.animation = 'none'; void el.offsetWidth; el.style.animation = '';
   if (LS.mode === 'mail') return drawMail(el);
+  if (LS.mode === 'trial') return drawTrial(el);
   if (LS.tab === 'reg') return drawReg(el);
   drawIn(el);
 }
 $$('#lTabs [data-lt]').forEach(b => b.onclick = () => { LS.tab = b.dataset.lt; lErr(); drawLogin(); });
-$('#lBoe').onclick = () => { LS.mode = LS.mode === 'mail' ? 'office' : 'mail'; LS.sent = false; lErr(); $('#lBoe').innerHTML = LS.mode === 'mail' ? '<i class="ti ti-arrow-left"></i>Back to office sign-in' : '<i class="ti ti-shield-check"></i>BOE · sign in by e-mail'; drawLogin(); };
+function lLinks() {   // BOE e-mail sign-in and, during the trial phase, the admin sign-in
+  const alt = LS.mode === 'mail' || LS.mode === 'trial';
+  $('#lBoe').innerHTML = alt ? '<i class="ti ti-arrow-left"></i>Back to office sign-in' : '<i class="ti ti-shield-check"></i>BOE · sign in by e-mail';
+  $('#lTrial').hidden = alt || !(DIR && DIR.trial);
+}
+function lMode(m) { LS.mode = m; LS.sent = false; lErr(); drawLogin(); }
+$('#lBoe').onclick = () => lMode(LS.mode === 'mail' || LS.mode === 'trial' ? 'office' : 'mail');
+$('#lTrial').onclick = () => lMode('trial');
 
 /* shared pieces: search, region buttons, office list */
 function officePicker(S, mode) {
@@ -609,6 +625,20 @@ function drawMail(el) {
   $('#mG').onclick = async () => { lErr(); $('#mG').disabled = true;
     try { const r = await call('verifyCode', LS.email, $('#mC').value.trim()); TOKEN = r.token; store.set('efleet.tok', TOKEN); LS.sent = false; start(); }
     catch (x) { lErr(x.message); } finally { const b = $('#mG'); if (b) b.disabled = false; } };
+}
+
+/* trial phase: shared administrator sign-in (Settings "Trial Login" = Off removes it) */
+function drawTrial(el) {
+  el.innerHTML = `<div class="lt"><span class="ic"><i class="ti ti-flask"></i></span><div><h2>Trial <em>sign-in</em></h2><p>For trying eFleet during the trial phase. This account can see and do everything, like the BOE administrator.</p></div></div>
+    <label class="field"><span>Username</span><input class="inp" id="tU" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false"></label>
+    <label class="field"><span>Password</span><input class="inp" id="tP" type="password" autocomplete="current-password"></label>
+    <button class="btn pri wide" id="tG"><i class="ti ti-login-2"></i>Sign in</button>`;
+  $('#tU').focus();
+  $('#tU').onkeydown = e => { if (e.key === 'Enter') $('#tP').focus(); };
+  $('#tP').onkeydown = e => { if (e.key === 'Enter') $('#tG').click(); };
+  $('#tG').onclick = async () => { lErr(); $('#tG').disabled = true;
+    try { const r = await call('trialSignIn', $('#tU').value, $('#tP').value); TOKEN = r.token; store.set('efleet.tok', TOKEN); LS.mode = 'office'; start(); }
+    catch (x) { lErr(x.message); const p = $('#tP'); if (p) { p.value = ''; p.focus(); } } finally { const b = $('#tG'); if (b) b.disabled = false; } };
 }
 
 /* register office: before you register, office, e-mail, focal person, memorandum, review (same steps as the OKB Portal) */
@@ -774,6 +804,7 @@ function setCtx(c) {
   CTX = c; store.set('efleet.ctx', JSON.stringify(c));
   $('#ctxOff').textContent = c.office + (c.fleet ? ' (' + c.fleet + ')' : '');
   const r = rolesHere(); $('#ctxRole').textContent = (H.me.name || H.me.email) + ' · ' + (r.length ? r.join(', ') : 'Viewer');
+  if (H.trial) $('#ctxRole').insertAdjacentHTML('beforeend', '<span class="tpill"><i class="ti ti-flask"></i>Trial</span>');
 }
 $('#ctxBtn').onclick = () => {
   const mine = H.me.m.map(x => `<button class="li" data-o="${esc(x.office)}"><span class="ic"><i class="ti ti-building-community"></i></span><span class="grow"><b>${esc(x.office)}</b><small>${esc(x.role)} · ${esc(x.pos || '')}</small></span><i class="ti ti-chevron-right"></i></button>`).join('');

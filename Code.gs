@@ -179,6 +179,26 @@ function verifyCode(email, code) {
   return { token: newToken_(email) };
 }
 function newToken_(email) { const t = Utilities.getUuid(); CacheService.getScriptCache().put('tok:' + t, email, 21600); return t; }
+/* trial phase: one shared administrator sign-in. Settings "Trial Login" = Off removes it;
+   "Trial Username" / "Trial Password" in Settings replace the defaults (admin / admin). */
+const TRIAL_USER = 'admin', TRIAL_HASH = '8c6976e5b5410415bde908bd4dee15dfb167a9c873fc4bb8a81f6f2ab448a918';
+function trialOn_() { return !/^(off|no|false|0)$/i.test(String(settings_()['Trial Login'] === undefined ? 'On' : settings_()['Trial Login']).trim()); }
+function sha_(s) { return Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, String(s), Utilities.Charset.UTF_8).map(b => ('0' + (b & 255).toString(16)).slice(-2)).join(''); }
+function trialSignIn(user, pass) {
+  if (!trialOn_()) throw new Error('Trial sign-in is switched off.');
+  const c = CacheService.getScriptCache(), n = +(c.get('trialfail') || 0);
+  if (n >= 10) throw new Error('Too many wrong tries. Please wait 10 minutes and try again.');
+  const st = settings_(), u = norm_(st['Trial Username'] || TRIAL_USER), h = st['Trial Password'] ? sha_(st['Trial Password']) : TRIAL_HASH;
+  if (norm_(user) !== u || sha_(pass || '') !== h) { c.put('trialfail', String(n + 1), 600); throw new Error('Wrong username or password.'); }
+  if (!('Trial Login' in st)) {   // show the switch in the Settings tab the first time
+    const s = sh_('Settings'), w = Math.max(2, Math.min(3, s.getLastColumn()));
+    append_('Settings', [['Trial Login', 'On', 'Trial phase admin sign-in. Change to Off before sending the link to offices.'].slice(0, w)]);
+    c.remove('settings');
+  }
+  const t = newToken_(norm_(Session.getEffectiveUser().getEmail()));
+  c.put('trial:' + t, '1', 21600);
+  return { token: t };
+}
 function signOut(token) { CacheService.getScriptCache().remove('tok:' + token); return true; }
 function who_(token) {
   const email = token && CacheService.getScriptCache().get('tok:' + token);
@@ -231,7 +251,8 @@ function getHome(token) {
   const list = Object.keys(offs).map(k => offs[k]).filter(o => caps_(w, o.office, offs).view)
     .map(o => ({ office: o.office, region: o.region, cat: o.cat, fleets: o.fleets }));
   return { me: { email: w.email, name: w.name, m: w.m, admin: w.admin, boe: w.boe, national: w.national }, period, due: dueDates_(period),
-    offices: list, codes, types, app: st['App Name'] || 'eFleet', regPending: w.boe ? regs_().filter(r => r.status === 'Pending').length : 0 };
+    offices: list, codes, types, app: st['App Name'] || 'eFleet', regPending: w.boe ? regs_().filter(r => r.status === 'Pending').length : 0,
+    trial: !!CacheService.getScriptCache().get('trial:' + token) };
 }
 
 /* ------------------------------------------------------------------ office page */
@@ -560,7 +581,7 @@ function getDirectory() {   // public: regions and offices for the sign-in and r
   });
   const boe = offs[BOE] || {};
   return { regions: REGION_LIST.map(r => ({ code: r[0], name: r[1] })), units,
-    memoTo: { name: boe.head || 'Toribio Noel L. Ilao', title: String(boe.headPos || 'Director').replace(/^OIC-/, ''), office: BOE } };
+    memoTo: { name: boe.head || 'Toribio Noel L. Ilao', title: String(boe.headPos || 'Director').replace(/^OIC-/, ''), office: BOE }, trial: trialOn_() };
 }
 function accounts_(office) {   // who may sign in for an office: its office account and staff (Users tab), then its officials in the PGD
   const out = [], seen = {}, regs = regs_().filter(r => r.office === office && r.status === 'Approved');
