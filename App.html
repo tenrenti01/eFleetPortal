@@ -576,6 +576,16 @@ a.btn{text-decoration:none}
 @media(max-width:760px){.mt-steps .st span{display:none}.mt-steps .st{justify-content:center}.mt-final{grid-template-columns:1fr}.mt-paper{max-height:46vh}.mt-yn{grid-template-columns:1fr}.mt-grid3{grid-template-columns:110px minmax(0,1fr)}.mt-sign-who b{font-size:19px}.mrg{grid-template-columns:repeat(2,minmax(0,1fr))}.row2{grid-template-columns:1fr}}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 </style>
+<script>
+window.addEventListener('error', function (e) {   // a script error shows a message instead of a blank page
+  try {
+    var d = document.getElementById('crash') || document.createElement('div'); d.id = 'crash';
+    d.style.cssText = 'position:fixed;left:16px;right:16px;bottom:16px;z-index:2147483647;background:#fff;color:#B42318;border-radius:14px;padding:14px 16px;font:600 13px/1.45 Manrope,system-ui,sans-serif;box-shadow:0 12px 40px rgba(0,0,0,.35)';
+    d.textContent = 'eFleet could not start: ' + (e.message || 'unknown error') + (e.lineno ? ' (line ' + e.lineno + ')' : '') + '. Please send this message to the BOE eFleet team.';
+    (document.body || document.documentElement).appendChild(d);
+  } catch (x) {}
+});
+</script>
 </head>
 <body>
 
@@ -1493,6 +1503,7 @@ async function vBoard() {
 /* ---------------- registry and unit profile ---------------- */
 /* ---------------- dredgers: water-based equipment with assignment, location and status history ---------------- */
 const DRCOL = { Operational: '#FF6B14', Idle: '#77777F', Breakdown: '#F0483E', 'Under Repair': '#FFB27A', 'Dry-docked': '#5AA9FF', 'In Transit': '#3CCB9A', Disposed: '#4A4A50' };
+const mapUrl = (a, b) => 'https:' + '/' + '/www.google.com/maps?q=' + a + ',' + b;   // built outside any template string: the page server strips what looks like a comment
 const DRICO = { Operational: 'player-play', Idle: 'player-pause', Breakdown: 'alert-triangle', 'Under Repair': 'tool', 'Dry-docked': 'anchor', 'In Transit': 'route', Disposed: 'trash' };
 const DRF = { st: '', q: '' };
 let DRD = null;
@@ -1562,7 +1573,7 @@ function dredgerDlg(id) {
     <div class="drlog">${x.asg.slice().reverse().map(a => `<div class="drrow"><span class="ic dk" style="width:34px;height:34px;border-radius:11px;font-size:16px"><i class="ti ti-building"></i></span><div class="grow"><b>${esc(a.office)}</b><small>${esc(drDate(a.start))} to ${esc(drDate(a.end))} · ${esc(drSpan(a.start, a.end))}${a.basis ? ' · ' + esc(a.basis) : ''}${a.remarks ? ' · ' + esc(a.remarks) : ''}</small></div>${a.end === DRD.openEnd ? '<span class="drp" style="--c:#FF6B14">Current</span>' : ''}</div>`).join('') || '<div class="cap">None yet</div>'}</div>
     <h4 style="margin-top:18px">Location history (${x.loc.length})</h4>
     <div class="drlog">${x.loc.slice().reverse().map(l => `<div class="drrow"><span class="ic dk" style="width:34px;height:34px;border-radius:11px;font-size:16px"><i class="ti ti-map-pin"></i></span><div class="grow"><b>${esc(l.site || 'Site not named')}</b><small>${esc(drPlace(l.place) || (l.code ? 'Code ' + l.code : ''))}${l.place && l.place.region ? ' · ' + esc(rgName(l.place.region)) : ''} · ${esc(drDate(l.start))} to ${esc(drDate(l.end))} · ${esc(drSpan(l.start, l.end))}</small></div>
-      ${l.lat != null && l.lng != null ? `<a class="btn sm" href="https://www.google.com/maps?q=${l.lat},${l.lng}" target="_blank" rel="noopener"><i class="ti ti-map-2"></i>Map</a>` : ''}</div>`).join('') || '<div class="cap">None yet</div>'}</div></div>`);
+      ${l.lat != null && l.lng != null ? `<a class="btn sm" href="${esc(mapUrl(l.lat, l.lng))}" target="_blank" rel="noopener"><i class="ti ti-map-2"></i>Map</a>` : ''}</div>`).join('') || '<div class="cap">None yet</div>'}</div></div>`);
   $$('.drbar i').forEach(g => { g.onpointermove = e => vtip(e, '<b>' + esc(g.dataset.tip) + '</b>'); g.onpointerleave = () => vtip(); });
 }
 
