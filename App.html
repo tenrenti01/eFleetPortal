@@ -62,6 +62,31 @@ background:linear-gradient(180deg,#2B2B2E,#18181A);box-shadow:0 8px 20px rgba(0,
 .db .tip{position:absolute;left:68px;white-space:nowrap;background:#fff;color:#111;font-size:13px;padding:4px 10px;border-radius:10px;opacity:0;pointer-events:none;transform:translateX(-6px);transition:.25s var(--ease);z-index:5}
 .db:hover .tip{opacity:1;transform:none}
 .dock .sp{flex:1}
+/* left menu: icons only, or icons with words (toggle under the logo; choice kept on this device) */
+.app{transition:grid-template-columns .5s var(--ease)}
+.db{transition:transform .35s var(--ease),background .35s,width .5s var(--ease),border-radius .5s var(--ease),padding .5s var(--ease)}
+.brand{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.brand .mark{margin-bottom:0}
+.brand .bt{display:none;min-width:0}
+.brand .bt b{display:block;font-size:21px;font-weight:800;letter-spacing:-.01em;line-height:1.1;color:#fff;white-space:nowrap}
+.brand .bt b em{font-style:normal;color:var(--or)}
+.brand .bt small{display:block;font-size:11px;color:var(--mu);white-space:nowrap;margin-top:2px}
+.db.tg{width:44px;height:44px;font-size:19px;color:var(--mu);background:transparent;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+.db.tg:hover{color:#fff;box-shadow:inset 0 0 0 1px rgba(255,138,61,.7)}
+@keyframes lbin{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:none}}
+@media(min-width:761px){
+ .app.wide{grid-template-columns:250px minmax(0,1fr)}
+ .app.wide .dock{align-items:stretch;padding:22px 16px}
+ .app.wide .brand .bt{display:block;animation:lbin .5s var(--ease) both}
+ .app.wide .db{width:100%;border-radius:28px;display:flex;align-items:center;justify-content:flex-start;gap:14px;padding:0 16px;overflow:hidden}
+ .app.wide .db>i{width:24px;flex:none;text-align:center}
+ .app.wide .db .tip{position:static;opacity:1;transform:none;background:none;color:inherit;font-size:14px;font-weight:600;padding:0;border-radius:0;overflow:hidden;text-overflow:ellipsis;animation:lbin .5s var(--ease) both}
+ .app.wide .db.on{transform:none;box-shadow:0 10px 24px rgba(255,107,20,.35),inset 0 1px 0 rgba(255,255,255,.25)}
+ .app.wide .db:hover{transform:translateX(3px)}
+ .app.wide .db .bd{position:static;margin-left:auto;flex:none}
+ .app.wide .db.tg{width:100%;height:44px;padding:0 16px;color:var(--mu)}
+ .app.wide .db.tg .tip{font-weight:500;font-size:13px}
+}
 main{overflow:auto;padding:20px 26px 120px;scroll-behavior:smooth}
 .top{display:flex;align-items:center;gap:12px;margin:0 auto 18px;max-width:1500px;flex-wrap:wrap}
 .top h1{flex:1;font-size:22px;font-weight:600;margin:0;letter-spacing:-.01em}
@@ -79,7 +104,7 @@ box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 8px 20px rgba(0,0,0,.4);text-al
 @media(max-width:760px){
  .app{inset:0;border-radius:0;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}
  .dock{grid-row:2;flex-direction:row;justify-content:space-between;padding:10px 14px calc(12px + env(safe-area-inset-bottom));overflow-x:auto;gap:8px}
- .mark,.db .tip,.dock .sp{display:none}
+ .mark,.db .tip,.dock .sp,.db.tg,.brand{display:none}
  .db{width:50px;height:50px;font-size:21px}
  main{grid-row:1;padding:14px 14px 120px}
 }
@@ -420,7 +445,8 @@ a.btn{text-decoration:none}
 <!-- app -->
 <div class="app" id="app" hidden>
  <nav class="dock" aria-label="eFleet sections">
-  <div class="mark" aria-hidden="true"><img src="https://raw.githubusercontent.com/tenrenti01/eFleetPortal/main/efleet-mark.png" alt="" onerror="this.parentNode.textContent='eF'"></div>
+  <div class="brand"><div class="mark" aria-hidden="true"><img src="https://raw.githubusercontent.com/tenrenti01/eFleetPortal/main/efleet-mark.png" alt="" onerror="this.parentNode.textContent='eF'"></div><span class="bt"><b><em>e</em>Fleet</b><small>DPWH Bureau of Equipment</small></span></div>
+  <button class="db tg" id="dkTog" aria-label="Show labels" aria-expanded="false"><i class="ti ti-layout-sidebar-left-expand"></i><span class="tip">Show labels</span></button>
   <button class="db" data-go="home" aria-label="Home"><i class="ti ti-home"></i><span class="tip">Home</span></button>
   <button class="db" data-go="report" aria-label="Monthly report"><i class="ti ti-clipboard-check"></i><span class="tip">Monthly report</span></button>
   <button class="db" data-go="inbox" aria-label="To do"><i class="ti ti-inbox"></i><span class="tip">To do</span><span class="bd" id="bdIn" hidden></span></button>
@@ -824,6 +850,14 @@ $('#ctxBtn').onclick = () => {
 
 /* ---------------- navigation ---------------- */
 $$('.dock [data-go]').forEach(b => b.onclick = () => go(b.dataset.go));
+function setDock(wide, quiet) {   // left menu: icons with words, or icons only
+  $('#app').classList.toggle('wide', wide);
+  const t = $('#dkTog'); t.setAttribute('aria-expanded', wide); t.setAttribute('aria-label', wide ? 'Icons only' : 'Show labels');
+  t.innerHTML = wide ? '<i class="ti ti-layout-sidebar-left-collapse"></i><span class="tip">Icons only</span>' : '<i class="ti ti-layout-sidebar-left-expand"></i><span class="tip">Show labels</span>';
+  if (!quiet) store.set('efleet.dock', wide ? 'wide' : 'icons');
+}
+setDock(store.get('efleet.dock') ? store.get('efleet.dock') === 'wide' : innerWidth >= 1280, true);
+$('#dkTog').onclick = () => setDock(!$('#app').classList.contains('wide'));
 function show(v, quiet) { VIEW = v; $$('.view').forEach(x => x.classList.toggle('on', x.id === 'v-' + v)); $$('.dock [data-go]').forEach(b => b.classList.toggle('on', b.dataset.go === v)); if (!quiet) $('#main').scrollTop = 0; }
 function title(t, s) { $('#ttl').innerHTML = esc(t) + '<small>' + esc(s || '') + '</small>'; }
 function go(v) { show(v); ({ home: vHome, report: () => vReport(CTX.office, CTX.fleet, PERIOD), inbox: vInbox, board: vBoard, registry: vRegistry, team: vTeam, forms: () => vForms(false), regs: vRegs })[v](); }
@@ -849,7 +883,7 @@ async function vHome() {
      <div class="big">${esc(fmtP(PERIOD))}</div><div class="cap">${cur && cur.prepared ? 'Prepared ' + esc(cur.prepared) : 'ESPMUR Forms 1 to 3 and EDAUR Forms 1 to 3, filed once a month'}</div>
      <div class="due">${due}</div>
      <div style="display:flex;gap:10px;margin-top:20px;flex-wrap:wrap"><button class="btn wht" id="hOpen"><i class="ti ti-clipboard-text"></i>${st === 'Not started' && O.caps.prepare ? 'Start this month’s report' : 'Open this month’s report'}</button>
-       <button class="btn" id="hPrev"><i class="ti ti-chevron-left"></i></button><button class="btn" id="hNext"><i class="ti ti-chevron-right"></i></button></div></div>
+       <span style="display:flex;gap:10px"><button class="btn" id="hPrev" aria-label="Previous month"><i class="ti ti-chevron-left"></i></button><button class="btn" id="hNext" aria-label="Next month"><i class="ti ti-chevron-right"></i></button></span></div></div>
    <div class="ph"><div class="hd"><h3><span class="ic"><i class="ti ti-bulldozer"></i></span>Fleet<small>Units on the register for this office</small></h3></div>
      <div class="big">${CTX.fleet ? (L ? N(L.units) : '0') : N(O.onRegister)}</div><div class="cap">${L ? 'Last report: ' + esc(fmtP(L.period)) + ' · ' + N(L.units) + ' units · ' + esc(L.status) : 'No report on file yet'}</div>${bar}</div>
   </div>
