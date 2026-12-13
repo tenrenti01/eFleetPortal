@@ -322,7 +322,78 @@ svg.hist{width:100%;height:170px;display:block}
 .rgcard .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .rgcard .meta{font-size:13px;color:var(--mu);margin-top:4px;line-height:1.5}
 .rgcard .meta b{color:var(--tx);font-weight:600;display:inline}
+.lrow.two .btn{font-size:14px;padding:12px 14px}
 @media(max-width:520px){.login .lcard{padding:26px 16px 18px}.ltabs button{font-size:14px;padding:10px 6px;white-space:nowrap}.ulist .li b{white-space:normal;line-height:1.3}.ulist .pill{padding:4px 8px;font-size:11px}.lrow.two{flex-direction:column}.ulist .li{gap:10px}.rgcard .hd h3{flex-wrap:wrap}}
+/* memo template maker (same steps as the OKB Portal) */
+.sheet.wide{width:min(1120px,100%)}
+.mt{display:flex;flex-direction:column;gap:14px}
+.mt-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.mt-steps .st{display:flex;align-items:center;gap:8px;padding:9px 10px;border-radius:14px;background:#1A1A1D;color:var(--mu);font-size:13px;font-weight:700;transition:all .35s var(--ease)}
+.mt-steps .st>i{flex:none;width:26px;height:26px;border-radius:9px;display:grid;place-items:center;background:#2A2A2E;font-style:normal;font-size:12px;color:#fff}
+.mt-steps .st.on{background:linear-gradient(180deg,#FF8A3D,#E2560A);color:#fff;box-shadow:0 8px 20px rgba(255,107,20,.3)}
+.mt-steps .st.on>i{background:#fff;color:#E2560A}
+.mt-steps .st.done{background:#24170E;color:#FFD2B0}
+.mt-steps .st.done>i{background:linear-gradient(180deg,#FF8A3D,#E2560A);color:#fff}
+.mt-steps .st span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mt-body.mt-in.fwd>*{animation:mtIn .45s var(--ease) both}.mt-body.mt-in.back>*{animation:mtBack .45s var(--ease) both}
+@keyframes mtIn{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
+@keyframes mtBack{from{opacity:0;transform:translateX(-18px)}to{opacity:1;transform:none}}
+.mt-pop{animation:rise .45s var(--ease) both}
+.mt-h{display:flex;gap:12px;align-items:center;margin-bottom:14px}
+.mt-h b{display:block;font-size:17px}
+.mt-h small{display:block;color:var(--mu);font-size:13px;line-height:1.4}
+.mt-foot{display:flex;justify-content:space-between;gap:10px;padding-top:14px;border-top:1px solid var(--ln);position:sticky;bottom:-28px;background:#0E0E0F;padding-bottom:6px;z-index:3}
+.mrg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.mrb{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:12px 14px 11px;border:0;border-radius:18px;cursor:pointer;text-align:left;color:var(--tx);
+background:linear-gradient(180deg,#1E1E21,#151517);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 6px 14px rgba(0,0,0,.35);transition:transform .3s var(--ease),background .3s}
+.mrb:hover{transform:translateY(-2px);background:linear-gradient(180deg,#2A2A2E,#1A1A1D)}
+.mrb b{font-weight:800;font-size:22px;line-height:1.05}.mrb b.long{font-size:16px;padding:3px 0}
+.mrb span{font-size:12.5px;font-weight:600;line-height:1.25;color:#D6D6DA}
+.mrb small{font-size:11px;color:var(--mu)}
+.mrb.co b{color:var(--or)}
+.mt-card{border-radius:20px;background:linear-gradient(180deg,#1A1A1D,#141416);padding:16px;margin-top:12px;box-shadow:inset 0 0 0 1px var(--ln),0 10px 24px rgba(0,0,0,.35)}
+.mt-card-h{display:flex;align-items:center;gap:8px;margin-bottom:10px}.mt-card-h i{color:var(--or);font-size:18px}.mt-card-h b{flex:1;font-size:14px}
+.mt-letter{display:flex;flex-direction:column;align-items:center;gap:1px;padding:12px;border-radius:14px;background:#fff;color:#000;margin-bottom:12px;font-family:Tahoma,Verdana,sans-serif;text-align:center}
+.mt-letter span{font-size:12px;color:#333}.mt-letter b{font-size:13px}
+.mt-sign-who{display:flex;gap:14px;align-items:center;padding:18px;border-radius:22px;background:linear-gradient(180deg,#FF7A26,#E2560A);color:#fff;box-shadow:0 14px 30px rgba(255,107,20,.3)}
+.mt-sign-who>.ic{display:grid;place-items:center;flex:none;width:52px;height:52px;border-radius:16px;font-size:26px;margin:0;background:#fff;color:#E2560A;box-shadow:0 8px 18px rgba(0,0,0,.18)}
+.mt-sign-who b{display:block;font-size:22px;font-weight:800;letter-spacing:.01em;line-height:1.1}
+.mt-sign-who div>span{display:block;font-size:14px;opacity:.95;margin-top:3px}.mt-sign-who small{display:block;font-size:12.5px;opacity:.85}
+.mt-q{font-size:15px;margin:14px 0 10px}
+.mt-yn{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mt-choice{display:flex;align-items:center;gap:12px;text-align:left;padding:14px;border-radius:18px;border:0;cursor:pointer;color:var(--tx);background:linear-gradient(180deg,#1E1E21,#151517);box-shadow:inset 0 0 0 1px var(--ln);transition:all .3s var(--ease)}
+.mt-choice>i{flex:none;width:36px;height:36px;border-radius:12px;display:grid;place-items:center;font-size:18px;background:#2A2A2E;color:#fff;transition:all .3s var(--ease)}
+.mt-choice b{display:block;font-size:15px}.mt-choice small{display:block;font-size:12.5px;color:var(--mu)}
+.mt-choice:hover{transform:translateY(-1px)}
+.mt-choice.on{box-shadow:inset 0 0 0 2px var(--or),0 0 0 4px rgba(255,107,20,.14);background:linear-gradient(180deg,#2A1A0D,#1A120B)}
+.mt-choice.on>i{background:linear-gradient(180deg,#FF8A3D,#E2560A)}
+.mt-grid3{display:grid;grid-template-columns:150px minmax(0,1fr);gap:10px}
+.mt-grid3 select.inp{appearance:auto}
+.mt-final{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;align-items:start}
+.mt-paper{background:#2A2A2D;border-radius:20px;padding:14px;max-height:62vh;overflow:auto}
+.mt-paper.big{max-height:70vh;margin-bottom:14px}
+.mt-paper canvas{display:block;width:100%;height:auto;max-width:720px;margin:0 auto;border-radius:3px;box-shadow:0 10px 26px rgba(0,0,0,.45);background:#fff}
+.seg{display:flex;background:#0F0F10;border-radius:16px;padding:4px;gap:4px;box-shadow:inset 0 0 0 1px var(--ln)}
+.seg button{flex:1;border:0;background:transparent;height:40px;padding:0 14px;border-radius:12px;font-weight:600;color:var(--mu);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:all .3s var(--ease)}
+.seg button.on{background:#fff;color:#121214;box-shadow:0 4px 12px rgba(0,0,0,.3)}
+.mt-fmtnote{margin:6px 2px 4px}
+.mt-sum{display:grid;gap:10px;margin:16px 0;padding:14px 16px;border-radius:18px;background:#1A1A1D;box-shadow:inset 0 0 0 1px var(--ln)}
+.mt-sum div{display:flex;flex-direction:column}
+.mt-sum span{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mu)}
+.mt-sum b{font-size:14px;word-break:break-word}
+.btn.busy{opacity:.6;pointer-events:none}
+a.btn{text-decoration:none}
+.fchip{display:flex;align-items:center;gap:12px;border-radius:18px;padding:10px 12px;background:#1A1A1D;box-shadow:inset 0 0 0 1px var(--ln)}
+.fchip .th{width:52px;height:52px;border-radius:12px;object-fit:cover;flex:none;background:#2A2A2E;display:grid;place-items:center;color:var(--or);font-size:24px}
+.fchip .grow{flex:1;min-width:0}.fchip b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.fchip small{color:var(--mu);font-size:12px}
+.ck{display:flex;gap:10px;align-items:flex-start;border-radius:16px;padding:11px 13px;background:#1A1A1D;cursor:pointer;font-size:13.5px;margin-top:8px;box-shadow:inset 0 0 0 1px var(--ln);transition:background .3s,box-shadow .3s}
+.ck input{width:18px;height:18px;accent-color:var(--or);flex:none;margin-top:1px}
+.ck.on{background:#24170E;box-shadow:inset 0 0 0 1px rgba(255,140,60,.45)}
+.ck b{color:#fff}
+.review{display:grid;gap:10px;padding:14px 16px;border-radius:18px;background:#1A1A1D;box-shadow:inset 0 0 0 1px var(--ln);margin-bottom:14px}
+.review div{display:flex;flex-direction:column}.review span{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mu)}.review b{font-size:14px;word-break:break-word}
+@media(max-width:760px){.mt-steps .st span{display:none}.mt-steps .st{justify-content:center}.mt-final{grid-template-columns:1fr}.mt-paper{max-height:46vh}.mt-yn{grid-template-columns:1fr}.mt-grid3{grid-template-columns:110px minmax(0,1fr)}.mt-sign-who b{font-size:19px}.mrg{grid-template-columns:repeat(2,minmax(0,1fr))}.row2{grid-template-columns:1fr}}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 </style>
 </head>
 <body>
@@ -402,8 +473,8 @@ function call(fn, ...args) {
 }
 function toast(m, bad) { const t = $('#toast'); t.textContent = m; t.className = 'toast on' + (bad ? ' bad' : ''); clearTimeout(toast.t); toast.t = setTimeout(() => t.className = 'toast', bad ? 6000 : 3200); }
 function spin(el, msg) { el.innerHTML = `<div class="spin"><div><i class="ti ti-loader-2"></i><div>${esc(msg || 'Loading')}</div></div></div>`; }
-function openSheet(html) { $('#shB').innerHTML = html; $('#shade').classList.add('on'); $('#sheet').classList.add('on'); $('#sheet').scrollTop = 0; }
-function closeSheet() { $('#shade').classList.remove('on'); $('#sheet').classList.remove('on'); }
+function openSheet(html) { if (!/mt-|smPaper/.test(html)) $('#sheet').classList.remove('wide'); $('#shB').innerHTML = html; $('#shade').classList.add('on'); $('#sheet').classList.add('on'); $('#sheet').scrollTop = 0; }
+function closeSheet() { $('#shade').classList.remove('on'); $('#sheet').classList.remove('on'); setTimeout(() => { if (!$('#sheet').classList.contains('on')) $('#sheet').classList.remove('wide'); }, 500); }
 $('#shX').onclick = closeSheet; $('#shade').onclick = closeSheet;
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet(); });
 
@@ -540,129 +611,143 @@ function drawMail(el) {
     catch (x) { lErr(x.message); } finally { const b = $('#mG'); if (b) b.disabled = false; } };
 }
 
-/* register office: before you register, office, e-mail, focal person, memorandum */
+/* register office: before you register, office, e-mail, focal person, memorandum, review (same steps as the OKB Portal) */
 const PROG = ['Office', 'E-mail', 'Focal person', 'Memorandum'];
 const prog = s => `<div class="prog">${PROG.map((p, i) => `<div class="${i + 1 < s ? 'done' : i + 1 === s ? 'cur' : ''}">${p}</div>`).join('')}</div>`;
-function memoHtml() {
-  const u = RG.unit || {}, to = DIR.memoTo, fleet = !!u.fleet, ro = u.cat === 'Regional Office';
-  const off = fleet ? 'Bureau of Equipment (' + u.name + ')' : (u.full || '[Name of your office]');
-  const head = u.head ? u.head.toUpperCase() : (fleet ? '[NAME OF THE HEAD OF THE MOTOR POOL]' : '[NAME OF THE REGIONAL DIRECTOR OR DISTRICT ENGINEER]');
-  const headPos = u.headPos || (fleet ? '[Position]' : '[Regional Director or District Engineer]');
-  const blank = (v, t) => v ? esc(v) : `<span class="bl">${t}</span>`;
-  const d = new Date(), date = MON[d.getMonth()] + ' ' + d.getDate() + ', ' + d.getFullYear();
-  return `<div style="text-align:center">Republic of the Philippines<br><b>DEPARTMENT OF PUBLIC WORKS AND HIGHWAYS</b><br><b>${esc(off.toUpperCase())}</b><br>${esc(u.loc || '')}</div>
-    <p style="text-align:center;font-weight:bold;font-size:15px;letter-spacing:3px;margin:22px 0 4px">MEMORANDUM</p><p style="text-align:right;margin:0 0 12px">${date}</p>
-    <table><tr><td><b>${ro ? 'TO' : 'FOR'}</b></td><td>:</td><td><b>${esc(String(to.name).toUpperCase().replace(/^(?!DIR\.)/, 'DIR. '))}</b><br>${esc(to.pos)}</td></tr>
-    <tr><td style="padding-top:8px"><b>FROM</b></td><td style="padding-top:8px">:</td><td style="padding-top:8px"><b>${esc(head)}</b><br>${esc(headPos)}</td></tr>
-    <tr><td style="padding-top:8px"><b>SUBJECT</b></td><td style="padding-top:8px">:</td><td style="padding-top:8px;text-align:justify"><b>eFleet Portal Account Registration for ${esc(fleet ? u.name : (u.name || '[Office]'))}</b></td></tr></table>
-    <hr style="border:0;border-top:1px solid #000;margin:12px 0">
-    <p style="text-align:justify">We wish to designate the following personnel as the eFleet focal person of the ${esc(off)}. The focal person will submit and manage our monthly Equipment Status, Preventive Maintenance and Utilization Report (ESPMUR) and Equipment Demand, Availability and Utilization Report (EDAUR) through the eFleet Portal, in line with Department Order No. 134, Series of 2016:</p>
-    <table style="margin:10px 0 10px 30px"><tr><td>Name</td><td>:</td><td><b>${blank(RG.name, '[Full name]')}</b></td></tr><tr><td>Designation</td><td>:</td><td>${blank(RG.pos, '[Designation]')}</td></tr>
-    <tr><td>Official DPWH e-mail</td><td>:</td><td>${blank(RG.email, '[name@dpwh.gov.ph]')}</td></tr><tr><td>Mobile number</td><td>:</td><td>${blank(RG.mobile, '[Mobile number]')}</td></tr></table>
-    <p style="text-align:justify">The focal person shall be responsible for the accuracy and timeliness of the reports submitted under this office's eFleet account.</p>
-    <p>For your information and approval.</p><p style="margin-top:44px"><b>${esc(head)}</b><br>${esc(headPos)}</p>`;
-}
-function showMemo() {
-  openSheet(`<div class="hd"><h3><span class="ic"><i class="ti ti-file-text"></i></span>Sample memorandum<small>To the BOE Director. Edit it in Word, sign, then scan.</small></h3></div>
-    <div class="memo">${memoHtml()}</div><div class="lrow" style="max-width:700px;margin:16px auto 0"><button class="btn pri" id="smD"><i class="ti ti-download"></i>Download as Word</button></div>`);
-  $('#smD').onclick = dlMemo;
-}
-function dlMemo() {
-  const html = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><title>eFleet registration memorandum</title>
-    <style>@page{size:8.5in 13in;margin:1in}body{font-family:Tahoma,Arial,sans-serif;font-size:11pt}td{vertical-align:top;padding:2px 8px 2px 0;font-size:11pt}.bl{color:#B4570F}</style></head><body>${memoHtml()}</body></html>`;
-  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['﻿' + html], { type: 'application/msword' }));
-  a.download = ('eFleet registration memo ' + ((RG.unit && RG.unit.name) || 'template')).replace(/[^A-Za-z0-9 ._-]/g, '') + '.doc';
-  document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
-}
+const memoTo = () => { const t = DIR.memoTo || {}; return { name: 'DIR. ' + String(t.name || '').toUpperCase(), title: (t.title || 'Director') + ', ' + (t.office || 'Bureau of Equipment') }; };
+const fSize = b => b < 1048576 ? Math.max(1, Math.round(b / 1024)) + ' KB' : (b / 1048576).toFixed(1) + ' MB';
+const dLabel = d => { const m = String(d || '').match(/^(\d{4})-(\d{2})-(\d{2})$/); return m ? MON[+m[2] - 1] + ' ' + (+m[3]) + ', ' + m[1] : ''; };
+function resetReg() { Object.assign(RG, { step: 0, ok: false, unit: null, region: '', q: '', email: '', sent: '', confirmed: false, regToken: '', name: '', pos: '', mobile: '', file: null, memoDate: '', memoNo: '', confirm: {}, done: null }); }
 function drawReg(el) {
-  const s = RG.step, u = RG.unit;
+  const s = RG.step, u = RG.unit, T = memoTo();
+  RG.confirm = RG.confirm || {};
   if (RG.done) {
-    el.innerHTML = `<div class="lt"><span class="ic"><i class="ti ti-circle-check"></i></span><div><h2>Registration <em>sent</em></h2><p>The Bureau of Equipment will review it. You will get an e-mail at ${esc(RG.done.to)} once it is approved.</p></div></div>
+    el.innerHTML = `<div class="lt"><span class="ic"><i class="ti ti-circle-check"></i></span><div><h2>Registration <em>sent</em></h2><p>The Bureau of Equipment will check the memorandum. You will get an e-mail at ${esc(RG.done.to)} once it is approved.</p></div></div>
       <div class="lnote ok"><i class="ti ti-building"></i><div><b>${esc(RG.done.unit)}</b><br>Reference: ${esc(RG.done.id)}</div></div>
       <button class="btn pri wide" id="rgOk" style="margin-top:16px"><i class="ti ti-arrow-left"></i>Back to sign in</button>`;
-    $('#rgOk').onclick = () => { Object.assign(RG, { step: 0, ok: false, unit: null, region: '', q: '', email: '', sent: '', confirmed: false, regToken: '', name: '', pos: '', mobile: '', file: null, done: null }); LS.tab = 'in'; LS.unit = null; LS.accs = null; loadDir(true).then(drawLogin); };
+    $('#rgOk').onclick = () => { resetReg(); LS.tab = 'in'; LS.unit = null; LS.accs = null; loadDir(true).then(() => { MEMO.offices = null; drawLogin(); }); };
     return;
   }
   if (s === 0) {
-    el.innerHTML = `<div class="lt"><span class="ic"><i class="ti ti-file-text"></i></span><div><h2>Before you <em>register</em></h2><p>An official memorandum is required. Have it signed first; you will upload it at the end.</p></div></div>
-      <p class="ltxt">To use eFleet, your office submits an <b>official memorandum designating the person assigned to this platform</b>. This gives responsibility and accountability for the reports submitted, like signing the printed forms.</p>
-      <div class="tip2"><i class="ti ti-sparkles"></i><div>It may seem tedious, but it saves all of us from printing and signing ESPMUR and EDAUR forms every month.</div></div>
-      <div class="bul"><div><i class="ti ti-user"></i><span>Addressed to <b>DIR. ${esc(String(DIR.memoTo.name).toUpperCase())}</b>, ${esc(DIR.memoTo.pos)}</span></div>
+    el.innerHTML = `<div class="lt"><span class="ic"><i class="ti ti-file-text"></i></span><div><h2>Before you <em>register</em></h2><p>An official letter is required. Have it signed first; you will upload it at the end.</p></div></div>
+      <p class="ltxt">Using this portal requires that your office submit an <b>official letter designating the person assigned to use this platform</b>. This provides a level of responsibility and accountability for the submitted contents, similar to signing a document.</p>
+      <div class="tip2"><i class="ti ti-sparkles"></i><div>It may seem tedious, but this method will save all of us from repetitive signing and printing in the future.</div></div>
+      <div class="bul"><div><i class="ti ti-user"></i><span>Addressed to <b>${esc(T.name)}</b>, ${esc(T.title)}</span></div>
         <div><i class="ti ti-mail"></i><span>Names the <b>focal person</b> and the <b>official DPWH e-mail</b></span></div>
-        <div><i class="ti ti-signature"></i><span>Signed by the <b>RD or DE</b> (for Central Office, the head of the motor pool), then scanned as a PDF or photo</span></div></div>
-      <div class="lrow two"><button class="btn" id="rgS"><i class="ti ti-eye"></i>See a sample</button><button class="btn pri" id="rgD"><i class="ti ti-download"></i>Download the template</button></div>
-      <label class="chk"><input type="checkbox" id="rgC" ${RG.ok ? 'checked' : ''}><span>My office has the <b>signed memorandum</b> (or will have it before I finish)</span></label>
+        <div><i class="ti ti-check"></i><span>Signed by the <b>RD or DE</b> (for Central Office, the head of the motor pool), then scanned (PDF or photo)</span></div></div>
+      <div class="lrow two"><button class="btn" id="rgS"><i class="ti ti-eye"></i>See sample memorandum</button><button class="btn pri" id="rgD"><i class="ti ti-download"></i>Download a template</button></div>
+      <label class="chk"><input type="checkbox" id="rgC" ${RG.ok ? 'checked' : ''}><span>My office has the <b>signed letter</b> (or will have it before I finish)</span></label>
       <button class="btn pri wide" id="rgN" style="margin-top:14px" ${RG.ok ? '' : 'disabled'}>Continue<i class="ti ti-chevron-right"></i></button>`;
-    $('#rgS').onclick = showMemo; $('#rgD').onclick = dlMemo;
+    $('#rgS').onclick = () => showMemoSample(() => openMemoMaker());
+    $('#rgD').onclick = () => openMemoMaker();
     $('#rgC').onchange = e => { RG.ok = e.target.checked; $('#rgN').disabled = !RG.ok; };
     $('#rgN').onclick = () => { RG.step = 1; drawLogin(); };
     return;
   }
   if (s === 1) {
-    const bad = u && u.status !== 'Not registered';
-    el.innerHTML = prog(1) + `<div class="lt"><span class="ic"><i class="ti ti-building"></i></span><div><h2>Register your <em>office</em></h2><p>One official DPWH e-mail per Regional Office, DEO or Central Office motor pool, named in a memorandum to the BOE Director.</p></div></div>`
-      + officePicker(RG, 'reg')
-      + (bad ? `<div class="lnote" id="lWho"><i class="ti ti-info-circle"></i><div><b>${esc(u.name)}</b> ${u.status === 'Pending' ? 'already has a registration waiting for BOE approval.' : 'is already registered. Use Sign in.'}</div></div>` : '')
-      + `<div class="lrow"><button class="btn back" id="rgB"><i class="ti ti-arrow-left"></i>Back</button><button class="btn pri" id="rgN" ${u && !bad ? '' : 'disabled'}>Next<i class="ti ti-chevron-right"></i></button></div>`;
-    wirePicker(RG, () => drawReg(el), () => { if (RG.email && RG.confirmed) { RG.confirmed = false; RG.sent = ''; RG.regToken = ''; } drawReg(el); scrollSel(); });
+    const note = !u ? '' : u.status === 'Registered'
+      ? `<div class="lnote" id="lWho"><i class="ti ti-info-circle"></i><div><b>${esc(u.name)}</b> already has an approved account${u.acct ? ' (' + esc(u.acct) + ')' : ''}. A new memorandum replaces it once it is approved.</div></div>`
+      : u.status === 'Pending' ? `<div class="lnote" id="lWho"><i class="ti ti-hourglass-high"></i><div>A registration for <b>${esc(u.name)}</b> is already waiting. Sending a new one replaces it.</div></div>` : '';
+    el.innerHTML = prog(1) + `<div class="lt"><span class="ic"><i class="ti ti-building"></i></span><div><h2>Register your <em>office</em></h2><p>One official DPWH e-mail per Regional Office, DEO or Central Office motor pool, named in a memorandum to ${esc(T.name)}.</p></div></div>`
+      + officePicker(RG, 'reg') + note
+      + `<div class="lrow"><button class="btn back" id="rgB"><i class="ti ti-arrow-left"></i>Back</button><button class="btn pri" id="rgN" ${u ? '' : 'disabled'}>Next<i class="ti ti-chevron-right"></i></button></div>`;
+    wirePicker(RG, () => drawReg(el), () => { if (RG.confirmed) { RG.confirmed = false; RG.sent = ''; RG.regToken = ''; } drawReg(el); scrollSel(); });
     $('#rgB').onclick = () => { RG.step = 0; drawLogin(); };
     $('#rgN').onclick = () => { RG.step = 2; drawLogin(); };
     scrollSel();
     return;
   }
   if (s === 2) {
-    el.innerHTML = prog(2) + `<div class="lt"><span class="ic"><i class="ti ti-mail"></i></span><div><h2>Official <em>e-mail</em></h2><p>The DPWH e-mail ${esc(u.name)} will use for eFleet. We will send a code to confirm it.</p></div></div>
-      <label class="field"><span>Official DPWH e-mail</span><input class="inp" id="rgE" type="email" placeholder="office@dpwh.gov.ph" value="${esc(RG.email)}" ${RG.confirmed ? 'disabled' : ''}></label>
+    el.innerHTML = prog(2) + `<div class="lt"><span class="ic dk"><i class="ti ti-mail"></i></span><div><h2>Official <em>e-mail</em></h2><p>The DPWH e-mail ${esc(u.name)} will use for all eFleet submissions. We will send a code to confirm it.</p></div></div>
+      <label class="field"><span>Official DPWH e-mail</span><input class="inp" id="rgE" type="email" autocomplete="email" placeholder="office@dpwh.gov.ph" value="${esc(RG.email)}" ${RG.confirmed ? 'disabled' : ''}></label>
       <div class="hint">Must end with @dpwh.gov.ph. A personal Gmail cannot be used.</div>
-      ${RG.confirmed ? `<div class="lnote ok"><i class="ti ti-circle-check"></i><div><b>E-mail confirmed.</b> ${esc(RG.email)}</div></div>`
-        : RG.sent ? `<label class="field"><span>Code sent to ${esc(RG.sent)}</span><input class="inp code" id="rgK" inputmode="numeric" maxlength="6" placeholder="••••••"></label>
-            <div class="lrow" style="margin-top:0"><button class="btn" id="rgR"><i class="ti ti-refresh"></i>Send again</button><button class="btn pri" id="rgV"><i class="ti ti-check"></i>Confirm</button></div>`
+      ${RG.confirmed ? `<div class="lnote ok"><i class="ti ti-circle-check"></i><div><b>Confirmed.</b> ${esc(RG.email)} belongs to you. <button class="lk" id="rgCh">Change</button></div></div>`
+        : RG.sent ? `<label class="field"><span>Enter the code sent to <b>${esc(RG.sent)}</b></span><input class="inp code" id="rgK" inputmode="numeric" maxlength="6" placeholder="••••••" autocomplete="one-time-code"></label>
+            <button class="btn pri wide" id="rgV"><i class="ti ti-check"></i>Confirm e-mail</button><div style="text-align:right;margin-top:8px"><button class="lk" id="rgR">Send a new code</button></div>`
         : `<button class="btn pri wide" id="rgX"><i class="ti ti-send"></i>Send confirmation code</button>`}
       <div class="lrow"><button class="btn back" id="rgB"><i class="ti ti-arrow-left"></i>Back</button><button class="btn pri" id="rgN" ${RG.confirmed ? '' : 'disabled'}>Next<i class="ti ti-chevron-right"></i></button></div>`;
-    const send = async b => { lErr(); RG.email = $('#rgE').value.trim(); b.disabled = true;
+    const send = async b => { lErr(); RG.email = $('#rgE').value.trim().toLowerCase();
+      if (!/@dpwh\.gov\.ph$/.test(RG.email)) { lErr('Use an official e-mail that ends with @dpwh.gov.ph.'); return; }
+      b.disabled = true;
       try { const r = await call('requestRegCode', u.office, u.fleet, RG.email); RG.sent = r.to; drawReg(el); const k = $('#rgK'); if (k) k.focus(); } catch (x) { lErr(x.message); b.disabled = false; } };
-    const x = $('#rgX'); if (x) x.onclick = () => send(x);
+    const x = $('#rgX'); if (x) { x.onclick = () => send(x); $('#rgE').onkeydown = e => { if (e.key === 'Enter') send(x); }; }
     const again = $('#rgR'); if (again) again.onclick = () => send(again);
     const v = $('#rgV'); if (v) { $('#rgK').onkeydown = e => { if (e.key === 'Enter') v.click(); };
-      v.onclick = async () => { lErr(); v.disabled = true; try { const r = await call('verifyRegCode', u.office, u.fleet, RG.email, $('#rgK').value.trim()); RG.regToken = r.regToken; RG.confirmed = true; drawReg(el); } catch (e2) { lErr(e2.message); v.disabled = false; } }; }
+      v.onclick = async () => { lErr(); const code = $('#rgK').value.trim(); if (code.length !== 6) { lErr('Enter all 6 digits.'); return; } v.disabled = true;
+        try { const r = await call('verifyRegCode', u.office, u.fleet, RG.email, code); RG.regToken = r.regToken; RG.confirmed = true; toast('E-mail confirmed.'); drawReg(el); } catch (e2) { lErr(e2.message); v.disabled = false; } }; }
+    const ch = $('#rgCh'); if (ch) ch.onclick = () => { RG.confirmed = false; RG.sent = ''; RG.regToken = ''; drawReg(el); };
     $('#rgE').oninput = () => { if (RG.sent) { RG.sent = ''; RG.email = $('#rgE').value; drawReg(el); const n = $('#rgE'); n.focus(); n.setSelectionRange(n.value.length, n.value.length); } };
     $('#rgB').onclick = () => { RG.step = 1; drawLogin(); };
     $('#rgN').onclick = () => { RG.step = 3; drawLogin(); };
     return;
   }
   if (s === 3) {
-    el.innerHTML = prog(3) + `<div class="lt"><span class="ic"><i class="ti ti-user-star"></i></span><div><h2>Focal <em>person</em></h2><p>The person named in the memorandum who will handle ${esc(u.name)}'s eFleet reports.</p></div></div>
-      <label class="field"><span>Full name</span><input class="inp" id="rgNm" value="${esc(RG.name)}" placeholder="Juan A. Dela Cruz" autocomplete="name"></label>
-      <label class="field"><span>Designation</span><input class="inp" id="rgPs" value="${esc(RG.pos)}" placeholder="Engineer II, Equipment Section"></label>
-      <label class="field"><span>Mobile number (optional)</span><input class="inp" id="rgMb" value="${esc(RG.mobile)}" placeholder="0917 123 4567" inputmode="tel"></label>
+    el.innerHTML = prog(3) + `<div class="lt"><span class="ic"><i class="ti ti-user"></i></span><div><h2>Focal <em>person</em></h2><p>Who the Bureau of Equipment can call about this office's eFleet reports.</p></div></div>
+      <label class="field"><span>Full name</span><input class="inp" id="rgNm" value="${esc(RG.name)}" placeholder="e.g. Engr. Juan A. Dela Cruz" autocomplete="name"></label>
+      <label class="field"><span>Designation</span><input class="inp" id="rgPs" value="${esc(RG.pos)}" placeholder="e.g. Engineer III, Equipment Section"></label>
+      <label class="field"><span>Mobile number</span><input class="inp" id="rgMb" value="${esc(RG.mobile)}" placeholder="0917 123 4567" inputmode="tel" autocomplete="tel"></label>
       <div class="lrow"><button class="btn back" id="rgB"><i class="ti ti-arrow-left"></i>Back</button><button class="btn pri" id="rgN">Next<i class="ti ti-chevron-right"></i></button></div>`;
     const keep = () => { RG.name = $('#rgNm').value.trim(); RG.pos = $('#rgPs').value.trim(); RG.mobile = $('#rgMb').value.trim(); };
-    const ok = () => { keep(); $('#rgN').disabled = !(RG.name && RG.pos); };
-    ['#rgNm', '#rgPs', '#rgMb'].forEach(k => $(k).oninput = ok); ok();
     $('#rgB').onclick = () => { keep(); RG.step = 2; drawLogin(); };
-    $('#rgN').onclick = () => { keep(); RG.step = 4; drawLogin(); };
+    $('#rgN').onclick = () => { keep(); lErr();
+      if (RG.name.length < 3) return lErr('Enter the focal person\'s full name.');
+      if (RG.pos.length < 2) return lErr('Enter the designation.');
+      if (RG.mobile.replace(/\D/g, '').length < 7) return lErr('Enter a valid mobile number.');
+      RG.step = 4; drawLogin(); };
     return;
   }
   if (s === 4) {
-    const f = RG.file;
-    el.innerHTML = prog(4) + `<div class="lt"><span class="ic"><i class="ti ti-file-upload"></i></span><div><h2>Signed <em>memorandum</em></h2><p>Upload the memorandum signed by the ${u.fleet ? 'head of the motor pool' : u.cat === 'Regional Office' ? 'Regional Director' : 'District Engineer'}. PDF or photo, up to 10 MB.</p></div></div>
-      <div class="tip2" style="margin-bottom:12px"><i class="ti ti-file-text"></i><div>No memorandum yet? <button class="lk" id="rgD">Download it filled with your details</button>, print, sign, then scan.</div></div>
-      <label class="drop" id="rgDrop"><input type="file" id="rgF" accept="application/pdf,image/jpeg,image/png,image/webp" hidden>
-        <i class="ti ti-${f ? 'file-check' : 'cloud-upload'}"></i>${f ? `<b>${esc(f.name)}</b><br>${(f.size / 1048576).toFixed(2)} MB · tap to change` : '<b>Choose the signed memorandum</b><br>or drop the file here'}</label>
-      <div class="lrow"><button class="btn back" id="rgB"><i class="ti ti-arrow-left"></i>Back</button><button class="btn pri" id="rgN" ${f ? '' : 'disabled'}><i class="ti ti-send"></i>Submit registration</button></div>`;
-    $('#rgD').onclick = dlMemo;
-    const take = file => { if (!file) return; if (!/^(application\/pdf|image\/(jpeg|png|webp))$/i.test(file.type)) { lErr('Please choose a PDF or a photo (JPG or PNG).'); return; }
-      if (file.size > 10 * 1048576) { lErr('The file is larger than 10 MB. Please scan it at a lower resolution.'); return; } lErr(); RG.file = file; drawReg(el); };
-    $('#rgF').onchange = e => take(e.target.files[0]);
-    const dz = $('#rgDrop');
-    dz.ondragover = e => { e.preventDefault(); dz.classList.add('on'); }; dz.ondragleave = () => dz.classList.remove('on');
-    dz.ondrop = e => { e.preventDefault(); dz.classList.remove('on'); take(e.dataTransfer.files[0]); };
-    $('#rgB').onclick = () => { RG.step = 3; drawLogin(); };
+    const head = u.fleet ? 'the head of the motor pool' : 'the head of ' + u.name, f = RG.file;
+    const ck = (k, html) => `<label class="ck ${RG.confirm[k] ? 'on' : ''}" data-k="${k}"><input type="checkbox" ${RG.confirm[k] ? 'checked' : ''}><span>${html}</span></label>`;
+    el.innerHTML = prog(4) + `<div class="lt"><span class="ic dk"><i class="ti ti-file-text"></i></span><div><h2>Scanned <em>memorandum</em></h2><p>Addressed to <b>${esc(T.name)}</b>, ${esc(T.title)}, naming ${esc(RG.email)} as the official e-mail.</p></div></div>
+      <div class="row2"><label class="field"><span>Date of the memo</span><input class="inp" id="rgDt" type="date" value="${esc(RG.memoDate)}"></label>
+        <label class="field"><span>Memo no. (optional)</span><input class="inp" id="rgNo" placeholder="e.g. RO6-2026-118" value="${esc(RG.memoNo)}"></label></div>
+      ${f ? `<div class="fchip">${f.preview ? `<img class="th" alt="" src="${f.preview}">` : '<span class="th"><i class="ti ti-file-type-pdf"></i></span>'}<span class="grow"><b>${esc(f.name)}</b><small>${fSize(f.size)} · ${f.kind}</small></span><button class="btn sm" id="rgRm" aria-label="Remove"><i class="ti ti-trash"></i></button></div>`
+        : `<label class="drop" id="rgDrop"><input type="file" id="rgF" accept="application/pdf,image/jpeg,image/png" hidden><i class="ti ti-cloud-upload"></i><b>Attach the scanned memorandum</b><br>PDF, JPG or PNG · up to 10 MB</label>`}
+      <div class="lbl">The memorandum…</div>
+      ${ck('addressed', 'is addressed to ' + esc(T.name) + ', ' + esc(T.title))}
+      ${ck('email', 'states <b>' + esc(RG.email) + '</b> as the office\'s official e-mail for eFleet submissions')}
+      ${ck('signed', 'is signed by ' + esc(head))}
+      <div style="margin-top:12px"><button class="lk" id="rgSm"><i class="ti ti-file-text"></i>See a sample memorandum</button></div>
+      <div class="lrow"><button class="btn back" id="rgB"><i class="ti ti-arrow-left"></i>Back</button><button class="btn pri" id="rgN">Review<i class="ti ti-chevron-right"></i></button></div>`;
+    const keep = () => { RG.memoDate = $('#rgDt').value; RG.memoNo = $('#rgNo').value.trim(); };
+    $$('#lBody .ck').forEach(c => c.querySelector('input').onchange = e => { RG.confirm[c.dataset.k] = e.target.checked; c.classList.toggle('on', e.target.checked); });
+    const take = file => {
+      if (!file) return;
+      if (!(/pdf|jpe?g|png/i.test(file.type) || /\.(pdf|jpe?g|png)$/i.test(file.name))) return lErr('Use a PDF, JPG or PNG file.');
+      if (file.size > 10 * 1048576) return lErr('The file is larger than 10 MB.');
+      const r = new FileReader();
+      r.onload = () => { const url = String(r.result); keep(); lErr();
+        RG.file = { name: file.name, size: file.size, type: file.type || (/\.pdf$/i.test(file.name) ? 'application/pdf' : 'image/jpeg'), kind: /pdf/i.test(file.type) || /\.pdf$/i.test(file.name) ? 'PDF' : 'Image',
+          base64: url.split(',')[1], preview: /^data:image/.test(url) ? url : '' };
+        drawReg(el); };
+      r.onerror = () => lErr('The file could not be read.');
+      r.readAsDataURL(file);
+    };
+    const inp = $('#rgF'); if (inp) inp.onchange = e => take(e.target.files[0]);
+    const dz = $('#rgDrop'); if (dz) { dz.ondragover = e => { e.preventDefault(); dz.classList.add('on'); }; dz.ondragleave = () => dz.classList.remove('on'); dz.ondrop = e => { e.preventDefault(); dz.classList.remove('on'); take(e.dataTransfer.files[0]); }; }
+    const rm = $('#rgRm'); if (rm) rm.onclick = () => { keep(); RG.file = null; drawReg(el); };
+    $('#rgSm').onclick = () => { keep(); showMemoSample(() => openMemoMaker({ unit: u, focal: RG.name, designation: RG.pos, email: RG.email })); };
+    $('#rgB').onclick = () => { keep(); RG.step = 3; drawLogin(); };
+    $('#rgN').onclick = () => { keep(); lErr();
+      if (!RG.memoDate) return lErr('Enter the date of the memorandum.');
+      if (!RG.file) return lErr('Attach the scanned memorandum.');
+      if (!RG.confirm.addressed || !RG.confirm.email || !RG.confirm.signed) return lErr('Tick all three checks for the memorandum.');
+      RG.step = 5; drawLogin(); };
+    return;
+  }
+  if (s === 5) {
+    const rv = (k, v) => `<div><span>${esc(k)}</span><b>${esc(v)}</b></div>`;
+    el.innerHTML = prog(5) + `<div class="lt"><span class="ic"><i class="ti ti-checks"></i></span><div><h2>Review and <em>submit</em></h2><p>The Bureau of Equipment checks the memorandum before the account works.</p></div></div>
+      <div class="review">${rv('Office', u.fleet ? 'Bureau of Equipment · ' + u.name : u.full)}${rv('Region', regName(u.region))}${rv('Official e-mail', RG.email)}${rv('Focal person', RG.name + ' · ' + RG.pos)}${rv('Mobile', RG.mobile)}
+        ${rv('Memorandum', (RG.memoNo ? RG.memoNo + ' · ' : '') + dLabel(RG.memoDate) + ' · ' + (RG.file ? RG.file.name : ''))}</div>
+      <div class="lrow"><button class="btn back" id="rgB"><i class="ti ti-arrow-left"></i>Back</button><button class="btn pri" id="rgN"><i class="ti ti-send"></i>Submit registration</button></div>`;
+    $('#rgB').onclick = () => { RG.step = 4; drawLogin(); };
     $('#rgN').onclick = async () => {
       lErr(); const b = $('#rgN'); b.disabled = true; b.innerHTML = '<i class="ti ti-loader-2"></i>Sending…';
       try {
-        const data = await new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(',')[1]); r.onerror = () => no(new Error('Could not read the file.')); r.readAsDataURL(RG.file); });
-        RG.done = await call('submitRegistration', RG.regToken, { name: RG.name, pos: RG.pos, mobile: RG.mobile, memo: { name: RG.file.name, type: RG.file.type, data } });
+        RG.done = await call('submitRegistration', RG.regToken, { name: RG.name, pos: RG.pos, mobile: RG.mobile, memoDate: RG.memoDate, memoNo: RG.memoNo, confirm: RG.confirm,
+          memo: { name: RG.file.name, type: RG.file.type, data: RG.file.base64 } });
         drawLogin();
       } catch (x) { lErr(x.message); b.disabled = false; b.innerHTML = '<i class="ti ti-send"></i>Submit registration'; }
     };
@@ -1137,6 +1222,844 @@ async function xlsForms() {
   } catch (e) { toast(e.message, true); }
 }
 
+/* ---------------- designation memorandum: engine ported from the OKB Portal ---------------- */
+const MEMO_BASE = 'https://tenrenti01.github.io/eFleetPortal/';
+const MEMO = { offices: null, fonts: null, imgs: {}, faces: false };
+const MEMO_TITLES = ['Engr.', 'Arch.', 'Atty.', 'Dr.', 'Mr.', 'Ms.', ''];
+const MEMO_FOR = { name: 'Director TORIBIO NOEL L. ILAO', lines: ['Bureau of Equipment'] };   // filled from the PGD head of BOE
+const MEMO_DUTIES = [
+  'Ensuring the accuracy, completeness, and integrity of all equipment data encoded in the eFleet Portal;',
+  'Submitting the monthly Equipment Status, Preventive Maintenance and Utilization Report (ESPMUR) and Equipment Demand, Availability and Utilization Report (EDAUR) of this Office, with the required supporting documents, on or before the prescribed deadlines;',
+  'Keeping the account credentials secure and not sharing them with unauthorized persons; and',
+  'Coordinating with the Bureau of Equipment on any concerns regarding the portal.'
+];
+
+/* ---------------- loading the parts (once) ---------------- */
+async function memoGet(path, kind) {
+  const r = await fetch(MEMO_BASE + path, { cache: 'force-cache' });
+  if (!r.ok) throw new Error('Could not load ' + path + ' (' + r.status + ')');
+  return kind === 'json' ? r.json() : new Uint8Array(await r.arrayBuffer());
+}
+const MEMO_RO = { NCR: 'National Capital Region', CAR: 'Cordillera Administrative Region', MIMAROPA: 'MIMAROPA Region', NIR: 'Negros Island Region' };
+async function memoOffices() {   // the offices, addresses, phones and heads come live from the PGD (getDirectory)
+  if (MEMO.offices) return MEMO.offices;
+  await loadDir();
+  const offices = DIR.units.map(u => {
+    const k = u.fleet ? 'CO' : u.cat === 'Regional Office' ? 'RO' : 'DEO';
+    return { r: u.region, k, fleet: u.fleet, key: uKey(u), n: k === 'RO' ? (MEMO_RO[u.region] || 'Regional Office ' + u.region) : k === 'CO' ? 'Bureau of Equipment' : u.office,
+      a: u.loc || '', t: u.tel || '', h: u.head || '', p: u.headPos || '' };
+  });
+  MEMO.offices = { regions: DIR.regions.map(r => [r.code, r.name]), offices };
+  const to = DIR.memoTo || {};
+  MEMO_FOR.name = (to.title || 'Director') + ' ' + String(to.name || 'Toribio Noel L. Ilao').toUpperCase();
+  MEMO_FOR.lines = [to.office || 'Bureau of Equipment'];
+  return MEMO.offices;
+}
+async function memoFonts() {
+  if (!MEMO.fonts) MEMO.fonts = await memoGet('memo-fonts.json', 'json');
+  if (!MEMO.faces && window.FontFace && document.fonts) {
+    /* the same font files draw the preview, so the preview matches the PDF */
+    for (const k of ['r', 'b']) {
+      const bytes = Uint8Array.from(atob(MEMO.fonts[k].ttf), c => c.charCodeAt(0));
+      const face = new FontFace('OKBMemo' + k.toUpperCase(), bytes.buffer);
+      await face.load();
+      document.fonts.add(face);
+    }
+    MEMO.faces = true;
+  }
+  return MEMO.fonts;
+}
+async function memoImage(key) {
+  if (MEMO.imgs[key]) return MEMO.imgs[key];
+  const bytes = await memoGet('memo-' + key + '.jpg');
+  const el = new Image();
+  el.src = URL.createObjectURL(new Blob([bytes], { type: 'image/jpeg' }));
+  await new Promise((ok, bad) => { el.onload = ok; el.onerror = () => bad(new Error('Could not load ' + key)); });
+  MEMO.imgs[key] = { bytes: bytes, el: el, w: el.naturalWidth, h: el.naturalHeight };
+  return MEMO.imgs[key];
+}
+async function memoParts(bw) {
+  const fonts = await memoFonts();
+  const sfx = bw ? '-bw' : '';
+  const [dpwh, bp, iso] = await Promise.all(['dpwh', 'bp', 'iso'].map(k => memoImage(k + sfx)));
+  return { fonts: fonts, img: { dpwh: dpwh, bp: bp, iso: iso } };
+}
+
+/* ---------------- what the memo says ----------------
+   v: office, short (letterhead line), address, tel, date, head, headPos,
+      title, admin, adminPos, email · sample: mark the changing parts */
+function memoToday() {
+  const d = new Date();
+  return MON[d.getMonth()] + ' ' + d.getDate() + ', ' + d.getFullYear();
+}
+function memoModel(v, sample) {
+  const V = (text, ph) => (sample ? { t: ph, v: true } : { t: text || '' });
+  const B = r => Object.assign({ b: true }, r);
+  const who = sample ? [B(V('', '[Title]')), B({ t: ' ' }), B(V('', '[Name of Data Administrator]'))]
+    : [B({ t: (v.title ? v.title + ' ' : '') + (v.admin || '') })];
+  return {
+    letter: [
+      [{ t: 'Republic of the Philippines' }],
+      [{ t: 'DEPARTMENT OF PUBLIC WORKS AND HIGHWAYS' }],
+      [B(V(String(v.short || '').toUpperCase(), '[OFFICE]'))],
+      [V(v.address, '[Office Address]')]
+    ],
+    date: [V(v.date, '[Date]')],
+    subject: [{ t: 'eFleet Portal Account Registration for ' }, V(v.office, '[Office]')],
+    paras: [
+      [{ t: 'This has reference to the use of the eFleet Portal of the Bureau of Equipment for the submission of the monthly equipment reports required under Department Order No. 134, Series of 2016.' }],
+      [{ t: 'Relative thereto, please be informed that ' }].concat(who, [{ t: ', ' }, V(v.adminPos, '[Position]'),
+        { t: ', is hereby designated as the Data Administrator of the eFleet Portal account of this Office and is assigned to submit its monthly equipment reports. The Data Administrator shall use the official email address ' },
+        B(V(v.email, '[Email Address]')), { t: ' for the registration and use of the account.' }]),
+      [{ t: 'The Data Administrator shall be responsible for the following:' }]
+    ],
+    list: MEMO_DUTIES.map(d => [{ t: d }]),
+    after: [
+      [{ t: 'Any change in this designation shall be reported immediately to the Bureau of Equipment for the updating of the account.' }],
+      [{ t: 'For the Director’s information, guidance, and consideration.' }]
+    ],
+    sign: [
+      [B(V(String(v.head || '').toUpperCase(), '[HEAD OF OFFICE]'))],
+      [V(v.headPos, '[Position]')],
+      [V(v.office, '[Office]')]
+    ],
+    foot: [[{ t: 'Website: https://www.dpwh.gov.ph' }], [{ t: 'Tel. No(s).: ' }, V(v.tel, '[Office Tel. No.]')]],
+    blankHead: !sample && !v.head
+  };
+}
+
+/* ---------------- laying out the page ----------------
+   Points from the top-left corner of an A4 page, as in the sample memo:
+   1-inch margins, 11 pt text, 14.2 pt lines, a blank line between paragraphs. */
+const MP = { W: 595.28, H: 841.89, L: 72, R: 523.28, size: 11, lh: 14.2, gap: 27, colon: 131.6, col: 145.8, num: 92, item: 111.8, bottom: 742 };
+const MEMO_CP = { '€': 128, '‚': 130, 'ƒ': 131, '„': 132, '…': 133, '†': 134, '‡': 135, 'ˆ': 136, '‰': 137, 'Š': 138, '‹': 139, 'Œ': 140, 'Ž': 142,
+  '‘': 145, '’': 146, '“': 147, '”': 148, '•': 149, '–': 150, '—': 151, '˜': 152, '™': 153, 'š': 154, '›': 155, 'œ': 156, 'ž': 158, 'Ÿ': 159 };
+function memoCode(ch) {
+  const c = ch.charCodeAt(0);
+  if (c >= 32 && c < 127) return c;
+  if (MEMO_CP[ch]) return MEMO_CP[ch];
+  if (c >= 160 && c <= 255) return c;
+  const base = ch.normalize ? ch.normalize('NFD').charCodeAt(0) : 63;
+  return base >= 32 && base < 127 ? base : 63;
+}
+/* letters the memo font cannot print become their plain form (é stays, ł → l) */
+function memoClean(s) {
+  return Array.from(String(s || '').replace(/\s+/g, ' ')).map(ch => {
+    const c = memoCode(ch);
+    if (c === 63 && ch !== '?') return '';
+    return ch.charCodeAt(0) <= 255 || MEMO_CP[ch] ? ch : String.fromCharCode(c);
+  }).join('');
+}
+function memoWidth(fonts, s, f, size) {
+  const w = fonts[f].widths;
+  let sum = 0;
+  for (const ch of String(s)) sum += w[memoCode(ch) - 32] || 500;
+  return sum * size / 1000;
+}
+
+function memoLayout(m, fonts) {
+  const pages = [[]];
+  let page = pages[0];
+  const put = it => page.push(it);
+  const W = (s, f, size) => memoWidth(fonts, s, f, size || MP.size);
+  /* a list of runs → words with their style */
+  const words = runs => {
+    const out = [];
+    let cur = null;
+    runs.forEach(r => {
+      const f = r.b ? 'b' : 'r', v = !!r.v;
+      for (const ch of memoClean(r.t)) {
+        if (ch === ' ') { cur = null; continue; }
+        if (!cur) { cur = { parts: [] }; out.push(cur); }
+        const last = cur.parts[cur.parts.length - 1];
+        if (last && last.f === f && last.v === v) last.s += ch; else cur.parts.push({ s: ch, f: f, v: v });
+      }
+    });
+    out.forEach(w => { w.w = w.parts.reduce((a, p) => a + W(p.s, p.f), 0); w.f = w.parts[w.parts.length - 1].f; });
+    return out;
+  };
+  /* a paragraph from x to MP.R, justified except its last line. Returns the last baseline. */
+  const para = (runs, x, y, o) => {
+    o = o || {};
+    const ws = words(runs), max = (o.right || MP.R) - x;
+    let line = [], width = 0;
+    const flush = last => {
+      if (!line.length) return;
+      if (y > MP.bottom) { newPage(); y = page.top; }
+      const sp = line.slice(0, -1).reduce((a, w) => a + W(' ', w.f), 0);
+      const extra = !last && o.justify !== false && line.length > 1 ? (max - width - sp) / (line.length - 1) : 0;
+      let cx = x;
+      if (o.align === 'center') cx = x + (max - width - sp) / 2;
+      line.forEach((w, i) => {
+        let px = cx;
+        w.parts.forEach(p => { put({ k: 't', s: p.s, x: px, y: y, f: p.f, size: MP.size, v: p.v, w: W(p.s, p.f) }); px += W(p.s, p.f); });
+        if (i < line.length - 1) {
+          const next = line[i + 1], gapW = W(' ', w.f) + extra;
+          if (w.parts[w.parts.length - 1].v && next.parts[0].v) put({ k: 'hlgap', x: px, y: y, w: gapW });
+          cx = px + gapW;
+        }
+      });
+      line = []; width = 0;
+      y += MP.lh;
+    };
+    ws.forEach(w => {
+      const sp = line.length ? line.slice(0, -1).reduce((a, q) => a + W(' ', q.f), 0) + W(' ', line[line.length - 1].f) : 0;
+      if (line.length && width + w.w + sp > max) flush(false);
+      line.push(w); width += w.w;
+    });
+    flush(true);
+    return y - MP.lh;
+  };
+  const newPage = () => {
+    page = [];
+    pages.push(page);
+    page.top = 112;
+    /* pages 2 onward: the subject and the page number at the top */
+    page.push({ k: 'hdr', n: pages.length });
+  };
+  page.top = 0;
+
+  /* letterhead */
+  put({ k: 'img', key: 'dpwh', x: 50.6, y: 17.6, w: 71.3, h: 71.3 });
+  put({ k: 'img', key: 'bp', x: 467.8, y: 12.4, w: 76.5, h: 79.6 });
+  const CX = 294.9;
+  m.letter.forEach((runs, i) => {
+    const size = MP.size;
+    const ws = words(runs), sp = ws.slice(0, -1).reduce((a, w) => a + W(' ', w.f), 0), width = ws.reduce((a, w) => a + w.w, 0) + sp;
+    const fit = Math.min(1, 336 / Math.max(1, width));   // a long office name or address gets smaller, never under the logos
+    let px = CX - width * fit / 2;
+    const y = [35.2, 50.2, 64.5, 78.7][i];
+    ws.forEach((w, wi) => {
+      w.parts.forEach(p => { put({ k: 't', s: p.s, x: px, y: y, f: p.f, size: size * fit, v: p.v, w: W(p.s, p.f, size * fit) }); px += W(p.s, p.f, size * fit); });
+      if (wi < ws.length - 1) {
+        if (w.parts[w.parts.length - 1].v && ws[wi + 1].parts[0].v) put({ k: 'hlgap', x: px, y: y, w: W(' ', w.f, size * fit), size: size * fit });
+        px += W(' ', w.f, size * fit);
+      }
+    });
+  });
+
+  /* date, MEMORANDUM, FOR */
+  para(m.date, MP.L, 117.7, { justify: false });
+  put({ k: 't', s: 'MEMORANDUM', x: MP.L, y: 144.7, f: 'b', size: MP.size, w: W('MEMORANDUM', 'b') });
+  let y = 172.5;
+  put({ k: 't', s: 'FOR', x: MP.L, y: y, f: 'b', size: MP.size, w: W('FOR', 'b') });
+  put({ k: 't', s: ':', x: MP.colon, y: y, f: 'b', size: MP.size, w: W(':', 'b') });
+  y = para([{ t: MEMO_FOR.name, b: true }], MP.col, y, { justify: false });
+  MEMO_FOR.lines.forEach(l => { y = para([{ t: l }], MP.col, y + 14, { justify: false }); });
+
+  /* SUBJECT */
+  y += 40.5;
+  put({ k: 't', s: 'SUBJECT', x: MP.L, y: y, f: 'b', size: MP.size, w: W('SUBJECT', 'b') });
+  put({ k: 't', s: ':', x: MP.colon, y: y, f: 'b', size: MP.size, w: W(':', 'b') });
+  y = para(m.subject.map(r => Object.assign({ b: true }, r)), MP.col, y);
+  page.subject = m.subject.map(r => r.t).join('');
+
+  /* the body */
+  y += 40.5;
+  m.paras.forEach((p, i) => { y = para(p, MP.L, i ? y + MP.gap : y); });
+  m.list.forEach((p, i) => {
+    y += i ? 21 : MP.gap;
+    if (y > MP.bottom) { newPage(); y = page.top; }
+    put({ k: 't', s: (i + 1) + '.', x: MP.num, y: y, f: 'r', size: MP.size, w: W((i + 1) + '.', 'r') });
+    y = para(p, MP.item, y);
+  });
+  m.after.forEach((p, i) => { y = para(p, MP.L, y + (i ? 27.7 : 27.8)); });
+
+  /* the signatory: three lines, or a blank space to fill in */
+  y += 54;
+  if (y + 28 > MP.bottom + 30) { newPage(); y = page.top + 30; }
+  if (m.blankHead) {
+    put({ k: 'line', x1: MP.L, y1: y + 2, x2: MP.L + 200, y2: y + 2 });
+    put({ k: 'line', x1: MP.L, y1: y + 15.5, x2: MP.L + 140, y2: y + 15.5 });
+    y = para(m.sign[2], MP.L, y + 27, { justify: false });
+  } else {
+    y = para(m.sign[0], MP.L, y, { justify: false });
+    y = para(m.sign[1], MP.L, y + 13.5, { justify: false });
+    y = para(m.sign[2], MP.L, y + 13.5, { justify: false });
+  }
+
+  /* first page only: the footer and the ISO mark */
+  const p1 = pages[0];
+  p1.push({ k: 'img', key: 'iso', x: 463, y: 756.5, w: 60, h: 62.8 });
+  [782.2, 794.2].forEach((fy, i) => {
+    const ws = words(m.foot[i]);
+    const size = 9, sp = ws.slice(0, -1).reduce((a, w) => a + memoWidth(fonts, ' ', w.f, size), 0);
+    const width = ws.reduce((a, w) => a + w.parts.reduce((b, p) => b + memoWidth(fonts, p.s, p.f, size), 0), 0) + sp;
+    let px = 297.6 - width / 2;
+    ws.forEach((w, wi) => {
+      w.parts.forEach(p => { const pw = memoWidth(fonts, p.s, p.f, size); p1.push({ k: 't', s: p.s, x: px, y: fy, f: p.f, size: size, v: p.v, w: pw }); px += pw; });
+      if (wi < ws.length - 1) {
+        if (w.parts[w.parts.length - 1].v && ws[wi + 1].parts[0].v) p1.push({ k: 'hlgap', x: px, y: fy, w: memoWidth(fonts, ' ', w.f, size), size: size });
+        px += memoWidth(fonts, ' ', w.f, size);
+      }
+    });
+  });
+  pages.subject = memoClean(m.subject.map(r => r.t).join(''));
+  return pages;
+}
+
+/* ---------------- drawing: canvas (preview, sample picture) ---------------- */
+function memoDrawCanvas(cv, pages, parts, scale, pageNo) {
+  const items = pages[pageNo || 0];
+  cv.width = Math.round(MP.W * scale); cv.height = Math.round(MP.H * scale);
+  const g = cv.getContext('2d');
+  g.setTransform(scale, 0, 0, scale, 0, 0);
+  g.fillStyle = '#fff'; g.fillRect(0, 0, MP.W, MP.H);
+  /* the marks behind the changing parts (sample only) */
+  g.fillStyle = '#FFE36E';
+  items.forEach(it => {
+    const s = it.size || MP.size;
+    if (it.k === 't' && it.v) g.fillRect(it.x - 0.5, it.y - s * 0.95, it.w + 1, s * 1.25);
+    if (it.k === 'hlgap') g.fillRect(it.x - 0.5, it.y - s * 0.95, it.w + 1, s * 1.25);
+  });
+  items.forEach(it => {
+    if (it.k === 'img') { const im = parts.img[it.key]; if (im) g.drawImage(im.el, it.x, it.y, it.w, it.h); }
+    if (it.k === 't') { g.fillStyle = '#000'; g.font = it.size + 'px OKBMemo' + it.f.toUpperCase(); g.fillText(it.s, it.x, it.y); }
+    if (it.k === 'line') { g.strokeStyle = '#000'; g.lineWidth = 0.6; g.beginPath(); g.moveTo(it.x1, it.y1); g.lineTo(it.x2, it.y2); g.stroke(); }
+    if (it.k === 'hdr') memoPageHead((s, x, y, o) => { g.font = (o.size) + 'px OKBMemo' + (o.b ? 'B' : 'R'); g.fillStyle = '#000'; g.textAlign = o.align || 'left'; g.fillText(s, x, y); g.textAlign = 'left'; },
+      (x1, y1, x2, y2) => { g.strokeStyle = '#000'; g.lineWidth = 0.5; g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.stroke(); }, pages.subject, it.n);
+  });
+}
+function memoPageHead(text, line, subject, n) {
+  text('SUBJECT: ' + subject, MP.L, 62, { size: 9, b: true });
+  text('Page ' + n, MP.R, 62, { size: 9, align: 'right' });
+  line(MP.L, 68, MP.R, 68);
+}
+
+/* ---------------- drawing: PDF ---------------- */
+function memoPdf(pages, parts, title) {
+  const pdf = new MiniPdf();
+  pdf.addFont('r', parts.fonts.r);
+  pdf.addFont('b', parts.fonts.b);
+  const ids = {};
+  Object.keys(parts.img).forEach(k => { const im = parts.img[k]; ids[k] = pdf.addImage(im.bytes, im.w, im.h); });
+  pages.forEach((items, pi) => {
+    pdf.page();
+    /* words of one style on one line go out together, so the text copies with its spaces */
+    let run = null;
+    const out = () => { if (run) pdf.text(run.s, run.x, run.y, { font: run.f, size: run.size, color: '#000000', ws: run.ws }); run = null; };
+    items.forEach(it => {
+      if (it.k !== 't') { out(); }
+      if (it.k === 'img') pdf.image(ids[it.key], it.x, it.y, it.w, it.h);
+      if (it.k === 'line') pdf.line(it.x1, it.y1, it.x2, it.y2, '#000000', 0.6);
+      if (it.k === 'hdr') memoPageHead((s, x, y, o) => pdf.text(s, x, y, { font: o.b ? 'b' : 'r', size: o.size, color: '#000000', align: o.align }),
+        (x1, y1, x2, y2) => pdf.line(x1, y1, x2, y2, '#000000', 0.5), pages.subject, it.n);
+      if (it.k !== 't') return;
+      const sw = memoWidth(parts.fonts, ' ', it.f, it.size);
+      if (run && run.f === it.f && run.size === it.size && Math.abs(run.y - it.y) < 0.01) {
+        const extra = it.x - run.end - sw;       // more than a plain space: the justified lines
+        if (run.n === 1 && extra > -0.05 && extra < 60) run.ws = extra;
+        if (extra > -0.05 && Math.abs(extra - run.ws) < 0.05) { run.s += ' ' + it.s; run.end = it.x + it.w; run.n++; return; }
+      }
+      out();
+      run = { s: it.s, x: it.x, y: it.y, f: it.f, size: it.size, end: it.x + it.w, n: 1, ws: 0 };
+    });
+    out();
+  });
+  return pdf.blob({ title: title, author: 'eFleet Portal' });
+}
+
+/* ---------------- drawing: Word (.docx) ----------------
+   Written by hand: a few XML files in a zip. Tahoma 11 pt, A4, 1-inch sides.
+   Page 1: the letterhead in its header and the footer with the ISO mark.
+   Pages 2 onward: the subject and the page number at the top, no footer. */
+function memoXml(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+function memoDocx(m, parts, v) {
+  const F = '<w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma" w:eastAsia="Tahoma"/>';
+  const run = (t, o) => {
+    o = o || {};
+    const pr = F + (o.b ? '<w:b/><w:bCs/>' : '') + (o.size ? '<w:sz w:val="' + o.size + '"/><w:szCs w:val="' + o.size + '"/>' : '');
+    return '<w:r><w:rPr>' + pr + '</w:rPr><w:t xml:space="preserve">' + memoXml(t) + '</w:t></w:r>';
+  };
+  const runs = (rs, o) => rs.map(r => run(r.t, Object.assign({}, o, { b: r.b || (o && o.b) }))).join('');
+  const p = (inner, o) => {
+    o = o || {};
+    /* the order inside w:pPr is fixed by Word */
+    const pr = '<w:pPr>' + (o.keep ? '<w:keepNext/>' : '') + (o.border ? '<w:pBdr><w:bottom w:val="single" w:sz="4" w:space="4" w:color="000000"/></w:pBdr>' : '') +
+      (o.tabs ? '<w:tabs>' + o.tabs + '</w:tabs>' : '') +
+      '<w:spacing w:before="' + (o.before || 0) + '" w:after="' + (o.after || 0) + '" w:line="240" w:lineRule="auto"/>' +
+      (o.ind ? '<w:ind ' + o.ind + '/>' : '') + '<w:jc w:val="' + (o.jc || 'left') + '"/></w:pPr>';
+    return '<w:p>' + pr + inner + '</w:p>';
+  };
+  const tiny = '<w:p><w:pPr><w:spacing w:before="0" w:after="0" w:line="20" w:lineRule="exact"/></w:pPr></w:p>';
+  const EMU = 12700;
+  let pic = 0;
+  const image = (rid, wPt, hPt, name) => {
+    pic++;
+    const cx = Math.round(wPt * EMU), cy = Math.round(hPt * EMU);
+    return '<w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="' + cx + '" cy="' + cy + '"/><wp:docPr id="' + pic + '" name="' + name + '"/>' +
+      '<a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">' +
+      '<pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:nvPicPr><pic:cNvPr id="' + pic + '" name="' + name + '"/><pic:cNvPicPr/></pic:nvPicPr>' +
+      '<pic:blipFill><a:blip r:embed="' + rid + '"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill>' +
+      '<pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="' + cx + '" cy="' + cy + '"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic>' +
+      '</a:graphicData></a:graphic></wp:inline></w:drawing></w:r>';
+  };
+  const noBorders = '<w:tblBorders><w:top w:val="nil"/><w:left w:val="nil"/><w:bottom w:val="nil"/><w:right w:val="nil"/><w:insideH w:val="nil"/><w:insideV w:val="nil"/></w:tblBorders>';
+  const cell = (w, inner, o) => '<w:tc><w:tcPr><w:tcW w:w="' + w + '" w:type="dxa"/>' + (o && o.v ? '<w:vAlign w:val="' + o.v + '"/>' : '') + '</w:tcPr>' + inner + '</w:tc>';
+  const table = (widths, cells, o) => '<w:tbl><w:tblPr><w:tblW w:w="' + widths.reduce((a, b) => a + b, 0) + '" w:type="dxa"/>' + (o && o.ind ? '<w:tblInd w:w="' + o.ind + '" w:type="dxa"/>' : '') +
+    noBorders + '<w:tblLayout w:type="fixed"/><w:tblCellMar><w:left w:w="0" w:type="dxa"/><w:right w:w="0" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>' +
+    widths.map(w => '<w:gridCol w:w="' + w + '"/>').join('') + '</w:tblGrid><w:tr>' + cells.join('') + '</w:tr></w:tbl>';
+  const NS = 'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" ' +
+    'xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" ' +
+    'xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"';
+
+  /* page 1 header: logo · four centred lines · logo (the table reaches past the margins, as in the sample) */
+  const letterLines = m.letter.map((rs, i) => p(runs(rs, {}), { jc: 'center' })).join('');
+  const head1 = '<w:hdr ' + NS + '>' + table([1500, 7106, 1500], [
+    cell(1500, p(image('rIdDpwh', 71.3, 71.3, 'DPWH'), { jc: 'center' }), { v: 'center' }),
+    cell(7106, letterLines, { v: 'center' }),
+    cell(1500, p(image('rIdBp', 76.5, 79.6, 'Bagong Pilipinas'), { jc: 'center' }), { v: 'center' })
+  ], { ind: -540 }) + tiny + '</w:hdr>';
+  /* pages 2 onward */
+  const subjectText = m.subject.map(r => r.t).join('');
+  const head2 = '<w:hdr ' + NS + '>' + p(run('SUBJECT: ' + subjectText, { b: true, size: 18 }) + '<w:r><w:rPr>' + F + '<w:sz w:val="18"/></w:rPr><w:tab/><w:t xml:space="preserve">Page </w:t></w:r>' +
+    '<w:r><w:rPr>' + F + '<w:sz w:val="18"/></w:rPr><w:fldChar w:fldCharType="begin"/></w:r><w:r><w:rPr>' + F + '<w:sz w:val="18"/></w:rPr><w:instrText xml:space="preserve"> PAGE </w:instrText></w:r>' +
+    '<w:r><w:rPr>' + F + '<w:sz w:val="18"/></w:rPr><w:fldChar w:fldCharType="separate"/></w:r><w:r><w:rPr>' + F + '<w:sz w:val="18"/></w:rPr><w:t>2</w:t></w:r><w:r><w:rPr>' + F + '<w:sz w:val="18"/></w:rPr><w:fldChar w:fldCharType="end"/></w:r>',
+  { tabs: '<w:tab w:val="right" w:pos="9026"/>', after: 120, border: true }) + '</w:hdr>';
+  /* page 1 footer: website and phone centred, the ISO mark on the right */
+  const footLines = m.foot.map(rs => p(runs(rs, { size: 18 }), { jc: 'center' })).join('');
+  const foot1 = '<w:ftr ' + NS + '>' + table([1800, 5426, 1800], [
+    cell(1800, p(''), { v: 'bottom' }), cell(5426, footLines, { v: 'bottom' }), cell(1800, p(image('rIdIso', 60, 62.8, 'ISO 9001'), { jc: 'right' }), { v: 'bottom' })
+  ]) + tiny + '</w:ftr>';
+  const foot2 = '<w:ftr ' + NS + '>' + p('') + '</w:ftr>';
+
+  /* the body */
+  const T = (w, inner) => cell(w, inner);
+  const labelRow = (label, inner) => table([1190, 284, 7552], [T(1190, p(run(label, { b: true }))), T(284, p(run(':', { b: true }))), T(7552, inner)]);
+  const body = [
+    p(runs(m.date), { after: 240 }),
+    p(run('MEMORANDUM', { b: true }), { after: 240 }),
+    labelRow('FOR', p(run(MEMO_FOR.name, { b: true })) + MEMO_FOR.lines.map(l => p(run(l))).join('')),
+    p('', { after: 240 }),
+    labelRow('SUBJECT', p(runs(m.subject, { b: true }), { jc: 'both' })),
+    p('', { after: 240 }),
+    m.paras.map((rs, i) => p(runs(rs), { jc: 'both', after: i === m.paras.length - 1 ? 240 : 260 })).join(''),
+    m.list.map((rs, i) => p(run((i + 1) + '.') + '<w:r><w:rPr>' + F + '</w:rPr><w:tab/></w:r>' + runs(rs),
+      { jc: 'both', ind: 'w:left="796" w:hanging="398"', tabs: '<w:tab w:val="left" w:pos="796"/>', after: i === m.list.length - 1 ? 280 : 140 })).join(''),
+    m.after.map(rs => p(runs(rs), { jc: 'both', after: 260 })).join(''),
+    p('', { before: 520 }),
+    m.blankHead ? p(run(' ', { b: true })) + p(run(' ')) : p(runs(m.sign[0]), { keep: true }) + p(runs(m.sign[1]), { keep: true }),
+    p(runs(m.sign[2]))
+  ].join('');
+  const bodyXml = body;
+  const sect = '<w:sectPr><w:headerReference w:type="default" r:id="rIdH2"/><w:headerReference w:type="first" r:id="rIdH1"/>' +
+    '<w:footerReference w:type="default" r:id="rIdF2"/><w:footerReference w:type="first" r:id="rIdF1"/>' +
+    '<w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="2080" w:right="1440" w:bottom="1720" w:left="1440" w:header="300" w:footer="300" w:gutter="0"/><w:titlePg/></w:sectPr>';
+  const doc = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document ' + NS + '><w:body>' + bodyXml + sect + '</w:body></w:document>';
+  const styles = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">' +
+    '<w:docDefaults><w:rPrDefault><w:rPr>' + F + '<w:sz w:val="22"/><w:szCs w:val="22"/><w:lang w:val="en-PH"/></w:rPr></w:rPrDefault>' +
+    '<w:pPrDefault><w:pPr><w:spacing w:after="0" w:line="240" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults>' +
+    '<w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/><w:qFormat/></w:style>' +
+    '<w:style w:type="table" w:default="1" w:styleId="TableNormal"><w:name w:val="Normal Table"/><w:tblPr><w:tblInd w:w="0" w:type="dxa"/><w:tblCellMar><w:top w:w="0" w:type="dxa"/><w:left w:w="108" w:type="dxa"/><w:bottom w:w="0" w:type="dxa"/><w:right w:w="108" w:type="dxa"/></w:tblCellMar></w:tblPr></w:style>' +
+    '</w:styles>';
+  const rel = (id, type, target) => '<Relationship Id="' + id + '" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/' + type + '" Target="' + target + '"/>';
+  const rels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+    rel('rIdS', 'styles', 'styles.xml') + rel('rIdSet', 'settings', 'settings.xml') +
+    rel('rIdH1', 'header', 'header1.xml') + rel('rIdH2', 'header', 'header2.xml') + rel('rIdF1', 'footer', 'footer1.xml') + rel('rIdF2', 'footer', 'footer2.xml') + '</Relationships>';
+  const imgRels = list => '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+    list.map(x => rel(x[0], 'image', 'media/' + x[1])).join('') + '</Relationships>';
+  const settings = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:settings xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:defaultTabStop w:val="720"/><w:compat><w:compatSetting w:name="compatibilityMode" w:uri="http://schemas.microsoft.com/office/word" w:val="15"/></w:compat></w:settings>';
+  const types = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">' +
+    '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="jpg" ContentType="image/jpeg"/>' +
+    '<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>' +
+    '<Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/>' +
+    '<Override PartName="/word/settings.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.settings+xml"/>' +
+    ['header1', 'header2'].map(h => '<Override PartName="/word/' + h + '.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.header+xml"/>').join('') +
+    ['footer1', 'footer2'].map(h => '<Override PartName="/word/' + h + '.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.footer+xml"/>').join('') +
+    '<Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/></Types>';
+  const root = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+    '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>' +
+    '<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties" Target="docProps/core.xml"/></Relationships>';
+  const now = new Date().toISOString().replace(/\.\d+Z$/, 'Z');
+  const core = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">' +
+    '<dc:title>' + memoXml(subjectText) + '</dc:title><dc:creator>' + memoXml(v.office || 'eFleet Portal') + '</dc:creator><cp:lastModifiedBy>eFleet Portal</cp:lastModifiedBy>' +
+    '<dcterms:created xsi:type="dcterms:W3CDTF">' + now + '</dcterms:created><dcterms:modified xsi:type="dcterms:W3CDTF">' + now + '</dcterms:modified></cp:coreProperties>';
+  const enc = s => new TextEncoder().encode(s);
+  return memoZip([
+    ['[Content_Types].xml', enc(types)], ['_rels/.rels', enc(root)], ['docProps/core.xml', enc(core)],
+    ['word/document.xml', enc(doc)], ['word/_rels/document.xml.rels', enc(rels)], ['word/styles.xml', enc(styles)], ['word/settings.xml', enc(settings)],
+    ['word/header1.xml', enc('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' + head1)], ['word/_rels/header1.xml.rels', enc(imgRels([['rIdDpwh', 'dpwh.jpg'], ['rIdBp', 'bp.jpg']]))],
+    ['word/header2.xml', enc('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' + head2)],
+    ['word/footer1.xml', enc('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' + foot1)], ['word/_rels/footer1.xml.rels', enc(imgRels([['rIdIso', 'iso.jpg']]))],
+    ['word/footer2.xml', enc('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' + foot2)],
+    ['word/media/dpwh.jpg', parts.img.dpwh.bytes], ['word/media/bp.jpg', parts.img.bp.bytes], ['word/media/iso.jpg', parts.img.iso.bytes]
+  ], 'application/vnd.openxmlformats-officedocument.wordprocessingml.document');
+}
+
+/* a zip file with stored (uncompressed) entries — enough for a Word file */
+const MEMO_CRC = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+function memoZip(files, type) {
+  const crc = b => { let c = 0xFFFFFFFF; for (let i = 0; i < b.length; i++) c = MEMO_CRC[(c ^ b[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; };
+  const d = new Date(), dt = ((d.getHours() << 11) | (d.getMinutes() << 5) | (d.getSeconds() >> 1)) & 0xFFFF, dd = (((d.getFullYear() - 1980) << 9) | ((d.getMonth() + 1) << 5) | d.getDate()) & 0xFFFF;
+  const parts = [], central = [];
+  let offset = 0;
+  files.forEach(([name, data]) => {
+    const nm = new TextEncoder().encode(name), c = crc(data);
+    const h = new DataView(new ArrayBuffer(30));
+    h.setUint32(0, 0x04034b50, true); h.setUint16(4, 20, true); h.setUint16(6, 0x0800, true); h.setUint16(8, 0, true); h.setUint16(10, dt, true); h.setUint16(12, dd, true);
+    h.setUint32(14, c, true); h.setUint32(18, data.length, true); h.setUint32(22, data.length, true); h.setUint16(26, nm.length, true); h.setUint16(28, 0, true);
+    parts.push(new Uint8Array(h.buffer), nm, data);
+    const ch = new DataView(new ArrayBuffer(46));
+    ch.setUint32(0, 0x02014b50, true); ch.setUint16(4, 20, true); ch.setUint16(6, 20, true); ch.setUint16(8, 0x0800, true); ch.setUint16(10, 0, true); ch.setUint16(12, dt, true); ch.setUint16(14, dd, true);
+    ch.setUint32(16, c, true); ch.setUint32(20, data.length, true); ch.setUint32(24, data.length, true); ch.setUint16(28, nm.length, true);
+    ch.setUint32(42, offset, true);
+    central.push(new Uint8Array(ch.buffer), nm);
+    offset += 30 + nm.length + data.length;
+  });
+  const size = central.reduce((a, b) => a + b.length, 0);
+  const end = new DataView(new ArrayBuffer(22));
+  end.setUint32(0, 0x06054b50, true); end.setUint16(8, files.length, true); end.setUint16(10, files.length, true); end.setUint32(12, size, true); end.setUint32(16, offset, true);
+  return new Blob(parts.concat(central, [new Uint8Array(end.buffer)]), { type: type });
+}
+
+
+const PDF_ADV = {
+  /* how wide each letter is, in 1/1000 of the text size, for codes 32 to 126 */
+  r: [278, 278, 355, 556, 556, 889, 667, 191, 333, 333, 389, 584, 278, 333, 278, 278, 556, 556, 556, 556, 556, 556, 556, 556, 556, 556, 278, 278, 584, 584, 584, 556,
+    1015, 667, 667, 722, 722, 667, 611, 778, 722, 278, 500, 667, 556, 833, 722, 778, 667, 778, 722, 667, 611, 722, 667, 944, 667, 667, 611, 278, 278, 278, 469, 556,
+    333, 556, 556, 500, 556, 556, 278, 556, 556, 222, 222, 500, 222, 833, 556, 556, 556, 556, 333, 500, 278, 556, 500, 722, 500, 500, 500, 334, 260, 334, 584],
+  b: [278, 333, 474, 556, 556, 889, 722, 238, 333, 333, 389, 584, 278, 333, 278, 278, 556, 556, 556, 556, 556, 556, 556, 556, 556, 556, 333, 333, 584, 584, 584, 611,
+    975, 722, 722, 722, 722, 667, 611, 778, 722, 278, 556, 722, 611, 833, 722, 778, 667, 778, 722, 667, 611, 722, 667, 944, 667, 667, 611, 333, 278, 333, 584, 556,
+    333, 556, 611, 556, 611, 556, 333, 611, 611, 278, 278, 556, 278, 889, 611, 611, 611, 611, 389, 556, 333, 611, 556, 778, 556, 556, 500, 389, 280, 389, 584]
+};
+/* letters outside plain ASCII that the built-in fonts can still print */
+const PDF_ANSI = { '–': 0x96, '—': 0x97, '‘': 0x91, '’': 0x92, '“': 0x93, '”': 0x94, '•': 0x95, '…': 0x85 };
+const PDF_ANSI_W = { 0x96: 556, 0x97: 1000, 0x91: 222, 0x92: 222, 0x93: 333, 0x94: 333, 0x95: 350, 0x85: 1000, 0xB7: 278, 0xA0: 278, 0xB0: 400 };
+
+function MiniPdf() {
+  const W = 595.28, H = 841.89;
+  const pages = [], images = [], alphas = {};
+  const fonts = {};                         // more TrueType fonts carried in the file: key → { widths, bbox, ascent, descent, cap, name, ttf }
+  let ops = null, used = null;
+  const n = v => String(Math.round(v * 100) / 100);
+  const rgb = hex => { const v = parseInt(String(hex).slice(1), 16); return [(v >> 16) & 255, (v >> 8) & 255, v & 255].map(c => n(c / 255)).join(' '); };
+  const code = ch => {
+    const c = ch.charCodeAt(0);
+    if (c >= 32 && c < 127) return c;
+    if (PDF_ANSI[ch]) return PDF_ANSI[ch];
+    if (c >= 0xA0 && c <= 0xFF) return c;
+    const base = ch.normalize ? ch.normalize('NFD').charCodeAt(0) : 63;     // é → e when the font has no é
+    return base >= 32 && base < 127 ? base : 63;
+  };
+  const adv = (c, bold) => {
+    if (typeof bold === 'string' && fonts[bold]) return (c >= 32 && c <= 255 && fonts[bold].widths[c - 32]) || 500;
+    if (c >= 32 && c < 127) return (bold ? PDF_ADV.b : PDF_ADV.r)[c - 32];
+    if (PDF_ANSI_W[c]) return PDF_ANSI_W[c];
+    if (c >= 0xC0) {                                                        // accented letters are as wide as the plain ones
+      const plain = String.fromCharCode(c).normalize('NFD').charCodeAt(0);
+      if (plain >= 32 && plain < 127) return (bold ? PDF_ADV.b : PDF_ADV.r)[plain - 32];
+    }
+    return 556;
+  };
+  const hex = str => { let out = ''; for (const ch of String(str)) out += code(ch).toString(16).padStart(2, '0'); return '<' + out + '>'; };
+  const round = (x, y, w, h, r) => {
+    const k = 0.5523 * r, t = H - y, b = H - y - h, R = x + w;
+    return n(x + r) + ' ' + n(t) + ' m ' + n(R - r) + ' ' + n(t) + ' l ' + n(R - r + k) + ' ' + n(t) + ' ' + n(R) + ' ' + n(t - r + k) + ' ' + n(R) + ' ' + n(t - r) + ' c ' +
+      n(R) + ' ' + n(b + r) + ' l ' + n(R) + ' ' + n(b + r - k) + ' ' + n(R - r + k) + ' ' + n(b) + ' ' + n(R - r) + ' ' + n(b) + ' c ' +
+      n(x + r) + ' ' + n(b) + ' l ' + n(x + r - k) + ' ' + n(b) + ' ' + n(x) + ' ' + n(b + r - k) + ' ' + n(x) + ' ' + n(b + r) + ' c ' +
+      n(x) + ' ' + n(t - r) + ' l ' + n(x) + ' ' + n(t - r + k) + ' ' + n(x + r - k) + ' ' + n(t) + ' ' + n(x + r) + ' ' + n(t) + ' c h';
+  };
+  const path = (x, y, w, h, r) => (r ? round(x, y, w, h, Math.min(r, w / 2, h / 2)) : n(x) + ' ' + n(H - y - h) + ' ' + n(w) + ' ' + n(h) + ' re');
+
+  this.W = W; this.H = H;
+  this.addFont = (key, f) => { fonts[key] = f; };
+  this.width = (str, size, bold, track, ws) => {
+    let sum = 0, count = 0, spaces = 0;
+    for (const ch of String(str)) { sum += adv(code(ch), bold); count++; if (ch === ' ') spaces++; }
+    return sum * size / 1000 + (track || 0) * count + (ws || 0) * spaces;
+  };
+  /* the text, shortened with … when it is wider than max */
+  this.fit = (str, size, bold, max) => {
+    let s = String(str);
+    if (this.width(s, size, bold) <= max) return s;
+    while (s.length > 1 && this.width(s + '…', size, bold) > max) s = s.slice(0, -1);
+    return s.replace(/\s+$/, '') + '…';
+  };
+  this.page = () => { ops = []; used = {}; pages.push({ ops: ops, used: used }); return pages.length - 1; };
+  this.on = i => { ops = pages[i].ops; used = pages[i].used; };
+  this.pageCount = () => pages.length;
+  /* alpha: 0 to 1, for a see-through box (the labels on the pictures) */
+  this.rect = (x, y, w, h, fill, r, alpha) => {
+    if (alpha === undefined || alpha >= 1) { ops.push(rgb(fill) + ' rg ' + path(x, y, w, h, r) + ' f'); return; }
+    const gs = 'GA' + Math.round(alpha * 100);
+    alphas[gs] = alpha;
+    ops.push('q /' + gs + ' gs ' + rgb(fill) + ' rg ' + path(x, y, w, h, r) + ' f Q');
+  };
+  this.frame = (x, y, w, h, color, r, lw) => { ops.push(rgb(color) + ' RG ' + n(lw || 0.6) + ' w ' + path(x, y, w, h, r) + ' S'); };
+  this.line = (x1, y1, x2, y2, color, lw) => { ops.push(rgb(color) + ' RG ' + n(lw || 0.6) + ' w ' + n(x1) + ' ' + n(H - y1) + ' m ' + n(x2) + ' ' + n(H - y2) + ' l S'); };
+  /* o: { size, bold, font: 'head' (Barlow Condensed Bold, as in the portal's header), color, align: 'left' | 'right' | 'center', track } · y is the baseline */
+  this.text = (str, x, y, o) => {
+    o = o || {};
+    const kind = o.font === 'head' ? 'head' : fonts[o.font] ? o.font : o.bold;
+    const size = o.size || 9, w = this.width(str, size, kind, o.track, o.ws);
+    const tx = o.align === 'right' ? x - w : o.align === 'center' ? x - w / 2 : x;
+    const res = o.font === 'head' ? 'F3' : fonts[o.font] ? 'FX' + o.font : o.bold ? 'F2' : 'F1';
+    ops.push('BT /' + res + ' ' + n(size) + ' Tf ' + rgb(o.color || '#0B1F44') + ' rg ' + n(o.track || 0) + ' Tc ' + n(o.ws || 0) + ' Tw ' + n(tx) + ' ' + n(H - y) + ' Td ' + hex(str) + ' Tj ET');
+    return w;
+  };
+  /* bytes: a JPEG file · w, h: its size in pixels */
+  this.addImage = (bytes, w, h) => { images.push({ bytes: bytes, w: w, h: h }); return images.length - 1; };
+  /* a picture with see-through parts (the logos): rgb and alpha bytes, deflated when `packed` */
+  this.addRawImage = (rgbBytes, alphaBytes, w, h, packed) => { images.push({ rgb: rgbBytes, alpha: alphaBytes, w: w, h: h, packed: packed }); return images.length - 1; };
+  this.imageSize = id => ({ w: images[id].w, h: images[id].h });
+  this.image = (id, x, y, w, h, r) => {
+    used[id] = 1;
+    ops.push('q ' + (r ? path(x, y, w, h, r) + ' W n ' : '') + n(w) + ' 0 0 ' + n(h) + ' ' + n(x) + ' ' + n(H - y - h) + ' cm /Im' + id + ' Do Q');
+  };
+  /* the picture fills the box and is cut at its edges, like object-fit: cover */
+  this.cover = (id, x, y, w, h, r) => {
+    used[id] = 1;
+    const im = images[id], k = Math.max(w / im.w, h / im.h), dw = im.w * k, dh = im.h * k;
+    const dx = x + (w - dw) / 2, dy = y + (h - dh) / 2;
+    ops.push('q ' + path(x, y, w, h, r) + ' W n ' + n(dw) + ' 0 0 ' + n(dh) + ' ' + n(dx) + ' ' + n(H - dy - dh) + ' cm /Im' + id + ' Do Q');
+  };
+  /* the finished file */
+  this.blob = info => {
+    const parts = [], offsets = [];
+    let size = 0, next = 1;
+    const put = v => { const b = typeof v === 'string' ? Uint8Array.from(v, c => c.charCodeAt(0) & 255) : v; parts.push(b); size += b.length; };
+    const obj = (id, body) => { offsets[id] = size; put(id + ' 0 obj\n' + body + '\nendobj\n'); };
+    const stream = (id, dict, bytes) => {
+      offsets[id] = size;
+      put(id + ' 0 obj\n<< ' + dict + ' /Length ' + bytes.length + ' >>\nstream\n'); put(bytes); put('\nendstream\nendobj\n');
+    };
+    const id = () => next++;
+    const CAT = id(), PAGES = id(), F1 = id(), F2 = id();
+    const fontIds = Object.keys(fonts).map(k => ({ key: k, font: id(), desc: id(), file: id() }));
+    const imgIds = images.map(im => ({ main: id(), mask: im.alpha ? id() : 0 }));
+    const pageIds = pages.map(() => ({ page: id(), body: id() }));
+    const INFO = id();
+    put('%PDF-1.4\n%\xE2\xE3\xCF\xD3\n');
+    obj(CAT, '<< /Type /Catalog /Pages ' + PAGES + ' 0 R >>');
+    obj(PAGES, '<< /Type /Pages /Count ' + pages.length + ' /Kids [' + pageIds.map(p => p.page + ' 0 R').join(' ') + '] >>');
+    obj(F1, '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>');
+    obj(F2, '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>');
+    fontIds.forEach(fi => {
+      const f = fonts[fi.key], bytes = Uint8Array.from(atob(f.ttf), c => c.charCodeAt(0));
+      obj(fi.font, '<< /Type /Font /Subtype /TrueType /BaseFont /' + f.name + ' /FirstChar 32 /LastChar 255 /Widths [' + f.widths.join(' ') +
+        '] /Encoding /WinAnsiEncoding /FontDescriptor ' + fi.desc + ' 0 R >>');
+      obj(fi.desc, '<< /Type /FontDescriptor /FontName /' + f.name + ' /Flags 32 /FontBBox [' + f.bbox.join(' ') + '] /ItalicAngle 0 /Ascent ' + f.ascent +
+        ' /Descent ' + f.descent + ' /CapHeight ' + f.cap + ' /StemV 90 /FontFile2 ' + fi.file + ' 0 R >>');
+      stream(fi.file, '/Length1 ' + bytes.length, bytes);
+    });
+    images.forEach((im, i) => {
+      const head = '/Type /XObject /Subtype /Image /Width ' + im.w + ' /Height ' + im.h + ' /BitsPerComponent 8';
+      if (im.bytes) { stream(imgIds[i].main, head + ' /ColorSpace /DeviceRGB /Filter /DCTDecode', im.bytes); return; }
+      const f = im.packed ? ' /Filter /FlateDecode' : '';
+      stream(imgIds[i].main, head + ' /ColorSpace /DeviceRGB' + f + (im.alpha ? ' /SMask ' + imgIds[i].mask + ' 0 R' : ''), im.rgb);
+      if (im.alpha) stream(imgIds[i].mask, head + ' /ColorSpace /DeviceGray' + f, im.alpha);
+    });
+    const gs = Object.keys(alphas).map(k => '/' + k + ' << /Type /ExtGState /ca ' + n(alphas[k]) + ' >>').join(' ');
+    pages.forEach((p, i) => {
+      const body = p.ops.join('\n');
+      const xo = Object.keys(p.used).map(k => '/Im' + k + ' ' + imgIds[+k].main + ' 0 R').join(' ');
+      obj(pageIds[i].page, '<< /Type /Page /Parent ' + PAGES + ' 0 R /MediaBox [0 0 ' + n(W) + ' ' + n(H) + '] /Contents ' + pageIds[i].body + ' 0 R /Resources << /Font << /F1 ' + F1 + ' 0 R /F2 ' + F2 + ' 0 R' + fontIds.map(fi => ' /FX' + fi.key + ' ' + fi.font + ' 0 R').join('') + ' >>' +
+        (xo ? ' /XObject << ' + xo + ' >>' : '') + (gs ? ' /ExtGState << ' + gs + ' >>' : '') + ' >> >>');
+      stream(pageIds[i].body, '', Uint8Array.from(body, c => c.charCodeAt(0) & 255));
+    });
+    const stamp = new Date(), two = v => String(v).padStart(2, '0');
+    obj(INFO, '<< /Title ' + hex((info && info.title) || 'Report') + ' /Author ' + hex((info && info.author) || '') + ' /Producer ' + hex('eFleet Portal') +
+      ' /CreationDate (D:' + stamp.getFullYear() + two(stamp.getMonth() + 1) + two(stamp.getDate()) + two(stamp.getHours()) + two(stamp.getMinutes()) + two(stamp.getSeconds()) + ') >>');
+    const start = size, count = next;
+    let xref = 'xref\n0 ' + count + '\n0000000000 65535 f \n';
+    for (let k = 1; k < count; k++) xref += String(offsets[k]).padStart(10, '0') + ' 00000 n \n';
+    put(xref + 'trailer\n<< /Size ' + count + ' /Root ' + CAT + ' 0 R /Info ' + INFO + ' 0 R >>\nstartxref\n' + start + '\n%%EOF\n');
+    return new Blob(parts, { type: 'application/pdf' });
+  };
+}
+
+
+/* ---------------- the sample picture and the template maker (same steps as the OKB Portal) ---------------- */
+function openWide(html) { $('#sheet').classList.add('wide'); openSheet(html); }
+async function showMemoSample(onTemplate) {
+  openWide(`<div class="hd"><h3><span class="ic"><i class="ti ti-file-text"></i></span>Sample memorandum<small>The highlighted parts change for each office. “Download a template” fills them in for you.</small></h3></div>
+    <div class="mt-paper big" id="smPaper"><div class="lspin"><i class="ti ti-loader-2"></i><div>Drawing the sample</div></div></div>
+    <div class="lrow" style="justify-content:flex-end">${onTemplate ? '<button class="btn pri" id="smTpl"><i class="ti ti-download"></i>Download a template</button>' : ''}</div>`);
+  const t = $('#smTpl'); if (t) t.onclick = () => onTemplate();
+  try {
+    await memoOffices();
+    const parts = await memoParts(false), cv = document.createElement('canvas');
+    memoDrawCanvas(cv, memoLayout(memoModel({}, true), parts.fonts), parts, 2);
+    const p = $('#smPaper'); if (p) { p.innerHTML = ''; p.appendChild(cv); }
+  } catch (e) { const p = $('#smPaper'); if (p) p.innerHTML = `<div class="lnote"><i class="ti ti-alert-triangle"></i><div>${esc(e.message)}</div></div>`; }
+}
+const MT = { step: 1, abbr: '', id: -1, q: '', same: null, head: '', headPos: '', address: '', tel: '', title: 'Engr.', admin: '', adminPos: '', email: '', fmt: 'pdf', bw: false };
+function memoOfficeLabel(o) { return o.k === 'RO' ? 'DPWH ' + o.n : o.k === 'CO' ? 'Bureau of Equipment (' + (o.fleet === 'CO' ? 'Central Office motor pool' : 'UPMO motor pool') + ')' : o.n; }
+function memoValues() {
+  const o = MEMO.offices.offices[MT.id], same = MT.same !== false && !!o.h;
+  return { office: memoOfficeLabel(o), short: o.n, address: MT.address, tel: MT.tel, date: memoToday(),
+    head: same ? o.h : MT.head, headPos: same ? o.p : MT.headPos, title: MT.title, admin: MT.admin, adminPos: MT.adminPos, email: MT.email };
+}
+const memoIsDpwh = e => /@dpwh\.gov\.ph$/i.test(String(e || '').trim());
+async function memoFile(fmt, bw) {
+  const parts = await memoParts(bw), v = memoValues(), model = memoModel(v, false);
+  if (fmt === 'docx') return memoDocx(model, parts, v);
+  return memoPdf(memoLayout(model, parts.fonts), parts, 'Memorandum: ' + memoClean(model.subject.map(r => r.t).join('')));
+}
+function memoFileName(office) {
+  return 'Memorandum_eFleet_Portal_Account_' + String(office).normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^A-Za-z0-9]+/g, '_').replace(/^_|_$/g, '') + '_to_Dir_Ilao';
+}
+async function openMemoMaker(pre) {
+  openWide(`<div class="hd"><h3><span class="ic"><i class="ti ti-file-text"></i></span>Memorandum template<small>Designation of the Data Administrator of your office’s eFleet Portal account</small></h3></div>
+    <div class="mt"><div class="mt-steps" id="mtSteps"></div><div class="mt-body" id="mtBody"><div class="lspin"><i class="ti ti-loader-2"></i><div>Loading the office list…</div></div></div><div class="mt-foot" id="mtFoot"></div></div>`);
+  try { await Promise.all([memoOffices(), memoFonts()]); }
+  catch (e) { $('#mtBody').innerHTML = `<div class="lnote"><i class="ti ti-alert-triangle"></i><div>The template maker could not load: ${esc(e.message)}</div></div>`; return; }
+  if (MT.id >= 0 && !MEMO.offices.offices[MT.id]) MT.id = -1;
+  if (pre && pre.unit) {   // opened from a registration under way: start from what was typed there
+    const i = MEMO.offices.offices.findIndex(x => x.key === uKey(pre.unit));
+    if (i >= 0 && i !== MT.id) { const o = MEMO.offices.offices[i]; MT.id = i; MT.abbr = o.r; MT.address = o.a; MT.tel = o.t; MT.same = o.h ? null : false; MT.head = ''; MT.headPos = ''; }
+    if (pre.focal && !MT.admin) { const m = String(pre.focal).match(/^(Engr\.|Arch\.|Atty\.|Dr\.|Mr\.|Ms\.)\s+(.*)$/); if (m) { MT.title = m[1]; MT.admin = m[2]; } else MT.admin = pre.focal; }
+    if (pre.designation && !MT.adminPos) MT.adminPos = pre.designation;
+    if (pre.email && !MT.email) MT.email = pre.email;
+  }
+  if (MT.id < 0) MT.step = 1;
+  memoStep(0);
+}
+function memoStep(dir) {
+  const S4 = ['Office', 'Signatory', 'Data Administrator', 'Download'];
+  $('#mtSteps').innerHTML = S4.map((s, i) => `<div class="st ${MT.step > i + 1 ? 'done' : MT.step === i + 1 ? 'on' : ''}"><i>${MT.step > i + 1 ? '<i class="ti ti-check"></i>' : i + 1}</i><span>${s}</span></div>`).join('');
+  const body = $('#mtBody'), foot = $('#mtFoot'), data = MEMO.offices;
+  body.classList.remove('mt-in', 'back'); void body.offsetWidth; if (dir) body.classList.add('mt-in', dir < 0 ? 'back' : 'fwd');
+  const go = d => { MT.step += d; memoStep(d); $('#sheet').scrollTop = 0; };
+  const backBtn = MT.step > 1 ? '<button class="btn" id="mtBack"><i class="ti ti-arrow-left"></i>Back</button>' : '<span></span>';
+  const head = (icon, b, s, dark) => `<div class="mt-h"><span class="ic ${dark ? 'dk' : ''}"><i class="ti ti-${icon}"></i></span><div><b>${b}</b><small>${s}</small></div></div>`;
+
+  if (MT.step === 1) {
+    body.innerHTML = head('building', 'Which office is this memorandum for?', 'Choose the region, then your Regional Office, District Engineering Office or Central Office motor pool.', true) +
+      `<input class="inp" id="mtQ" placeholder="Search any office" autocomplete="off" value="${esc(MT.q)}"><div id="mtPick" style="margin-top:12px"></div><div id="mtLetter"></div>`;
+    const pick = $('#mtPick'), q = $('#mtQ');
+    const draw = () => {
+      if (!MT.abbr && !MT.q) {
+        pick.innerHTML = `<div class="lbl">Choose your region</div><div class="mrg">${data.regions.map(r => { const n = data.offices.filter(o => o.r === r[0]).length;
+          return `<button class="mrb ${r[0] === 'CO' ? 'co' : ''}" data-abbr="${esc(r[0])}"><b class="${r[0].length > 4 ? 'long' : ''}">${esc(r[0])}</b><span>${esc(r[1])}</span><small>${n} office${n > 1 ? 's' : ''}</small></button>`; }).join('')}</div>`;
+        $$('#mtPick [data-abbr]').forEach(b => b.onclick = () => { MT.abbr = b.dataset.abbr; draw(); });
+        return;
+      }
+      const text = MT.q.toLowerCase(), reg = data.regions.find(r => r[0] === MT.abbr);
+      const list = data.offices.map((o, i) => [o, i]).filter(([o]) => MT.q ? (memoOfficeLabel(o) + ' ' + o.a + ' ' + o.r).toLowerCase().includes(text) : o.r === MT.abbr)
+        .sort((a, b) => (a[0].k === 'DEO' ? 1 : 0) - (b[0].k === 'DEO' ? 1 : 0));
+      pick.innerHTML = (MT.abbr && !MT.q
+        ? `<div class="rban" style="margin-top:0"><span class="cd">${esc(MT.abbr)}</span><span class="grow"><b>${esc(reg ? reg[1] : MT.abbr)}</b><small>${list.length} offices</small></span><button id="mtAll"><i class="ti ti-arrow-left"></i>All regions</button></div>`
+        : `<div class="lbl">${list.length} offices matching “${esc(MT.q)}”</div>`) +
+        `<div class="ulist">${list.length ? list.slice(0, 60).map(([o, i]) => `<button class="li ${i === MT.id ? 'sel' : ''}" data-i="${i}"><span class="ic ${o.k === 'DEO' ? 'dk' : ''}"><i class="ti ti-${o.k === 'RO' ? 'building-community' : o.k === 'CO' ? 'truck' : 'building'}"></i></span>
+          <span class="grow"><b>${esc(o.k === 'RO' ? 'Regional Office · ' + o.r : o.k === 'CO' ? (o.fleet === 'CO' ? 'Central Office motor pool' : 'UPMO motor pool') : o.n.replace(/District Engineering Office/, 'DEO'))}</b><small>${esc(o.k === 'RO' ? memoOfficeLabel(o) + ' · ' + o.a : o.k === 'CO' ? 'Bureau of Equipment · ' + o.a : o.a)}</small></span>${i === MT.id ? '<span class="pill st-Registered"><i class="ti ti-check"></i>Chosen</span>' : ''}</button>`).join('')
+          : '<div class="cap">No office matches. Check the spelling, or choose a region.</div>'}</div>`;
+      $$('#mtPick [data-i]').forEach(b => b.onclick = () => {
+        const i = +b.dataset.i, o = data.offices[i];
+        if (MT.id !== i) { MT.same = o.h ? null : false; MT.head = ''; MT.headPos = ''; MT.address = o.a; MT.tel = o.t; }
+        MT.id = i; MT.abbr = o.r; MT.q = ''; q.value = ''; draw(); letter(true);
+      });
+      const all = $('#mtAll'); if (all) all.onclick = () => { MT.abbr = ''; draw(); };
+    };
+    const letter = scroll => {   // the chosen office's letterhead details, which can be corrected
+      const el = $('#mtLetter');
+      if (MT.id < 0) { el.innerHTML = ''; return; }
+      const o = data.offices[MT.id];
+      el.innerHTML = `<div class="mt-card mt-pop"><div class="mt-card-h"><i class="ti ti-file-text"></i><b>Letterhead of the memo</b><span class="cap">Correct these if they changed</span></div>
+        <div class="mt-letter"><span>DEPARTMENT OF PUBLIC WORKS AND HIGHWAYS</span><b>${esc(o.n.toUpperCase())}</b><span id="mtAddrShow">${esc(MT.address)}</span></div>
+        <div class="row2"><label class="field"><span>Office address</span><input class="inp" id="mtAddr" value="${esc(MT.address)}"></label>
+        <label class="field"><span>Telephone no(s). (bottom of the page)</span><input class="inp" id="mtTel" value="${esc(MT.tel)}" placeholder="(075) 662-1689"></label></div></div>`;
+      $('#mtAddr').oninput = e => { MT.address = e.target.value; $('#mtAddrShow').textContent = MT.address; };
+      $('#mtTel').oninput = e => { MT.tel = e.target.value; };
+      if (scroll) setTimeout(() => el.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 120);
+    };
+    q.oninput = () => { MT.q = q.value.trim(); draw(); };
+    draw(); letter();
+    foot.innerHTML = backBtn + '<button class="btn pri" id="mtNext">Next<i class="ti ti-chevron-right"></i></button>';
+    $('#mtNext').onclick = () => {
+      if (MT.id < 0) return toast('Choose your office first.', true);
+      if (!MT.address.trim()) return toast('Enter the office address for the letterhead.', true);
+      go(1);
+    };
+    return;
+  }
+  const o = data.offices[MT.id], headWord = o.k === 'RO' ? 'Regional Director' : o.k === 'CO' ? 'head of the motor pool' : 'District Engineer';
+
+  if (MT.step === 2) {
+    if (!o.h) MT.same = false;
+    body.innerHTML = head('user', 'Who signs the memorandum?', 'The head of ' + esc(memoOfficeLabel(o)) + (o.h ? ', as listed in the Philippine Geographic Database.' : '. No head is on record for this office.')) +
+      (o.h ? `<div class="mt-sign-who"><span class="ic"><i class="ti ti-shield-check"></i></span><div><b>${esc(o.h.toUpperCase())}</b><span>${esc(o.p)}</span><small>${esc(memoOfficeLabel(o))}</small></div></div>
+        <div class="mt-q">Is <b>${esc(o.h)}</b> still your current ${esc(headWord)}?</div>
+        <div class="mt-yn"><button class="mt-choice ${MT.same === true ? 'on' : ''}" data-v="1"><i class="ti ti-check"></i><span><b>Yes</b><small>Put this name as the signatory</small></span></button>
+        <button class="mt-choice ${MT.same === false ? 'on' : ''}" data-v="0"><i class="ti ti-x"></i><span><b>No</b><small>Leave the signatory for us to fill in</small></span></button></div>` : '') + '<div id="mtNew"></div>';
+    const drawNew = () => {
+      const el = $('#mtNew');
+      if (MT.same !== false) { el.innerHTML = ''; return; }
+      el.innerHTML = `<div class="mt-card mt-pop"><div class="cap" style="margin-bottom:10px">You may type the current head now, or leave both blank and type or write it on the memo.</div>
+        <div class="row2"><label class="field"><span>Name of the current head (optional)</span><input class="inp" id="mtHead" value="${esc(MT.head)}" placeholder="Juan A. Dela Cruz"></label>
+        <label class="field"><span>Position (optional)</span><input class="inp" id="mtHeadPos" value="${esc(MT.headPos)}" placeholder="${o.k === 'CO' ? 'Chief, Motor Pool' : 'OIC-' + esc(headWord)}"></label></div></div>`;
+      $('#mtHead').oninput = e => { MT.head = e.target.value; }; $('#mtHeadPos').oninput = e => { MT.headPos = e.target.value; };
+    };
+    $$('#mtBody .mt-choice').forEach(b => b.onclick = () => { MT.same = b.dataset.v === '1'; $$('#mtBody .mt-choice').forEach(x => x.classList.toggle('on', x === b)); drawNew(); });
+    drawNew();
+    foot.innerHTML = backBtn + '<button class="btn pri" id="mtNext">Next<i class="ti ti-chevron-right"></i></button>';
+    $('#mtBack').onclick = () => go(-1);
+    $('#mtNext').onclick = () => { if (MT.same === null) return toast('Answer whether ' + o.h + ' is still your ' + headWord + '.', true); go(1); };
+    return;
+  }
+
+  if (MT.step === 3) {
+    body.innerHTML = head('user-star', 'Who is the Data Administrator?', 'The person who will use the eFleet Portal account of your office.') +
+      `<div class="mt-grid3"><label class="field"><span>Title</span><select class="inp" id="mtTitle">${MEMO_TITLES.map(t => `<option value="${esc(t)}" ${t === MT.title ? 'selected' : ''}>${t || 'None'}</option>`).join('')}</select></label>
+      <label class="field"><span>Full name</span><input class="inp" id="mtAdmin" value="${esc(MT.admin)}" placeholder="Maria C. Santos" autocomplete="name"></label></div>
+      <label class="field"><span>Position</span><input class="inp" id="mtAdminPos" value="${esc(MT.adminPos)}" placeholder="Engineer II"></label>
+      <label class="field"><span>Official e-mail</span><input class="inp" id="mtEmail" type="email" value="${esc(MT.email)}" placeholder="santos.maria@dpwh.gov.ph" autocomplete="email"></label>
+      <div id="mtWarn"></div><div class="err" id="mtErr"></div>`;
+    const warn = () => {
+      const e = MT.email.trim(), el = $('#mtWarn'), show = /@/.test(e) && /\.[a-z]{2,}$/i.test(e) && !memoIsDpwh(e);
+      if (!show) { el.innerHTML = ''; return; } if (el.firstChild) return;
+      el.innerHTML = `<div class="lnote mt-pop"><i class="ti ti-alert-triangle"></i><div><b>Please use the official DPWH e-mail</b><br>Pursuant to existing Department policies, official acts must be done through the official DPWH e-mail address (<b>@dpwh.gov.ph</b>). This establishes the identity, responsibility and accountability of the person for everything submitted through the portal, the same way a signature does on a document.<br><b>eFleet registration only accepts an @dpwh.gov.ph e-mail.</b></div></div>`;
+    };
+    $('#mtTitle').onchange = e => { MT.title = e.target.value; };
+    $('#mtAdmin').oninput = e => { MT.admin = e.target.value; $('#mtErr').textContent = ''; };
+    $('#mtAdminPos').oninput = e => { MT.adminPos = e.target.value; $('#mtErr').textContent = ''; };
+    $('#mtEmail').oninput = e => { MT.email = e.target.value.trim(); $('#mtErr').textContent = ''; warn(); };
+    warn();
+    foot.innerHTML = backBtn + '<button class="btn pri" id="mtNext">Preview<i class="ti ti-chevron-right"></i></button>';
+    $('#mtBack').onclick = () => go(-1);
+    $('#mtNext').onclick = () => {
+      const err = $('#mtErr');
+      if (!MT.admin.trim()) { err.textContent = 'Enter the name of the Data Administrator.'; $('#mtAdmin').focus(); return; }
+      if (!MT.adminPos.trim()) { err.textContent = 'Enter the position of the Data Administrator.'; $('#mtAdminPos').focus(); return; }
+      if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(MT.email)) { err.textContent = 'Enter a valid e-mail address.'; $('#mtEmail').focus(); return; }
+      go(1);
+    };
+    return;
+  }
+
+  /* step 4: preview and download */
+  const sum = (k, v) => `<div><span>${esc(k)}</span><b>${esc(v)}</b></div>`;
+  body.innerHTML = head('download', 'Check the memorandum, then download it', 'Print it, have it signed, then attach the scan when you register.') +
+    `<div class="mt-final"><div class="mt-paper"><canvas id="mtCanvas"></canvas></div><div class="mt-opts">
+      <div class="lbl" style="margin-top:0">File type</div><div class="seg" id="mtFmt"><button data-v="pdf" class="${MT.fmt === 'pdf' ? 'on' : ''}"><i class="ti ti-file-type-pdf"></i>PDF</button><button data-v="docx" class="${MT.fmt === 'docx' ? 'on' : ''}"><i class="ti ti-pencil"></i>Word</button></div>
+      <div class="cap mt-fmtnote" id="mtNote"></div>
+      <div class="lbl">Logos</div><div class="seg" id="mtBw"><button data-v="0" class="${!MT.bw ? 'on' : ''}">Color</button><button data-v="1" class="${MT.bw ? 'on' : ''}">Black and white</button></div>
+      <div class="mt-sum">${sum('Office', memoOfficeLabel(o))}${sum('Signatory', MT.same === false ? (MT.head || 'Blank, to fill in') : o.h)}${sum('Data Administrator', (MT.title ? MT.title + ' ' : '') + MT.admin + ', ' + MT.adminPos)}${sum('E-mail', MT.email)}</div>
+      <a class="btn pri wide busy" id="mtGet" role="button" aria-disabled="true"><i class="ti ti-download"></i><span>Preparing the file…</span></a></div></div>`;
+  const note = () => { $('#mtNote').textContent = MT.fmt === 'pdf' ? 'Ready to print. Uses a font like Tahoma.' : 'Opens in Microsoft Word, in Tahoma. You can still edit it.'; };
+  let made = 0;   // the file is made ahead, so the button is a plain download link
+  const prepare = async () => {
+    const ticket = ++made, a = $('#mtGet'); if (!a) return;
+    a.classList.add('busy'); a.setAttribute('aria-disabled', 'true'); a.removeAttribute('href'); a.querySelector('span').textContent = 'Preparing the file…';
+    try {
+      const blob = await memoFile(MT.fmt, MT.bw);
+      if (ticket !== made || !document.body.contains(a)) return;
+      if (a.dataset.url) URL.revokeObjectURL(a.dataset.url);
+      a.dataset.url = URL.createObjectURL(blob); a.href = a.dataset.url;
+      a.download = memoFileName(memoOfficeLabel(o)) + (MT.fmt === 'pdf' ? '.pdf' : '.docx');
+      a.classList.remove('busy'); a.removeAttribute('aria-disabled'); a.querySelector('span').textContent = 'Download ' + (MT.fmt === 'pdf' ? 'PDF' : 'Word file');
+    } catch (err) { a.querySelector('span').textContent = 'Could not make the file'; toast('Could not make the file: ' + err.message, true); }
+  };
+  const paint = async () => { const parts = await memoParts(MT.bw), cv = $('#mtCanvas'); if (cv) memoDrawCanvas(cv, memoLayout(memoModel(memoValues(), false), parts.fonts), parts, 2); };
+  $$('#mtFmt button').forEach(b => b.onclick = () => { MT.fmt = b.dataset.v; $$('#mtFmt button').forEach(x => x.classList.toggle('on', x === b)); note(); prepare(); });
+  $$('#mtBw button').forEach(b => b.onclick = () => { MT.bw = b.dataset.v === '1'; $$('#mtBw button').forEach(x => x.classList.toggle('on', x === b)); paint(); prepare(); });
+  note(); paint().catch(err => toast('Preview: ' + err.message, true)); prepare();
+  $('#mtGet').onclick = e => { if (!$('#mtGet').getAttribute('href')) { e.preventDefault(); return; } toast('Memorandum saved to your Downloads. Print it, sign it, then attach the scan.'); };
+  foot.innerHTML = backBtn + '<button class="btn" id="mtDone"><i class="ti ti-check"></i>Done</button>';
+  $('#mtBack').onclick = () => go(-1);
+  $('#mtDone').onclick = closeSheet;
+}
+
 /* ---------------- BOE: office registrations ---------------- */
 async function vRegs() {
   title('Registrations', 'Offices asking for an eFleet account'); const el = $('#v-regs'); spin(el, 'Reading registrations');
@@ -1153,11 +2076,11 @@ function drawRegs(L) {
       <div class="stat"><div class="big">${L.length}</div><div class="cap">registrations in all</div></div></div>
     <div class="ph warm rgcard"><div class="hd"><h3><span class="ic"><i class="ti ti-hourglass-high"></i></span>Waiting for approval<small>Check the signed memorandum, then approve or return</small></h3></div>
       <div class="list">${P.map(r => `<div class="li"><span class="ic"><i class="ti ti-${r.fleet ? 'truck' : 'building'}"></i></span><span class="grow"><b>${esc(r.unit)}</b>
-        <div class="meta">${esc(reg(r.region))} · ${esc(r.office)}<br>Focal person: <b>${esc(r.name)}</b>, ${esc(r.pos)}<br>${esc(r.email)}${r.mobile ? ' · ' + esc(r.mobile) : ''}<br>Sent ${esc(r.at)} · ${esc(r.id)}</div>
+        <div class="meta">${esc(reg(r.region))} · ${esc(r.office)}<br>Focal person: <b>${esc(r.name)}</b>, ${esc(r.pos)}<br>${esc(r.email)}${r.mobile ? ' · ' + esc(r.mobile) : ''}<br>Memorandum ${r.memoNo ? 'No. ' + esc(r.memoNo) + ', ' : ''}dated ${esc(r.memoDate || '—')} · sent ${esc(r.at)} · ${esc(r.id)}</div>
         <div class="acts"><button class="btn sm" data-memo="${esc(r.id)}"><i class="ti ti-file-text"></i>View memo</button><button class="btn sm pri" data-ok="${esc(r.id)}"><i class="ti ti-check"></i>Approve</button><button class="btn sm red" data-no="${esc(r.id)}"><i class="ti ti-arrow-back-up"></i>Return</button></div></span></div>`).join('')
         || '<div class="empty"><i class="ti ti-mood-check"></i>No registration is waiting.</div>'}</div></div>
     <div class="ph"><div class="hd"><h3><span class="ic dk"><i class="ti ti-history"></i></span>Decided<small>Approved offices can sign in; returned ones may register again</small></h3></div>
-      <div class="list">${D.map(r => `<div class="li"><span class="ic dk"><i class="ti ti-${r.status === 'Approved' ? 'circle-check' : 'arrow-back-up'}"></i></span><span class="grow"><b>${esc(r.unit)}</b>
+      <div class="list">${D.map(r => `<div class="li"><span class="ic dk"><i class="ti ti-${r.status === 'Approved' ? 'circle-check' : r.status === 'Replaced' ? 'replace' : 'arrow-back-up'}"></i></span><span class="grow"><b>${esc(r.unit)}</b>
         <small>${esc(reg(r.region))} · ${esc(r.name)} · ${esc(r.email)} · ${esc(r.status)} ${esc(r.decidedAt)}${r.remarks ? ' · ' + esc(r.remarks) : ''}</small></span>
         <button class="btn sm" data-memo="${esc(r.id)}"><i class="ti ti-file-text"></i>Memo</button></div>`).join('') || '<div class="empty">Nothing decided yet.</div>'}</div></div>`;
   $$('#v-regs [data-memo]').forEach(b => b.onclick = () => openMemo(b.dataset.memo));

@@ -109,8 +109,10 @@ function offices_() {
   pgd_().forEach(p => {
     if (REPORTING.indexOf(p.cat) < 0 && p.office !== BOE) return;
     const o = m[p.office] || (m[p.office] = { office: p.office, cat: p.office === BOE ? 'Bureau' : p.cat, region: p.office === BOE ? 'CO' : p.region,
-      loc: p.loc, head: '', headPos: '', fleets: p.office === BOE ? ['CO', 'UPMO'] : [''] });
-    if (!o.head && /District Engineer|Regional Director|^(OIC-)?Director/i.test(p.pos) && !/Assistant/i.test(p.pos)) { o.head = p.name; o.headPos = p.pos; }
+      loc: p.loc, tel: '', head: '', headPos: '', fleets: p.office === BOE ? ['CO', 'UPMO'] : [''] });
+    if (!o.head && /District Engineer|Regional Director|^(OIC-)?Director/i.test(p.pos) && !/Assistant/i.test(p.pos)) { o.head = p.name; o.headPos = p.pos; if (p.phone) o.tel = p.phone; }
+    if (!o.tel && p.phone) o.tel = p.phone;
+    if (!o.loc && p.loc) o.loc = p.loc;
   });
   return m;
 }
@@ -505,10 +507,11 @@ function saveUser(token, u) {
 
 /* ------------------------------------------------------------------ office registration and sign-in by office (same steps as the OKB Portal) */
 const REG_HEAD = ['Registration ID', 'Office / Unit', 'Fleet', 'Region', 'Official Email', 'Focal Person', 'Designation', 'Mobile', 'Memo File', 'Memo File ID',
-  'Status', 'Submitted At', 'Decided By', 'Decided At', 'Remarks'];
-const REGION_LIST = [['NCR', 'National Capital Region'], ['CAR', 'Cordillera Administrative Region'], ['I', 'Ilocos Region'], ['II', 'Cagayan Valley'], ['III', 'Central Luzon'],
-  ['IV-A', 'CALABARZON'], ['MIMAROPA', 'MIMAROPA Region'], ['V', 'Bicol Region'], ['VI', 'Western Visayas'], ['VII', 'Central Visayas'], ['NIR', 'Negros Island Region'],
-  ['VIII', 'Eastern Visayas'], ['IX', 'Zamboanga Peninsula'], ['X', 'Northern Mindanao'], ['XI', 'Davao Region'], ['XII', 'SOCCSKSARGEN'], ['XIII', 'Caraga'], ['CO', 'Central Office']];
+  'Status', 'Submitted At', 'Decided By', 'Decided At', 'Remarks', 'Memo Date', 'Memo No.'];
+const REGION_LIST = [['NCR', 'National Capital Region (NCR)'], ['CAR', 'Cordillera Administrative Region (CAR)'], ['I', 'Region I - Ilocos Region'], ['II', 'Region II - Cagayan Valley'],
+  ['III', 'Region III - Central Luzon'], ['IV-A', 'Region IV-A - CALABARZON'], ['MIMAROPA', 'MIMAROPA Region'], ['V', 'Region V - Bicol Region'], ['VI', 'Region VI - Western Visayas'],
+  ['VII', 'Region VII - Central Visayas'], ['NIR', 'Negros Island Region (NIR)'], ['VIII', 'Region VIII - Eastern Visayas'], ['IX', 'Region IX - Zamboanga Peninsula'],
+  ['X', 'Region X - Northern Mindanao'], ['XI', 'Region XI - Davao Region'], ['XII', 'Region XII - SOCCSKSARGEN'], ['XIII', 'Region XIII - Caraga'], ['CO', 'Central Office (Bureau of Equipment)']];
 const FLEET_NAME = { CO: 'Central Office motor pool', UPMO: 'UPMO motor pool' };
 const PORTAL = 'https://tenrenti01.github.io/eFleetPortal/';
 const DPWH_MAIL = /^[^@\s]+@dpwh\.gov\.ph$/i;
@@ -516,6 +519,7 @@ const DPWH_MAIL = /^[^@\s]+@dpwh\.gov\.ph$/i;
 function regSheet_() {
   let s = db_().getSheetByName('Registrations');
   if (!s) { s = db_().insertSheet('Registrations'); s.getRange(1, 1, 1, REG_HEAD.length).setValues([REG_HEAD]).setFontWeight('bold'); s.setFrozenRows(1); }
+  else if (s.getLastColumn() < REG_HEAD.length) s.getRange(1, 1, 1, REG_HEAD.length).setValues([REG_HEAD]).setFontWeight('bold');
   return s;
 }
 function regs_() {
@@ -523,7 +527,7 @@ function regs_() {
   if (hit) return JSON.parse(hit);
   const v = regSheet_().getDataRange().getDisplayValues(); v.shift();
   const out = v.map((r, i) => ({ row: i + 2, id: r[0], office: r[1], fleet: r[2], region: r[3], email: norm_(r[4]), name: r[5], pos: r[6], mobile: r[7], fileId: r[9],
-    status: r[10], at: r[11], by: r[12], decidedAt: r[13], remarks: r[14] })).filter(r => r.id);
+    status: r[10], at: r[11], by: r[12], decidedAt: r[13], remarks: r[14], memoDate: r[15] || '', memoNo: r[16] || '' })).filter(r => r.id);
   c.put('regs', JSON.stringify(out), 300);
   return out;
 }
@@ -548,12 +552,15 @@ function getDirectory() {   // public: regions and offices for the sign-in and r
   const offs = offices_(), regs = regs_(), units = [];
   Object.keys(offs).forEach(k => {
     const o = offs[k];
-    o.fleets.forEach(f => units.push({ office: o.office, fleet: f, region: o.region, cat: o.cat, name: unitName_(o, f), full: f ? o.office : o.office,
-      loc: o.loc || '', head: f ? '' : o.head, headPos: f ? '' : o.headPos, status: unitState_(o.office, f, regs) }));
+    o.fleets.forEach(f => {
+      const ok = regs.filter(r => r.office === o.office && String(r.fleet || '') === f && r.status === 'Approved').pop();
+      units.push({ office: o.office, fleet: f, region: o.region, cat: o.cat, name: unitName_(o, f), full: o.office, loc: o.loc || '', tel: o.tel || '',
+        head: f ? '' : o.head, headPos: f ? '' : o.headPos, status: unitState_(o.office, f, regs), acct: ok ? mask_(ok.email) : '' });
+    });
   });
   const boe = offs[BOE] || {};
   return { regions: REGION_LIST.map(r => ({ code: r[0], name: r[1] })), units,
-    memoTo: { name: boe.head || 'Toribio Noel L. Ilao', pos: (boe.headPos || 'Director') + ', ' + BOE } };
+    memoTo: { name: boe.head || 'Toribio Noel L. Ilao', title: String(boe.headPos || 'Director').replace(/^OIC-/, ''), office: BOE } };
 }
 function accounts_(office) {   // who may sign in for an office: its office account and staff (Users tab), then its officials in the PGD
   const out = [], seen = {}, regs = regs_().filter(r => r.office === office && r.status === 'Approved');
@@ -592,8 +599,6 @@ function verifyOfficeCode(office, fleet, id, code) {
 function requestRegCode(office, fleet, email) {
   unitOk_(office, fleet); email = norm_(email);
   if (!DPWH_MAIL.test(email)) throw new Error('Use the official DPWH e-mail. It must end with @dpwh.gov.ph; a personal Gmail cannot be used.');
-  const st = unitState_(office, fleet);
-  if (st !== 'Not registered') throw new Error(st === 'Pending' ? 'This office already has a registration waiting for BOE approval.' : 'This office is already registered. Use Sign in.');
   return { to: mailCode_(email, 'confirmation') };
 }
 function verifyRegCode(office, fleet, email, code) {
@@ -619,7 +624,11 @@ function submitRegistration(regToken, p) {
   if (!raw) throw new Error('Your e-mail confirmation has expired. Please go back and confirm the e-mail again.');
   const r = JSON.parse(raw), o = unitOk_(r.office, r.fleet), unit = unitName_(o, r.fleet);
   const name = String(p.name || '').trim(), pos = String(p.pos || '').trim(), mobile = String(p.mobile || '').trim(), m = p.memo || {};
-  if (!name || !pos) throw new Error('Please type the focal person\'s full name and designation.');
+  const memoDate = String(p.memoDate || '').trim(), memoNo = String(p.memoNo || '').trim(), ck = p.confirm || {};
+  if (name.length < 3 || pos.length < 2) throw new Error('Please type the focal person\'s full name and designation.');
+  if (mobile.replace(/\D/g, '').length < 7) throw new Error('Please type a valid mobile number.');
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(memoDate)) throw new Error('Please enter the date of the memorandum.');
+  if (!ck.addressed || !ck.email || !ck.signed) throw new Error('Please tick all three checks for the memorandum.');
   if (!m.data) throw new Error('Please attach the signed memorandum (PDF or photo).');
   if (!/^(application\/pdf|image\/(jpeg|png|webp|heic|heif))$/i.test(m.type || '')) throw new Error('The memorandum must be a PDF or a photo (JPG or PNG).');
   const bytes = Utilities.base64Decode(m.data);
@@ -627,13 +636,14 @@ function submitRegistration(regToken, p) {
   const lock = LockService.getScriptLock(); lock.waitLock(30000);
   try {
     regsReset_();
-    const st = unitState_(r.office, r.fleet);
-    if (st !== 'Not registered') throw new Error(st === 'Pending' ? 'This office already has a registration waiting for BOE approval.' : 'This office is already registered.');
     const id = 'REG-' + Utilities.formatDate(new Date(), TZ, 'yyyyMMdd-HHmmss') + '-' + Math.floor(100 + Math.random() * 900);
     const ext = { 'application/pdf': '.pdf', 'image/jpeg': '.jpg', 'image/png': '.png', 'image/webp': '.webp' }[String(m.type).toLowerCase()] || '';
     const file = memoFolder_().createFile(Utilities.newBlob(bytes, m.type, id + ' ' + (r.fleet ? BOE + ' ' : '') + unit + ext));
-    regSheet_();
-    append_('Registrations', [[id, r.office, r.fleet, o.region, r.email, name, pos, mobile, file.getUrl(), file.getId(), 'Pending', now_(), '', '', '']]);
+    const rs = regSheet_();
+    regs_().filter(x => x.office === r.office && String(x.fleet || '') === String(r.fleet || '') && x.status === 'Pending').forEach(x => {   // the newer one replaces it
+      rs.getRange(x.row, 11).setValue('Replaced'); rs.getRange(x.row, 13, 1, 3).setValues([['', now_(), 'Replaced by ' + id]]);
+    });
+    append_('Registrations', [[id, r.office, r.fleet, o.region, r.email, name, pos, mobile, file.getUrl(), file.getId(), 'Pending', now_(), '', '', '', memoDate, memoNo]]);
     regsReset_(); c.remove('reg:' + regToken);
     audit_(r.email, id, 'REGISTRATION SUBMITTED', (r.fleet ? BOE + ' · ' : '') + unit + ' · ' + name);
     try {
@@ -642,7 +652,7 @@ function submitRegistration(regToken, p) {
       mail_(boeMails_(), 'eFleet registration waiting for approval: ' + unit, 'A new eFleet office registration is waiting for BOE approval.<br><br><b>' + unit + '</b> (' + (o.region === 'CO' ? 'Central Office' : 'Region ' + o.region) + ')<br>' +
         'Focal person: ' + name + ', ' + pos + '<br>E-mail: ' + r.email + (mobile ? '<br>Mobile: ' + mobile : '') + '<br><br>Open eFleet > Registrations to approve or return it: ' + PORTAL);
     } catch (e) {}
-    return { id, unit, to: r.email };
+    return { id, unit, to: mask_(r.email) };
   } finally { lock.releaseLock(); }
 }
 function getRegistrations(token) {
@@ -678,7 +688,12 @@ function decideRegistration(token, id, decision, remarks) {
     const unit = unitName_(offs[r.office] || { office: r.office, cat: '', region: r.region }, r.fleet);
     s.getRange(r.row, 11).setValue(status);
     s.getRange(r.row, 13, 1, 3).setValues([[signer_(w), now_(), remarks]]);
-    if (status === 'Approved') {
+    if (status === 'Approved') {   // the older account of this office is replaced
+      regs_().filter(x => x.id !== r.id && x.office === r.office && String(x.fleet || '') === String(r.fleet || '') && x.status === 'Approved').forEach(x => {
+        s.getRange(x.row, 11).setValue('Replaced'); s.getRange(x.row, 15).setValue('Replaced by ' + r.id);
+        const stillUsed = regs_().some(y => y.id !== x.id && y.id !== r.id && y.email === x.email && y.office === x.office && y.status === 'Approved');
+        if (x.email !== r.email && !stillUsed) users_().filter(u => u.email === x.email && u.office === x.office && u.role === 'Office').forEach(u => sh_('Users').getRange(u.row, 4).setValue('FALSE'));
+      });
       const ex = users_().find(u => u.email === r.email && u.office === r.office && u.role === 'Office');
       if (ex) sh_('Users').getRange(ex.row, 4).setValue('TRUE');
       else append_('Users', [[r.email, r.office, 'Office', 'TRUE', now_(), w.email]]);
