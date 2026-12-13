@@ -140,6 +140,77 @@ details.more[open]{padding-bottom:14px}
 .drwarn>i{color:#FF8C84;font-size:20px}
 .drrow a.btn,.drempty a.btn{color:#fff}
 .drwarn b{display:block;color:#fff;margin-bottom:2px}
+.drsamp{display:flex;align-items:center;gap:14px;background:linear-gradient(180deg,#2A1A0E,#1C130B);border-radius:22px;padding:14px 16px;margin-bottom:18px;box-shadow:inset 0 0 0 1px rgba(255,148,80,.35),0 14px 34px rgba(0,0,0,.4)}
+.drsamp>.ic{flex:none}
+.drsamp>div{flex:1;font-size:13px;color:#F3D9C8;line-height:1.5}
+.drsamp b{display:block;color:#fff;font-size:14px}
+.drctl{display:flex;align-items:center;gap:12px 16px;flex-wrap:wrap;margin-bottom:16px}
+.drwhen{display:flex;flex-direction:column;min-width:170px}
+.drwhen small{font-size:12px;color:var(--mu)}
+.drwhen b{font-size:24px;font-weight:800;letter-spacing:-.01em;line-height:1.2}
+.drwhen span{font-size:12px;color:var(--or2);min-height:16px}
+.drslw{flex:1 1 260px;position:relative;padding-bottom:18px}
+.drsl{width:100%;accent-color:var(--or);cursor:pointer;margin:0}
+.drticks{position:absolute;left:0;right:0;bottom:0;height:14px;font-size:11px;color:var(--di);white-space:nowrap}
+.drticks span{position:absolute;transform:translateX(-50%)}
+@media(max-width:760px){.drticks span.y{display:none}}
+.drsel{width:auto;flex:0 1 230px;padding:9px 14px;border-radius:999px;font-size:13px;appearance:auto}
+.drmapw{position:relative;isolation:isolate;z-index:0}
+.drmap{height:560px;border-radius:24px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),0 18px 40px rgba(0,0,0,.45)}
+.drmap.leaflet-container{background:#0D0D0F;font-family:inherit}
+.drmap.glide .drmk{transition:transform .45s var(--ease)}
+.drmk{background:none;border:0}
+.drmk span{position:absolute;left:0;top:0;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--c,#77777F);color:var(--g,#fff);font-size:18px;
+box-shadow:0 0 0 2px #fff,0 6px 16px rgba(0,0,0,.55);transition:transform .45s var(--ease),background .45s,color .45s,box-shadow .3s;animation:drin .5s var(--ease) both}
+.drmk.sel span{box-shadow:0 0 0 3px #fff,0 0 0 9px rgba(255,107,20,.45),0 8px 20px rgba(0,0,0,.6)}
+@keyframes drin{from{opacity:0;scale:.4}}
+.drstopm{background:none;border:0}
+.drstopm b{position:absolute;left:0;top:0;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800;background:#151517;color:#fff;
+box-shadow:0 0 0 2px var(--or2),0 4px 10px rgba(0,0,0,.5);transition:opacity .4s,background .4s,color .4s}
+.drstopm.fut b{opacity:.35}
+.drstopm.on b{background:var(--or);color:#151517}
+.drtrail{animation:drdash 1.4s linear infinite}
+@keyframes drdash{to{stroke-dashoffset:-22}}
+.drmap .leaflet-tooltip.drtt{background:#151517;color:#fff;border:0;border-radius:12px;box-shadow:0 10px 24px rgba(0,0,0,.5);padding:8px 11px;font-size:12px;line-height:1.45}
+.drmap .leaflet-tooltip.drtt b{display:block;font-size:13px}
+.drmap .leaflet-tooltip-top.drtt::before{border-top-color:#151517}
+.drmap.leaflet-container .leaflet-control-attribution{background:rgba(14,14,16,.8);color:#A3A3AA;border-radius:0 10px 0 0;padding:2px 8px;font-size:11px}
+.drmap.leaflet-container .leaflet-control-attribution a{color:#E6E6E9}
+#drMapP .chips .chip{display:inline-flex;align-items:center;gap:6px}
+.drmap .leaflet-bar{border:0;box-shadow:0 8px 20px rgba(0,0,0,.5);border-radius:14px;overflow:hidden}
+.drmap .leaflet-bar a{background:#1B1B1E;color:#fff;border-bottom-color:#2A2A2E;width:34px;height:34px;line-height:34px}
+.drmap .leaflet-bar a:hover{background:#26262A}
+.drside{position:absolute;top:14px;right:14px;bottom:14px;width:340px;z-index:1100;background:linear-gradient(180deg,#151517,#0E0E10);border-radius:22px;
+box-shadow:0 20px 50px rgba(0,0,0,.6),inset 0 0 0 1px rgba(255,255,255,.08);padding:16px;overflow:auto;transform:translateX(calc(100% + 30px));opacity:0;pointer-events:none;
+transition:transform .55s var(--ease),opacity .45s}
+.drside.on{transform:none;opacity:1;pointer-events:auto}
+.drsh{display:flex;gap:12px;align-items:center;margin-bottom:12px}
+.drsh .grow{flex:1;min-width:0}
+.drsh .grow b{display:block;font-size:15px}
+.drsh .grow small{color:var(--mu);font-size:12px}
+.drx{flex:none;width:34px;height:34px;border-radius:50%;border:0;background:#26262A;color:#fff;display:grid;place-items:center;cursor:pointer;font-size:16px;transition:background .3s}
+.drx:hover{background:#34343A}
+.drnowb{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:12px;color:#C9C9CE;background:#1B1B1E;border-radius:16px;padding:10px 12px;line-height:1.45}
+.drside h5{margin:16px 0 8px;font-size:13px;font-weight:700;color:#E6E6E9}
+.drstops{display:grid;gap:8px;margin-bottom:14px}
+.drstop{display:flex;gap:10px;align-items:flex-start;text-align:left;background:#1B1B1E;border:0;border-radius:16px;padding:10px 12px;color:inherit;font:inherit;cursor:pointer;transition:background .3s,opacity .4s,box-shadow .3s}
+.drstop:hover{background:#232326}
+.drstop.on{box-shadow:inset 0 0 0 1px rgba(255,148,80,.55)}
+.drstop.fut{opacity:.5}
+.drstop .n{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:12px;background:#151517;color:#fff;box-shadow:0 0 0 2px var(--or2);transition:background .4s,color .4s}
+.drstop.on .n{background:var(--or);color:#151517}
+.drstop .grow{flex:1;min-width:0}
+.drstop b{display:block;font-size:13px}
+.drstop small{display:block;font-size:12px;color:var(--mu);margin-top:2px}
+.drmsg{position:absolute;inset:0;z-index:1050;display:grid;place-items:center;pointer-events:none;padding:16px}
+.drmsg>div{pointer-events:auto;max-width:460px;text-align:center;background:rgba(16,16,18,.94);border-radius:26px;padding:24px;box-shadow:0 24px 60px rgba(0,0,0,.6),inset 0 0 0 1px rgba(255,255,255,.08)}
+.drmsg .ic{width:56px;height:56px;border-radius:18px;font-size:26px;margin:0 auto 12px}
+.drmsg h4{margin:0 0 6px;font-size:18px}
+.drmsg p{margin:0 0 16px;color:var(--mu);font-size:13px;line-height:1.55}
+.drlegend{margin:14px 0 0}
+.drlegend i.sq.none{background:transparent;box-shadow:inset 0 0 0 1.5px #9A9AA2}
+@media(max-width:760px){.drmap{height:420px}.drside{position:relative;top:auto;right:auto;bottom:auto;width:auto;margin-top:12px;display:none;transform:none;opacity:1}.drside.on{display:block}
+.drctl{gap:10px}.drwhen{min-width:0;flex:1 1 100%}.drsel{flex:1 1 100%}}
 #flL .urow{cursor:pointer;background:#19191C}
 #flL .urow:hover{background:#222226}
 .uprof>.hd{padding-right:46px}
@@ -1511,28 +1582,266 @@ const drPill = s => s ? `<span class="drp" style="--c:${DRCOL[s] || '#77777F'}">
 const drDate = d => { if (!d) return ''; if (String(d).slice(0, 10) === '2100-12-31') return 'present'; const p = String(d).slice(0, 10).split('-'); return p.length === 3 ? MON3[+p[1] - 1] + ' ' + (+p[2]) + ', ' + p[0] + (String(d).length > 10 ? ' ' + String(d).slice(11, 16) : '') : String(d); };
 const drSpan = (a, b) => { const e = String(b).slice(0, 10) === '2100-12-31' ? new Date() : new Date(String(b).slice(0, 10)), s = new Date(String(a).slice(0, 10)); const m = Math.max(0, Math.round((e - s) / 2629746000)); return m < 1 ? 'under a month' : m < 24 ? m + ' month' + (m > 1 ? 's' : '') : (Math.round(m / 12 * 10) / 10) + ' years'; };
 const drPlace = p => p ? [p.barangay && 'Brgy. ' + p.barangay, p.city, p.province].filter(Boolean).join(', ') : '';
+/* ---------------- dredger map: where each dredger is on any date, and every site it has been to ---------------- */
+const DR_LF_JS = 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js', DR_LF_CSS = 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css';
+const DR_TL_MAP = 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png';
+const DR_AT_MAP = '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions" target="_blank" rel="noopener">CARTO</a>';
+const DR_TL_SAT = 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}';
+const DR_TL_LBL = 'https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}';
+const DR_AT_SAT = 'Imagery &copy; Esri, Maxar, Earthstar Geographics';
+const DR_PH = [[4.4, 116.8], [21.2, 126.8]];
+const DRM = { map: null, base: null, marks: null, trailL: null, mk: {}, stops: [], layer: 'map', sel: '', day: '', dayStr: '', t0: '', n: 0, play: 0, gt: 0, sample: false };
+let DRV = null, DR_LFP = null;
+const drMs = s => Date.UTC(+String(s).slice(0, 4), +String(s).slice(5, 7) - 1, +String(s).slice(8, 10));
+const drStr = t => new Date(t).toISOString().slice(0, 10);
+const drShift = (s, n) => drStr(drMs(s) + n * 864e5);
+const drOk = l => !!l && l.lat != null && l.lng != null && l.lat !== '' && l.lng !== '' && isFinite(l.lat) && isFinite(l.lng);
+const drLocAt = (x, d) => x.loc.filter(l => drOk(l) && l.start <= d && d <= l.end).pop() || null;
+const drStAt = (x, d) => (x.chg.filter(c => String(c.at).slice(0, 10) <= d).pop() || {}).status || '';
+const drAsgAt = (x, d) => x.asg.filter(a => a.start <= d && d <= a.end).pop() || null;
+const drLum = h => { const n = parseInt(String(h).slice(1), 16), f = v => { v /= 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); }; return .2126 * f(n >> 16) + .7152 * f(n >> 8 & 255) + .0722 * f(n & 255); };
+const drGlyph = h => { const l = drLum(h); return 1.05 / (l + .05) >= (l + .05) / (drLum('#151517') + .05) ? '#FFFFFF' : '#151517'; };   // white or near-black, whichever reads better on the status colour
+const drEvent = (from, to) => to === 'Breakdown' ? 'Broke down' : to === 'Under Repair' ? 'Repair started' : to === 'Idle' ? 'Went idle'
+  : to === 'Operational' ? (['Breakdown', 'Under Repair', 'Dry-docked'].indexOf(from) >= 0 ? 'Restored' : from ? 'Went operational' : 'Operational')
+  : to === 'Dry-docked' ? 'Dry-docked' : to === 'In Transit' ? 'Moving to another site' : to === 'Disposed' ? 'Disposed' : to;
+
+function drLeaflet() {   // the map library loads only when the Dredgers screen first needs it
+  if (window.L && window.L.map) return Promise.resolve(window.L);
+  if (DR_LFP) return DR_LFP;
+  const add = (tag, attrs) => new Promise((ok, no) => { const e = document.createElement(tag); Object.assign(e, attrs); e.onload = ok; e.onerror = no; document.head.appendChild(e); });
+  DR_LFP = Promise.all([add('link', { rel: 'stylesheet', href: DR_LF_CSS }), add('script', { src: DR_LF_JS })]).then(() => window.L, () => { DR_LFP = null; throw new Error('The map could not load. Check the internet connection, then press Refresh.'); });
+  return DR_LFP;
+}
+function drT0(D) {
+  let t = '';
+  D.list.forEach(x => { x.loc.forEach(l => { if (l.start && (!t || l.start < t)) t = l.start; }); x.chg.forEach(c => { const d = String(c.at).slice(0, 10); if (d && (!t || d < t)) t = d; }); });
+  if (!t || t > D.today) t = drShift(D.today, -365);
+  return t < '2000-01-01' ? '2000-01-01' : t.slice(0, 10);
+}
+function drNow(x, today) {   // what is true today: office, site, status
+  const a = drAsgAt(x, today), l = x.loc.filter(r => r.start <= today && today <= r.end).pop() || null, c = x.chg.filter(r => String(r.at) <= today + ' 23:59').pop() || null;
+  return { office: a ? a.office : '', region: a ? a.region : '', site: l ? l.site : '', place: l ? l.place : null, lat: l ? l.lat : null, lng: l ? l.lng : null, status: c ? c.status : '', since: c ? c.at : '' };
+}
+function drSample(today) {   // made-up dredgers for the preview only; never saved
+  const O = '2100-12-31', P = (region, province, city) => ({ region, province, city, barangay: '' });
+  const S = [
+    ['Sample Dredger 1', 'Cutter Suction', 'IHC Beaver 40', [['Meycauayan River', P('III', 'Bulacan', 'Obando'), 14.716, 120.928, '2022-03-01', '2023-05-31', 'DPWH Region III'], ['Pampanga River', P('III', 'Bulacan', 'Calumpit'), 14.912, 120.766, '2023-07-01', '2024-12-15', 'DPWH Region III'], ['Pansipit River', P('IV-A', 'Batangas', 'Lemery'), 13.883, 120.913, '2025-02-01', O, 'DPWH Region IV-A']],
+      [['2025-05-10 14:00', 'Breakdown', 'Cutter head bearing'], ['2025-05-20 08:00', 'Under Repair', 'Bearing ordered'], ['2025-06-20 09:00', 'Operational', 'Bearing replaced']]],
+    ['Sample Dredger 2', 'Amphibious', 'Watermaster Classic IV', [['Agno River', P('I', 'Pangasinan', 'Lingayen'), 16.035, 120.218, '2022-06-01', '2024-03-31', 'DPWH Region I'], ['Abra River', P('I', 'Ilocos Sur', 'Santa'), 17.495, 120.437, '2024-05-01', O, 'DPWH Region I']],
+      [['2026-10-11 07:00', 'Breakdown', 'Engine overheating']]],
+    ['Sample Dredger 3', 'Cutter Suction', 'Damen DOP 300', [['Cagayan River', P('II', 'Cagayan', 'Aparri'), 18.352, 121.643, '2022-01-15', O, 'DPWH Region II']],
+      [['2023-08-02 10:00', 'Breakdown', 'Hydraulic hose burst'], ['2023-08-19 15:00', 'Operational', 'Hose replaced'], ['2024-11-14 08:00', 'Idle', 'Typhoon standby'], ['2024-12-02 08:00', 'Operational', 'Resumed after the typhoon']]],
+    ['Sample Dredger 4', 'Cutter Suction', 'IHC Beaver 50', [['Bicol River', P('V', 'Camarines Sur', 'Camaligan'), 13.622, 123.163, '2023-02-01', '2025-08-31', 'DPWH Region V'], ['Agos River', P('IV-A', 'Quezon', 'Infanta'), 14.735, 121.645, '2025-10-01', O, 'DPWH Region IV-A']],
+      [['2026-11-03 09:00', 'Breakdown', 'Gearbox failure'], ['2026-11-25 08:00', 'Under Repair', 'Gearbox sent to the shop']]],
+    ['Sample Dredger 5', 'Backhoe', 'Long-reach excavator on pontoon', [['Jalaur River', P('VI', 'Iloilo', 'Dumangas'), 10.832, 122.712, '2022-09-01', '2024-10-31', 'DPWH Region VI'], ['Tibsok River', P('NIR', 'Negros Occidental', 'San Enrique'), 10.426, 122.858, '2024-12-01', O, 'DPWH Negros Island Region']],
+      [['2026-08-15 08:00', 'Idle', 'Waiting for the dredging permit']]],
+    ['Sample Dredger 6', 'Cutter Suction', 'IHC Beaver 40', [['Cagayan de Oro River', P('X', 'Misamis Oriental', 'Cagayan de Oro City'), 8.492, 124.652, '2022-04-01', '2023-12-31', 'DPWH Region X'], ['Tagoloan River', P('X', 'Misamis Oriental', 'Tagoloan'), 8.538, 124.752, '2024-02-01', '2025-11-30', 'DPWH Region X'], ['Macabalan dry dock', P('X', 'Misamis Oriental', 'Cagayan de Oro City'), 8.503, 124.662, '2025-12-10', O, 'DPWH Region X', false]],
+      [['2025-12-10 08:00', 'Dry-docked', 'Hull repainting and survey']]],
+    ['Sample Dredger 7', 'Amphibious', 'Watermaster Classic V', [['Agusan River', P('XIII', 'Agusan del Norte', 'Butuan City'), 8.952, 125.538, '2023-01-01', O, 'DPWH Region XIII']], []],
+    ['Sample Dredger 8', 'Cutter Suction', 'Damen DOP 250', [['Davao River', P('XI', 'Davao del Sur', 'Davao City'), 7.077, 125.627, '2022-05-01', '2024-06-30', 'DPWH Region XI'], ['Tagum-Libuganon River', P('XI', 'Davao del Norte', 'Tagum City'), 7.402, 125.835, '2024-08-01', '2026-11-30', 'DPWH Region XI']],
+      [['2026-12-01 07:00', 'In Transit', 'Being towed to the next site']]]
+  ];
+  const list = S.map(([name, type, make, stops, extra], k) => {
+    const id = 'SAMPLE-' + String(k + 1).padStart(2, '0'), loc = [], asg = [], ch = [];
+    stops.forEach(([site, place, lat, lng, start, end, office, op], i) => {
+      loc.push({ id: id + '-L' + (i + 1), site, code: '', place, lat, lng, start, end });
+      const last = asg[asg.length - 1];
+      if (last && last.office === office) last.end = end; else asg.push({ id: id + '-A' + (asg.length + 1), office, region: place.region, start, end, basis: 'Sample order', remarks: '' });
+      if (i) ch.push([drShift(start, -25) + ' 07:00', 'In Transit', 'Towed to ' + site]);
+      if (op !== false) ch.push([start + ' 08:00', 'Operational', 'Started dredging at ' + site]);
+    });
+    asg[asg.length - 1].end = O;
+    extra.forEach(e => ch.push(e)); ch.sort((a, b) => a[0] < b[0] ? -1 : 1);
+    let prev = ''; const chg = ch.map(([at, status, cause], i) => { const e = { id: id + '-C' + (i + 1), at, status, from: prev, event: drEvent(prev, status), cause, ref: '' }; prev = status; return e; });
+    const x = { id, dpcn: '', name, type, make, spec: { 'Year Built': 2014 + k % 7, 'Production Capacity (cu.m./hr)': 250 + 50 * (k % 4), 'Remarks': 'Sample record for the map preview' }, asg, loc, chg, issues: [] };
+    return Object.assign(x, drNow(x, today));
+  });
+  const count = {}; list.forEach(x => { const s = x.status || 'No status yet'; count[s] = (count[s] || 0) + 1; });
+  return { today, openEnd: O, statuses: [], list, count, orphan: [], sheetUrl: DRD && DRD.sheetUrl, sample: true };
+}
+
+function drMapPanel(D) {
+  const has = D.list.length, t0 = drT0(D), n = Math.max(1, Math.round((drMs(D.today) - drMs(t0)) / 864e5));
+  DRM.t0 = t0; DRM.n = n;
+  const pos = d => (drMs(d) - drMs(t0)) / 864e5 / n * 100, yrs = [];
+  for (let y = +t0.slice(0, 4) + 1; y <= +D.today.slice(0, 4); y++) { const p = pos(y + '-01-01'); if (p > 13 && p < 88) yrs.push(`<span class="y" style="left:${p.toFixed(2)}%">${y}</span>`); }
+  const v = DRM.day && DRM.day >= t0 && DRM.day < D.today ? Math.round((drMs(DRM.day) - drMs(t0)) / 864e5) : n;
+  const opts = D.list.map(x => `<option value="${esc(x.id)}"${x.id === DRM.sel ? ' selected' : ''}>${esc(x.name || x.id)}</option>`).join('');
+  return `<div class="ph" id="drMapP" style="margin-top:22px"><div class="hd"><h3><span class="ic"><i class="ti ti-map-2"></i></span>Where the dredgers are<small>${has ? 'Each marker is a dredger at its site on the date shown. Select one to trace every site it has been to.' : 'The map is ready. Each dredger appears here once its location is in the sheet.'}</small></h3>
+    <div class="chips"><button class="chip${DRM.layer === 'map' ? ' on' : ''}" data-ly="map"><i class="ti ti-map"></i>Map</button><button class="chip${DRM.layer === 'sat' ? ' on' : ''}" data-ly="sat"><i class="ti ti-satellite"></i>Satellite</button></div></div>
+    ${has ? `<div class="drctl"><div class="drwhen"><small>Showing the dredgers on</small><b id="drDay"></b><span id="drDayCap"></span></div>
+      <button class="btn sm pri" id="drPlay"><i class="ti ti-player-play"></i>Play history</button>
+      <div class="drslw"><input type="range" class="drsl" id="drSl" min="0" max="${n}" value="${v}" aria-label="Date to show"><div class="drticks"><span style="left:0;transform:none">${MON3[+t0.slice(5, 7) - 1]} ${t0.slice(0, 4)}</span>${yrs.join('')}<span style="left:auto;right:0;transform:none">Today</span></div></div>
+      <button class="btn sm" id="drNow"><i class="ti ti-calendar-event"></i>Today</button>
+      <select class="inp drsel" id="drPick" aria-label="Follow a dredger"><option value="">Follow a dredger…</option>${opts}</select></div>` : ''}
+    <div class="drmapw"><div class="drmap" id="drMap"></div><div class="drside" id="drSide"></div>
+      ${has ? '' : `<div class="drmsg"><div><span class="ic"><i class="ti ti-map-pin-off"></i></span><h4>No dredger locations yet</h4><p>Once DredgerLocations has rows with Latitude and Longitude, each dredger shows here at its site, and every site it has been to can be traced on the map.</p>${H.me.national ? '<button class="btn pri sm" id="drSamp"><i class="ti ti-eye"></i>Preview with sample dredgers</button>' : ''}</div></div>`}</div>
+    ${has ? '<div class="klg drlegend" id="drLeg"></div>' : ''}</div>`;
+}
+function drDay() { const s = $('#drSl'); return s && DRM.t0 && +s.value < +s.max ? drStr(drMs(DRM.t0) + (+s.value) * 864e5) : DRV.today; }
+function drStop() { if (DRM.play) { clearInterval(DRM.play); DRM.play = 0; } const b = $('#drPlay'); if (b) b.innerHTML = '<i class="ti ti-player-play"></i>Play history'; }
+function drPlay() {
+  const s = $('#drSl'); if (!s) return;
+  if (DRM.play) return drStop();
+  if (+s.value >= +s.max) s.value = 0;
+  const step = Math.max(1, Math.round(+s.max / 170));
+  $('#drPlay').innerHTML = '<i class="ti ti-player-pause"></i>Pause';
+  DRM.play = setInterval(() => {
+    if (VIEW !== 'dredgers' || !document.body.contains(s)) return drStop();
+    s.value = Math.min(+s.max, +s.value + step); DRM.day = drDay(); drPaint(true);
+    if (+s.value >= +s.max) drStop();
+  }, 140);
+}
+function drWire() {
+  $$('#drMapP [data-ly]').forEach(b => b.onclick = () => {
+    DRM.layer = b.dataset.ly; $$('#drMapP [data-ly]').forEach(x => x.classList.toggle('on', x === b));
+    if (DRM.map && DRM.base) { Object.keys(DRM.base).forEach(k => DRM.map.removeLayer(DRM.base[k])); DRM.base[DRM.layer].addTo(DRM.map); }
+  });
+  const s = $('#drSl');
+  if (s) {
+    s.oninput = () => { drStop(); DRM.day = drDay(); drPaint(true); };
+    $('#drNow').onclick = () => { drStop(); s.value = s.max; DRM.day = ''; drPaint(true); };
+    $('#drPlay').onclick = drPlay;
+    $('#drPick').onchange = e => drSelect(e.target.value, true);
+  }
+  const sp = $('#drSamp'); if (sp) sp.onclick = () => { DRM.sample = true; DRM.sel = ''; DRM.day = ''; vDredgers(); };
+  const sx = $('#drSampX'); if (sx) sx.onclick = () => { drStop(); DRM.sample = false; DRM.sel = ''; DRM.day = ''; vDredgers(); };
+}
+async function drMapInit(D) {
+  const box = $('#drMap'); if (!box) return;
+  let LF; try { LF = await drLeaflet(); } catch (e) { box.innerHTML = `<div class="empty" style="padding:40px">${esc(e.message)}</div>`; return; }
+  if (!document.body.contains(box) || box.classList.contains('leaflet-container')) return;
+  if (DRM.map) { try { DRM.map.remove(); } catch (x) {} }
+  DRM.mk = {}; DRM.stops = [];
+  const m = DRM.map = LF.map(box, { zoomSnap: .5, minZoom: 5, maxBounds: LF.latLngBounds([[0, 108], [25, 134]]), maxBoundsViscosity: .8 });
+  DRM.base = { map: LF.tileLayer(DR_TL_MAP, { attribution: DR_AT_MAP, subdomains: 'abcd', maxZoom: 19 }),
+    sat: LF.layerGroup([LF.tileLayer(DR_TL_SAT, { attribution: DR_AT_SAT, maxZoom: 19, maxNativeZoom: 18 }), LF.tileLayer(DR_TL_LBL, { maxZoom: 19, maxNativeZoom: 18 })]) };
+  DRM.base[DRM.layer].addTo(m); m.attributionControl.setPosition('bottomleft');
+  DRM.trailL = LF.layerGroup().addTo(m); DRM.marks = LF.layerGroup().addTo(m);
+  m.fitBounds(DR_PH);
+  if (!D.list.length) return;
+  drPaint(false);
+  const ll = Object.keys(DRM.mk).map(k => DRM.mk[k]).filter(k => DRM.marks.hasLayer(k)).map(k => k.getLatLng());
+  if (ll.length > 1) m.fitBounds(LF.latLngBounds(ll).pad(.2), { maxZoom: 8 }); else if (ll.length) m.setView(ll[0], 9);
+  if (DRM.sel && D.list.some(x => x.id === DRM.sel)) drSelect(DRM.sel, true); else DRM.sel = '';
+}
+function drPaint(glide) {
+  const D = DRV, LF = window.L, m = DRM.map; if (!m || !D || !LF) return;
+  const day = DRM.dayStr = drDay(), today = D.today;
+  const lb = $('#drDay'); if (lb) { lb.textContent = drDate(day); $('#drDayCap').textContent = day >= today ? 'Today' : drSpan(day, today) + ' before today'; }
+  const pos = [], cnt = {}; let none = 0;
+  D.list.forEach(x => { const l = drLocAt(x, day), s = drStAt(x, day); cnt[s || 'No status yet'] = (cnt[s || 'No status yet'] || 0) + 1; if (l) pos.push({ x, l, s }); else none++; });
+  const grp = {}; pos.forEach(p => { const k = (+p.l.lat).toFixed(2) + ',' + (+p.l.lng).toFixed(2); (grp[k] = grp[k] || []).push(p); });
+  Object.keys(grp).forEach(k => { const g = grp[k]; g.forEach((p, i) => { const r = g.length > 1 ? 21 : 0, a = 2 * Math.PI * i / g.length - Math.PI / 2; p.dx = Math.round(r * Math.cos(a)); p.dy = Math.round(r * Math.sin(a)); }); });
+  const box = $('#drMap'); if (glide) { box.classList.add('glide'); clearTimeout(DRM.gt); DRM.gt = setTimeout(() => box.classList.remove('glide'), 650); }
+  const seen = {};
+  pos.forEach(p => {
+    const id = p.x.id, c = DRCOL[p.s] || '#77777F', tip = '<b>' + esc(p.x.name || id) + '</b>' + esc((p.s || 'No status yet') + ' · ' + (p.l.site || 'Site not named'));
+    let mk = DRM.mk[id], fresh = false; seen[id] = 1;
+    if (!mk) {
+      mk = DRM.mk[id] = LF.marker([+p.l.lat, +p.l.lng], { icon: LF.divIcon({ className: 'drmk', html: '<span><i class="ti ti-ship"></i></span>', iconSize: [34, 34], iconAnchor: [17, 17] }), keyboard: true, title: p.x.name || id, riseOnHover: true });
+      mk.on('click', () => drSelect(id, true));
+      mk.bindTooltip(tip, { direction: 'top', offset: [0, -20], className: 'drtt' });
+    } else { mk.setLatLng([+p.l.lat, +p.l.lng]); mk.setTooltipContent(tip); }
+    if (!DRM.marks.hasLayer(mk)) { DRM.marks.addLayer(mk); fresh = true; }
+    const el = mk.getElement();
+    if (el) {
+      if (fresh) { el.style.transition = 'none'; void el.offsetWidth; requestAnimationFrame(() => { el.style.transition = ''; }); }
+      el.classList.toggle('sel', DRM.sel === id);
+      const sp = el.firstChild; sp.style.setProperty('--c', c); sp.style.setProperty('--g', drGlyph(c)); sp.style.transform = 'translate(' + p.dx + 'px,' + p.dy + 'px)';
+    }
+    mk.setZIndexOffset(DRM.sel === id ? 1000 : 0);
+  });
+  Object.keys(DRM.mk).forEach(id => { if (!seen[id] && DRM.marks.hasLayer(DRM.mk[id])) DRM.marks.removeLayer(DRM.mk[id]); });
+  const leg = $('#drLeg');
+  if (leg) leg.innerHTML = Object.keys(DRCOL).filter(s => cnt[s]).map(s => `<span><i class="sq" style="background:${DRCOL[s]}"></i>${esc(s)} · ${cnt[s]}</span>`).join('')
+    + (cnt['No status yet'] ? `<span><i class="sq" style="background:#3A3A3E"></i>No status yet · ${cnt['No status yet']}</span>` : '')
+    + (none ? `<span><i class="sq none"></i>No location on this date · ${none}</span>` : '');
+  DRM.stops.forEach(st => { const e = st.mk.getElement(); if (e) { e.classList.toggle('on', st.l.start <= day && day <= st.l.end); e.classList.toggle('fut', st.l.start > day); } });
+  $$('#drSide .drstop').forEach(b => { b.classList.toggle('on', b.dataset.s <= day && day <= b.dataset.e); b.classList.toggle('fut', b.dataset.s > day); });
+  const nb = $('#drSideNow'), x = DRM.sel && D.list.find(r => r.id === DRM.sel);
+  if (nb && x) {
+    const l = drLocAt(x, day), a = drAsgAt(x, day), s = drStAt(x, day);
+    nb.innerHTML = `${drPill(s)}<span>${l ? '<i class="ti ti-map-pin"></i> ' + esc(l.site || 'Site not named') : 'No location on this date'}</span><span><i class="ti ti-building"></i> ${esc(a ? a.office : 'No office assigned on this date')}</span>`;
+  }
+}
+function drTrail() {
+  const LF = window.L; if (!DRM.trailL || !LF) return;
+  DRM.trailL.clearLayers(); DRM.stops = [];
+  const x = DRM.sel && DRV.list.find(r => r.id === DRM.sel); if (!x) return;
+  const pts = x.loc.filter(drOk);
+  if (pts.length > 1) LF.polyline(pts.map(l => [+l.lat, +l.lng]), { color: '#FF9450', weight: 3, opacity: .9, dashArray: '2 9', lineCap: 'round', className: 'drtrail', interactive: false }).addTo(DRM.trailL);
+  pts.forEach((l, i) => {
+    LF.circleMarker([+l.lat, +l.lng], { radius: 5, color: '#FF9450', weight: 2, fillColor: '#151517', fillOpacity: 1, interactive: false }).addTo(DRM.trailL);
+    const mk = LF.marker([+l.lat, +l.lng], { icon: LF.divIcon({ className: 'drstopm', html: '<b>' + (i + 1) + '</b>', iconSize: [24, 24], iconAnchor: [-9, -9] }), zIndexOffset: 500 })
+      .bindTooltip('<b>' + esc((i + 1) + '. ' + (l.site || 'Site not named')) + '</b>' + esc(drDate(l.start) + ' to ' + drDate(l.end) + ' · ' + drSpan(l.start, l.end)), { direction: 'top', offset: [21, -12], className: 'drtt' })
+      .addTo(DRM.trailL);
+    mk.on('click', () => drGoStop(x, l));
+    DRM.stops.push({ mk, l });
+  });
+}
+function drGoStop(x, l) {
+  const s = $('#drSl'), day = DRM.dayStr;
+  if (s && !(l.start <= day && day <= l.end)) { drStop(); const d = l.start < DRM.t0 ? DRM.t0 : l.start; s.value = Math.min(+s.max, Math.round((drMs(d) - drMs(DRM.t0)) / 864e5)); DRM.day = drDay(); }
+  if (drOk(l)) DRM.map.flyTo([+l.lat, +l.lng], Math.max(DRM.map.getZoom(), 11), { duration: 1.1 });
+  drPaint(true);
+}
+function drSide() {
+  const el = $('#drSide'); if (!el) return;
+  const x = DRM.sel && DRV.list.find(r => r.id === DRM.sel);
+  if (!x) { el.classList.remove('on'); return; }
+  let k = 0;
+  const stops = x.loc.map((l, i) => { const ok = drOk(l), num = ok ? ++k : 0, a = drAsgAt(x, l.start);
+    return `<button class="drstop" data-i="${i}" data-s="${esc(l.start)}" data-e="${esc(l.end)}"><span class="n">${num || '<i class="ti ti-map-pin-off"></i>'}</span><span class="grow"><b>${esc(l.site || 'Site not named')}</b>${drPlace(l.place) ? `<small>${esc(drPlace(l.place))}</small>` : ''}
+      <small>${esc(drDate(l.start))} to ${esc(drDate(l.end))} · ${esc(drSpan(l.start, l.end))}</small>${a ? `<small><i class="ti ti-building"></i> ${esc(a.office)}</small>` : ''}${ok ? '' : '<small style="color:#FF8C84">No coordinates in the sheet</small>'}</span></button>`; }).join('');
+  el.innerHTML = `<div class="drsh"><span class="ic"><i class="ti ti-ship"></i></span><div class="grow"><b>${esc(x.name || x.id)}</b><small>${esc([x.id, x.type].filter(Boolean).join(' · '))}</small></div><button class="drx" id="drSideX" aria-label="Stop following this dredger"><i class="ti ti-x"></i></button></div>
+    <div class="drnowb" id="drSideNow"></div>
+    <h5>Every site it has been to (${x.loc.length})</h5><div class="drstops">${stops || '<div class="cap">No locations recorded yet</div>'}</div>
+    <button class="btn sm wide" id="drSideP"><i class="ti ti-id"></i>Open the full profile</button>`;
+  el.classList.add('on');
+  $('#drSideX').onclick = () => drSelect('', false);
+  $('#drSideP').onclick = () => dredgerDlg(x.id);
+  $$('#drSide .drstop').forEach(b => b.onclick = () => drGoStop(x, x.loc[+b.dataset.i]));
+}
+function drSelect(id, fly) {
+  DRM.sel = id || '';
+  const pk = $('#drPick'); if (pk) pk.value = DRM.sel;
+  drTrail(); drSide(); drPaint(false);
+  const x = DRM.sel && DRV.list.find(r => r.id === DRM.sel), LF = window.L;
+  if (x && fly && DRM.map && LF) {
+    const pts = x.loc.filter(drOk).map(l => [+l.lat, +l.lng]), wide = innerWidth > 760;
+    if (pts.length > 1) DRM.map.flyToBounds(LF.latLngBounds(pts), { paddingTopLeft: [40, 40], paddingBottomRight: [wide ? 390 : 40, 40], maxZoom: 11, duration: 1.2 });
+    else if (pts.length) DRM.map.flyTo(pts[0], 11, { duration: 1.2 });
+  }
+}
 async function vDredgers() {
   title('Dredgers', 'Water-based equipment: who has each dredger, where it is and what state it is in');
-  const el = $('#v-dredgers'); spin(el, 'Reading the dredger records');
-  try { DRD = await cget('getDredgers'); } catch (e) { el.innerHTML = `<div class="ph"><div class="empty">${esc(e.message)}</div></div>`; return; }
+  const el = $('#v-dredgers');
+  drStop();
+  if (!DRD || !DRM.sample) { spin(el, 'Reading the dredger records'); try { DRD = await cget('getDredgers'); } catch (e) { el.innerHTML = `<div class="ph"><div class="empty">${esc(e.message)}</div></div>`; return; } }
   if (VIEW !== 'dredgers') return;
-  const D = DRD;
+  if (DRM.map) { try { DRM.map.remove(); } catch (x) {} DRM.map = null; }
+  DRV = DRM.sample ? drSample(DRD.today) : DRD;
+  const D = DRV;
+  const banner = DRM.sample ? `<div class="drsamp"><span class="ic"><i class="ti ti-flask"></i></span><div><b>Sample preview</b>These dredgers, sites and dates are made up to show how the map works. They are not records and nothing here is saved.</div><button class="btn sm wht" id="drSampX"><i class="ti ti-x"></i>Close the preview</button></div>` : '';
   if (!D.list.length) {
     el.innerHTML = `<div class="ph"><div class="drempty"><span class="ic"><i class="ti ti-ship"></i></span><h3>No dredgers on file yet</h3>
       <p>The dredger tables are ready in the eFleet Database. Once the records are in, each dredger shows here with its office, site and status.</p>
       <div class="drtabs">${[['Dredgers', 'ship', 'One row per dredger: name, type, make, hull no., size, capacity, engine'], ['DredgerAssignments', 'building', 'Which office had it, from Start Date to End Date (2100-12-31 if it still does)'],
         ['DredgerLocations', 'map-pin', 'Where it stayed, from Start Date to End Date (2100-12-31 if still there), with the PGD barangay code and coordinates'], ['DredgerStatusChanges', 'activity', 'Every change of status with its date and time: broke down, restored, went idle, went operational …']]
         .map(([t, ic, d]) => `<div class="uf"><span class="ic dk"><i class="ti ti-${ic}"></i></span><div><small>${esc(t)}</small><b>${esc(d)}</b></div></div>`).join('')}</div>
-      ${D.sheetUrl ? `<a class="btn pri" href="${esc(D.sheetUrl)}" target="_blank" rel="noopener"><i class="ti ti-table"></i>Open the eFleet Database</a>` : ''}</div></div>`;
+      ${D.sheetUrl ? `<a class="btn pri" href="${esc(D.sheetUrl)}" target="_blank" rel="noopener"><i class="ti ti-table"></i>Open the eFleet Database</a>` : ''}</div></div>${drMapPanel(D)}`;
+    drWire(); drMapInit(D);
     return;
   }
   const n = s => D.list.filter(x => x.status === s).length, down = n('Breakdown') + n('Under Repair');
   const tile = (cls, ic, lbl, v, cap) => `<div class="stat ${cls}"><div class="lbl"><span class="ic ${cls === 'or' ? '' : 'dk'}"><i class="ti ti-${ic}"></i></span>${esc(lbl)}</div><div class="v">${v}</div><div class="cap">${cap}</div></div>`;
   const sts = Object.keys(D.count);
-  el.innerHTML = `<div class="kpis">${tile('or', 'ship', 'Dredgers', N(D.list.length, 0), H.me.national ? 'on file, nationwide' : 'assigned to your office now or before')}
+  el.innerHTML = `${banner}<div class="kpis">${tile('or', 'ship', 'Dredgers', N(D.list.length, 0), D.sample ? 'sample dredgers in this preview' : H.me.national ? 'on file, nationwide' : 'assigned to your office now or before')}
       ${tile('', 'player-play', 'Operational', N(n('Operational'), 0), 'working or dredging today')}${tile('', 'player-pause', 'Idle', N(n('Idle'), 0), 'serviceable but not working')}
       ${tile('', 'alert-triangle', 'Broken down or in repair', N(down, 0), N(n('Breakdown'), 0) + ' waiting, ' + N(n('Under Repair'), 0) + ' being repaired')}${tile('', 'anchor', 'Dry-docked or moving', N(n('Dry-docked') + n('In Transit'), 0), 'out of the water or between sites')}</div>
     ${D.orphan && D.orphan.length ? `<div class="ph" style="margin-top:22px"><div class="cap"><i class="ti ti-alert-triangle" style="color:#FF8C84"></i> ${D.orphan.length} row${D.orphan.length > 1 ? 's point' : ' points'} to a Dredger ID that is not in the Dredgers tab: ${esc([...new Set(D.orphan.map(o => o.id))].slice(0, 8).join(', '))}</div></div>` : ''}
+    ${drMapPanel(D)}
     <div class="ph" style="margin-top:22px"><div class="hd"><h3><span class="ic"><i class="ti ti-list-details"></i></span>Every dredger<small>Select one for its assignments, locations and status history</small></h3></div>
       <div class="dsc" style="margin-bottom:12px"><button class="chip${DRF.st ? '' : ' on'}" data-st="">All · ${D.list.length}</button>${sts.map(s => `<button class="chip${DRF.st === s ? ' on' : ''}" data-st="${esc(s)}">${esc(s)} · ${D.count[s]}</button>`).join('')}</div>
       <input class="inp" id="drQ" placeholder="Find by name, ID, office, river or province" value="${esc(DRF.q)}" style="margin-bottom:12px">
@@ -1548,10 +1857,11 @@ async function vDredgers() {
   draw();
   $$('#v-dredgers [data-st]').forEach(b => b.onclick = () => { DRF.st = b.dataset.st; $$('#v-dredgers [data-st]').forEach(x => x.classList.toggle('on', x === b)); draw(); });
   $('#drQ').oninput = () => { DRF.q = $('#drQ').value.trim(); draw(); };
+  drWire(); drMapInit(D);
 }
 function dredgerDlg(id) {
-  const x = (DRD && DRD.list || []).find(r => r.id === id); if (!x) return;
-  const s = x.spec || {}, today = DRD.today, num = (v, u) => v === '' || v == null ? '' : N(+v, 2).replace(/\.00$/, '') + (u ? ' ' + u : '');
+  const x = (DRV && DRV.list || []).find(r => r.id === id); if (!x) return;
+  const s = x.spec || {}, today = DRV.today, num = (v, u) => v === '' || v == null ? '' : N(+v, 2).replace(/\.00$/, '') + (u ? ' ' + u : '');
   const fact = (ic, k, v) => v === '' || v == null ? '' : `<div class="uf"><span class="ic dk"><i class="ti ti-${ic}"></i></span><div><small>${esc(k)}</small><b>${esc(v)}</b></div></div>`;
   const yb = +s['Year Built'] || 0, cost = Number(String(s['Acquisition Cost (PhP)'] || '').replace(/,/g, ''));
   // status over time: one bar from the first change to today
@@ -1568,12 +1878,13 @@ function dredgerDlg(id) {
       <div class="drbar">${segs.map(g => `<i style="left:${g.l}%;width:${g.w}%;background:${DRCOL[g.c.status] || '#77777F'}" data-tip="${esc(g.c.status + ' · ' + drDate(g.c.at) + ' to ' + (g.to ? drDate(g.to) : 'today') + (g.c.cause ? ' · ' + g.c.cause : ''))}"></i>`).join('')}</div>
       <div class="lg"><span>${esc(drDate(ch[0].at.slice(0, 10)))}</span><span style="margin-left:auto">Today</span></div>` : '<div class="empty">No status recorded yet</div>'}</div>
     <h4 style="margin-top:18px">Status changes (${x.chg.length})</h4>
-    <div class="drlog">${x.chg.slice().reverse().map(c => `<div class="drrow"><span class="dot" style="background:${DRCOL[c.status] || '#77777F'}"></span><div class="grow"><b>${esc(c.event)}</b><small>${esc(drDate(c.at))}${c.at > DRD.today + ' 23:59' ? ' · scheduled' : ''}${c.cause ? ' · ' + esc(c.cause) : ''}${c.ref ? ' · ' + esc(c.ref) : ''}</small></div>${drPill(c.status)}</div>`).join('') || '<div class="cap">None yet</div>'}</div>
+    <div class="drlog">${x.chg.slice().reverse().map(c => `<div class="drrow"><span class="dot" style="background:${DRCOL[c.status] || '#77777F'}"></span><div class="grow"><b>${esc(c.event)}</b><small>${esc(drDate(c.at))}${c.at > DRV.today + ' 23:59' ? ' · scheduled' : ''}${c.cause ? ' · ' + esc(c.cause) : ''}${c.ref ? ' · ' + esc(c.ref) : ''}</small></div>${drPill(c.status)}</div>`).join('') || '<div class="cap">None yet</div>'}</div>
     <h4 style="margin-top:18px">Assignments (${x.asg.length})</h4>
-    <div class="drlog">${x.asg.slice().reverse().map(a => `<div class="drrow"><span class="ic dk" style="width:34px;height:34px;border-radius:11px;font-size:16px"><i class="ti ti-building"></i></span><div class="grow"><b>${esc(a.office)}</b><small>${esc(drDate(a.start))} to ${esc(drDate(a.end))} · ${esc(drSpan(a.start, a.end))}${a.basis ? ' · ' + esc(a.basis) : ''}${a.remarks ? ' · ' + esc(a.remarks) : ''}</small></div>${a.end === DRD.openEnd ? '<span class="drp" style="--c:#FF6B14">Current</span>' : ''}</div>`).join('') || '<div class="cap">None yet</div>'}</div>
-    <h4 style="margin-top:18px">Location history (${x.loc.length})</h4>
+    <div class="drlog">${x.asg.slice().reverse().map(a => `<div class="drrow"><span class="ic dk" style="width:34px;height:34px;border-radius:11px;font-size:16px"><i class="ti ti-building"></i></span><div class="grow"><b>${esc(a.office)}</b><small>${esc(drDate(a.start))} to ${esc(drDate(a.end))} · ${esc(drSpan(a.start, a.end))}${a.basis ? ' · ' + esc(a.basis) : ''}${a.remarks ? ' · ' + esc(a.remarks) : ''}</small></div>${a.end === DRV.openEnd ? '<span class="drp" style="--c:#FF6B14">Current</span>' : ''}</div>`).join('') || '<div class="cap">None yet</div>'}</div>
+    <div class="hd" style="margin:18px 0 0;padding-right:0"><h4 style="margin:0">Location history (${x.loc.length})</h4>${$('#drMap') && x.loc.some(drOk) ? '<button class="btn sm pri" id="drOnMap"><i class="ti ti-map-2"></i>Show on the map</button>' : ''}</div>
     <div class="drlog">${x.loc.slice().reverse().map(l => `<div class="drrow"><span class="ic dk" style="width:34px;height:34px;border-radius:11px;font-size:16px"><i class="ti ti-map-pin"></i></span><div class="grow"><b>${esc(l.site || 'Site not named')}</b><small>${esc(drPlace(l.place) || (l.code ? 'Code ' + l.code : ''))}${l.place && l.place.region ? ' · ' + esc(rgName(l.place.region)) : ''} · ${esc(drDate(l.start))} to ${esc(drDate(l.end))} · ${esc(drSpan(l.start, l.end))}</small></div>
       ${l.lat != null && l.lng != null ? `<a class="btn sm" href="${esc(mapUrl(l.lat, l.lng))}" target="_blank" rel="noopener"><i class="ti ti-map-2"></i>Map</a>` : ''}</div>`).join('') || '<div class="cap">None yet</div>'}</div></div>`);
+  const om = $('#drOnMap'); if (om) om.onclick = () => { closeSheet(); drSelect(x.id, true); $('#drMapP').scrollIntoView({ behavior: 'smooth', block: 'start' }); };
   $$('.drbar i').forEach(g => { g.onpointermove = e => vtip(e, '<b>' + esc(g.dataset.tip) + '</b>'); g.onpointerleave = () => vtip(); });
 }
 
