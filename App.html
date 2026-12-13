@@ -1247,7 +1247,7 @@ async function memoOffices() {   // the offices, addresses, phones and heads com
   const offices = DIR.units.map(u => {
     const k = u.fleet ? 'CO' : u.cat === 'Regional Office' ? 'RO' : 'DEO';
     return { r: u.region, k, fleet: u.fleet, key: uKey(u), n: k === 'RO' ? (MEMO_RO[u.region] || 'Regional Office ' + u.region) : k === 'CO' ? 'Bureau of Equipment' : u.office,
-      a: u.loc || '', t: u.tel || '', h: u.head || '', p: u.headPos || '' };
+      a: String(u.loc || '').replace(/,?\s*Philippines\.?\s*$/i, ''), t: u.tel || '', h: u.head || '', p: u.headPos || '' };
   });
   MEMO.offices = { regions: DIR.regions.map(r => [r.code, r.name]), offices };
   const to = DIR.memoTo || {};
