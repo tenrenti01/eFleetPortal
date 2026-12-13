@@ -112,6 +112,103 @@ box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 8px 20px rgba(0,0,0,.4);text-al
 /* cards */
 .tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:start}
 .tri+*,.duo+*{margin-top:28px}
+/* dashboard: figures, charts and recommended actions */
+.dsc{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:0 0 18px}
+.dsc .chip{cursor:pointer;display:inline-flex;gap:7px;align-items:center;transition:background .35s,box-shadow .35s}
+.dsc .chip.on{background:linear-gradient(180deg,#FF8A3D,#E2560A);box-shadow:0 8px 20px rgba(255,107,20,.3)}
+.dsc .asof{margin-left:auto;font-size:13px;color:var(--mu)}
+.kpis{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(4,minmax(0,1fr));gap:14px}
+.kpis .stat{display:flex;flex-direction:column;animation:rise .6s var(--ease) both}
+.kpis .stat:nth-child(2){animation-delay:.05s}.kpis .stat:nth-child(3){animation-delay:.1s}.kpis .stat:nth-child(4){animation-delay:.15s}.kpis .stat:nth-child(5){animation-delay:.2s}
+.kpis .lbl{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;color:#D7D7DB}
+.kpis .lbl .ic{width:32px;height:32px;border-radius:11px;font-size:17px}
+.kpis .v{font-size:clamp(34px,3vw,46px);font-weight:700;letter-spacing:-.03em;line-height:1;margin:14px 0 6px;color:#fff}
+.kpis .stat.or .v{font-size:clamp(48px,4.2vw,64px)}
+.kpis .stat.or .lbl{color:#fff}
+.kpis .stat.or .lbl .ic{background:#fff;color:#E2560A}
+.kpis .cap{font-size:12px;line-height:1.4}
+.delta{display:inline-flex;align-items:center;gap:4px;align-self:flex-start;font-size:12px;font-weight:700;border-radius:999px;padding:4px 10px;margin-top:10px;background:#26262A;color:#E8E8EA}
+.stat.or .delta{background:rgba(0,0,0,.28);color:#fff}
+@media(max-width:1250px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.kpis .stat.or{grid-row:span 2}}
+@media(max-width:760px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpis .stat.or{grid-column:1/-1;grid-row:auto}}
+.dgrid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:22px;align-items:start;margin-top:22px}
+@media(max-width:1150px){.dgrid{grid-template-columns:minmax(0,1fr)}}
+.dgrid .ph+.ph{margin-top:0}
+.chart{position:relative;width:100%;touch-action:pan-y}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.chart .gl{stroke:#26262A;stroke-width:1}
+.chart .ax{fill:#8E8E96;font-size:11px;font-variant-numeric:tabular-nums}
+.chart .ln{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.chart .draw{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:draw 1.2s var(--ease) forwards}
+.chart .fade{opacity:0;animation:fadein .6s .8s var(--ease) forwards}
+.chart .grow{transform-box:fill-box;transform-origin:bottom;transform:scaleY(0);animation:growy .8s var(--ease) forwards}
+.chart .el{fill:#E8E8EA;font-size:12px;font-weight:700}
+.chart .xh{stroke:#77777F;stroke-width:1;opacity:0;transition:opacity .2s}
+.chart .hit{fill:transparent;cursor:crosshair}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes fadein{to{opacity:1}}
+@keyframes growy{to{transform:scaleY(1)}}
+.vtip{position:fixed;z-index:99;pointer-events:none;background:#fff;color:#111;border-radius:14px;padding:10px 12px;font-size:12px;box-shadow:0 14px 34px rgba(0,0,0,.45);opacity:0;transform:translateY(4px);transition:opacity .18s,transform .18s;min-width:170px}
+.vtip.on{opacity:1;transform:none}
+.vtip b{display:block;font-size:13px;margin-bottom:6px}
+.vtip .r{display:flex;align-items:center;gap:14px;justify-content:space-between;margin-top:3px}
+.vtip .r span{display:flex;align-items:center;gap:6px;color:#55555C}
+.vtip .r i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.vtip .r strong{font-variant-numeric:tabular-nums}
+.klg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;color:#C9C9CE;margin:4px 0 10px}
+.klg span{display:inline-flex;align-items:center;gap:7px}
+.klg i{display:inline-block;width:14px;height:3px;border-radius:2px}
+.klg i.sq{width:10px;height:10px;border-radius:3px}
+.klg i.dash{height:0;border-top:1.5px dashed #9A9AA2;border-radius:0}
+.seg{display:flex;gap:2px;height:28px;margin:18px 0 14px}
+.seg i{display:flex;align-items:center;padding-left:8px;font-style:normal;font-size:12px;font-weight:700;border-radius:4px;flex:0 0 0%;transition:flex-basis 1s var(--ease);white-space:nowrap;overflow:hidden}
+.dlist{display:grid;gap:8px}
+.dlist div{display:flex;align-items:center;gap:10px;font-size:13px;color:#D7D7DB}
+.dlist div i{width:10px;height:10px;border-radius:3px;flex:none}
+.dlist div b{margin-left:auto;font-variant-numeric:tabular-nums;font-weight:700;color:#fff}
+.dlist div small{color:var(--mu);width:52px;text-align:right;font-variant-numeric:tabular-nums}
+.tview{width:100%;border-collapse:collapse;font-size:12px;margin-top:10px;font-variant-numeric:tabular-nums}
+.tview th,.tview td{padding:7px 8px;text-align:right;border-bottom:1px solid #222225}
+.tview th:first-child,.tview td:first-child{text-align:left}
+.tview th{color:var(--mu);font-weight:600}
+.tbtn{border:0;background:none;color:var(--or2);font-weight:600;font-size:12px;cursor:pointer;display:inline-flex;gap:6px;align-items:center;padding:4px 0}
+.hbars{position:relative;display:flex;flex-direction:column;gap:4px}
+.hb{display:grid;grid-template-columns:minmax(110px,190px) minmax(0,1fr) minmax(120px,auto);gap:14px;align-items:center;background:none;border:0;color:inherit;padding:8px 10px;border-radius:14px;cursor:pointer;text-align:left;width:100%;transition:background .25s}
+.hb:hover,.hb:focus-visible{background:#1A1A1D}
+.hb .nm{justify-self:start;text-align:left;max-width:100%;font-weight:600;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hb .tr{position:relative;height:16px}
+.hb .tr i{position:absolute;left:0;top:0;bottom:0;border-radius:0 4px 4px 0;background:var(--or);width:0;transition:width 1s var(--ease)}
+.hb .tr s{position:absolute;top:-6px;bottom:-6px;border-left:1.5px dashed #9A9AA2}
+.hb .tr em{position:absolute;top:50%;transform:translateY(-50%);font-style:normal;font-size:12px;font-weight:700;color:#E8E8EA;padding-left:8px;white-space:nowrap;transition:left 1s var(--ease)}
+.hb .meta{font-size:12px;color:var(--mu);white-space:nowrap;text-align:right}
+@media(max-width:760px){.hb{grid-template-columns:96px minmax(0,1fr)}.hb .meta{display:none}}
+.acts{display:flex;flex-direction:column;gap:12px}
+.act{background:linear-gradient(180deg,#1C1C1F,#151517);border-radius:24px;padding:16px 18px;box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 10px 24px rgba(0,0,0,.3);animation:rise .6s var(--ease) both}
+.act .ahd{display:flex;gap:14px;align-items:flex-start}
+.act .ic.bad{background:linear-gradient(180deg,#F26A5F,#D8372D);box-shadow:0 8px 18px rgba(216,55,45,.35)}
+.act .ic.info{background:linear-gradient(180deg,#3A3A3E,#222225);color:#FF9450;box-shadow:0 8px 18px rgba(0,0,0,.4)}
+.act .ic.good{background:linear-gradient(180deg,#4BD98F,#1E9E5C);box-shadow:0 8px 18px rgba(30,158,92,.3)}
+.act .grow{flex:1;min-width:0}
+.act .grow b{display:block;font-size:16px;line-height:1.3}
+.act .grow p{margin:4px 0 0;color:var(--mu);font-size:13px;line-height:1.45}
+.act .grow p.todo{color:#E6E6E9;display:flex;gap:6px}
+.act .grow p.todo i{color:var(--or2);margin-top:2px}
+.act .num{text-align:right;font-size:32px;font-weight:700;line-height:1;letter-spacing:-.02em}
+.act .num small{display:block;font-size:11px;color:var(--mu);font-weight:600;letter-spacing:0;margin-top:4px}
+.act .abtn{margin-top:12px;display:flex;gap:10px;flex-wrap:wrap}
+.ulist{display:grid;gap:8px;margin-top:12px}
+.urow{display:flex;gap:12px;align-items:center;background:#111113;border-radius:16px;padding:10px 12px;border:0;width:100%;text-align:left;color:inherit;cursor:pointer;transition:background .25s}
+.urow:hover{background:#1B1B1E}
+.urow .grow b{font-size:14px}
+.urow .grow small{display:block;color:var(--mu);font-size:12px;margin-top:2px}
+.urow .mm{display:flex;gap:4px;flex-wrap:wrap;margin-top:7px}
+.urow .mm span{font-size:11px;padding:3px 8px;border-radius:999px;background:#232326;color:#E0E0E3;white-space:nowrap}
+.urow .mm span.d{background:#3A1C1A;color:#FFB4AE}
+.mbar{display:flex;gap:2px;width:120px;height:8px;flex:none}
+.mbar i{display:block;height:100%;border-radius:4px}
+@media(max-width:760px){.mbar{display:none}}
+.attn .act{background:linear-gradient(180deg,#19191B,#121214);box-shadow:none;padding:14px 16px}
+.delta.gd i{color:#4BD98F}.delta.bd i{color:#FF8C84}.stat.or .delta i{color:#fff}
 .duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start}
 @media(max-width:1200px){.tri{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:820px){.tri,.duo{grid-template-columns:minmax(0,1fr)}}
@@ -448,6 +545,7 @@ a.btn{text-decoration:none}
   <div class="brand"><div class="mark" aria-hidden="true"><img src="https://raw.githubusercontent.com/tenrenti01/eFleetPortal/main/efleet-mark.png" alt="" onerror="this.parentNode.textContent='eF'"></div><span class="bt"><b><em>e</em>Fleet</b><small>DPWH Bureau of Equipment</small></span></div>
   <button class="db tg" id="dkTog" aria-label="Show labels" aria-expanded="false"><i class="ti ti-layout-sidebar-left-expand"></i><span class="tip">Show labels</span></button>
   <button class="db" data-go="home" aria-label="Home"><i class="ti ti-home"></i><span class="tip">Home</span></button>
+  <button class="db" data-go="dash" aria-label="Dashboard"><i class="ti ti-chart-area-line"></i><span class="tip">Dashboard</span></button>
   <button class="db" data-go="report" aria-label="Monthly report"><i class="ti ti-clipboard-check"></i><span class="tip">Monthly report</span></button>
   <button class="db" data-go="inbox" aria-label="To do"><i class="ti ti-inbox"></i><span class="tip">To do</span><span class="bd" id="bdIn" hidden></span></button>
   <button class="db" data-go="forms" aria-label="DO 134 forms"><i class="ti ti-file-spreadsheet"></i><span class="tip">DO 134 forms</span></button>
@@ -465,6 +563,7 @@ a.btn{text-decoration:none}
   </div>
   <div class="wrap">
    <section class="view" id="v-home"></section>
+   <section class="view" id="v-dash"></section>
    <section class="view" id="v-report"></section>
    <section class="view" id="v-inbox"></section>
    <section class="view" id="v-board"></section>
@@ -860,10 +959,197 @@ setDock(store.get('efleet.dock') ? store.get('efleet.dock') === 'wide' : innerWi
 $('#dkTog').onclick = () => setDock(!$('#app').classList.contains('wide'));
 function show(v, quiet) { VIEW = v; $$('.view').forEach(x => x.classList.toggle('on', x.id === 'v-' + v)); $$('.dock [data-go]').forEach(b => b.classList.toggle('on', b.dataset.go === v)); if (!quiet) $('#main').scrollTop = 0; }
 function title(t, s) { $('#ttl').innerHTML = esc(t) + '<small>' + esc(s || '') + '</small>'; }
-function go(v) { show(v); ({ home: vHome, report: () => vReport(CTX.office, CTX.fleet, PERIOD), inbox: vInbox, board: vBoard, registry: vRegistry, team: vTeam, forms: () => vForms(false), regs: vRegs })[v](); }
+function go(v) { show(v); ({ home: vHome, dash: vDash, report: () => vReport(CTX.office, CTX.fleet, PERIOD), inbox: vInbox, board: vBoard, registry: vRegistry, team: vTeam, forms: () => vForms(false), regs: vRegs })[v](); }
 async function refreshBadge() { try { const l = await call('getInbox', TOKEN); const b = $('#bdIn'); b.hidden = !l.length; b.textContent = l.length; } catch (e) {} }
 
+/* ---------------- dashboard: figures, charts and recommended actions ---------------- */
+const DASH = { kind: '', region: '' }, DCACHE = {};
+let LASTD = null;
+const DCOL = { B: '#FF6B14', A: '#77777F', C: '#FFB27A', D: '#F0483E', av: '#5AA9FF' };
+const DNAME = { B: 'Working', A: 'Idle', C: 'Maintenance', D: 'Waiting for repair' };
+const MON3 = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const shortP = p => MON3[+String(p).slice(5, 7) - 1] + ' ’' + String(p).slice(2, 4);
+const rgName = k => !k ? '' : k === 'CO' ? 'Central Office' : ['NCR', 'CAR', 'MIMAROPA', 'NIR'].indexOf(k) >= 0 ? k : 'Region ' + k;
+const regionOf = o => (H.offices.find(x => x.office === o) || {}).region || '';
+const pc = (a, b) => b ? a / b * 100 : 0;
+function vtip(e, html) {
+  let t = $('#vtip');
+  if (!t) { t = document.createElement('div'); t.id = 'vtip'; t.className = 'vtip'; t.setAttribute('role', 'status'); document.body.appendChild(t); }
+  if (!html) { t.classList.remove('on'); return; }
+  t.innerHTML = html;
+  const w = t.offsetWidth, h = t.offsetHeight; let x = e.clientX + 16, y = e.clientY - h - 12;
+  if (x + w > innerWidth - 8) x = e.clientX - w - 16;
+  if (y < 8) y = e.clientY + 18;
+  t.style.left = x + 'px'; t.style.top = y + 'px'; t.classList.add('on');
+}
+const trow = (c, name, val) => `<div class="r"><span>${c ? `<i style="background:${c}"></i>` : ''}${esc(name)}</span><strong>${val}</strong></div>`;
+function dashCan() {
+  const reg = regionOf(CTX.office);
+  return { reg, region: H.me.national || H.me.m.some(x => ['Approver', 'Validator'].indexOf(x.role) >= 0 && regionOf(x.office) === reg), nation: H.me.national };
+}
+function dashScope() {
+  const c = dashCan();
+  if (!DASH.kind) DASH.kind = c.nation ? 'nation' : 'office';
+  if ((DASH.kind === 'nation' && !c.nation) || (DASH.kind === 'region' && !c.region)) DASH.kind = 'office';
+  return DASH.kind === 'office' ? { kind: 'office', office: CTX.office, fleet: CTX.fleet || '' }
+    : DASH.kind === 'region' ? { kind: 'region', region: DASH.region || c.reg } : { kind: 'nation' };
+}
+async function getDash(scope, fresh) {
+  const k = JSON.stringify(scope);
+  if (!fresh && DCACHE[k] && Date.now() - DCACHE[k].t < 300000) return DCACHE[k].d;
+  const d = await call('getDashboard', TOKEN, scope); DCACHE[k] = { t: Date.now(), d }; return d;
+}
+async function vDash() {
+  title('Dashboard', 'Equipment use, repairs and what to do next');
+  const el = $('#v-dash'), c = dashCan(), sc = dashScope();
+  const chip = (k, ic, label) => `<button class="chip${DASH.kind === k ? ' on' : ''}" data-k="${k}"><i class="ti ti-${ic}"></i>${esc(label)}</button>`;
+  const rg = DASH.kind === 'region' ? (DASH.region || c.reg) : c.reg;
+  el.innerHTML = `<div class="dsc">${chip('office', 'building', CTX.office + (CTX.fleet ? ' (' + CTX.fleet + ')' : ''))}${c.region && rg ? chip('region', 'map-pin', rgName(rg)) : ''}${c.nation ? chip('nation', 'world', 'Nationwide') : ''}<span class="asof" id="dAsOf"></span></div><div id="dBody"></div>`;
+  $$('#v-dash .dsc [data-k]').forEach(b => b.onclick = () => { DASH.kind = b.dataset.k; if (DASH.kind === 'region' && !DASH.region) DASH.region = c.reg; vDash(); });
+  spin($('#dBody'), 'Reading the monthly reports');
+  let D; try { D = await getDash(sc); } catch (e) { $('#dBody').innerHTML = `<div class="ph"><div class="empty"><i class="ti ti-alert-triangle"></i>${esc(e.message)}</div></div>`; return; }
+  if (VIEW !== 'dash') return;
+  drawDash(D);
+}
+function drawDash(D) {
+  const b = $('#dBody'); LASTD = D;
+  if (D.none) { b.innerHTML = `<div class="ph"><div class="empty"><i class="ti ti-chart-dots"></i>No monthly figures on file for this ${D.kind === 'office' ? 'office' : 'area'} yet.</div></div>`; return; }
+  const K = D.kpi, P = K.prev, area = D.kind !== 'office';
+  $('#dAsOf').textContent = 'Latest month: ' + fmtP(K.period);
+  const dlt = (now, before, unit, upGood) => {
+    if (!P || before == null) return '';
+    const d = Math.round((now - before) * 10) / 10;
+    if (!d) return `<span class="delta"><i class="ti ti-equal"></i>Same as ${esc(shortP(P.period))}</span>`;
+    return `<span class="delta ${(d > 0) === upGood ? 'gd' : 'bd'}"><i class="ti ti-arrow-${d > 0 ? 'up' : 'down'}-right"></i>${d > 0 ? '+' : ''}${N(d, 1)}${unit} vs ${esc(shortP(P.period))}</span>`;
+  };
+  const tile = (cls, ic, lbl, v, cap, extra) => `<div class="stat ${cls}"><div class="lbl"><span class="ic ${cls === 'or' ? '' : 'dk'}"><i class="ti ti-${ic}"></i></span>${esc(lbl)}</div><div class="v">${v}</div><div class="cap">${cap}</div>${extra || ''}</div>`;
+  const dd = K.days, tot = (dd.A + dd.B + dd.C + dd.D) || 1;
+  b.innerHTML = `<div class="kpis">
+      ${tile('or', 'activity', 'Utilization', N(K.util, 1) + '%', 'of all unit-days in ' + esc(fmtP(K.period)) + ' were working days', dlt(K.util, P && P.util, ' pts', true))}
+      ${tile('', 'truck', 'Units reported', N(K.units, 0), area ? N(K.reports, 0) + ' of ' + N(D.expected, 0) + ' offices filed' : 'in the ' + esc(fmtP(K.period)) + ' report', dlt(K.units, P && P.units, '', true))}
+      ${tile('', 'circle-check', 'Available', N(K.avail, 1) + '%', 'working or ready to work, not in repair', dlt(K.avail, P && P.avail, ' pts', true))}
+      ${tile('', 'tool', 'Waiting for repair', N(K.down, 0), 'units down ' + D.downDays + ' days or more', dlt(K.down, P && P.down, '', false))}
+      ${tile('', 'player-pause', 'Idle all month', N(K.idle, 0), 'working units with no days of use', dlt(K.idle, P && P.idle, '', false))}</div>
+    <div class="dgrid"><div style="display:flex;flex-direction:column;gap:22px;min-width:0">
+      <div class="ph"><div class="hd"><h3><span class="ic"><i class="ti ti-chart-line"></i></span>Use and readiness by month<small>Share of unit-days, last ${D.trend.length} months</small></h3></div>
+        <div class="klg"><span><i style="background:${DCOL.B}"></i>Utilization (working days)</span><span><i style="background:${DCOL.av}"></i>Available (working + idle days)</span></div>
+        <div class="chart" id="dTrend"></div>
+        <button class="tbtn" id="dTbl"><i class="ti ti-table"></i>Show as table</button><div id="dTblB" hidden></div></div>
+      <div class="ph"><div class="hd"><h3><span class="ic dk"><i class="ti ti-chart-donut-3"></i></span>Where the days went<small>${esc(fmtP(K.period))} · ${N(tot, 0)} unit-days</small></h3></div>
+        <div class="seg" id="dSeg" role="img" aria-label="Days by status">${['B', 'A', 'C', 'D'].map(k => { const sh = pc(dd[k], tot); return `<i data-k="${k}" data-w="${sh}" style="background:${DCOL[k]};color:${k === 'B' || k === 'C' ? '#111' : '#fff'}">${sh >= 9 ? N(sh, 0) + '%' : ''}</i>`; }).join('')}</div>
+        <div class="dlist">${['B', 'A', 'C', 'D'].map(k => `<div><i style="background:${DCOL[k]}"></i>${DNAME[k]} (${k})<b>${N(dd[k], 0)} days</b><small>${N(pc(dd[k], tot), 1)}%</small></div>`).join('')}</div>
+        <div class="hd" style="margin:22px 0 6px"><h3 style="font-size:16px">Units down and idle by month</h3></div>
+        <div class="klg"><span><i class="sq" style="background:${DCOL.D}"></i>Waiting for repair</span><span><i class="sq" style="background:${DCOL.A}"></i>Idle all month</span></div>
+        <div class="chart" id="dCols"></div></div>
+    </div>
+    <div class="ph"><div class="hd"><h3><span class="ic"><i class="ti ti-bulb"></i></span>Recommended actions<small>${area ? 'Office by office, ' + esc(fmtP(K.period)) : 'Unit by unit, from the last 3 monthly reports'}</small></h3></div>
+      <div class="acts" id="dActs">${D.actions.map((a, i) => actHtml(a, i, false)).join('')}</div></div></div>
+    ${area && D.breakdown.length ? `<div class="ph" style="margin-top:22px"><div class="hd"><h3><span class="ic dk"><i class="ti ti-${D.kind === 'nation' ? 'map-2' : 'building-community'}"></i></span>By ${D.kind === 'nation' ? 'region' : 'office'} · ${esc(fmtP(K.period))}<small>Utilization of each ${D.kind === 'nation' ? 'region' : 'office'}; select one to open it</small></h3></div>
+      <div class="klg"><span><i class="sq" style="background:${DCOL.B}"></i>Utilization</span><span><i class="dash"></i>All ${D.kind === 'nation' ? 'regions' : 'offices'}: ${N(K.util, 0)}%</span></div>
+      <div class="hbars" id="dBars">${D.breakdown.map((r, i) => `<button class="hb" data-i="${i}"><span class="nm">${esc(D.kind === 'nation' ? rgName(r.key) : r.key)}</span><span class="tr"><s style="left:${K.util}%"></s><i data-w="${r.util}"></i><em style="left:0">${N(r.util, 0)}%</em></span><span class="meta">${N(r.units, 0)} units · ${N(r.down, 0)} down${D.kind === 'nation' ? ' · ' + r.n + '/' + r.expected + ' filed' : ''}</span></button>`).join('')}</div></div>` : ''}`;
+  drawCharts(D, true);
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    $$('#dSeg i').forEach(s => s.style.flexBasis = 'calc((100% - 6px) * ' + (+s.dataset.w / 100) + ')');
+    $$('#dBars .hb').forEach(r => { const w = r.querySelector('i').dataset.w; r.querySelector('i').style.width = w + '%'; r.querySelector('em').style.left = w + '%'; });
+  }));
+  $$('#dSeg i').forEach(s => { const k = s.dataset.k; s.onpointermove = e => vtip(e, `<b>${DNAME[k]} (${k})</b>${trow(DCOL[k], 'Days', N(dd[k], 0))}${trow('', 'Share', N(pc(dd[k], tot), 1) + '%')}`); s.onpointerleave = () => vtip(); });
+  $('#dTbl').onclick = () => {
+    const t = $('#dTblB'); t.hidden = !t.hidden; $('#dTbl').innerHTML = t.hidden ? '<i class="ti ti-table"></i>Show as table' : '<i class="ti ti-chart-line"></i>Hide the table';
+    if (!t.hidden) t.innerHTML = `<div style="overflow:auto"><table class="tview"><thead><tr><th>Month</th><th>Utilization</th><th>Available</th><th>Units</th><th>Down</th><th>Idle</th>${area ? '<th>Reports</th>' : ''}</tr></thead><tbody>${D.trend.slice().reverse().map(d => `<tr><td>${esc(fmtP(d.p))}</td><td>${N(d.util, 1)}%</td><td>${N(d.avail, 1)}%</td><td>${N(d.units, 0)}</td><td>${N(d.down, 0)}</td><td>${N(d.idle, 0)}</td>${area ? `<td>${N(d.n, 0)}</td>` : ''}</tr>`).join('')}</tbody></table></div>`;
+  };
+  wireActs($('#dActs'), D);
+  $$('#dBars .hb').forEach(r => {
+    const x = D.breakdown[+r.dataset.i];
+    r.onpointermove = e => vtip(e, `<b>${esc(D.kind === 'nation' ? rgName(x.key) : x.key)}</b>${trow(DCOL.B, 'Utilization', N(x.util, 1) + '%')}${trow(DCOL.av, 'Available', N(x.avail, 1) + '%')}${trow('', 'Units', N(x.units, 0))}${trow(DCOL.D, 'Waiting for repair', N(x.down, 0))}${trow(DCOL.A, 'Idle all month', N(x.idle, 0))}${D.kind === 'nation' ? trow('', 'Offices filed', x.n + ' of ' + x.expected) : ''}`);
+    r.onpointerleave = () => vtip();
+    r.onclick = () => { vtip(); if (D.kind === 'nation') { DASH.kind = 'region'; DASH.region = x.key; } else { setCtx({ office: x.office, fleet: x.fleet || '' }); DASH.kind = 'office'; } vDash(); };
+  });
+}
+function drawCharts(D, anim) { const t = $('#dTrend'), c = $('#dCols'); if (t) lineChart(t, D.trend, anim); if (c) colChart(c, D.trend.slice(-12), anim, D.downDays); }
+function lineChart(el, T, anim) {
+  const W = Math.max(300, el.clientWidth), Hh = W < 520 ? 210 : 250, pl = 42, pr = 48, pt = 14, pb = 30, iw = W - pl - pr, ih = Hh - pt - pb;
+  const x = i => pl + (T.length < 2 ? iw / 2 : i * iw / (T.length - 1)), y = v => pt + ih - v / 100 * ih;
+  const path = k => T.map((d, i) => (i ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(d[k]).toFixed(1)).join('');
+  const grid = [0, 25, 50, 75, 100].map(v => `<line class="gl" x1="${pl}" x2="${W - pr}" y1="${y(v)}" y2="${y(v)}"/><text class="ax" x="${pl - 8}" y="${y(v) + 4}" text-anchor="end">${v}%</text>`).join('');
+  const step = Math.max(1, Math.ceil(T.length / (W < 520 ? 4 : 8))), li = T.length - 1;
+  const xl = T.map((d, i) => (i === li || (i % step === 0 && li - i >= step * .6)) ? `<text class="ax" x="${x(i)}" y="${Hh - 8}" text-anchor="middle">${esc(shortP(d.p))}</text>` : '').join('');
+  const area = `M${x(0)} ${y(0)}` + T.map((d, i) => `L${x(i).toFixed(1)} ${y(d.util).toFixed(1)}`).join('') + `L${x(li)} ${y(0)}Z`;
+  const L = T[li]; let yu = y(L.util), ya = y(L.avail);
+  if (Math.abs(yu - ya) < 16) { const m = (yu + ya) / 2; if (yu < ya) { yu = m - 8; ya = m + 8; } else { yu = m + 8; ya = m - 8; } }
+  const a = anim ? ' draw' : '', f = anim ? ' class="fade"' : '';
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${Hh}" width="${W}" height="${Hh}" role="img" aria-label="Utilization and availability by month">${grid}${xl}
+    <path d="${area}" fill="${DCOL.B}" fill-opacity=".12"${f}/>
+    <path class="ln${a}" d="${path('avail')}" stroke="${DCOL.av}"/><path class="ln${a}" d="${path('util')}" stroke="${DCOL.B}"/>
+    <g${f}><circle cx="${x(li)}" cy="${y(L.avail)}" r="4.5" fill="${DCOL.av}" stroke="#121213" stroke-width="2"/><circle cx="${x(li)}" cy="${y(L.util)}" r="4.5" fill="${DCOL.B}" stroke="#121213" stroke-width="2"/>
+    <text class="el" x="${x(li) + 10}" y="${yu + 4}">${N(L.util, 0)}%</text><text class="el" x="${x(li) + 10}" y="${ya + 4}">${N(L.avail, 0)}%</text></g>
+    <line class="xh" x1="0" x2="0" y1="${pt}" y2="${pt + ih}"/><rect class="hit" x="${pl - 12}" y="0" width="${iw + 24}" height="${Hh}"/></svg>`;
+  el.querySelectorAll('.ln').forEach(p => p.style.setProperty('--len', Math.ceil(p.getTotalLength())));
+  const svg = el.querySelector('svg'), xh = el.querySelector('.xh'), hit = el.querySelector('.hit');
+  const mv = e => {
+    const r = svg.getBoundingClientRect(), sx = (e.clientX - r.left) * W / r.width;
+    const i = Math.max(0, Math.min(li, Math.round((sx - pl) / (T.length < 2 ? 1 : iw / li)))), d = T[i];
+    xh.setAttribute('x1', x(i)); xh.setAttribute('x2', x(i)); xh.style.opacity = 1;
+    vtip(e, `<b>${esc(fmtP(d.p))}</b>${trow(DCOL.B, 'Utilization', N(d.util, 1) + '%')}${trow(DCOL.av, 'Available', N(d.avail, 1) + '%')}${trow('', 'Units reported', N(d.units, 0))}`);
+  };
+  hit.onpointermove = mv; hit.onpointerdown = mv; hit.onpointerleave = () => { xh.style.opacity = 0; vtip(); };
+}
+function colChart(el, T, anim, dDays) {
+  const W = Math.max(280, el.clientWidth), Hh = 180, pl = 38, pr = 6, pt = 10, pb = 28, iw = W - pl - pr, ih = Hh - pt - pb;
+  const mx = Math.max(1, ...T.map(d => d.down + d.idle)), p10 = Math.pow(10, Math.floor(Math.log10(mx)));
+  const top = [1, 2, 2.5, 5, 10].map(m => m * p10).find(v => v >= mx), y = v => pt + ih - v / top * ih;
+  const band = iw / T.length, bw = Math.min(24, band * .6);
+  const ticks = [0, top / 2, top].map(v => `<line class="gl" x1="${pl}" x2="${W - pr}" y1="${y(v)}" y2="${y(v)}"/><text class="ax" x="${pl - 8}" y="${y(v) + 4}" text-anchor="end">${N(v, 0)}</text>`).join('');
+  const rt = (x0, y0, w, h, r) => { r = Math.min(r, h, w / 2); return `M${x0} ${y0 + h}V${y0 + r}Q${x0} ${y0} ${x0 + r} ${y0}H${x0 + w - r}Q${x0 + w} ${y0} ${x0 + w} ${y0 + r}V${y0 + h}Z`; };
+  const step = Math.max(1, Math.ceil(T.length / (W < 520 ? 4 : 6)));
+  const cols = T.map((d, i) => {
+    const cx = pl + band * i + (band - bw) / 2, base = y(0), hi = y(0) - y(d.idle), hd = y(0) - y(d.down);
+    let s = '';
+    if (d.idle) s += d.down ? `<rect x="${cx}" y="${base - hi}" width="${bw}" height="${hi}" fill="${DCOL.A}"/>` : `<path d="${rt(cx, base - hi, bw, hi, 4)}" fill="${DCOL.A}"/>`;
+    if (d.down) { const y0 = base - hi - (d.idle ? 2 : 0) - hd; s += `<path d="${rt(cx, y0, bw, hd, 4)}" fill="${DCOL.D}"/>`; }
+    const lab = (i === T.length - 1 || i % step === 0) ? `<text class="ax" x="${cx + bw / 2}" y="${Hh - 8}" text-anchor="middle">${esc(shortP(d.p))}</text>` : '';
+    return `<g class="${anim ? 'grow' : ''}" style="animation-delay:${i * 0.03}s">${s}</g>${lab}<rect class="hit" data-i="${i}" x="${pl + band * i}" y="${pt}" width="${band}" height="${ih}"/>`;
+  }).join('');
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${Hh}" width="${W}" height="${Hh}" role="img" aria-label="Units down and idle by month">${ticks}${cols}</svg>`;
+  el.querySelectorAll('.hit').forEach(h => { const d = T[+h.dataset.i];
+    h.onpointermove = e => vtip(e, `<b>${esc(fmtP(d.p))}</b>${trow(DCOL.D, 'Waiting for repair', N(d.down, 0))}${trow(DCOL.A, 'Idle all month', N(d.idle, 0))}${trow('', 'Units reported', N(d.units, 0))}`);
+    h.onpointerleave = () => vtip(); });
+}
+function actHtml(a, i, compact) {
+  const list = a.units || a.offices || [], noun = a.units ? 'unit' : 'office';
+  const cnt = a.count ? `<div class="num">${N(a.count, 0)}<small>${a.unit ? esc(a.unit + (a.count === 1 ? '' : 's')) : ''}</small></div>` : '';
+  const btns = [];
+  if (a.go) btns.push(`<button class="btn sm pri" data-rp="${esc(a.go.period)}"><i class="ti ti-clipboard-text"></i>Open the report</button>`);
+  if (list.length && !compact) btns.push(`<button class="btn sm" data-more="${i}"><i class="ti ti-list-details"></i>See ${list.length === 1 ? 'the ' + noun : (a.key === 'missing' && list.length < a.count ? 'the first ' : 'the ') + list.length + ' ' + noun + 's'}</button>`);
+  return `<div class="act" style="animation-delay:${i * 0.06}s"><div class="ahd"><span class="ic ${a.tone === 'warn' ? '' : a.tone}"><i class="ti ti-${a.icon}"></i></span>
+    <div class="grow"><b>${esc(a.title)}</b><p>${esc(a.why)}</p>${compact ? '' : `<p class="todo"><i class="ti ti-arrow-right"></i>${esc(a.todo)}</p>`}</div>${cnt}</div>
+    ${btns.length ? `<div class="abtn">${btns.join('')}</div>` : ''}<div class="ulist" data-ul="${i}" hidden></div></div>`;
+}
+function actList(a, dDays) {
+  const tile = ic => `<span class="ic dk" style="width:36px;height:36px;border-radius:12px;font-size:17px"><i class="ti ti-${ic}"></i></span>`;
+  if (a.units) return a.units.map(u => `<button class="urow" data-u="${esc(u.dpcn)}">${tile('bulldozer')}<span class="grow"><b>${esc(u.dpcn)}${u.desc ? ' · ' + esc(u.desc) : ''}</b>
+    <small>${[u.make, u.plate, u.year ? u.year + (u.age !== '' && u.age != null ? ' (' + u.age + ' years old)' : '') : ''].filter(Boolean).map(esc).join(' · ') || 'No register details'}</small>
+    <span class="mm">${u.m.slice().reverse().map(m => `<span class="${m.D >= dDays ? 'd' : ''}">${esc(shortP(m.p))}: ${m.D >= dDays ? N(m.D, 0) + ' days down' : N(m.B, 0) + ' days used'}</span>`).join('')}</span></span></button>`).join('');
+  return a.offices.map(o => `<button class="urow" data-o="${esc(o.office)}" data-f="${esc(o.fleet || '')}">${tile('building')}<span class="grow"><b>${esc(o.name)}</b><small>${esc(rgName(o.region))}</small>
+    <span class="mm">${o.units != null ? `<span>${N(o.units, 0)} units</span><span>${N(o.util, 0)}% used</span>${o.before != null ? `<span>was ${N(o.before, 0)}%</span>` : ''}${o.down ? `<span class="d">${N(o.down, 0)} down</span>` : ''}${o.idle ? `<span>${N(o.idle, 0)} idle</span>` : ''}` : '<span class="d">no report</span>'}</span></span><i class="ti ti-chevron-right" style="color:var(--mu)"></i></button>`).join('');
+}
+function wireActs(box, D) {
+  box.querySelectorAll('[data-rp]').forEach(b => b.onclick = () => { PERIOD = b.dataset.rp; show('report'); vReport(CTX.office, CTX.fleet, PERIOD); });
+  box.querySelectorAll('[data-more]').forEach(b => b.onclick = () => {
+    const i = +b.dataset.more, a = D.actions[i], ul = box.querySelector('[data-ul="' + i + '"]');
+    if (!ul.innerHTML) {
+      ul.innerHTML = actList(a, D.downDays);
+      ul.querySelectorAll('[data-u]').forEach(x => x.onclick = () => unitDlg(x.dataset.u));
+      ul.querySelectorAll('[data-o]').forEach(x => x.onclick = () => { setCtx({ office: x.dataset.o, fleet: x.dataset.f }); DASH.kind = 'office'; show('dash'); vDash(); });
+    }
+    ul.hidden = !ul.hidden; b.querySelector('i').className = 'ti ti-' + (ul.hidden ? 'list-details' : 'chevron-up');
+  });
+}
+addEventListener('resize', () => { clearTimeout(drawCharts.t); drawCharts.t = setTimeout(() => { if (VIEW === 'dash' && LASTD && !LASTD.none) drawCharts(LASTD, false); }, 200); });
+
 /* ---------------- home ---------------- */
+const repFig = s => { if (!s || !s[0]) return 'No unit lines on file'; const t = (s[1] + s[2] + s[3] + s[4]) || 1;
+  return N(s[0], 0) + ' units · ' + N(s[2] / t * 100, 0) + '% working · ' + N(s[1] / t * 100, 0) + '% idle · ' + N((s[3] + s[4]) / t * 100, 0) + '% in repair' + (s[6] ? ' · ' + N(s[6], 0) + ' down' : ''); };
+const repBar = s => !s || !s[0] ? '' : `<span class="mbar" aria-hidden="true">${[['B', 2], ['A', 1], ['C', 3], ['D', 4]].filter(([k, j]) => s[j] > 0).map(([k, j]) => `<i style="flex:${s[j]} 1 0;background:${DCOL[k]}"></i>`).join('')}</span>`;
 async function vHome() {
   title('Home', 'Your office at a glance'); const el = $('#v-home'); spin(el, 'Reading your office');
   let O; try { O = await call('getOffice', TOKEN, CTX.office, CTX.fleet); } catch (e) { el.innerHTML = `<div class="empty"><i class="ti ti-alert-triangle"></i>${esc(e.message)}</div>`; return; }
@@ -887,8 +1173,17 @@ async function vHome() {
    <div class="ph"><div class="hd"><h3><span class="ic"><i class="ti ti-bulldozer"></i></span>Fleet<small>Units on the register for this office</small></h3></div>
      <div class="big">${CTX.fleet ? (L ? N(L.units) : '0') : N(O.onRegister)}</div><div class="cap">${L ? 'Last report: ' + esc(fmtP(L.period)) + ' · ' + N(L.units) + ' units · ' + esc(L.status) : 'No report on file yet'}</div>${bar}</div>
   </div>
-  <div class="ph"><div class="hd"><h3><span class="ic dk"><i class="ti ti-history"></i></span>Reports on file<small>${O.reports.length} shown, newest first</small></h3></div>
-   <div class="list">${O.reports.map(r => `<button class="li" data-p="${r.period}"><span class="ic dk"><i class="ti ti-file-text"></i></span><span class="grow"><b>${esc(fmtP(r.period))}</b><small>${esc(r.src || '')}${r.received ? ' · received ' + esc(r.received) : ''}</small></span>${pill(r.status)}</button>`).join('') || '<div class="empty"><i class="ti ti-file-off"></i>No reports yet</div>'}</div></div>`;
+  <div class="ph attn"><div class="hd"><h3><span class="ic"><i class="ti ti-bulb"></i></span>Recommended actions<small>From the last 3 monthly reports of this office</small></h3><button class="btn sm" id="hDash"><i class="ti ti-chart-area-line"></i>Open the dashboard</button></div>
+   <div class="acts" id="hActs"><div class="spin" style="min-height:110px"><div><i class="ti ti-loader-2"></i><div>Checking the units</div></div></div></div></div>
+  <div class="ph"><div class="hd"><h3><span class="ic dk"><i class="ti ti-history"></i></span>Reports on file<small>${O.reports.length} shown, newest first, with the figures on record</small></h3></div>
+   <div class="list">${O.reports.map(r => `<button class="li" data-p="${r.period}"><span class="ic dk"><i class="ti ti-file-text"></i></span><span class="grow"><b>${esc(fmtP(r.period))}</b><small>${repFig(r.s)}${r.received ? ' · received ' + esc(r.received) : ''}</small></span>${repBar(r.s)}${pill(r.status)}</button>`).join('') || '<div class="empty"><i class="ti ti-file-off"></i>No reports yet</div>'}</div></div>`;
+  $('#hDash').onclick = () => { DASH.kind = 'office'; go('dash'); };
+  const hc = { ...CTX }, hs = { kind: 'office', office: hc.office, fleet: hc.fleet || '' };
+  getDash(hs).then(D => { const box = $('#hActs'); if (!box || VIEW !== 'home' || CTX.office !== hc.office || CTX.fleet !== hc.fleet) return;
+    const A = (D.actions || []).slice(0, 3);
+    box.innerHTML = A.length ? A.map((a, i) => actHtml(a, i, true)).join('') : '<div class="empty">No monthly figures on file yet.</div>';
+    wireActs(box, D); box.querySelectorAll('.act').forEach(x => { x.style.cursor = 'pointer'; x.onclick = e => { if (!e.target.closest('button')) { DASH.kind = 'office'; go('dash'); } }; });
+  }).catch(e => { const box = $('#hActs'); if (box) box.innerHTML = `<div class="empty">${esc(e.message)}</div>`; });
   $('#hOpen').onclick = () => go('report');
   $('#hPrev').onclick = () => { PERIOD = addM(PERIOD, -1); vHome(); };
   $('#hNext').onclick = () => { PERIOD = addM(PERIOD, 1); vHome(); };

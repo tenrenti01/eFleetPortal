@@ -278,7 +278,8 @@ function getOffice(token, office, fleet) {
   const t = sh_('Equipment'), col = t.getRange(1, 1, 1, t.getLastColumn()).getValues()[0].indexOf('Office / Unit') + 1;
   const onRegister = t.getRange(2, col, t.getLastRow() - 1, 1).createTextFinder(office).matchEntireCell(true).findAll().length;
   return { office: o, caps: cp, officials, onRegister, last,
-    reports: reps.slice(0, 48).map(r => ({ rid: r['Report ID'], period: r['Period'], status: r['Status'], prepared: r['Prepared At'], received: r['Received At'], src: r['Source Files'] })) };
+    reports: (() => { let st = {}; try { st = stats_(); } catch (e) {}
+      return reps.slice(0, 48).map(r => ({ rid: r['Report ID'], period: r['Period'], status: r['Status'], prepared: r['Prepared At'], received: r['Received At'], src: r['Source Files'], s: st[r['Report ID']] || null })); })() };
 }
 
 /* ------------------------------------------------------------------ report editor */
@@ -397,6 +398,7 @@ function saveReport(token, p, submit) {
     });
     ['UnitMonth', 'UnitOps', 'TypeMonth', 'Disposal'].forEach(n => deleteFor_(n, rid));
     append_('UnitMonth', um); append_('UnitOps', ops); append_('TypeMonth', tmRows); append_('Disposal', disp);
+    try { statUpsert_(rid, um); } catch (e) {}
     const status = submit ? 'Prepared' : 'Draft', ix = rt.ix;
     const row = ri >= 0 ? rt.rows[ri].slice() : rt.h.map(() => '');
     row[ix['Report ID']] = rid; row[ix['Office / Unit']] = p.office; row[ix['Fleet']] = fleet; row[ix['Period']] = p.period;
@@ -467,6 +469,201 @@ function getBoard(token, period) {
       status: reps[o.office + '|' + f] || 'Not started', last: lastP[o.office + '|' + f] || '', units: f ? '' : (cnt[o.office] || 0) }));
   });
   return { period, due: dueDates_(period), rows };
+}
+
+
+/* ------------------------------------------------------------------ dashboards and recommended actions
+   ReportStats: one line per monthly report, totalled from UnitMonth. buildStats() fills it in one go (about 30 s);
+   every saved report updates its own line, so charts follow new submissions. */
+const STAT_HEAD = ['Report ID', 'Units', 'Days A', 'Days B', 'Days C', 'Days D', 'Idle Units', 'Down Units', 'Updated At'];
+const DOWN_DAYS = 15;   // waiting for repair 15 days or more = down for that month
+function statRow_(rid, lines) {   // lines: [Report ID, DPCN, A, B, C, D, ...] as in UnitMonth
+  const r = [rid, lines.length, 0, 0, 0, 0, 0, 0, now_()];
+  lines.forEach(v => {
+    const A = n0_(v[2]), B = n0_(v[3]), C = n0_(v[4]), D = n0_(v[5]);
+    r[2] += A; r[3] += B; r[4] += C; r[5] += D;
+    if (!B && D < DOWN_DAYS && A > 0) r[6]++;
+    if (D >= DOWN_DAYS) r[7]++;
+  });
+  return r;
+}
+function buildStats() {
+  const q = (cols, where) => gviz_('UnitMonth', 'select A, ' + cols + (where ? ' where ' + where : '') + ' group by A');
+  const all = q('count(B), sum(C), sum(D), sum(E), sum(F)'), idle = {}, down = {};
+  q('count(B)', '(D = 0 or D is null) and (F < ' + DOWN_DAYS + ' or F is null) and C > 0').forEach(r => { idle[r[0]] = r[1]; });
+  q('count(B)', 'F >= ' + DOWN_DAYS).forEach(r => { down[r[0]] = r[1]; });
+  const at = now_(), rows = all.filter(r => r[0]).map(r => [String(r[0]), r[1] || 0, r[2] || 0, r[3] || 0, r[4] || 0, r[5] || 0, idle[r[0]] || 0, down[r[0]] || 0, at]);
+  const s = db_().getSheetByName('ReportStats') || db_().insertSheet('ReportStats');
+  s.clearContents();
+  if (s.getMaxRows() < rows.length + 1) s.insertRowsAfter(s.getMaxRows(), rows.length + 1 - s.getMaxRows());
+  s.getRange(1, 1, 1, STAT_HEAD.length).setValues([STAT_HEAD]).setFontWeight('bold'); s.setFrozenRows(1);
+  for (let i = 0; i < rows.length; i += 5000) s.getRange(i + 2, 1, Math.min(5000, rows.length - i), STAT_HEAD.length).setValues(rows.slice(i, i + 5000));
+  statsReset_();
+  Logger.log(rows.length + ' monthly reports totalled into ReportStats');
+  return rows.length;
+}
+function stats_() {   // Report ID -> [units, A, B, C, D, idle units, down units]
+  const c = CacheService.getScriptCache(), n = +(c.get('stats:n') || 0);
+  if (n) {
+    const keys = Array.from({ length: n }, (_, i) => 'stats:' + i), got = c.getAll(keys);
+    if (keys.every(k => got[k] != null)) return JSON.parse(keys.map(k => got[k]).join(''));
+  }
+  let s = db_().getSheetByName('ReportStats');
+  if (!s || s.getLastRow() < 2) { buildStats(); s = db_().getSheetByName('ReportStats'); }
+  const m = {};
+  s.getRange(2, 1, s.getLastRow() - 1, 8).getValues().forEach(r => { if (r[0]) m[r[0]] = r.slice(1, 8).map(x => Number(x) || 0); });
+  const js = JSON.stringify(m), parts = {}; let k = 0;
+  for (let i = 0; i < js.length; i += 90000) parts['stats:' + k++] = js.slice(i, i + 90000);
+  parts['stats:n'] = String(k);
+  try { c.putAll(parts, 1800); } catch (e) {}
+  return m;
+}
+function statsReset_() { const c = CacheService.getScriptCache(); c.remove('stats:n'); c.put('dashv', String(Date.now()), 21600); }
+function statUpsert_(rid, lines) {
+  const s = db_().getSheetByName('ReportStats'); if (!s) return;
+  const r = statRow_(rid, lines), hit = rowsFor_('ReportStats', 1, rid)[0];
+  if (hit) s.getRange(hit.row, 1, 1, r.length).setValues([r]); else append_('ReportStats', [r]);
+  statsReset_();
+}
+const MONTHS_ = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+function pName_(p) { p = String(p || ''); return /^\d{4}-\d{2}/.test(p) ? MONTHS_[+p.slice(5, 7) - 1] + ' ' + p.slice(0, 4) : p; }
+function dName_(d) { d = String(d || ''); return /^\d{4}-\d{2}-\d{2}/.test(d) ? MONTHS_[+d.slice(5, 7) - 1].slice(0, 3) + ' ' + (+d.slice(8, 10)) + ', ' + d.slice(0, 4) : d; }
+function pct_(a, b) { return b ? Math.round(a / b * 1000) / 10 : 0; }
+function sum_(o, s) { o.units += s[0]; o.A += s[1]; o.B += s[2]; o.C += s[3]; o.D += s[4]; o.idle += s[5]; o.down += s[6]; o.n++; return o; }
+function blank_(extra) { return Object.assign({ units: 0, A: 0, B: 0, C: 0, D: 0, idle: 0, down: 0, n: 0 }, extra || {}); }
+function rates_(o) { const t = o.A + o.B + o.C + o.D; o.days = t; o.util = pct_(o.B, t); o.avail = pct_(o.A + o.B, t); return o; }
+function md5_(s) { return Utilities.computeDigest(Utilities.DigestAlgorithm.MD5, String(s)).map(b => ('0' + (b & 255).toString(16)).slice(-2)).join(''); }
+
+function getDashboard(token, scope) {
+  const w = who_(token), offs = offices_();
+  scope = scope || {}; const kind = scope.kind || 'office';
+  if (kind === 'office' && !caps_(w, scope.office, offs).view) throw new Error('You cannot open this office.');
+  const myRegions = w.m.filter(x => ['Approver', 'Validator'].indexOf(x.role) >= 0).map(x => (offs[x.office] || {}).region);
+  if (kind === 'region' && !w.national && myRegions.indexOf(scope.region) < 0) throw new Error('You cannot open this region.');
+  if (kind === 'nation' && !w.national) throw new Error('Only the Bureau of Equipment and national users can see every office.');
+  const c = CacheService.getScriptCache(), key = 'dash:' + md5_([c.get('dashv') || '0', kind, scope.region || '', scope.office || '', scope.fleet || ''].join('|'));
+  const hit = c.get(key); if (hit) return JSON.parse(hit);
+
+  const st = stats_(), reps = reportList_(() => true);
+  const inScope = r => kind === 'office' ? r['Office / Unit'] === scope.office && String(r['Fleet'] || '') === String(scope.fleet || '')
+    : kind === 'region' ? (offs[r['Office / Unit']] || {}).region === scope.region : true;
+  const list = [], byP = {};
+  reps.forEach(r => {
+    if (!inScope(r)) return;
+    const s = st[r['Report ID']]; if (!s || !s[0]) return;
+    const o = offs[r['Office / Unit']] || {};
+    list.push({ rid: r['Report ID'], office: r['Office / Unit'], fleet: String(r['Fleet'] || ''), region: o.region || '', period: r['Period'], s });
+    sum_(byP[r['Period']] || (byP[r['Period']] = blank_({ p: r['Period'] })), s);
+  });
+  const periods = Object.keys(byP).sort();
+  if (!periods.length) { const empty = { kind, scope, none: true }; return empty; }
+  let lp = periods[periods.length - 1];
+  if (kind !== 'office') {   // latest month most offices have filed (a month still coming in would look like a drop)
+    const recent = periods.slice(-12), top = Math.max.apply(null, recent.map(p => byP[p].n));
+    lp = recent.filter(p => byP[p].n >= top * 0.6).pop() || lp;
+  }
+  const li = periods.indexOf(lp), L = rates_(byP[lp]), P = li > 0 ? rates_(byP[periods[li - 1]]) : null;
+  const trend = periods.slice(Math.max(0, li - 23), li + 1).map(p => rates_(byP[p]));
+  const kpi = { period: lp, units: L.units, reports: L.n, util: L.util, avail: L.avail, down: L.down, idle: L.idle, days: { A: L.A, B: L.B, C: L.C, D: L.D },
+    prev: P ? { period: P.p, util: P.util, avail: P.avail, down: P.down, idle: P.idle, units: P.units } : null };
+
+  // who is expected to report, and who did for the latest month
+  const units = [];
+  Object.keys(offs).forEach(k => { const o = offs[k]; o.fleets.forEach(f => units.push({ office: o.office, fleet: f, region: o.region, cat: o.cat })); });
+  const exp = units.filter(u => kind === 'nation' || (kind === 'region' && u.region === scope.region) || (kind === 'office' && u.office === scope.office && u.fleet === String(scope.fleet || '')));
+  const latest = list.filter(x => x.period === lp), filed = {};
+  latest.forEach(x => { filed[x.office + '|' + x.fleet] = x; });
+  const missing = exp.filter(u => !filed[u.office + '|' + u.fleet]).map(u => ({ office: u.office, fleet: u.fleet, region: u.region }));
+
+  // breakdown: by region (nation) or by office (region)
+  let breakdown = [];
+  if (kind === 'nation') {
+    const g = {};
+    latest.forEach(x => sum_(g[x.region || '?'] || (g[x.region || '?'] = blank_({ key: x.region || '?' })), x.s));
+    breakdown = Object.keys(g).map(k => { const o = rates_(g[k]); o.expected = exp.filter(u => u.region === k).length; return o; });
+  } else if (kind === 'region') {
+    breakdown = latest.map(x => { const o = rates_(sum_(blank_({ key: x.office + (x.fleet ? ' (' + x.fleet + ')' : ''), office: x.office, fleet: x.fleet }), x.s)); return o; });
+  }
+  breakdown.sort((a, b) => b.util - a.util);
+
+  const actions = kind === 'office' ? officeActions_(w, scope, list, offs) : areaActions_(kind, scope, latest, missing, lp, P ? list.filter(x => x.period === P.p) : []);
+  const out = { kind, scope, kpi, trend, breakdown, missing: missing.slice(0, 60), missingCount: missing.length, expected: exp.length, actions, asOf: now_(), downDays: DOWN_DAYS };
+  try { c.put(key, JSON.stringify(out), 600); } catch (e) {}
+  return out;
+}
+
+function officeActions_(w, scope, list, offs) {   // unit by unit, from the last three monthly reports of one office
+  const acts = [], mine = list.slice().sort((a, b) => a.period < b.period ? 1 : -1).slice(0, 3), rids = mine.map(x => x.rid);
+  // the report for the current reporting period
+  const st = settings_(), cur = String(st['Reporting Period'] || Utilities.formatDate(new Date(), TZ, 'yyyy-MM'));
+  const r = reportList_(x => x['Office / Unit'] === scope.office && String(x['Fleet'] || '') === String(scope.fleet || '') && x['Period'] === cur)[0];
+  const status = r ? r['Status'] : 'Not started';
+  if (['Not started', 'Draft', 'Returned'].indexOf(status) >= 0) {
+    const due = dueDates_(cur), today = Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd'), d = due[0];
+    acts.push({ key: 'report', tone: d.date < today ? 'bad' : 'warn', icon: 'clipboard-text', count: 1, unit: 'report',
+      title: (status === 'Returned' ? 'Fix and resubmit' : status === 'Draft' ? 'Finish and submit' : 'Start') + ' the ' + pName_(cur) + ' report',
+      why: status === 'Returned' ? 'It was returned with remarks.' : (d.date < today ? 'The district deadline (' + dName_(d.date) + ') has passed.' : 'District reports are due ' + dName_(d.date) + '.'),
+      todo: 'Encode the days of each unit and submit it for review.', go: { view: 'report', period: cur } });
+  }
+  if (!rids.length) return acts;
+  let lines = [];
+  try { lines = gviz_('UnitMonth', 'select A, B, C, D, E, F where ' + rids.map(x => "A = '" + String(x).replace(/'/g, "\\'") + "'").join(' or ')); }
+  catch (e) { rids.forEach(x => rowsFor_('UnitMonth', 1, x).forEach(h => lines.push(h.v.slice(0, 6)))); }
+  const by = {};
+  lines.forEach(v => { const d = String(v[1]); (by[d] = by[d] || {})[v[0]] = { A: n0_(v[2]), B: n0_(v[3]), C: n0_(v[4]), D: n0_(v[5]) }; });
+  const per = mine.map(x => x.period), year = +Utilities.formatDate(new Date(), TZ, 'yyyy');
+  const idle = [], down = [], low = [];
+  Object.keys(by).forEach(d => {
+    const m = rids.map(x => by[d][x]);
+    if (rids.length >= 3 && m.every(x => x && !x.B && x.D < DOWN_DAYS && x.A > 0)) idle.push(d);
+    else if (rids.length >= 2 && m[0] && m[1] && m[0].D >= DOWN_DAYS && m[1].D >= DOWN_DAYS) down.push(d);
+    else if (rids.length >= 3 && m.every(x => x)) { const b = m.reduce((t, x) => t + x.B, 0); if (b > 0 && b <= 15) low.push(d); }
+  });
+  const want = {}; idle.concat(down, low).forEach(d => want[d] = 1);
+  const eq = Object.keys(want).length ? equipMap_({ dpcn: want }).m : {};
+  const row = d => { const u = eq[d] || {}; return { dpcn: d, desc: u.desc || '', make: u.make || '', plate: u.plate || '', year: u.year || '', age: u.year ? year - u.year : '',
+    m: rids.map((x, i) => ({ p: per[i], B: (by[d][x] || {}).B || 0, D: (by[d][x] || {}).D || 0 })) }; };
+  const old = down.filter(d => (eq[d] || {}).year && year - eq[d].year >= 15);
+  if (down.length) acts.push({ key: 'down', tone: 'bad', icon: 'tool', count: down.length, unit: 'unit',
+    title: 'Waiting for repair for 2 months or more', why: down.length + ' unit' + (down.length > 1 ? 's were' : ' was') + ' down ' + DOWN_DAYS + '+ days in each of the last 2 reports' + (old.length ? '; ' + old.length + ' of them are 15 years or older' : '') + '.',
+    todo: 'Follow up the job orders and parts. Have units that cost too much to fix inspected for disposal.', units: down.map(row).sort((a, b) => (b.age || 0) - (a.age || 0)) });
+  if (idle.length) acts.push({ key: 'idle', tone: 'warn', icon: 'player-pause', count: idle.length, unit: 'unit',
+    title: 'Idle for the last 3 months', why: idle.length + ' working unit' + (idle.length > 1 ? 's were' : ' was') + ' not used at all in ' + per.slice().reverse().map(pName_).join(', ') + '.',
+    todo: 'Assign them to projects, or offer them to offices that need equipment.', units: idle.map(row) });
+  if (low.length) acts.push({ key: 'low', tone: 'info', icon: 'gauge', count: low.length, unit: 'unit',
+    title: 'Rarely used', why: low.length + ' unit' + (low.length > 1 ? 's were' : ' was') + ' used 15 days or less in the last 3 months combined.',
+    todo: 'Check if they are assigned where the work is.', units: low.map(row) });
+  if (acts.length === (acts[0] && acts[0].key === 'report' ? 1 : 0)) acts.push({ key: 'ok', tone: 'good', icon: 'circle-check', count: 0, unit: '',
+    title: 'No unit needs attention', why: 'No unit was idle for 3 months or down for 2 months in a row.', todo: 'Keep filing the monthly report on time.' });
+  return acts;
+}
+
+function areaActions_(kind, scope, latest, missing, lp, prev) {   // office by office, for a region or the whole country
+  const acts = [], name = x => x.office + (x.fleet ? ' (' + x.fleet + ')' : '');
+  const pv = {}; prev.forEach(x => { pv[x.office + '|' + x.fleet] = x.s; });
+  const row = x => { const t = x.s[1] + x.s[2] + x.s[3] + x.s[4]; return { office: x.office, fleet: x.fleet, region: x.region, name: name(x), units: x.s[0], util: pct_(x.s[2], t), down: x.s[6], idle: x.s[5] }; };
+  if (missing.length) acts.push({ key: 'missing', tone: 'bad', icon: 'file-alert', count: missing.length, unit: 'office',
+    title: 'No report for ' + pName_(lp), why: missing.length + ' office' + (missing.length > 1 ? 's have' : ' has') + ' no unit lines on file for ' + pName_(lp) + '.',
+    todo: 'Follow up through the Regional EMD; the board shows who has filed.', offices: missing.slice(0, 40).map(m => ({ office: m.office, fleet: m.fleet, region: m.region, name: m.office + (m.fleet ? ' (' + m.fleet + ')' : '') })) });
+  const down = latest.filter(x => x.s[6] >= 3).sort((a, b) => b.s[6] - a.s[6]);
+  if (down.length) acts.push({ key: 'down', tone: 'bad', icon: 'tool', count: down.reduce((t, x) => t + x.s[6], 0), unit: 'unit',
+    title: 'Units waiting for repair', why: down.length + ' office' + (down.length > 1 ? 's have' : ' has') + ' 3 or more units down ' + DOWN_DAYS + '+ days in ' + pName_(lp) + '.',
+    todo: 'Ask these offices for repair plans; fund parts or inspect units for disposal.', offices: down.slice(0, 15).map(row) });
+  const idle = latest.filter(x => x.s[5] >= 3).sort((a, b) => b.s[5] - a.s[5]);
+  if (idle.length) acts.push({ key: 'idle', tone: 'warn', icon: 'player-pause', count: idle.reduce((t, x) => t + x.s[5], 0), unit: 'unit',
+    title: 'Working units left idle', why: 'Serviceable units with zero days of use in ' + pName_(lp) + ', in ' + idle.length + ' office' + (idle.length > 1 ? 's' : '') + '.',
+    todo: 'Lend them to offices short of equipment or assign them to projects.', offices: idle.slice(0, 15).map(row) });
+  const low = latest.filter(x => x.s[0] >= 5).map(row).filter(r => r.util < 30).sort((a, b) => a.util - b.util);
+  if (low.length) acts.push({ key: 'low', tone: 'info', icon: 'gauge', count: low.length, unit: 'office',
+    title: 'Low use (under 30%)', why: low.length + ' office' + (low.length > 1 ? 's' : '') + ' with 5 or more units used them under 30% of the days in ' + pName_(lp) + '.',
+    todo: 'Review where the units are deployed and the work program.', offices: low.slice(0, 15) });
+  const drop = latest.map(x => { const p = pv[x.office + '|' + x.fleet]; if (!p || x.s[0] < 5) return null; const a = row(x), pt = p[1] + p[2] + p[3] + p[4], before = pct_(p[2], pt); return before - a.util >= 20 ? Object.assign(a, { before }) : null; })
+    .filter(Boolean).sort((a, b) => (b.before - b.util) - (a.before - a.util));
+  if (drop.length) acts.push({ key: 'drop', tone: 'info', icon: 'trending-down', count: drop.length, unit: 'office',
+    title: 'Use dropped sharply', why: drop.length + ' office' + (drop.length > 1 ? 's' : '') + ' used their units at least 20 points less than the month before.',
+    todo: 'Check if units broke down or projects stopped.', offices: drop.slice(0, 15) });
+  if (!acts.length) acts.push({ key: 'ok', tone: 'good', icon: 'circle-check', count: 0, unit: '', title: 'Nothing needs attention', why: 'Every office filed and no office has 3+ units down or idle.', todo: 'Keep monitoring each month.' });
+  return acts;
 }
 
 /* ------------------------------------------------------------------ registry and unit profile */
@@ -737,6 +934,7 @@ function setup() {
   CacheService.getScriptCache().removeAll(['pgd', 'settings', 'cols-ok', 'regs']);
   ensureCols_();
   regSheet_();
+  if (!db_().getSheetByName('ReportStats')) try { buildStats(); } catch (e) { Logger.log('ReportStats not built yet: ' + e.message); }
   Logger.log('Registration memos go to Drive folder: ' + memoFolder_().getName());
   Logger.log(Object.keys(offices_()).length + ' reporting offices from the PGD; ' + sh_('Equipment').getLastRow() + ' equipment rows');
 }
