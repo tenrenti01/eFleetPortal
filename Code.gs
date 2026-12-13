@@ -135,6 +135,7 @@ function roleOf_(p) {
 function memberships_(email) {
   const out = [];
   if (isAdmin_(email)) out.push({ office: BOE, role: 'Admin', name: 'eFleet administrator', pos: 'Sheet owner' });
+  if (email === TRIAL_OFFICE_EMAIL) { if (trialOn_()) out.push({ office: trialOffice_(), role: 'Office', name: 'Trial office user', pos: 'Office account (testing)' }); return out; }
   pgd_().filter(p => p.email && p.email === email).forEach(p => out.push({ office: p.office, role: roleOf_(p), name: p.name, pos: p.pos }));
   users_().filter(u => u.email === email && u.active).forEach(u => {
     const reg = u.role === 'Office' ? regs_().find(r => r.email === email && r.office === u.office && r.status === 'Approved') : null;
@@ -181,6 +182,7 @@ function verifyCode(email, code) {
 function newToken_(email) { const t = Utilities.getUuid(); CacheService.getScriptCache().put('tok:' + t, email, 21600); return t; }
 /* trial phase: one shared administrator sign-in. Settings "Trial Login" = Off removes it;
    "Trial Username" / "Trial Password" in Settings replace the defaults (admin / admin). */
+const TRIAL_OFFICE_USER = 'user', TRIAL_OFFICE_HASH = '04f8996da763b7a969b1028ee3007569eaf3a635486ddab211d512c85b9df8fb', TRIAL_OFFICE_EMAIL = 'trial.office@efleet.test';   // office account for testing (encodes and submits)
 const TRIAL_USER = 'admin', TRIAL_HASH = '8c6976e5b5410415bde908bd4dee15dfb167a9c873fc4bb8a81f6f2ab448a918';
 function trialOn_() { return !/^(off|no|false|0)$/i.test(String(settings_()['Trial Login'] === undefined ? 'On' : settings_()['Trial Login']).trim()); }
 function sha_(s) { return Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, String(s), Utilities.Charset.UTF_8).map(b => ('0' + (b & 255).toString(16)).slice(-2)).join(''); }
@@ -189,15 +191,33 @@ function trialSignIn(user, pass) {
   const c = CacheService.getScriptCache(), n = +(c.get('trialfail') || 0);
   if (n >= 10) throw new Error('Too many wrong tries. Please wait 10 minutes and try again.');
   const st = settings_(), u = norm_(st['Trial Username'] || TRIAL_USER), h = st['Trial Password'] ? sha_(st['Trial Password']) : TRIAL_HASH;
-  if (norm_(user) !== u || sha_(pass || '') !== h) { c.put('trialfail', String(n + 1), 600); throw new Error('Wrong username or password.'); }
+  const u2 = norm_(st['Trial Office Username'] || TRIAL_OFFICE_USER), h2 = st['Trial Office Password'] ? sha_(st['Trial Office Password']) : TRIAL_OFFICE_HASH;
+  const asAdmin = norm_(user) === u && sha_(pass || '') === h, asOffice = norm_(user) === u2 && sha_(pass || '') === h2;
+  if (!asAdmin && !asOffice) { c.put('trialfail', String(n + 1), 600); throw new Error('Wrong username or password.'); }
   if (!('Trial Login' in st)) {   // show the switch in the Settings tab the first time
     const s = sh_('Settings'), w = Math.max(2, Math.min(3, s.getLastColumn()));
     append_('Settings', [['Trial Login', 'On', 'Trial phase admin sign-in. Change to Off before sending the link to offices.'].slice(0, w)]);
     c.remove('settings');
   }
-  const t = newToken_(norm_(Session.getEffectiveUser().getEmail()));
+  const t = newToken_(asAdmin ? norm_(Session.getEffectiveUser().getEmail()) : TRIAL_OFFICE_EMAIL);
   c.put('trial:' + t, '1', 21600);
   return { token: t };
+}
+function trialOffice_() {   // the office the "user" test account works for: Settings "Trial Office", else a District Office with recent unit lines
+  const offs = offices_(), want = String(settings_()['Trial Office'] || '').trim();
+  if (want && offs[want]) return want;
+  const pr = PropertiesService.getScriptProperties(), kept = pr.getProperty('TRIAL_OFFICE');
+  if (kept && offs[kept]) return kept;
+  let best = null;
+  try {
+    const st = stats_();
+    reportList_(() => true).forEach(r => { const o = offs[r['Office / Unit']], x = st[r['Report ID']];
+      if (!o || o.cat !== 'District Engineering Office' || !x || !x[0]) return;
+      if (!best || r['Period'] > best.p || (r['Period'] === best.p && x[0] > best.n)) best = { office: o.office, p: r['Period'], n: x[0] }; });
+  } catch (e) {}
+  const pick = best ? best.office : Object.keys(offs).find(k => offs[k].cat === 'District Engineering Office');
+  if (pick) pr.setProperty('TRIAL_OFFICE', pick);
+  return pick;
 }
 function signOut(token) { CacheService.getScriptCache().remove('tok:' + token); return true; }
 function who_(token) {
@@ -683,6 +703,57 @@ function areaActions_(kind, scope, latest, missing, lp, prev) {   // office by o
   return acts;
 }
 
+
+/* ------------------------------------------------------------------ fleet: every unit on the register, nationwide or by office */
+function fleetSum_() {   // counts by office, type and status from the Equipment tab (cached 1 h)
+  const c = CacheService.getScriptCache(), hit = c.get('fleetsum'); if (hit) return JSON.parse(hit);
+  const s = sh_('Equipment'), h = s.getRange(1, 1, 1, s.getLastColumn()).getValues()[0].map(String), n = s.getLastRow() - 1;
+  const col = k => { const i = h.indexOf(k); return i < 0 ? null : s.getRange(2, i + 1, n, 1).getValues(); };
+  const off = col('Office / Unit') || [], typ = col('Type Code') || [], sta = col('Status') || [];
+  const byOffice = {}, byType = {}, byStatus = {};
+  for (let i = 0; i < n; i++) {
+    const o = String(off[i] ? off[i][0] : '') || '(no office)', t = String(typ[i] ? typ[i][0] : '').trim().toUpperCase() || '(no type)', z = String(sta[i] ? sta[i][0] : '').trim() || 'On the register';
+    byOffice[o] = (byOffice[o] || 0) + 1; byType[t] = (byType[t] || 0) + 1; byStatus[z] = (byStatus[z] || 0) + 1;
+  }
+  const out = { total: n, byOffice, byType, byStatus };
+  try { c.put('fleetsum', JSON.stringify(out), 3600); } catch (e) {}
+  return out;
+}
+function getFleet(token, q) {
+  const w = who_(token), offs = offices_(); q = q || {};
+  if (q.office) {   // one office: every unit on its register, with its days in the office's latest monthly report
+    if (!caps_(w, q.office, offs).view) throw new Error('You cannot open this office.');
+    const t = table_('Equipment'), I = t.ix, units = [];
+    t.rows.forEach(r => { if (r[I['Office / Unit']] !== q.office) return;
+      units.push({ dpcn: String(r[I['DPCN']]), type: String(r[I['Type Code']] || ''), desc: r[I['Description']] || '', make: r[I['Make and Model']] || '', plate: r[I['Plate No.']] || '',
+        year: year_(r[I['Model Year']]) || year_(r[I['Date Acquired']]) || '', status: r[I['Status']] || '', endUser: r[I['End User']] || '', bhme: flag_(r[I['BHME']]), qre: flag_(r[I['QRE']]) }); });
+    const reps = reportList_(r => r['Office / Unit'] === q.office).sort((a, b) => a['Period'] < b['Period'] ? 1 : -1), st = (() => { try { return stats_(); } catch (e) { return {}; } })();
+    const last = reps.find(r => (st[r['Report ID']] || [0])[0]), days = {};
+    if (last) {
+      let lines = [];
+      try { lines = gviz_('UnitMonth', "select B, C, D, E, F where A = '" + String(last['Report ID']).replace(/'/g, "\\'") + "'"); }
+      catch (e) { lines = rowsFor_('UnitMonth', 1, last['Report ID']).map(x => x.v.slice(1, 6)); }
+      lines.forEach(v => { const A = n0_(v[1]), B = n0_(v[2]), C = n0_(v[3]), D = n0_(v[4]); if (Math.max(A, B, C, D) <= 31) days[String(v[0])] = { A, B, C, D }; });
+    }
+    units.forEach(u => { u.last = days[u.dpcn] || null; });
+    units.sort((a, b) => (a.type + a.dpcn) < (b.type + b.dpcn) ? -1 : 1);
+    const o = offs[q.office] || {};
+    return { office: q.office, region: o.region || '', cat: o.cat || '', period: last ? last['Period'] : '', units };
+  }
+  if (!w.national) throw new Error('Only the Bureau of Equipment and national users can see every office.');
+  const f = fleetSum_(), types = {}, regions = {};
+  sh_('EquipTypes').getDataRange().getValues().slice(1).forEach(r => { types[String(r[0]).toUpperCase()] = r[1]; });
+  Object.keys(f.byOffice).forEach(k => {
+    const o = offs[k], rg = o ? o.region : 'Other';
+    const g = regions[rg] || (regions[rg] = { code: rg, units: 0, offices: [] });
+    g.units += f.byOffice[k]; g.offices.push({ office: k, units: f.byOffice[k], cat: o ? o.cat : 'Not a reporting office in the PGD' });
+  });
+  Object.keys(regions).forEach(k => regions[k].offices.sort((a, b) => b.units - a.units));
+  return { total: f.total, offices: Object.keys(f.byOffice).length, regions: Object.keys(regions).map(k => regions[k]).sort((a, b) => b.units - a.units),
+    types: Object.keys(f.byType).map(k => ({ code: k, name: types[k] || '', n: f.byType[k] })).sort((a, b) => b.n - a.n),
+    statuses: Object.keys(f.byStatus).map(k => ({ status: k, n: f.byStatus[k] })).sort((a, b) => b.n - a.n) };
+}
+
 /* ------------------------------------------------------------------ registry and unit profile */
 function searchUnits(token, q) {
   who_(token);
@@ -795,7 +866,7 @@ function getDirectory() {   // public: regions and offices for the sign-in and r
   });
   const boe = offs[BOE] || {};
   return { regions: REGION_LIST.map(r => ({ code: r[0], name: r[1] })), units,
-    memoTo: { name: boe.head || 'Toribio Noel L. Ilao', title: String(boe.headPos || 'Director').replace(/^OIC-/, ''), office: BOE }, trial: trialOn_() };
+    memoTo: { name: boe.head || 'Toribio Noel L. Ilao', title: String(boe.headPos || 'Director').replace(/^OIC-/, ''), office: BOE }, trial: trialOn_(), trialOffice: trialOn_() ? trialOffice_() : '' };
 }
 function accounts_(office) {   // who may sign in for an office: its office account and staff (Users tab), then its officials in the PGD
   const out = [], seen = {}, regs = regs_().filter(r => r.office === office && r.status === 'Approved');

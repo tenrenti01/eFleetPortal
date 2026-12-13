@@ -94,6 +94,32 @@ main{overflow:auto;padding:20px 26px 120px;scroll-behavior:smooth}
 .ctx{display:flex;align-items:center;gap:10px;border:0;cursor:pointer;background:linear-gradient(180deg,#232326,#161618);border-radius:999px;padding:6px 16px 6px 6px;
 box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 8px 20px rgba(0,0,0,.4);text-align:left;max-width:520px;transition:transform .3s var(--ease)}
 .ctx:hover{transform:translateY(-1px)}
+.rbtn{width:44px;height:44px;flex:none;border-radius:50%;border:0;cursor:pointer;display:grid;place-items:center;font-size:20px;color:#fff;background:linear-gradient(180deg,#2B2B2E,#18181A);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 8px 20px rgba(0,0,0,.4);transition:transform .3s var(--ease)}
+.rbtn:hover{transform:translateY(-1px)}
+.rbtn.on i{animation:sp 1s linear infinite}
+/* equipment browser and unit profile */
+.dp{border:0;background:none;padding:0;color:inherit;font:inherit;font-weight:700;cursor:pointer;text-decoration:underline;text-decoration-color:rgba(255,148,80,.55);text-underline-offset:3px;transition:color .25s}
+.dp:hover{color:var(--or2)}
+.dpl{cursor:pointer;text-decoration:underline;text-decoration-color:rgba(232,90,12,.5);text-underline-offset:2px}
+@media print{.dpl{text-decoration:none}}
+.ufacts{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin:2px 0 16px}
+.uf{display:flex;gap:12px;align-items:center;background:linear-gradient(180deg,#1C1C1F,#151517);border-radius:18px;padding:12px 14px;box-shadow:inset 0 1px 0 rgba(255,255,255,.05);min-width:0}
+.uf .ic{width:36px;height:36px;border-radius:12px;font-size:17px}
+.uf small{display:block;font-size:11px;color:var(--mu)}
+.uf b{display:block;font-size:14px;line-height:1.3;overflow-wrap:anywhere}
+.ukp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.ukp .stat{padding:14px 16px}
+.ukp .v{font-size:30px;font-weight:700;line-height:1;margin:8px 0 4px;color:#fff;letter-spacing:-.02em}
+.ukp .stat.or .cap{color:#fff}
+@media(max-width:760px){.ukp{grid-template-columns:repeat(2,minmax(0,1fr))}}
+details.more{margin-top:14px;background:#141416;border-radius:18px;padding:4px 16px}
+details.more summary{cursor:pointer;color:var(--or2);font-weight:600;font-size:13px;padding:10px 0}
+details.more[open]{padding-bottom:14px}
+#flL .urow{cursor:pointer;background:#19191C}
+#flL .urow:hover{background:#222226}
+.uprof>.hd{padding-right:46px}
+@media(max-width:760px){.ufacts{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.uf{padding:10px;gap:8px}.uf .ic{width:28px;height:28px;font-size:14px;border-radius:9px}.uf b{font-size:13px}}
+
 .ctx .av{width:38px;height:38px;border-radius:50%;flex:none;display:grid;place-items:center;color:#fff;font-size:18px;background:linear-gradient(180deg,#FF8A3D,#E2560A)}
 .ctx b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ctx span{display:block;font-size:12px;color:var(--mu)}
@@ -550,7 +576,7 @@ a.btn{text-decoration:none}
   <button class="db" data-go="inbox" aria-label="To do"><i class="ti ti-inbox"></i><span class="tip">To do</span><span class="bd" id="bdIn" hidden></span></button>
   <button class="db" data-go="forms" aria-label="DO 134 forms"><i class="ti ti-file-spreadsheet"></i><span class="tip">DO 134 forms</span></button>
   <button class="db" data-go="board" aria-label="All offices" id="dkBoard"><i class="ti ti-map-2"></i><span class="tip">All offices</span></button>
-  <button class="db" data-go="registry" aria-label="Equipment registry"><i class="ti ti-list-search"></i><span class="tip">Equipment registry</span></button>
+  <button class="db" data-go="registry" aria-label="Equipment"><i class="ti ti-bulldozer"></i><span class="tip">Equipment</span></button>
   <button class="db" data-go="team" aria-label="Team"><i class="ti ti-users"></i><span class="tip">Team and access</span></button>
   <button class="db" data-go="regs" aria-label="Registrations" id="dkRegs" hidden><i class="ti ti-building-plus"></i><span class="tip">Registrations</span><span class="bd" id="bdRg" hidden></span></button>
   <div class="sp"></div>
@@ -559,6 +585,7 @@ a.btn{text-decoration:none}
  <main id="main">
   <div class="top">
    <h1 id="ttl">eFleet<small id="sttl"></small></h1>
+   <button class="rbtn" id="reload" aria-label="Refresh" title="Load fresh figures"><i class="ti ti-refresh"></i></button>
    <button class="ctx" id="ctxBtn"><span class="av"><i class="ti ti-building"></i></span><span><b id="ctxOff">…</b><span id="ctxRole"></span></span></button>
   </div>
   <div class="wrap">
@@ -604,9 +631,47 @@ function call(fn, ...args) {
     if (m.indexOf('SESSION') >= 0) { signedOut(); no(new Error('Your session ended. Please sign in again.')); } else no(new Error(m.replace(/^Error:\s*/, '')));
   })[fn](...args));
 }
+/* ---------------- cache: screens open from memory; loading runs one request at a time ---------------- */
+const CACHE = new Map(), CTTL = 15 * 60e3;
+const ckey = (fn, a) => fn + '|' + JSON.stringify(a);
+const cns = () => 'efleet.c:' + ((H && H.me && H.me.email) || 'x') + ':';
+const clone = d => { try { return structuredClone(d); } catch (e) { return JSON.parse(JSON.stringify(d)); } };
+function cload(k) { try { const raw = localStorage.getItem(cns() + k); if (!raw) return null; const e = JSON.parse(raw); if (Date.now() - e.t > CTTL) { localStorage.removeItem(cns() + k); return null; } CACHE.set(k, e); return e; } catch (x) { return null; } }
+function csave(k, e) { try { const j = JSON.stringify(e); if (j.length < 700000) localStorage.setItem(cns() + k, j); } catch (x) {} }
+function cget(fn, ...a) {   // cached read; a fresh copy is fetched only when the saved one is over 15 minutes old
+  const k = ckey(fn, a), e = CACHE.get(k) || cload(k);
+  if (e && e.d !== undefined && Date.now() - e.t < CTTL) return Promise.resolve(clone(e.d));
+  if (e && e.p) return e.p.then(clone);
+  const p = call(fn, TOKEN, ...a).then(d => { const n = { t: Date.now(), d }; CACHE.set(k, n); csave(k, n); return d; }, x => { CACHE.delete(k); throw x; });
+  CACHE.set(k, { p });
+  return p.then(clone);
+}
+const cfresh = (fn, ...a) => { const e = CACHE.get(ckey(fn, a)) || cload(ckey(fn, a)); return !!(e && e.d !== undefined && Date.now() - e.t < CTTL); };
+function cclear() { CACHE.clear(); try { Object.keys(localStorage).filter(k => k.indexOf('efleet.c:') === 0).forEach(k => localStorage.removeItem(k)); } catch (e) {} }
+let WARM = 0;
+async function warm() {   // after Home: the dashboard, then every other screen, one request at a time
+  const run = ++WARM, c = { ...CTX }, per = PERIOD;
+  const jobs = [
+    () => cget('getOffice', c.office, c.fleet),
+    () => cget('getDashboard', { kind: 'office', office: c.office, fleet: c.fleet || '' }),
+    () => cget('getDashboard', dashScope()),
+    () => cget('getInbox'),
+    () => cget('getReport', c.office, c.fleet || '', per),
+    () => $('#dkBoard').hidden ? null : cget('getBoard', per),
+    () => H.me.national ? cget('getFleet', {}) : cget('getFleet', { office: c.office }),
+    () => cget('getTeam', c.office),
+    () => H.me.boe ? cget('getRegistrations') : null,
+    () => { const d = dashCan(); return d.region && d.reg ? cget('getDashboard', { kind: 'region', region: d.reg }) : null; },
+    () => H.me.national ? cget('getDashboard', { kind: 'office', office: c.office, fleet: c.fleet || '' }) : null
+  ];
+  for (const j of jobs) { if (run !== WARM || !TOKEN) return; try { await j(); } catch (e) {} }
+}
+function afterWrite() { cclear(); refreshBadge(); setTimeout(warm, 1200); }   // anything saved: drop the saved copies, then load again in the background
+setInterval(() => { if (TOKEN && H && document.visibilityState === 'visible') warm(); }, 10 * 60e3);   // keep the copies fresh while the app is open
+
 function toast(m, bad) { const t = $('#toast'); t.textContent = m; t.className = 'toast on' + (bad ? ' bad' : ''); clearTimeout(toast.t); toast.t = setTimeout(() => t.className = 'toast', bad ? 6000 : 3200); }
 function spin(el, msg) { el.innerHTML = `<div class="spin"><div><i class="ti ti-loader-2"></i><div>${esc(msg || 'Loading')}</div></div></div>`; }
-function openSheet(html) { if (!/mt-|smPaper/.test(html)) $('#sheet').classList.remove('wide'); $('#shB').innerHTML = html; $('#shade').classList.add('on'); $('#sheet').classList.add('on'); $('#sheet').scrollTop = 0; }
+function openSheet(html) { if (!/mt-|smPaper|uprof/.test(html)) $('#sheet').classList.remove('wide'); else if (/uprof/.test(html)) $('#sheet').classList.add('wide'); $('#shB').innerHTML = html; $('#shade').classList.add('on'); $('#sheet').classList.add('on'); $('#sheet').scrollTop = 0; }
 function closeSheet() { $('#shade').classList.remove('on'); $('#sheet').classList.remove('on'); setTimeout(() => { if (!$('#sheet').classList.contains('on')) $('#sheet').classList.remove('wide'); }, 500); }
 $('#shX').onclick = closeSheet; $('#shade').onclick = closeSheet;
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet(); });
@@ -628,7 +693,7 @@ async function loadDir(force) {
   return DIR;
 }
 function signedOut() {
-  TOKEN = ''; store.set('efleet.tok', null); $('#app').hidden = true; $('#login').hidden = false;
+  WARM++; cclear(); TOKEN = ''; store.set('efleet.tok', null); $('#app').hidden = true; $('#login').hidden = false;
   if (LS.mode === 'code') LS.mode = 'office';
   drawLogin();
 }
@@ -755,7 +820,7 @@ function drawMail(el) {
 
 /* trial phase: shared administrator sign-in (Settings "Trial Login" = Off removes it) */
 function drawTrial(el) {
-  el.innerHTML = `<div class="lt"><span class="ic"><i class="ti ti-flask"></i></span><div><h2>Trial <em>sign-in</em></h2><p>For trying eFleet during the trial phase. This account can see and do everything, like the BOE administrator.</p></div></div>
+  el.innerHTML = `<div class="lt"><span class="ic"><i class="ti ti-flask"></i></span><div><h2>Trial <em>sign-in</em></h2><p>For testing during the trial phase. <b>admin</b> sees and does everything, like the BOE administrator. <b>user</b> is an office account${DIR && DIR.trialOffice ? ' of ' + esc(DIR.trialOffice) : ''} that encodes and submits monthly reports.</p></div></div>
     <label class="field"><span>Username</span><input class="inp" id="tU" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false"></label>
     <label class="field"><span>Password</span><input class="inp" id="tP" type="password" autocomplete="current-password"></label>
     <button class="btn pri wide" id="tG"><i class="ti ti-login-2"></i>Sign in</button>`;
@@ -909,6 +974,11 @@ function drawReg(el) {
     };
   }
 }
+$('#reload').onclick = async () => {   // drop the saved copies and load this screen again, then the rest in the background
+  const b = $('#reload'); if (b.classList.contains('on')) return; b.classList.add('on'); cclear(); DSEEN.clear();
+  try { if (VIEW === 'report' && REP && REP.office) await vReport(REP.office.office || CTX.office, REP.fleet, REP.period); else await ({ home: vHome, dash: vDash, inbox: vInbox, board: vBoard, team: vTeam, regs: vRegs, forms: () => vForms(false), registry: vRegistry })[VIEW](); }
+  finally { b.classList.remove('on'); } refreshBadge(); warm();
+};
 $('#logout').onclick = async () => { try { await call('signOut', TOKEN); } catch (e) {} signedOut(); };
 
 /* ---------------- start and context ---------------- */
@@ -923,7 +993,7 @@ async function start() {
   CTX = (saved && H.offices.some(o => o.office === saved.office)) ? saved : { office: firstWork.office, fleet: firstWork.office === 'Bureau of Equipment' ? 'CO' : '' };
   $('#dkBoard').hidden = !(H.me.national || H.me.m.some(x => x.role === 'Validator' || x.role === 'Approver'));
   $('#dkRegs').hidden = !H.me.boe; $('#bdRg').hidden = !H.regPending; $('#bdRg').textContent = H.regPending || '';
-  setCtx(CTX); refreshBadge(); go('home');
+  setCtx(CTX); show('home'); await vHome(); refreshBadge(); warm();
 }
 function rolesHere() { return H.me.admin ? ['Admin'] : H.me.m.filter(x => x.office === CTX.office).map(x => x.role).concat(H.me.boe ? ['BOE'] : []).filter((v, i, a) => a.indexOf(v) === i); }
 function setCtx(c) {
@@ -939,8 +1009,8 @@ $('#ctxBtn').onclick = () => {
   openSheet(`<div class="hd"><h3><span class="ic"><i class="ti ti-switch-horizontal"></i></span>Switch office<small>Pick the office you are working for</small></h3></div><div class="list">${mine}</div>${all}`);
   const pick = (o) => { const of = H.offices.find(x => x.office === o) || { fleets: [''] }; if (of.fleets.length > 1) {
       openSheet(`<div class="hd"><h3><span class="ic"><i class="ti ti-truck"></i></span>${esc(o)}<small>Which motor pool?</small></h3></div><div class="list">${of.fleets.map(f => `<button class="li" data-f="${f}"><span class="ic"><i class="ti ti-truck"></i></span><span class="grow"><b>${f === 'CO' ? 'Central Office (CO)' : 'UPMO'}</b></span></button>`).join('')}</div>`);
-      $$('#shB [data-f]').forEach(b => b.onclick = () => { closeSheet(); setCtx({ office: o, fleet: b.dataset.f }); go(VIEW === 'report' ? 'report' : 'home'); });
-    } else { closeSheet(); setCtx({ office: o, fleet: '' }); go(VIEW === 'report' ? 'report' : 'home'); } };
+      $$('#shB [data-f]').forEach(b => b.onclick = () => { closeSheet(); setCtx({ office: o, fleet: b.dataset.f }); go(VIEW === 'report' ? 'report' : 'home'); warm(); });
+    } else { closeSheet(); setCtx({ office: o, fleet: '' }); go(VIEW === 'report' ? 'report' : 'home'); warm(); } };
   $$('#shB [data-o]').forEach(b => b.onclick = () => pick(b.dataset.o));
   const q = $('#ofQ'); if (q) { const draw = () => { const s = q.value.trim().toLowerCase(); $('#ofL').innerHTML = H.offices.filter(o => !s || (o.office + ' ' + o.region).toLowerCase().indexOf(s) >= 0).slice(0, 40)
       .map(o => `<button class="li" data-p="${esc(o.office)}"><span class="ic dk"><i class="ti ti-building"></i></span><span class="grow"><b>${esc(o.office)}</b><small>Region ${esc(o.region)} · ${esc(o.cat)}</small></span></button>`).join('');
@@ -959,11 +1029,11 @@ setDock(store.get('efleet.dock') ? store.get('efleet.dock') === 'wide' : innerWi
 $('#dkTog').onclick = () => setDock(!$('#app').classList.contains('wide'));
 function show(v, quiet) { VIEW = v; $$('.view').forEach(x => x.classList.toggle('on', x.id === 'v-' + v)); $$('.dock [data-go]').forEach(b => b.classList.toggle('on', b.dataset.go === v)); if (!quiet) $('#main').scrollTop = 0; }
 function title(t, s) { $('#ttl').innerHTML = esc(t) + '<small>' + esc(s || '') + '</small>'; }
-function go(v) { show(v); ({ home: vHome, dash: vDash, report: () => vReport(CTX.office, CTX.fleet, PERIOD), inbox: vInbox, board: vBoard, registry: vRegistry, team: vTeam, forms: () => vForms(false), regs: vRegs })[v](); }
-async function refreshBadge() { try { const l = await call('getInbox', TOKEN); const b = $('#bdIn'); b.hidden = !l.length; b.textContent = l.length; } catch (e) {} }
+function go(v) { show(v); ({ home: vHome, dash: vDash, registry: () => { FL.q = ''; FL.region = ''; FL.office = H.me.national ? '' : CTX.office; vRegistry(); }, report: () => vReport(CTX.office, CTX.fleet, PERIOD), inbox: vInbox, board: vBoard, registry: vRegistry, team: vTeam, forms: () => vForms(false), regs: vRegs })[v](); }
+async function refreshBadge() { try { const l = await cget('getInbox'); const b = $('#bdIn'); b.hidden = !l.length; b.textContent = l.length; } catch (e) {} }
 
 /* ---------------- dashboard: figures, charts and recommended actions ---------------- */
-const DASH = { kind: '', region: '' }, DCACHE = {};
+const DASH = { kind: '', region: '' }, DSEEN = new Set();
 let LASTD = null;
 const DCOL = { B: '#FF6B14', A: '#77777F', C: '#FFB27A', D: '#F0483E', av: '#5AA9FF' };
 const DNAME = { B: 'Working', A: 'Idle', C: 'Maintenance', D: 'Waiting for repair' };
@@ -994,11 +1064,7 @@ function dashScope() {
   return DASH.kind === 'office' ? { kind: 'office', office: CTX.office, fleet: CTX.fleet || '' }
     : DASH.kind === 'region' ? { kind: 'region', region: DASH.region || c.reg } : { kind: 'nation' };
 }
-async function getDash(scope, fresh) {
-  const k = JSON.stringify(scope);
-  if (!fresh && DCACHE[k] && Date.now() - DCACHE[k].t < 300000) return DCACHE[k].d;
-  const d = await call('getDashboard', TOKEN, scope); DCACHE[k] = { t: Date.now(), d }; return d;
-}
+function getDash(scope) { return cget('getDashboard', scope); }
 async function vDash() {
   title('Dashboard', 'Equipment use, repairs and what to do next');
   const el = $('#v-dash'), c = dashCan(), sc = dashScope();
@@ -1047,7 +1113,8 @@ function drawDash(D) {
     ${area && D.breakdown.length ? `<div class="ph" style="margin-top:22px"><div class="hd"><h3><span class="ic dk"><i class="ti ti-${D.kind === 'nation' ? 'map-2' : 'building-community'}"></i></span>By ${D.kind === 'nation' ? 'region' : 'office'} · ${esc(fmtP(K.period))}<small>Utilization of each ${D.kind === 'nation' ? 'region' : 'office'}; select one to open it</small></h3></div>
       <div class="klg"><span><i class="sq" style="background:${DCOL.B}"></i>Utilization</span><span><i class="dash"></i>All ${D.kind === 'nation' ? 'regions' : 'offices'}: ${N(K.util, 0)}%</span></div>
       <div class="hbars" id="dBars">${D.breakdown.map((r, i) => `<button class="hb" data-i="${i}"><span class="nm">${esc(D.kind === 'nation' ? rgName(r.key) : r.key)}</span><span class="tr"><s style="left:${K.util}%"></s><i data-w="${r.util}"></i><em style="left:0">${N(r.util, 0)}%</em></span><span class="meta">${N(r.units, 0)} units · ${N(r.down, 0)} down${D.kind === 'nation' ? ' · ' + r.n + '/' + r.expected + ' filed' : ''}</span></button>`).join('')}</div></div>` : ''}`;
-  drawCharts(D, true);
+  const sk = D.kind + '|' + JSON.stringify(D.scope) + '|' + D.asOf, first = !DSEEN.has(sk); DSEEN.add(sk);
+  drawCharts(D, first);
   requestAnimationFrame(() => requestAnimationFrame(() => {
     $$('#dSeg i').forEach(s => s.style.flexBasis = 'calc((100% - 6px) * ' + (+s.dataset.w / 100) + ')');
     $$('#dBars .hb').forEach(r => { const w = r.querySelector('i').dataset.w; r.querySelector('i').style.width = w + '%'; r.querySelector('em').style.left = w + '%'; });
@@ -1152,7 +1219,7 @@ const repFig = s => { if (!s || !s[0]) return s && s[7] ? N(s[7], 0) + ' lines t
 const repBar = s => !s || !s[0] ? '' : `<span class="mbar" aria-hidden="true">${[['B', 2], ['A', 1], ['C', 3], ['D', 4]].filter(([k, j]) => s[j] > 0).map(([k, j]) => `<i style="flex:${s[j]} 1 0;background:${DCOL[k]}"></i>`).join('')}</span>`;
 async function vHome() {
   title('Home', 'Your office at a glance'); const el = $('#v-home'); spin(el, 'Reading your office');
-  let O; try { O = await call('getOffice', TOKEN, CTX.office, CTX.fleet); } catch (e) { el.innerHTML = `<div class="empty"><i class="ti ti-alert-triangle"></i>${esc(e.message)}</div>`; return; }
+  let O; try { O = await cget('getOffice', CTX.office, CTX.fleet); } catch (e) { el.innerHTML = `<div class="empty"><i class="ti ti-alert-triangle"></i>${esc(e.message)}</div>`; return; }
   const cur = O.reports.find(r => r.period === PERIOD), st = cur ? cur.status : 'Not started';
   const today = new Date(); today.setHours(0, 0, 0, 0);
   const due = H.due.map(d => { const dd = new Date(d.date + 'T00:00:00'), left = Math.round((dd - today) / 864e5);
@@ -1170,19 +1237,26 @@ async function vHome() {
      <div class="due">${due}</div>
      <div style="display:flex;gap:10px;margin-top:20px;flex-wrap:wrap"><button class="btn wht" id="hOpen"><i class="ti ti-clipboard-text"></i>${st === 'Not started' && O.caps.prepare ? 'Start this month’s report' : 'Open this month’s report'}</button>
        <span style="display:flex;gap:10px"><button class="btn" id="hPrev" aria-label="Previous month"><i class="ti ti-chevron-left"></i></button><button class="btn" id="hNext" aria-label="Next month"><i class="ti ti-chevron-right"></i></button></span></div></div>
-   <div class="ph"><div class="hd"><h3><span class="ic"><i class="ti ti-bulldozer"></i></span>Fleet<small>Units on the register for this office</small></h3></div>
-     <div class="big">${CTX.fleet ? (L ? N(L.units) : '0') : N(O.onRegister)}</div><div class="cap">${L ? 'Last report: ' + esc(fmtP(L.period)) + ' · ' + N(L.units) + ' units · ' + esc(L.status) : 'No report on file yet'}</div>${bar}</div>
+   ${H.me.national ? `<div class="ph" id="hNat"><div class="hd"><h3><span class="ic"><i class="ti ti-world"></i></span>Fleet nationwide<small>Every unit on the register</small></h3></div><div class="spin" style="min-height:120px"><div><i class="ti ti-loader-2"></i><div>Counting every unit</div></div></div></div>` : `<div class="ph"><div class="hd"><h3><span class="ic"><i class="ti ti-bulldozer"></i></span>Fleet<small>Units on the register for this office</small></h3></div>
+     <div class="big">${CTX.fleet ? (L ? N(L.units) : '0') : N(O.onRegister)}</div><div class="cap">${L ? 'Last report: ' + esc(fmtP(L.period)) + ' · ' + N(L.units) + ' units · ' + esc(L.status) : 'No report on file yet'}</div>${bar}</div>`}
   </div>
-  <div class="ph attn"><div class="hd"><h3><span class="ic"><i class="ti ti-bulb"></i></span>Recommended actions<small>From the last 3 monthly reports of this office</small></h3><button class="btn sm" id="hDash"><i class="ti ti-chart-area-line"></i>Open the dashboard</button></div>
+  <div class="ph attn"><div class="hd"><h3><span class="ic"><i class="ti ti-bulb"></i></span>Recommended actions<small>${H.me.national ? 'Nationwide, office by office' : 'From the last 3 monthly reports of this office'}</small></h3><button class="btn sm" id="hDash"><i class="ti ti-chart-area-line"></i>Open the dashboard</button></div>
    <div class="acts" id="hActs"><div class="spin" style="min-height:110px"><div><i class="ti ti-loader-2"></i><div>Checking the units</div></div></div></div></div>
   <div class="ph"><div class="hd"><h3><span class="ic dk"><i class="ti ti-history"></i></span>Reports on file<small>${O.reports.length} shown, newest first, with the figures on record</small></h3></div>
    <div class="list">${O.reports.map(r => `<button class="li" data-p="${r.period}"><span class="ic dk"><i class="ti ti-file-text"></i></span><span class="grow"><b>${esc(fmtP(r.period))}</b><small>${repFig(r.s)}${r.received ? ' · received ' + esc(r.received) : ''}</small></span>${repBar(r.s)}${pill(r.status)}</button>`).join('') || '<div class="empty"><i class="ti ti-file-off"></i>No reports yet</div>'}</div></div>`;
-  $('#hDash').onclick = () => { DASH.kind = 'office'; go('dash'); };
-  const hc = { ...CTX }, hs = { kind: 'office', office: hc.office, fleet: hc.fleet || '' };
+  $('#hDash').onclick = () => { DASH.kind = H.me.national ? 'nation' : 'office'; go('dash'); };
+  const hc = { ...CTX }, hs = H.me.national ? { kind: 'nation' } : { kind: 'office', office: hc.office, fleet: hc.fleet || '' };
+  if (H.me.national) cget('getFleet', {}).then(F => { const box = $('#hNat'); if (!box || VIEW !== 'home') return;
+    const here = (F.regions.find(r => r.offices.some(o => o.office === hc.office)) || { offices: [] }).offices.find(o => o.office === hc.office);
+    box.innerHTML = `<div class="hd"><h3><span class="ic"><i class="ti ti-world"></i></span>Fleet nationwide<small>Every unit on the register</small></h3></div>
+      <div class="big">${N(F.total, 0)}</div><div class="cap">units in ${N(F.offices, 0)} offices${here ? ' · ' + N(here.units, 0) + ' at ' + esc(hc.office) : ''}</div>
+      <div class="dlist" style="margin-top:14px">${F.regions.slice(0, 5).map(r => `<div><i style="background:${DCOL.B}"></i>${esc(r.code === 'Other' ? 'Not a reporting office' : rgName(r.code))}<b>${N(r.units, 0)}</b><small>${N(pc(r.units, F.total), 0)}%</small></div>`).join('')}</div>
+      <button class="btn sm" id="hAll" style="margin-top:14px"><i class="ti ti-bulldozer"></i>Browse all equipment</button>`;
+    $('#hAll').onclick = () => go('registry'); }).catch(e => { const box = $('#hNat'); if (box) box.innerHTML = `<div class="empty">${esc(e.message)}</div>`; });
   getDash(hs).then(D => { const box = $('#hActs'); if (!box || VIEW !== 'home' || CTX.office !== hc.office || CTX.fleet !== hc.fleet) return;
     const A = (D.actions || []).slice(0, 3);
     box.innerHTML = A.length ? A.map((a, i) => actHtml(a, i, true)).join('') : '<div class="empty">No monthly figures on file yet.</div>';
-    wireActs(box, D); box.querySelectorAll('.act').forEach(x => { x.style.cursor = 'pointer'; x.onclick = e => { if (!e.target.closest('button')) { DASH.kind = 'office'; go('dash'); } }; });
+    wireActs(box, D); box.querySelectorAll('.act').forEach(x => { x.style.cursor = 'pointer'; x.onclick = e => { if (!e.target.closest('button')) { DASH.kind = H.me.national ? 'nation' : 'office'; go('dash'); } }; });
   }).catch(e => { const box = $('#hActs'); if (box) box.innerHTML = `<div class="empty">${esc(e.message)}</div>`; });
   $('#hOpen').onclick = () => go('report');
   $('#hPrev').onclick = () => { PERIOD = addM(PERIOD, -1); vHome(); };
@@ -1216,7 +1290,7 @@ async function vReport(office, fleet, period) {
   drawReport();
 }
 async function loadReport(office, fleet, period) {
-  REP = await call('getReport', TOKEN, office, fleet || '', period);
+  REP = await cget('getReport', office, fleet || '', period);
   const dim = REP.days;
   ROWS = REP.units.map(u => {
     const p = u.prev ? fromCur(u.prev, dim) : {};
@@ -1282,7 +1356,7 @@ function cell(r, i, c) {
 function drawRows() {
   const gb = $('#gb'); if (!gb) return;
   gb.innerHTML = ROWS.map((r, i) => { const u = r.u, cc = rowCalc(r);
-    return `<tr class="${r.inc ? '' : 'off'} ${r.inc && cc.bad ? 'bad' : ''}"><td class="u">${REP.editable ? `<input type="checkbox" data-inc="${i}" ${r.inc ? 'checked' : ''}> ` : ''}<b style="display:inline">${esc(u.dpcn)}</b>
+    return `<tr class="${r.inc ? '' : 'off'} ${r.inc && cc.bad ? 'bad' : ''}"><td class="u">${REP.editable ? `<input type="checkbox" data-inc="${i}" ${r.inc ? 'checked' : ''}> ` : ''}<b style="display:inline">${dpBtn(u.dpcn)}</b>
       <small>${esc(u.type)} · ${esc(u.desc || u.make || '')}${u.plate ? ' · ' + esc(u.plate) : ''}${u.year ? ' · ' + u.year : ''}</small></td>${COLS.map(c => cell(r, i, c)).join('')}
       <td>${REP.editable && u.prev ? `<button class="cp" data-cp="${i}" title="Copy last month"><i class="ti ti-copy"></i></button>` : ''}<button class="cp" data-u="${esc(u.dpcn)}" title="Unit profile"><i class="ti ti-id"></i></button></td></tr>`; }).join('');
   $('#cnt').textContent = ROWS.filter(r => r.inc).length + ' of ' + ROWS.length + ' units included';
@@ -1314,7 +1388,7 @@ function addUnitDlg() {
     <input class="inp" id="auD" placeholder="e.g. H1-5773"><div class="err" id="auE"></div><button class="btn pri" id="auGo"><i class="ti ti-check"></i>Add to this report</button>`);
   $('#auD').focus();
   $('#auGo').onclick = async () => { const d = $('#auD').value.trim().toUpperCase(); if (ROWS.some(r => r.u.dpcn === d)) { $('#auE').textContent = 'This unit is already in the report.'; return; }
-    try { const x = await call('addUnit', TOKEN, d); addRow(x); closeSheet(); drawReport(); toast(d + ' added'); } catch (e) { $('#auE').textContent = e.message; } };
+    try { const x = await call('addUnit', TOKEN, d); afterWrite(); addRow(x); closeSheet(); drawReport(); toast(d + ' added'); } catch (e) { $('#auE').textContent = e.message; } };
 }
 function demandGroups() {
   const g = {}; ROWS.filter(r => r.inc).forEach(r => { const k = (r.v.qre ? 2 : 1) + '|' + (r.u.type || '?'); (g[k] = g[k] || { form: r.v.qre ? 2 : 1, type: r.u.type, n: 0 }).n++; });
@@ -1343,7 +1417,7 @@ async function save(submit) {
   const payload = { office: REP.office.office || CTX.office, fleet: REP.fleet, period: REP.period, fuelPrice: $('#fuelP').value, remarks: $('#rmk').value, demand: DEM,
     units: inc.map(r => { const c = rowCalc(r), v = r.v; return Object.assign({ dpcn: r.u.dpcn }, v, { util: num(v.util) === '' ? c.autoU : v.util }); }) };
   $$('#sv,#sb').forEach(b => b.disabled = true);
-  try { const res = await call('saveReport', TOKEN, payload, submit); toast(submit ? 'Submitted. It now waits for review and approval.' : 'Draft saved' + (res.warnings.length ? ' (' + res.warnings.length + ' day warnings)' : '')); refreshBadge(); vReport(payload.office, payload.fleet, payload.period); }
+  try { const res = await call('saveReport', TOKEN, payload, submit); afterWrite(); toast(submit ? 'Submitted. It now waits for review and approval.' : 'Draft saved' + (res.warnings.length ? ' (' + res.warnings.length + ' day warnings)' : '')); refreshBadge(); vReport(payload.office, payload.fleet, payload.period); }
   catch (e) { toast(e.message, true); $$('#sv,#sb').forEach(b => b.disabled = false); }
 }
 function doAct(a) {
@@ -1352,14 +1426,14 @@ function doAct(a) {
     <label class="field"><span>${a === 'return' ? 'What needs to be corrected (required)' : 'Remarks (optional)'}</span><textarea class="inp" id="acR" rows="3"></textarea></label><div class="err" id="acE"></div>
     <button class="btn ${a === 'return' ? 'red' : 'pri'}" id="acGo"><i class="ti ti-check"></i>${lbl}</button>`);
   $('#acGo').onclick = async () => { $('#acGo').disabled = true;
-    try { const r = await call('act', TOKEN, REP.rid, a, $('#acR').value); closeSheet(); toast('Report is now ' + r.status); refreshBadge(); vReport(REP.office.office, REP.fleet, REP.period); }
+    try { const r = await call('act', TOKEN, REP.rid, a, $('#acR').value); afterWrite(); closeSheet(); toast('Report is now ' + r.status); refreshBadge(); vReport(REP.office.office, REP.fleet, REP.period); }
     catch (e) { $('#acE').textContent = e.message; $('#acGo').disabled = false; } };
 }
 
 /* ---------------- to do ---------------- */
 async function vInbox() {
   title('To do', 'Reports waiting for you'); const el = $('#v-inbox'); spin(el, 'Checking reports');
-  let L; try { L = await call('getInbox', TOKEN); } catch (e) { el.innerHTML = `<div class="empty">${esc(e.message)}</div>`; return; }
+  let L; try { L = await cget('getInbox'); } catch (e) { el.innerHTML = `<div class="empty">${esc(e.message)}</div>`; return; }
   const b = $('#bdIn'); b.hidden = !L.length; b.textContent = L.length;
   el.innerHTML = `<div class="ph"><div class="hd"><h3><span class="ic"><i class="ti ti-inbox"></i></span>${L.length} report(s) need you<small>Open one to review, approve, validate, receive or finish it</small></h3></div>
    <div class="list">${L.map(x => `<button class="li" data-o="${esc(x.office)}" data-f="${esc(x.fleet)}" data-p="${x.period}"><span class="ic"><i class="ti ti-file-check"></i></span><span class="grow"><b>${esc(x.office)}${x.fleet ? ' (' + esc(x.fleet) + ')' : ''} · ${esc(fmtP(x.period))}</b><small>${esc(x.why)}${x.region ? ' · Region ' + esc(x.region) : ''}</small></span>${pill(x.status)}</button>`).join('') || '<div class="empty"><i class="ti ti-mood-smile"></i>Nothing waiting for you</div>'}</div></div>`;
@@ -1370,7 +1444,7 @@ async function vInbox() {
 const RORDER = ['CO', 'NCR', 'CAR', 'I', 'II', 'III', 'IV-A', 'MIMAROPA', 'V', 'VI', 'NIR', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII', 'XIII'];
 async function vBoard() {
   title('All offices', 'Who has filed for ' + fmtP(PERIOD)); const el = $('#v-board'); spin(el, 'Reading every office');
-  let B; try { B = await call('getBoard', TOKEN, PERIOD); } catch (e) { el.innerHTML = `<div class="empty">${esc(e.message)}</div>`; return; }
+  let B; try { B = await cget('getBoard', PERIOD); } catch (e) { el.innerHTML = `<div class="empty">${esc(e.message)}</div>`; return; }
   const c = s => B.rows.filter(r => s.indexOf(r.status) >= 0).length;
   const regs = {}; B.rows.forEach(r => (regs[r.region || '?'] = regs[r.region || '?'] || []).push(r));
   const keys = Object.keys(regs).sort((a, b) => (RORDER.indexOf(a) + 99) % 99 - (RORDER.indexOf(b) + 99) % 99);
@@ -1389,40 +1463,110 @@ async function vBoard() {
 }
 
 /* ---------------- registry and unit profile ---------------- */
+/* ---------------- equipment: every unit nationwide (BOE) or of this office, each DPCN opens its profile ---------------- */
+const FL = { region: '', office: '', q: '' };
+const dpl = d => `<span class="dpl" data-dp="${esc(d)}">${esc(d)}</span>`;
+const dpBtn = d => `<button class="dp" data-dp="${esc(d)}" title="Open this unit">${esc(d)}</button>`;
+document.addEventListener('click', e => { const t = e.target.closest('[data-dp]'); if (!t) return; e.preventDefault(); e.stopPropagation(); unitDlg(t.dataset.dp); }, true);
 function vRegistry() {
-  title('Equipment registry', 'Search every unit by DPCN, plate, make, serial or office'); const el = $('#v-registry');
-  el.innerHTML = `<div class="ph warm"><div class="hd"><h3><span class="ic"><i class="ti ti-search"></i></span>Find a unit<small>23,000+ units from the DPCN Database and the monthly reports</small></h3></div>
-    <input class="inp" id="rq" placeholder="e.g. H1-5773, SJJ 312, Hino, Batangas"></div><div class="list" id="rl" style="margin-top:18px"></div>`;
-  const q = $('#rq'); q.focus();
-  q.oninput = () => { clearTimeout(q.t); q.t = setTimeout(async () => { const s = q.value.trim(); if (s.length < 2) { $('#rl').innerHTML = ''; return; } spin($('#rl'), 'Searching');
-    try { const L = await call('searchUnits', TOKEN, s); $('#rl').innerHTML = L.map(u => `<button class="li" data-u="${esc(u.dpcn)}"><span class="ic"><i class="ti ti-bulldozer"></i></span><span class="grow"><b>${esc(u.dpcn)} · ${esc(u.desc || u.make || u.type)}</b><small>${esc(u.make || '')} ${u.plate ? '· ' + esc(u.plate) : ''} · ${esc(u.office || 'no office yet')}</small></span><span class="pill">${esc(u.type)}</span></button>`).join('') || '<div class="empty"><i class="ti ti-zoom-cancel"></i>No unit found</div>';
-      $$('#rl [data-u]').forEach(b => b.onclick = () => unitDlg(b.dataset.u)); } catch (e) { $('#rl').innerHTML = `<div class="empty">${esc(e.message)}</div>`; } }, 350); };
+  title('Equipment', H.me.national ? 'Every unit on the register, nationwide' : 'Every unit on the register of ' + CTX.office);
+  const el = $('#v-registry');
+  el.innerHTML = `<div class="ph warm"><div class="hd"><h3><span class="ic"><i class="ti ti-search"></i></span>Find a unit<small>Search by DPCN, plate, make, serial or office</small></h3></div>
+    <input class="inp" id="rq" placeholder="e.g. H1-5773, SJJ 312, Hino, Batangas" value="${esc(FL.q)}"></div><div class="list" id="rl" style="margin-top:18px"></div><div id="fb" style="margin-top:22px"></div>`;
+  const q = $('#rq');
+  const find = async () => { const s = q.value.trim(); FL.q = s; $('#fb').hidden = s.length >= 2; if (s.length < 2) { $('#rl').innerHTML = ''; return; } spin($('#rl'), 'Searching');
+    try { const L = await cget('searchUnits', s); if (q.value.trim() !== s) return; $('#rl').innerHTML = L.map(u => `<button class="li" data-dp="${esc(u.dpcn)}"><span class="ic"><i class="ti ti-bulldozer"></i></span><span class="grow"><b>${esc(u.dpcn)} · ${esc(u.desc || u.make || u.type)}</b><small>${esc(u.make || '')} ${u.plate ? '· ' + esc(u.plate) : ''} · ${esc(u.office || 'no office yet')}</small></span><span class="pill">${esc(u.type)}</span></button>`).join('') || '<div class="empty"><i class="ti ti-zoom-cancel"></i>No unit found</div>'; }
+    catch (e) { $('#rl').innerHTML = `<div class="empty">${esc(e.message)}</div>`; } };
+  q.oninput = () => { clearTimeout(q.t); q.t = setTimeout(find, 350); };
+  if (FL.q.length >= 2) find();
+  if (!H.me.national && !FL.office) FL.office = CTX.office;
+  drawFleet();
+}
+async function drawFleet() {
+  const b = $('#fb'); if (!b) return;
+  if (FL.office) return drawOfficeFleet(b);
+  spin(b, 'Counting every unit on the register');
+  let F; try { F = await cget('getFleet', {}); } catch (e) { b.innerHTML = `<div class="empty">${esc(e.message)}</div>`; return; }
+  if (VIEW !== 'registry' || FL.office) return;
+  const regs = FL.region ? F.regions.filter(r => r.code === FL.region) : F.regions, mx = Math.max(1, ...F.regions.map(r => r.units));
+  const tile = (cls, ic, lbl, v, cap) => `<div class="stat ${cls}"><div class="lbl"><span class="ic ${cls === 'or' ? '' : 'dk'}"><i class="ti ti-${ic}"></i></span>${esc(lbl)}</div><div class="v">${v}</div><div class="cap">${cap}</div></div>`;
+  const top = F.statuses.slice(0, 3);
+  b.innerHTML = `<div class="kpis" style="grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,1fr))">
+      ${tile('or', 'bulldozer', 'Units on the register', N(F.total, 0), 'nationwide, from the DPCN Database and the monthly reports')}
+      ${tile('', 'building-community', 'Offices with units', N(F.offices, 0), 'in ' + N(F.regions.length, 0) + ' regions and the Central Office')}
+      ${tile('', 'category', 'Equipment types', N(F.types.length, 0), 'largest: ' + esc(F.types[0] ? (F.types[0].name || F.types[0].code) : '—'))}
+      ${tile('', 'list-check', 'Status on the register', N(top[0] ? top[0].n : 0, 0), esc(top[0] ? top[0].status : ''))}</div>
+    <div class="dgrid">
+      <div class="ph"><div class="hd"><h3><span class="ic"><i class="ti ti-map-2"></i></span>${FL.region ? esc(rgName(FL.region)) + ' · offices' : 'Units by region'}<small>${FL.region ? 'Select an office to list every unit' : 'Select a region to see its offices'}</small></h3>${FL.region ? '<button class="btn sm" id="flBack"><i class="ti ti-arrow-left"></i>All regions</button>' : ''}</div>
+        <div class="hbars" id="flBars">${FL.region ? regs[0].offices.map((o, i) => `<button class="hb" data-o="${esc(o.office)}"><span class="nm">${esc(o.office.replace(' District Engineering Office', ' DEO'))}</span><span class="tr"><i data-w="${o.units / Math.max(1, regs[0].offices[0].units) * 100}"></i><em style="left:0">${N(o.units, 0)}</em></span><span class="meta">${esc(o.cat)}</span></button>`).join('')
+          : regs.map(r => `<button class="hb" data-r="${esc(r.code)}"><span class="nm">${esc(r.code === 'Other' ? 'Not a reporting office' : rgName(r.code))}</span><span class="tr"><i data-w="${r.units / mx * 100}"></i><em style="left:0">${N(r.units, 0)}</em></span><span class="meta">${r.offices.length} offices</span></button>`).join('')}</div></div>
+      <div style="display:flex;flex-direction:column;gap:22px;min-width:0">
+        <div class="ph"><div class="hd"><h3><span class="ic dk"><i class="ti ti-category"></i></span>Units by type<small>Top 12 of ${F.types.length}</small></h3></div>
+          <div class="dlist">${F.types.slice(0, 12).map(t => `<div><i style="background:${DCOL.B}"></i>${esc(t.name || t.code)} <span class="cap">${esc(t.code)}</span><b>${N(t.n, 0)}</b><small>${N(pc(t.n, F.total), 1)}%</small></div>`).join('')}</div></div>
+        <div class="ph"><div class="hd"><h3><span class="ic dk"><i class="ti ti-list-check"></i></span>Status on the register</h3></div>
+          <div class="dlist">${F.statuses.slice(0, 8).map(t => `<div><i style="background:#77777F"></i>${esc(t.status)}<b>${N(t.n, 0)}</b><small>${N(pc(t.n, F.total), 1)}%</small></div>`).join('')}</div></div></div></div>`;
+  requestAnimationFrame(() => requestAnimationFrame(() => $$('#flBars .hb').forEach(r => { const i = r.querySelector('i'), w = i.dataset.w; i.style.width = w + '%'; r.querySelector('em').style.left = w + '%'; })));
+  $$('#flBars [data-r]').forEach(x => x.onclick = () => { FL.region = x.dataset.r; drawFleet(); $('#main').scrollTop = 0; });
+  $$('#flBars [data-o]').forEach(x => x.onclick = () => { FL.office = x.dataset.o; drawFleet(); $('#main').scrollTop = 0; });
+  const bk = $('#flBack'); if (bk) bk.onclick = () => { FL.region = ''; drawFleet(); };
+}
+async function drawOfficeFleet(b) {
+  spin(b, 'Listing the units of ' + FL.office);
+  let F; try { F = await cget('getFleet', { office: FL.office }); } catch (e) { b.innerHTML = `<div class="empty">${esc(e.message)}</div>`; return; }
+  if (VIEW !== 'registry' || FL.office !== F.office) return;
+  const n = F.units.length, rep = F.units.filter(u => u.last), wk = rep.filter(u => u.last.B > 0).length, dn = rep.filter(u => u.last.D >= 15).length;
+  b.innerHTML = `<div class="ph"><div class="hd"><h3><span class="ic"><i class="ti ti-building"></i></span>${esc(F.office)}<small>${N(n, 0)} units on the register${F.period ? ' · days from the ' + esc(fmtP(F.period)) + ' report' : ''}</small></h3>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">${H.me.national ? `<button class="btn sm" id="flUp"><i class="ti ti-arrow-left"></i>${FL.region ? esc(rgName(FL.region)) : 'All regions'}</button>` : ''}</div></div>
+    <div class="chips" style="margin-bottom:12px"><span class="chip">${N(rep.length, 0)} in the last report</span><span class="chip">${N(wk, 0)} worked</span><span class="chip">${N(dn, 0)} down 15+ days</span></div>
+    <input class="inp" id="flQ" placeholder="Filter this list (DPCN, type, make, plate, end user)" style="margin-bottom:12px">
+    <div class="ulist" id="flL">${F.units.map(u => `<div class="urow" data-n="${esc((u.dpcn + ' ' + u.type + ' ' + u.desc + ' ' + u.make + ' ' + u.plate + ' ' + u.endUser).toLowerCase())}">
+      <span class="ic dk" style="width:36px;height:36px;border-radius:12px;font-size:17px"><i class="ti ti-bulldozer"></i></span>
+      <span class="grow"><b>${dpBtn(u.dpcn)}${u.desc ? ' · ' + esc(u.desc) : ''}</b><small>${[u.type, u.make, u.plate, u.year ? u.year + ' (' + (new Date().getFullYear() - u.year) + ' years old)' : '', u.endUser].filter(Boolean).map(esc).join(' · ')}</small>
+      <span class="mm">${u.status ? `<span>${esc(u.status)}</span>` : ''}${u.bhme ? '<span>BHME</span>' : ''}${u.qre ? '<span>QRE</span>' : ''}${u.last ? `<span>${N(u.last.B, 0)} days worked</span><span>${N(u.last.A, 0)} idle</span>${u.last.D ? `<span class="${u.last.D >= 15 ? 'd' : ''}">${N(u.last.D, 0)} waiting for repair</span>` : ''}` : '<span>not in the last report</span>'}</span></span>
+      <i class="ti ti-chevron-right" style="color:var(--mu)"></i></div>`).join('') || '<div class="empty">No unit on the register of this office</div>'}</div></div>`;
+  $$('#flL .urow').forEach(r => r.onclick = () => unitDlg(r.querySelector('[data-dp]').dataset.dp));
+  $('#flQ').oninput = () => { const s = $('#flQ').value.trim().toLowerCase(); $$('#flL [data-n]').forEach(r => r.hidden = s && r.dataset.n.indexOf(s) < 0); };
+  const up = $('#flUp'); if (up) up.onclick = () => { FL.office = ''; drawFleet(); };
 }
 async function unitDlg(d) {
-  openSheet('<div class="spin" style="min-height:240px"><div><i class="ti ti-loader-2"></i><div>Opening ' + esc(d) + '</div></div></div>');
-  let U; try { U = await call('getUnit', TOKEN, d); } catch (e) { $('#shB').innerHTML = `<div class="empty">${esc(e.message)}</div>`; return; }
-  const u = U.unit, hs = U.hist.slice(-36), W = 720, Hh = 150, bw = W / Math.max(hs.length, 1);
-  const bars = hs.map((h, i) => { const t = (n0(h.A) + n0(h.B) + n0(h.C) + n0(h.D)) || 1; let y = Hh; return [['B', 'var(--or)'], ['A', '#5c5c63'], ['C', 'var(--pe)'], ['D', 'var(--rd)']].map(([k, c]) => { const hh = n0(h[k]) / t * (Hh - 10); y -= hh; return `<rect x="${i * bw + 2}" y="${y}" width="${bw - 4}" height="${hh}" rx="2" fill="${c}"><title>${h.period} ${k}: ${h[k]}</title></rect>`; }).join(''); }).join('');
+  openSheet('<div class="uprof"><div class="spin" style="min-height:240px"><div><i class="ti ti-loader-2"></i><div>Opening ' + esc(d) + '</div></div></div></div>');
+  let U; try { U = await cget('getUnit', d); } catch (e) { $('#shB').innerHTML = `<div class="empty">${esc(e.message)}</div>`; return; }
+  const u = U.unit, ok = h => Math.max(n0(h.A), n0(h.B), n0(h.C), n0(h.D)) <= 31, hist = U.hist.filter(ok), bad = U.hist.length - hist.length;
+  const hs = hist.slice(-36), W = 720, Hh = 150, bw = W / Math.max(hs.length, 1);
+  const bars = hs.map((h, i) => { const t = (n0(h.A) + n0(h.B) + n0(h.C) + n0(h.D)) || 1; let y = Hh; return [['B', DCOL.B], ['A', DCOL.A], ['C', DCOL.C], ['D', DCOL.D]].map(([k, c]) => { const hh = n0(h[k]) / t * (Hh - 10); y -= hh; return hh > 0 ? `<rect x="${i * bw + 2}" y="${y}" width="${Math.max(1, bw - 4)}" height="${hh}" rx="2" fill="${c}"><title>${esc(fmtP(h.period))} · ${DNAME[k]}: ${N(h[k], 1)} days</title></rect>` : ''; }).join(''); }).join('');
+  const l12 = hist.slice(-12), T = l12.reduce((t, h) => { t.A += n0(h.A); t.B += n0(h.B); t.C += n0(h.C); t.D += n0(h.D); return t; }, { A: 0, B: 0, C: 0, D: 0 }), tt = T.A + T.B + T.C + T.D;
+  const L = hist[hist.length - 1], yr = +((String(u['Model Year'] || '').match(/(19|20)\d{2}/) || String(u['Date Acquired'] || '').match(/(19|20)\d{2}/) || [])[0] || 0);
+  const ty = H.types && H.types[String(u['Type Code'] || '').toUpperCase()], cost = Number(String(u['Acquisition Cost'] || '').replace(/,/g, ''));
+  const fact = (ic, k, v) => v === '' || v == null || v === false ? '' : `<div class="uf"><span class="ic dk"><i class="ti ti-${ic}"></i></span><div><small>${esc(k)}</small><b>${esc(v)}</b></div></div>`;
   const kv = o => Object.keys(o).filter(k => o[k] !== '' && o[k] != null && o[k] !== false).map(k => `<dt>${esc(k)}</dt><dd>${esc(o[k] === true ? 'Yes' : o[k])}</dd>`).join('');
-  $('#shB').innerHTML = `<div class="hd"><h3><span class="ic"><i class="ti ti-bulldozer"></i></span>${esc(u.DPCN)}<small>${esc(u.Description || u['Make and Model'] || u['Type Code'])}</small></h3><span class="pill">${esc(u.Status || 'On register')}</span></div>
-    <div class="ph" style="padding:16px"><div class="cap" style="margin-bottom:6px">Days by status, last ${hs.length} months on file (orange utilized, grey idle, peach maintenance, red awaiting repair)</div>
-    ${hs.length ? `<svg class="hist" viewBox="0 0 ${W} ${Hh}" preserveAspectRatio="none">${bars}</svg><div class="lg"><span>${esc(fmtP(hs[0].period))}</span><span style="margin-left:auto">${esc(fmtP(hs[hs.length - 1].period))}</span></div>` : '<div class="empty">No monthly report has this unit yet</div>'}</div>
-    <div class="duo" style="margin-top:18px"><div><h4>Register</h4><dl class="kv">${kv(u)}</dl></div><div><h4>Property records</h4>${Object.keys(U.prop).length ? `<dl class="kv">${kv(U.prop)}</dl>` : '<div class="cap">None in the DPCN Database</div>'}</div></div>
-    <h4 style="margin-top:18px">Monthly history (${U.hist.length})</h4><div class="hscroll"><table><thead><tr><th>Period · office</th><th>A</th><th>B</th><th>C</th><th>D</th><th>Rental [F]</th><th>O&amp;M [K]</th></tr></thead><tbody>
-    ${U.hist.slice().reverse().map(h => `<tr><td>${esc(fmtP(h.period))} <span class="cap">${esc(h.office)}</span></td><td>${N(h.A, 1)}</td><td>${N(h.B, 1)}</td><td>${N(h.C, 1)}</td><td>${N(h.D, 1)}</td><td>${N(h.F)}</td><td>${N(h.K)}</td></tr>`).join('')}</tbody></table></div>`;
+  const kp = (cls, lbl, v, cap) => `<div class="stat ${cls}"><div class="cap">${esc(lbl)}</div><div class="v">${v}</div><div class="cap">${cap}</div></div>`;
+  $('#shB').innerHTML = `<div class="uprof"><div class="hd"><h3><span class="ic"><i class="ti ti-bulldozer"></i></span>${esc(u.DPCN)}<small>${esc(u.Description || (ty && ty.name) || u['Make and Model'] || u['Type Code'] || '')}</small></h3>
+      <div class="chips">${u.Status ? `<span class="pill">${esc(u.Status)}</span>` : ''}${/^(true|yes|y|1)$/i.test(String(u.BHME || '')) ? '<span class="pill">BHME</span>' : ''}${/^(true|yes|y|1)$/i.test(String(u.QRE || '')) ? '<span class="pill">QRE</span>' : ''}</div></div>
+    <div class="ufacts">${fact('category', 'Type', [u['Type Code'], ty && ty.name].filter(Boolean).join(' · '))}${fact('truck', 'Make and model', u['Make and Model'])}${fact('id', 'Plate no.', u['Plate No.'])}
+      ${fact('calendar', 'Model year', yr ? yr + ' · ' + (new Date().getFullYear() - yr) + ' years old' : '')}${fact('building', 'Office / unit', u['Office / Unit'])}${fact('user', 'End user', [u['End User'], u['Position/Designation']].filter(Boolean).join(', '))}
+      ${fact('cash', 'Acquisition cost', cost ? '₱' + N(cost, 2) : '')}${fact('calendar-event', 'Date acquired', u['Date Acquired'])}${fact('engine', 'Engine serial no.', u['Engine Serial No.'])}${fact('barcode', 'Unit serial no.', u['Unit Serial No.'])}</div>
+    <div class="ukp">${kp('or', 'Utilization, last ' + l12.length + ' months', tt ? N(pc(T.B, tt), 0) + '%' : '—', 'working days of all days on file')}${kp('', 'Days worked', N(T.B, 0), 'in the last ' + l12.length + ' reports')}
+      ${kp('', 'Waiting for repair', N(T.D, 0), 'days in the last ' + l12.length + ' reports')}${kp('', 'Last report', L ? esc(shortP(L.period)) : '—', L ? esc(L.office) : 'never reported')}</div>
+    <div class="ph" style="padding:16px"><div class="klg">${['B', 'A', 'C', 'D'].map(k => `<span><i class="sq" style="background:${DCOL[k]}"></i>${DNAME[k]}</span>`).join('')}</div>
+      ${hs.length ? `<svg class="hist" viewBox="0 0 ${W} ${Hh}" preserveAspectRatio="none" role="img" aria-label="Days by status per month">${bars}</svg><div class="lg"><span>${esc(fmtP(hs[0].period))}</span><span style="margin-left:auto">${esc(fmtP(hs[hs.length - 1].period))}</span></div>` : '<div class="empty">No monthly report has this unit yet</div>'}
+      ${bad ? `<div class="cap" style="margin-top:8px">${bad} month${bad > 1 ? 's' : ''} with a day count above 31 ${bad > 1 ? 'are' : 'is'} left out (listed under Report lines to correct).</div>` : ''}</div>
+    <h4 style="margin-top:18px">Monthly history (${U.hist.length})</h4><div class="hscroll"><table><thead><tr><th>Month · office</th><th>Worked (B)</th><th>Idle (A)</th><th>Maint. (C)</th><th>Repair (D)</th><th>Rental [F]</th><th>O&amp;M [K]</th></tr></thead><tbody>
+    ${U.hist.slice().reverse().map(h => `<tr${ok(h) ? '' : ' style="color:#FF8C84"'}><td>${esc(fmtP(h.period))} <span class="cap">${esc(h.office)}</span></td><td>${N(h.B, 1)}</td><td>${N(h.A, 1)}</td><td>${N(h.C, 1)}</td><td>${N(h.D, 1)}</td><td>${N(h.F)}</td><td>${N(h.K)}</td></tr>`).join('')}</tbody></table></div>
+    <details class="more"><summary>All register details</summary><dl class="kv">${kv(u)}</dl></details>
+    <details class="more"><summary>Property records (DPCN Database)</summary>${Object.keys(U.prop).length ? `<dl class="kv">${kv(U.prop)}</dl>` : '<div class="cap">None in the DPCN Database</div>'}</details></div>`;
 }
 
 /* ---------------- team ---------------- */
 async function vTeam() {
   title('Team and access', 'Who can prepare, review, approve and validate for ' + CTX.office); const el = $('#v-team'); spin(el, 'Reading the team');
-  let T; try { T = await call('getTeam', TOKEN, CTX.office); } catch (e) { el.innerHTML = `<div class="empty">${esc(e.message)}</div>`; return; }
+  let T; try { T = await cget('getTeam', CTX.office); } catch (e) { el.innerHTML = `<div class="empty">${esc(e.message)}</div>`; return; }
   const roles = H.me.boe ? ['Office', 'Preparer', 'Reviewer', 'Approver', 'Validator', 'BOE', 'Viewer'] : ['Preparer', 'Reviewer', 'Validator', 'Viewer'];
   el.innerHTML = `<div class="duo"><div class="ph"><div class="hd"><h3><span class="ic"><i class="ti ti-id-badge-2"></i></span>Officials from the PGD<small>Edit them in the Philippine Geographic Database, not here</small></h3></div>
      <div class="list">${T.officials.map(p => `<div class="li"><span class="ic dk"><i class="ti ti-user-star"></i></span><span class="grow"><b>${esc(p.name)}</b><small>${esc(p.pos)} · ${esc(p.email || 'no e-mail in the PGD')}</small></span><span class="pill">${esc(p.role)}</span></div>`).join('') || '<div class="empty">None listed</div>'}</div></div>
    <div class="ph"><div class="hd"><h3><span class="ic"><i class="ti ti-users-plus"></i></span>eFleet users of this office<small>Preparers, reviewers and validators not named in the PGD</small></h3></div>
      <div class="list">${T.users.map(u => `<div class="li"><span class="ic dk"><i class="ti ti-user"></i></span><span class="grow"><b>${esc(u.email)}</b><small>${esc(u.role)} · added ${esc(u.addedOn)} by ${esc(u.addedBy)}</small></span>${T.manage ? `<button class="btn sm ${u.active ? '' : 'pri'}" data-t="${esc(u.email)}|${esc(u.role)}|${u.active ? 0 : 1}">${u.active ? 'Disable' : 'Enable'}</button>` : `<span class="pill">${u.active ? 'Active' : 'Disabled'}</span>`}</div>`).join('') || '<div class="empty"><i class="ti ti-user-off"></i>No one added yet</div>'}</div>
      ${T.manage ? `<div class="duo" style="margin-top:16px"><input class="inp" id="tE" placeholder="name@dpwh.gov.ph"><select class="inp" id="tR">${roles.map(r => `<option>${r}</option>`).join('')}</select></div><div class="err" id="tErr"></div><button class="btn pri" id="tAdd"><i class="ti ti-user-plus"></i>Add to ${esc(CTX.office)}</button>` : ''}</div></div>`;
-  const put = async u => { try { await call('saveUser', TOKEN, u); toast('Saved'); vTeam(); } catch (e) { toast(e.message, true); } };
+  const put = async u => { try { await call('saveUser', TOKEN, u); afterWrite(); toast('Saved'); vTeam(); } catch (e) { toast(e.message, true); } };
   const add = $('#tAdd'); if (add) add.onclick = () => put({ email: $('#tE').value, role: $('#tR').value, office: CTX.office, active: true });
   $$('#v-team [data-t]').forEach(b => b.onclick = () => { const [e, r, a] = b.dataset.t.split('|'); put({ email: e, role: r, office: CTX.office, active: a === '1' }); });
 }
@@ -1508,20 +1652,20 @@ function paper(k) {
       ['A', 'B', 'Cn', 'Cj', 'Dn', 'Dj', 'pa', 'fb', 'la', 'lo', 'tot'].forEach(z => T[z] += n0(f[z])); T.fq += n0(v.fuelL);
       const split = f.ops ? tn(f.Cn) + tn(f.Cj) + tn(f.Dn) + tn(f.Dj) : `<td class="c n" colspan="2">${fN(f.C)} (C)</td><td class="c n" colspan="2">${fN(f.D)} (D)</td>`;
       const rem = [v.remarks, f.std ? '' : 'No DPWH Property Code No. yet'].filter(String).join('; ');
-      return `<tr>${td(esc(f.id), 'l')}${td(esc(f.plate))}${td(x(f.bhme))}${td(x(f.qre))}${tn(f.prev)}${tn(f.cur)}${td(esc(v.cond))}${tn(f.A)}${tn(f.B)}${split}${td(esc(mt))}${td(q || '')}${td(q ? 'job' : '')}${td(esc(desc), 'l')}${tn(f.pa, 2)}
+      return `<tr>${td(dpl(f.id), 'l')}${td(esc(f.plate))}${td(x(f.bhme))}${td(x(f.qre))}${tn(f.prev)}${tn(f.cur)}${td(esc(v.cond))}${tn(f.A)}${tn(f.B)}${split}${td(esc(mt))}${td(q || '')}${td(q ? 'job' : '')}${td(esc(desc), 'l')}${tn(f.pa, 2)}
         ${td(esc(v.fuelType || (n0(v.fuelL) ? 'Fuel' : '')))}${tn(v.fuelL, 2)}${td(n0(v.fuelL) ? 'L' : '')}${tn(f.fb, 2)}${tn(f.la, 2)}${tn(f.lo, 2)}${tn(f.tot, 2)}${td(esc(rem), 'l')}</tr>`; }).join('');
     html = head + body + `<tr class="tot">${td('TOTAL', 'l')}${td('')}${td('')}${td('')}${td('')}${td('')}${td('')}${tn(T.A)}${tn(T.B)}${tn(T.Cn)}${tn(T.Cj)}${tn(T.Dn)}${tn(T.Dj)}${td('')}${td('')}${td('')}${td('')}${tn(T.pa, 2)}${td('')}${tn(T.fq, 2)}${td('')}${tn(T.fb, 2)}${tn(T.la, 2)}${tn(T.lo, 2)}${tn(T.tot, 2)}${td('')}</tr>`;
     legend = `<b>Physical condition</b>VG very good · G good · F fair · P poor · S scrap<b>Operational status</b>A idle · B utilized · Cn minor / Cj major active maintenance · Dn minor / Dj major awaiting repair<b>Maintenance type</b>Stage 1 to 20 (PM every 1,000 km or 50 hrs) · PMX slow-wearing parts · PdM predictive · CM minor corrective · PI outsourced at accredited shop · XM express · CP major corrective<b>Fuel, oil and lubricants</b>Dsl blended diesel · Gas blended gasoline<b>Units without a DPWH Property Code No.</b>Listed on the last pages with the missing documents in Remarks`;
   } else if (k === 'e2') {
     ncol = 5;
     html = `<tr><th>DPWH Property Code No.</th><th>Government Plate No.</th><th>Present Work Location</th><th>End User Office</th><th>End User</th></tr>` +
-      U.map(f => `<tr>${td(esc(f.id), 'l')}${td(esc(f.plate))}${td(esc(f.v.workLoc), 'l')}${td(esc(f.v.euOffice), 'l')}${td(esc(f.v.endUser), 'l')}</tr>`).join('');
+      U.map(f => `<tr>${td(dpl(f.id), 'l')}${td(esc(f.plate))}${td(esc(f.v.workLoc), 'l')}${td(esc(f.v.euOffice), 'l')}${td(esc(f.v.endUser), 'l')}</tr>`).join('');
     legend = `<b>Present work location</b>Base Shop, Area Equipment Section, DEO or field office where the unit is working<b>End user office</b>Division (RO) or Section (DEO) where the unit is booked thru the PAR<b>End user</b>Official to whom the unit is issued thru the PAR`;
   } else if (k === 'e3') {
     ncol = 9; const D = U.filter(f => f.disp), lv = { IIRUP: 1, RDC: 2, CDC: 3 };
     html = `<tr><th rowspan="2">DPWH Property Code No.</th><th rowspan="2">Government Plate No.</th><th rowspan="2">End User Office</th><th rowspan="2">End User</th><th rowspan="2">Location</th><th colspan="3">Documentation Status</th><th rowspan="2">Appraised Value (PhP)</th></tr>
       <tr><th>Included in the IIRUP</th><th>With an Approved RDC Resolution for Disposal</th><th>With an Approved CDC Resolution for Disposal</th></tr>` +
-      (D.map(f => `<tr>${td(esc(f.id), 'l')}${td(esc(f.plate))}${td(esc(f.v.euOffice), 'l')}${td(esc(f.v.endUser), 'l')}${td(esc(f.v.workLoc), 'l')}${td(x(lv[f.disp] >= 1))}${td(x(lv[f.disp] >= 2))}${td(x(lv[f.disp] >= 3))}${tn(f.v.appraised, 2)}</tr>`).join('')
+      (D.map(f => `<tr>${td(dpl(f.id), 'l')}${td(esc(f.plate))}${td(esc(f.v.euOffice), 'l')}${td(esc(f.v.endUser), 'l')}${td(esc(f.v.workLoc), 'l')}${td(x(lv[f.disp] >= 1))}${td(x(lv[f.disp] >= 2))}${td(x(lv[f.disp] >= 3))}${tn(f.v.appraised, 2)}</tr>`).join('')
        || `<tr>${td('No unserviceable unit reported this month', 'l" colspan="9')}</tr>`);
     legend = `<b>Documentation status</b>Progressive: IIRUP, then RDC resolution, then CDC resolution<b>Appraised value</b>Latest minimum bid price (in-house, RDC or CDC appraisal)`;
   } else if (k === 'd1' || k === 'd2') {
@@ -1543,7 +1687,7 @@ function paper(k) {
       <tr><th>A</th><th>B</th><th>C</th><th>D</th><th>mm</th><th>dd</th><th>yyyy</th><th>Supposed-to-be Rentals</th><th>Admin. Labor Cost</th><th>TOTAL (PhP)</th><th>Total Operations and Maintenance Cost</th><th>TOTAL (PhP)</th></tr>` +
       U.map(f => { const G = f.F * (f.A + f.B) / 30, H = f.la, I = G + H, J = f.F * (f.C + f.D) / 30, K = f.tot, L = K - H, M = (J + L) ? I / (J + L) : '', Nn = (G - L) ? f.E / (12 * (G - L)) : '';
         S.E += f.E; S.G += G; S.H += H; S.I += I; S.J += J; S.K += K; S.L += L;
-        return `<tr>${td(esc(f.id), 'l')}${td(esc(f.plate))}${td(esc(f.u.seMe))}${tn(f.A, 1)}${tn(f.B, 1)}${tn(f.C, 1)}${tn(f.D, 1)}${tn(f.E, 2)}${td(f.mm)}${td(f.dd)}${td(f.yyyy)}${tn(f.F, 2)}${tn(G, 2)}${tn(H, 2)}${tn(I, 2)}${tn(J, 2)}${tn(K, 2)}${tn(L, 2)}${M === '' ? td('') : tn(M, 2)}${Nn === '' || !f.E ? td('') : tn(Nn, 1)}${td(f.std ? '' : 'No DPWH Property Code No. yet', 'l')}</tr>`; }).join('') +
+        return `<tr>${td(dpl(f.id), 'l')}${td(esc(f.plate))}${td(esc(f.u.seMe))}${tn(f.A, 1)}${tn(f.B, 1)}${tn(f.C, 1)}${tn(f.D, 1)}${tn(f.E, 2)}${td(f.mm)}${td(f.dd)}${td(f.yyyy)}${tn(f.F, 2)}${tn(G, 2)}${tn(H, 2)}${tn(I, 2)}${tn(J, 2)}${tn(K, 2)}${tn(L, 2)}${M === '' ? td('') : tn(M, 2)}${Nn === '' || !f.E ? td('') : tn(Nn, 1)}${td(f.std ? '' : 'No DPWH Property Code No. yet', 'l')}</tr>`; }).join('') +
       `<tr class="tot">${td('TOTAL', 'l')}${td('')}${td('')}${td('')}${td('')}${td('')}${td('')}${tn(S.E, 2)}${td('')}${td('')}${td('')}${td('')}${tn(S.G, 2)}${tn(S.H, 2)}${tn(S.I, 2)}${tn(S.J, 2)}${tn(S.K, 2)}${tn(S.L, 2)}${td('')}${td('')}${td('')}</tr>`;
     legend = `<b>Formulas (DO 134 s2016)</b>Supposed-to-be rentals = rental rate × (A+B) ÷ 30 · Total benefits = rentals + admin. labor · Disbenefit = rental rate × (C+D) ÷ 30 · Total cost = O&amp;M − admin. labor · B/C ratio = benefits ÷ (disbenefit + cost), ideally above 2 · Payback = acquisition cost ÷ [12 × (rentals − cost)]<b>SE/ME</b>Specialized or Miscellaneous Equipment per DO 64 s2016<b>Rental rate</b>Latest DPWH formula (DO 3 s2010), 8 hrs/day and 22 days/mo`;
   }
@@ -2424,7 +2568,7 @@ function memoStep(dir) {
 /* ---------------- BOE: office registrations ---------------- */
 async function vRegs() {
   title('Registrations', 'Offices asking for an eFleet account'); const el = $('#v-regs'); spin(el, 'Reading registrations');
-  let L; try { L = await call('getRegistrations', TOKEN); } catch (e) { el.innerHTML = `<div class="empty"><i class="ti ti-alert-triangle"></i>${esc(e.message)}</div>`; return; }
+  let L; try { L = await cget('getRegistrations'); } catch (e) { el.innerHTML = `<div class="empty"><i class="ti ti-alert-triangle"></i>${esc(e.message)}</div>`; return; }
   drawRegs(L);
 }
 function drawRegs(L) {
@@ -2446,14 +2590,14 @@ function drawRegs(L) {
         <button class="btn sm" data-memo="${esc(r.id)}"><i class="ti ti-file-text"></i>Memo</button></div>`).join('') || '<div class="empty">Nothing decided yet.</div>'}</div></div>`;
   $$('#v-regs [data-memo]').forEach(b => b.onclick = () => openMemo(b.dataset.memo));
   $$('#v-regs [data-ok]').forEach(b => b.onclick = async () => {
-    b.disabled = true; try { drawRegs(await call('decideRegistration', TOKEN, b.dataset.ok, 'approve', '')); toast('Approved. The office was e-mailed and can now sign in.'); } catch (e) { toast(e.message, true); b.disabled = false; } });
+    b.disabled = true; try { drawRegs(await call('decideRegistration', TOKEN, b.dataset.ok, 'approve', '')); afterWrite(); toast('Approved. The office was e-mailed and can now sign in.'); } catch (e) { toast(e.message, true); b.disabled = false; } });
   $$('#v-regs [data-no]').forEach(b => b.onclick = () => {
     const r = L.find(x => x.id === b.dataset.no);
     openSheet(`<div class="hd"><h3><span class="ic dk"><i class="ti ti-arrow-back-up"></i></span>Return the registration<small>${esc(r.unit)}</small></h3></div>
       <label class="field"><span>What should the office fix? This goes in the e-mail to ${esc(r.email)}.</span><textarea class="inp" id="rnR" rows="4" placeholder="e.g. The memorandum is not signed by the District Engineer."></textarea></label>
       <button class="btn red" id="rnG"><i class="ti ti-arrow-back-up"></i>Return to the office</button>`);
     $('#rnG').onclick = async () => { $('#rnG').disabled = true;
-      try { drawRegs(await call('decideRegistration', TOKEN, r.id, 'return', $('#rnR').value)); closeSheet(); toast('Returned. The office was e-mailed the reason.'); } catch (e) { toast(e.message, true); $('#rnG').disabled = false; } };
+      try { drawRegs(await call('decideRegistration', TOKEN, r.id, 'return', $('#rnR').value)); afterWrite(); closeSheet(); toast('Returned. The office was e-mailed the reason.'); } catch (e) { toast(e.message, true); $('#rnG').disabled = false; } };
   });
 }
 async function openMemo(id) {
