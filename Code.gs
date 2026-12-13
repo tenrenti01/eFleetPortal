@@ -475,13 +475,15 @@ function getBoard(token, period) {
 /* ------------------------------------------------------------------ dashboards and recommended actions
    ReportStats: one line per monthly report, totalled from UnitMonth. buildStats() fills it in one go (about 30 s);
    every saved report updates its own line, so charts follow new submissions. */
-const STAT_HEAD = ['Report ID', 'Units', 'Days A', 'Days B', 'Days C', 'Days D', 'Idle Units', 'Down Units', 'Updated At'];
+const STAT_HEAD = ['Report ID', 'Units', 'Days A', 'Days B', 'Days C', 'Days D', 'Idle Units', 'Down Units', 'Lines To Fix', 'Updated At'];
+const OK_DAYS = '(C <= 31 or C is null) and (D <= 31 or D is null) and (E <= 31 or E is null) and (F <= 31 or F is null)';   // a month has at most 31 days
 const DOWN_DAYS = 15;   // waiting for repair 15 days or more = down for that month
 function statRow_(rid, lines) {   // lines: [Report ID, DPCN, A, B, C, D, ...] as in UnitMonth
-  const r = [rid, lines.length, 0, 0, 0, 0, 0, 0, now_()];
+  const r = [rid, 0, 0, 0, 0, 0, 0, 0, 0, now_()];
   lines.forEach(v => {
     const A = n0_(v[2]), B = n0_(v[3]), C = n0_(v[4]), D = n0_(v[5]);
-    r[2] += A; r[3] += B; r[4] += C; r[5] += D;
+    if (Math.max(A, B, C, D) > 31) { r[8]++; return; }   // impossible day count: left out of the totals, counted as a line to fix
+    r[1]++; r[2] += A; r[3] += B; r[4] += C; r[5] += D;
     if (!B && D < DOWN_DAYS && A > 0) r[6]++;
     if (D >= DOWN_DAYS) r[7]++;
   });
@@ -489,10 +491,12 @@ function statRow_(rid, lines) {   // lines: [Report ID, DPCN, A, B, C, D, ...] a
 }
 function buildStats() {
   const q = (cols, where) => gviz_('UnitMonth', 'select A, ' + cols + (where ? ' where ' + where : '') + ' group by A');
-  const all = q('count(B), sum(C), sum(D), sum(E), sum(F)'), idle = {}, down = {};
-  q('count(B)', '(D = 0 or D is null) and (F < ' + DOWN_DAYS + ' or F is null) and C > 0').forEach(r => { idle[r[0]] = r[1]; });
-  q('count(B)', 'F >= ' + DOWN_DAYS).forEach(r => { down[r[0]] = r[1]; });
-  const at = now_(), rows = all.filter(r => r[0]).map(r => [String(r[0]), r[1] || 0, r[2] || 0, r[3] || 0, r[4] || 0, r[5] || 0, idle[r[0]] || 0, down[r[0]] || 0, at]);
+  const all = q('count(B), sum(C), sum(D), sum(E), sum(F)', OK_DAYS), idle = {}, down = {}, bad = {};
+  q('count(B)', OK_DAYS + ' and (D = 0 or D is null) and (F < ' + DOWN_DAYS + ' or F is null) and C > 0').forEach(r => { idle[r[0]] = r[1]; });
+  q('count(B)', OK_DAYS + ' and F >= ' + DOWN_DAYS).forEach(r => { down[r[0]] = r[1]; });
+  q('count(B)', 'C > 31 or D > 31 or E > 31 or F > 31').forEach(r => { bad[r[0]] = r[1]; });
+  const at = now_(), seen = {}, rows = all.filter(r => r[0]).map(r => { seen[r[0]] = 1; return [String(r[0]), r[1] || 0, r[2] || 0, r[3] || 0, r[4] || 0, r[5] || 0, idle[r[0]] || 0, down[r[0]] || 0, bad[r[0]] || 0, at]; });
+  Object.keys(bad).forEach(k => { if (k && !seen[k]) rows.push([k, 0, 0, 0, 0, 0, 0, 0, bad[k], at]); });
   const s = db_().getSheetByName('ReportStats') || db_().insertSheet('ReportStats');
   s.clearContents();
   if (s.getMaxRows() < rows.length + 1) s.insertRowsAfter(s.getMaxRows(), rows.length + 1 - s.getMaxRows());
@@ -502,7 +506,7 @@ function buildStats() {
   Logger.log(rows.length + ' monthly reports totalled into ReportStats');
   return rows.length;
 }
-function stats_() {   // Report ID -> [units, A, B, C, D, idle units, down units]
+function stats_() {   // Report ID -> [units, A, B, C, D, idle units, down units, lines to fix]
   const c = CacheService.getScriptCache(), n = +(c.get('stats:n') || 0);
   if (n) {
     const keys = Array.from({ length: n }, (_, i) => 'stats:' + i), got = c.getAll(keys);
@@ -511,7 +515,8 @@ function stats_() {   // Report ID -> [units, A, B, C, D, idle units, down units
   let s = db_().getSheetByName('ReportStats');
   if (!s || s.getLastRow() < 2) { buildStats(); s = db_().getSheetByName('ReportStats'); }
   const m = {};
-  s.getRange(2, 1, s.getLastRow() - 1, 8).getValues().forEach(r => { if (r[0]) m[r[0]] = r.slice(1, 8).map(x => Number(x) || 0); });
+  if (s.getRange(1, 9).getValue() !== 'Lines To Fix') { buildStats(); s = db_().getSheetByName('ReportStats'); }   // older layout
+  s.getRange(2, 1, s.getLastRow() - 1, 9).getValues().forEach(r => { if (r[0]) m[r[0]] = r.slice(1, 9).map(x => Number(x) || 0); });
   const js = JSON.stringify(m), parts = {}; let k = 0;
   for (let i = 0; i < js.length; i += 90000) parts['stats:' + k++] = js.slice(i, i + 90000);
   parts['stats:n'] = String(k);
@@ -547,10 +552,12 @@ function getDashboard(token, scope) {
   const st = stats_(), reps = reportList_(() => true);
   const inScope = r => kind === 'office' ? r['Office / Unit'] === scope.office && String(r['Fleet'] || '') === String(scope.fleet || '')
     : kind === 'region' ? (offs[r['Office / Unit']] || {}).region === scope.region : true;
-  const list = [], byP = {};
+  const list = [], byP = {}, fix = [];
   reps.forEach(r => {
     if (!inScope(r)) return;
-    const s = st[r['Report ID']]; if (!s || !s[0]) return;
+    const s = st[r['Report ID']]; if (!s) return;
+    if (s[7]) fix.push({ rid: r['Report ID'], office: r['Office / Unit'], fleet: String(r['Fleet'] || ''), region: (offs[r['Office / Unit']] || {}).region || '', period: r['Period'], bad: s[7] });
+    if (!s[0]) return;
     const o = offs[r['Office / Unit']] || {};
     list.push({ rid: r['Report ID'], office: r['Office / Unit'], fleet: String(r['Fleet'] || ''), region: o.region || '', period: r['Period'], s });
     sum_(byP[r['Period']] || (byP[r['Period']] = blank_({ p: r['Period'] })), s);
@@ -587,6 +594,15 @@ function getDashboard(token, scope) {
   breakdown.sort((a, b) => b.util - a.util);
 
   const actions = kind === 'office' ? officeActions_(w, scope, list, offs) : areaActions_(kind, scope, latest, missing, lp, P ? list.filter(x => x.period === P.p) : []);
+  if (fix.length) {   // lines with impossible day counts (more than 31): left out of every figure until corrected
+    const n = fix.reduce((t, x) => t + x.bad, 0); fix.sort((a, b) => b.bad - a.bad || (a.period < b.period ? 1 : -1));
+    const a = { key: 'fix', tone: 'info', icon: 'database-exclamation', count: n, unit: 'line', title: 'Report lines to correct',
+      why: n + ' unit line' + (n > 1 ? 's' : '') + ' in ' + fix.length + ' report' + (fix.length > 1 ? 's have' : ' has') + ' a day count above 31. They are left out of these figures.',
+      todo: 'Check those reports against the source files and correct the days.',
+      offices: fix.slice(0, 15).map(x => ({ office: x.office, fleet: x.fleet, region: x.region, name: pName_(x.period) + ' · ' + x.office + (x.fleet ? ' (' + x.fleet + ')' : ''), units: null, bad: x.bad })) };
+    const ok = actions.findIndex(x => x.key === 'ok'); if (ok >= 0) actions.splice(ok, 1);
+    actions.push(a);
+  }
   const out = { kind, scope, kpi, trend, breakdown, missing: missing.slice(0, 60), missingCount: missing.length, expected: exp.length, actions, asOf: now_(), downDays: DOWN_DAYS };
   try { c.put(key, JSON.stringify(out), 600); } catch (e) {}
   return out;
@@ -610,7 +626,7 @@ function officeActions_(w, scope, list, offs) {   // unit by unit, from the last
   try { lines = gviz_('UnitMonth', 'select A, B, C, D, E, F where ' + rids.map(x => "A = '" + String(x).replace(/'/g, "\\'") + "'").join(' or ')); }
   catch (e) { rids.forEach(x => rowsFor_('UnitMonth', 1, x).forEach(h => lines.push(h.v.slice(0, 6)))); }
   const by = {};
-  lines.forEach(v => { const d = String(v[1]); (by[d] = by[d] || {})[v[0]] = { A: n0_(v[2]), B: n0_(v[3]), C: n0_(v[4]), D: n0_(v[5]) }; });
+  lines.forEach(v => { if (Math.max(n0_(v[2]), n0_(v[3]), n0_(v[4]), n0_(v[5])) > 31) return; const d = String(v[1]); (by[d] = by[d] || {})[v[0]] = { A: n0_(v[2]), B: n0_(v[3]), C: n0_(v[4]), D: n0_(v[5]) }; });
   const per = mine.map(x => x.period), year = +Utilities.formatDate(new Date(), TZ, 'yyyy');
   const idle = [], down = [], low = [];
   Object.keys(by).forEach(d => {

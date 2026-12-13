@@ -1130,7 +1130,7 @@ function actList(a, dDays) {
     <small>${[u.make, u.plate, u.year ? u.year + (u.age !== '' && u.age != null ? ' (' + u.age + ' years old)' : '') : ''].filter(Boolean).map(esc).join(' · ') || 'No register details'}</small>
     <span class="mm">${u.m.slice().reverse().map(m => `<span class="${m.D >= dDays ? 'd' : ''}">${esc(shortP(m.p))}: ${m.D >= dDays ? N(m.D, 0) + ' days down' : N(m.B, 0) + ' days used'}</span>`).join('')}</span></span></button>`).join('');
   return a.offices.map(o => `<button class="urow" data-o="${esc(o.office)}" data-f="${esc(o.fleet || '')}">${tile('building')}<span class="grow"><b>${esc(o.name)}</b><small>${esc(rgName(o.region))}</small>
-    <span class="mm">${o.units != null ? `<span>${N(o.units, 0)} units</span><span>${N(o.util, 0)}% used</span>${o.before != null ? `<span>was ${N(o.before, 0)}%</span>` : ''}${o.down ? `<span class="d">${N(o.down, 0)} down</span>` : ''}${o.idle ? `<span>${N(o.idle, 0)} idle</span>` : ''}` : '<span class="d">no report</span>'}</span></span><i class="ti ti-chevron-right" style="color:var(--mu)"></i></button>`).join('');
+    <span class="mm">${o.bad ? `<span class="d">${N(o.bad, 0)} line${o.bad > 1 ? 's' : ''} to fix</span>` : o.units != null ? `<span>${N(o.units, 0)} units</span><span>${N(o.util, 0)}% used</span>${o.before != null ? `<span>was ${N(o.before, 0)}%</span>` : ''}${o.down ? `<span class="d">${N(o.down, 0)} down</span>` : ''}${o.idle ? `<span>${N(o.idle, 0)} idle</span>` : ''}` : '<span class="d">no report</span>'}</span></span><i class="ti ti-chevron-right" style="color:var(--mu)"></i></button>`).join('');
 }
 function wireActs(box, D) {
   box.querySelectorAll('[data-rp]').forEach(b => b.onclick = () => { PERIOD = b.dataset.rp; show('report'); vReport(CTX.office, CTX.fleet, PERIOD); });
@@ -1147,8 +1147,8 @@ function wireActs(box, D) {
 addEventListener('resize', () => { clearTimeout(drawCharts.t); drawCharts.t = setTimeout(() => { if (VIEW === 'dash' && LASTD && !LASTD.none) drawCharts(LASTD, false); }, 200); });
 
 /* ---------------- home ---------------- */
-const repFig = s => { if (!s || !s[0]) return 'No unit lines on file'; const t = (s[1] + s[2] + s[3] + s[4]) || 1;
-  return N(s[0], 0) + ' units · ' + N(s[2] / t * 100, 0) + '% working · ' + N(s[1] / t * 100, 0) + '% idle · ' + N((s[3] + s[4]) / t * 100, 0) + '% in repair' + (s[6] ? ' · ' + N(s[6], 0) + ' down' : ''); };
+const repFig = s => { if (!s || !s[0]) return s && s[7] ? N(s[7], 0) + ' lines to fix (day counts above 31)' : 'No unit lines on file'; const t = (s[1] + s[2] + s[3] + s[4]) || 1;
+  return N(s[0], 0) + ' units · ' + N(s[2] / t * 100, 0) + '% working · ' + N(s[1] / t * 100, 0) + '% idle · ' + N((s[3] + s[4]) / t * 100, 0) + '% in repair' + (s[6] ? ' · ' + N(s[6], 0) + ' down' : '') + (s[7] ? ' · ' + N(s[7], 0) + ' lines to fix' : ''); };
 const repBar = s => !s || !s[0] ? '' : `<span class="mbar" aria-hidden="true">${[['B', 2], ['A', 1], ['C', 3], ['D', 4]].filter(([k, j]) => s[j] > 0).map(([k, j]) => `<i style="flex:${s[j]} 1 0;background:${DCOL[k]}"></i>`).join('')}</span>`;
 async function vHome() {
   title('Home', 'Your office at a glance'); const el = $('#v-home'); spin(el, 'Reading your office');
