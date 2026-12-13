@@ -134,22 +134,28 @@ function memberships_(email) {
   const out = [];
   if (isAdmin_(email)) out.push({ office: BOE, role: 'Admin', name: 'eFleet administrator', pos: 'Sheet owner' });
   pgd_().filter(p => p.email && p.email === email).forEach(p => out.push({ office: p.office, role: roleOf_(p), name: p.name, pos: p.pos }));
-  users_().filter(u => u.email === email && u.active).forEach(u => out.push({ office: u.office, role: u.role, name: email, pos: u.role }));
+  users_().filter(u => u.email === email && u.active).forEach(u => {
+    const reg = u.role === 'Office' ? regs_().find(r => r.email === email && r.office === u.office && r.status === 'Approved') : null;
+    out.push({ office: u.office, role: u.role, name: reg ? reg.name : email, pos: reg ? reg.pos : u.role });
+  });
   return out;
 }
-function requestCode(email) {
-  email = norm_(email);
-  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) throw new Error('Please type a valid e-mail address.');
-  if (!memberships_(email).length) throw new Error('This e-mail is not in the PGD or the eFleet Users list. Ask your District Engineer, Regional Director or BOE to add you.');
-  const code = String(Math.floor(100000 + Math.random() * 900000));
-  CacheService.getScriptCache().put('otp:' + email, JSON.stringify({ code, n: 0 }), 600);
-  MailApp.sendEmail({ to: email, name: 'eFleet · DPWH Bureau of Equipment', subject: 'eFleet sign-in code: ' + code,
-    htmlBody: '<div style="font-family:Arial,sans-serif;font-size:15px">Your eFleet sign-in code is<br><b style="font-size:30px;letter-spacing:4px;color:#E85A0C">' + code +
-      '</b><br><br>It works for 10 minutes. If you did not ask for it, ignore this e-mail.<br><br>eFleet · DPWH Bureau of Equipment</div>' });
-  return { to: email.replace(/^(.{2})[^@]*(@.*)$/, '$1•••$2') };
+function mask_(e) { return String(e || '').replace(/^(.{2})[^@]*(@.*)$/, '$1•••$2'); }
+function mail_(to, subject, html) {
+  MailApp.sendEmail({ to, name: 'eFleet · DPWH Bureau of Equipment', subject,
+    htmlBody: '<div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.5">' + html + '<br><br>eFleet · DPWH Bureau of Equipment</div>' });
 }
-function verifyCode(email, code) {
-  email = norm_(email);
+function mailCode_(email, what) {   // 6-digit code, 10 minutes, at most 5 codes per e-mail every 10 minutes
+  const c = CacheService.getScriptCache(), k = 'otpn:' + email, n = +(c.get(k) || 0);
+  if (n >= 5) throw new Error('Too many codes were sent to this e-mail. Please wait 10 minutes and try again.');
+  c.put(k, String(n + 1), 600);
+  const code = String(Math.floor(100000 + Math.random() * 900000));
+  c.put('otp:' + email, JSON.stringify({ code, n: 0 }), 600);
+  mail_(email, 'eFleet ' + (what || 'sign-in') + ' code: ' + code, 'Your eFleet ' + (what || 'sign-in') + ' code is<br><b style="font-size:30px;letter-spacing:4px;color:#E85A0C">' + code +
+    '</b><br><br>It works for 10 minutes. If you did not ask for it, ignore this e-mail.');
+  return mask_(email);
+}
+function checkCode_(email, code) {
   const c = CacheService.getScriptCache(), raw = c.get('otp:' + email);
   if (!raw) throw new Error('The code has expired. Ask for a new one.');
   const o = JSON.parse(raw);
@@ -158,6 +164,16 @@ function verifyCode(email, code) {
     throw new Error('Wrong code. Please check the e-mail and try again.');
   }
   c.remove('otp:' + email);
+}
+function requestCode(email) {   // BOE and Secretariat: sign in by e-mail
+  email = norm_(email);
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) throw new Error('Please type a valid e-mail address.');
+  if (!memberships_(email).length) throw new Error('This e-mail is not in the PGD or the eFleet Users list. Offices sign in by choosing their region and office.');
+  return { to: mailCode_(email) };
+}
+function verifyCode(email, code) {
+  email = norm_(email);
+  checkCode_(email, code);
   return { token: newToken_(email) };
 }
 function newToken_(email) { const t = Utilities.getUuid(); CacheService.getScriptCache().put('tok:' + t, email, 21600); return t; }
@@ -175,12 +191,12 @@ function who_(token) {
 function caps_(w, office, offs) {
   offs = offs || offices_();
   const o = offs[office] || { region: '', cat: '' };
-  const has = r => w.admin || w.m.some(x => x.office === office && x.role === r);
+  const has = r => w.admin || w.m.some(x => x.office === office && (x.role === r || (x.role === 'Office' && r === 'Preparer')));   // the office account encodes and submits
   const myRegions = w.m.filter(x => x.role === 'Validator' || x.role === 'Approver').map(x => (offs[x.office] || {}).region).filter(String);
   const validate = w.admin || (o.cat === 'District Engineering Office' && w.m.some(x => x.role === 'Validator' && (offs[x.office] || {}).region === o.region));
   const view = w.national || w.m.some(x => x.office === office) || myRegions.indexOf(o.region) >= 0;
   return { view, prepare: has('Preparer'), review: has('Reviewer'), approve: has('Approver'), validate, receive: w.boe,
-    manage: w.boe || w.m.some(x => x.office === office && x.role === 'Approver') };
+    manage: w.boe || w.m.some(x => x.office === office && (x.role === 'Approver' || x.role === 'Office')) };
 }
 function signer_(w) { return w.name === w.email ? w.email : w.name + ' <' + w.email + '>'; }
 
@@ -213,7 +229,7 @@ function getHome(token) {
   const list = Object.keys(offs).map(k => offs[k]).filter(o => caps_(w, o.office, offs).view)
     .map(o => ({ office: o.office, region: o.region, cat: o.cat, fleets: o.fleets }));
   return { me: { email: w.email, name: w.name, m: w.m, admin: w.admin, boe: w.boe, national: w.national }, period, due: dueDates_(period),
-    offices: list, codes, types, app: st['App Name'] || 'eFleet' };
+    offices: list, codes, types, app: st['App Name'] || 'eFleet', regPending: w.boe ? regs_().filter(r => r.status === 'Pending').length : 0 };
 }
 
 /* ------------------------------------------------------------------ office page */
@@ -476,7 +492,7 @@ function getTeam(token, office) {
 function saveUser(token, u) {
   const w = who_(token), cp = caps_(w, u.office);
   if (!cp.manage) throw new Error('Only the head of office or BOE can add people to this office.');
-  const roles = w.boe ? ['Preparer', 'Reviewer', 'Approver', 'Validator', 'BOE', 'Viewer'] : ['Preparer', 'Reviewer', 'Validator', 'Viewer'];
+  const roles = w.boe ? ['Office', 'Preparer', 'Reviewer', 'Approver', 'Validator', 'BOE', 'Viewer'] : ['Preparer', 'Reviewer', 'Validator', 'Viewer'];
   if (roles.indexOf(u.role) < 0) throw new Error('You cannot give the role ' + u.role + '.');
   const email = norm_(u.email);
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) throw new Error('Please type a valid e-mail address.');
@@ -487,9 +503,204 @@ function saveUser(token, u) {
   return getTeam(token, u.office);
 }
 
+/* ------------------------------------------------------------------ office registration and sign-in by office (same steps as the OKB Portal) */
+const REG_HEAD = ['Registration ID', 'Office / Unit', 'Fleet', 'Region', 'Official Email', 'Focal Person', 'Designation', 'Mobile', 'Memo File', 'Memo File ID',
+  'Status', 'Submitted At', 'Decided By', 'Decided At', 'Remarks'];
+const REGION_LIST = [['NCR', 'National Capital Region'], ['CAR', 'Cordillera Administrative Region'], ['I', 'Ilocos Region'], ['II', 'Cagayan Valley'], ['III', 'Central Luzon'],
+  ['IV-A', 'CALABARZON'], ['MIMAROPA', 'MIMAROPA Region'], ['V', 'Bicol Region'], ['VI', 'Western Visayas'], ['VII', 'Central Visayas'], ['NIR', 'Negros Island Region'],
+  ['VIII', 'Eastern Visayas'], ['IX', 'Zamboanga Peninsula'], ['X', 'Northern Mindanao'], ['XI', 'Davao Region'], ['XII', 'SOCCSKSARGEN'], ['XIII', 'Caraga'], ['CO', 'Central Office']];
+const FLEET_NAME = { CO: 'Central Office motor pool', UPMO: 'UPMO motor pool' };
+const PORTAL = 'https://tenrenti01.github.io/eFleetPortal/';
+const DPWH_MAIL = /^[^@\s]+@dpwh\.gov\.ph$/i;
+
+function regSheet_() {
+  let s = db_().getSheetByName('Registrations');
+  if (!s) { s = db_().insertSheet('Registrations'); s.getRange(1, 1, 1, REG_HEAD.length).setValues([REG_HEAD]).setFontWeight('bold'); s.setFrozenRows(1); }
+  return s;
+}
+function regs_() {
+  const c = CacheService.getScriptCache(), hit = c.get('regs');
+  if (hit) return JSON.parse(hit);
+  const v = regSheet_().getDataRange().getDisplayValues(); v.shift();
+  const out = v.map((r, i) => ({ row: i + 2, id: r[0], office: r[1], fleet: r[2], region: r[3], email: norm_(r[4]), name: r[5], pos: r[6], mobile: r[7], fileId: r[9],
+    status: r[10], at: r[11], by: r[12], decidedAt: r[13], remarks: r[14] })).filter(r => r.id);
+  c.put('regs', JSON.stringify(out), 300);
+  return out;
+}
+function regsReset_() { CacheService.getScriptCache().remove('regs'); }
+function unitName_(o, f) {
+  if (f) return FLEET_NAME[f] || f;
+  if (o.cat === 'Regional Office') return 'Regional Office · ' + o.region;
+  return String(o.office).replace(/ Sub-District Engineering Office$/, ' Sub-DEO').replace(/ District Engineering Office$/, ' DEO');
+}
+function unitState_(office, fleet, regs) {
+  const mine = (regs || regs_()).filter(r => r.office === office && String(r.fleet || '') === String(fleet || ''));
+  if (mine.some(r => r.status === 'Approved')) return 'Registered';
+  if (mine.some(r => r.status === 'Pending')) return 'Pending';
+  return 'Not registered';
+}
+function unitOk_(office, fleet) {
+  const o = offices_()[office];
+  if (!o || o.fleets.indexOf(fleet || '') < 0) throw new Error('Please pick your office from the list.');
+  return o;
+}
+function getDirectory() {   // public: regions and offices for the sign-in and registration screens
+  const offs = offices_(), regs = regs_(), units = [];
+  Object.keys(offs).forEach(k => {
+    const o = offs[k];
+    o.fleets.forEach(f => units.push({ office: o.office, fleet: f, region: o.region, cat: o.cat, name: unitName_(o, f), full: f ? o.office : o.office,
+      loc: o.loc || '', head: f ? '' : o.head, headPos: f ? '' : o.headPos, status: unitState_(o.office, f, regs) }));
+  });
+  const boe = offs[BOE] || {};
+  return { regions: REGION_LIST.map(r => ({ code: r[0], name: r[1] })), units,
+    memoTo: { name: boe.head || 'Toribio Noel L. Ilao', pos: (boe.headPos || 'Director') + ', ' + BOE } };
+}
+function accounts_(office) {   // who may sign in for an office: its office account and staff (Users tab), then its officials in the PGD
+  const out = [], seen = {}, regs = regs_().filter(r => r.office === office && r.status === 'Approved');
+  users_().filter(u => u.office === office && u.active).sort((a, b) => (a.role === 'Office' ? 0 : 1) - (b.role === 'Office' ? 0 : 1)).forEach(u => {
+    if (seen[u.email]) return; seen[u.email] = 1;
+    const reg = regs.find(r => r.email === u.email);
+    out.push({ id: 'u' + u.row, email: u.email, name: reg ? reg.name : '', role: u.role === 'Office' ? 'Office account' : u.role });
+  });
+  pgd_().filter(p => p.office === office && p.email && !seen[p.email]).forEach(p => {
+    seen[p.email] = 1;
+    const id = 'p' + Utilities.computeDigest(Utilities.DigestAlgorithm.MD5, p.email).slice(0, 6).map(b => ((b + 256) % 256).toString(16).padStart(2, '0')).join('');
+    out.push({ id, email: p.email, name: p.name, role: p.pos });
+  });
+  return out;
+}
+function accountFor_(office, fleet, id) {
+  unitOk_(office, fleet);
+  if (unitState_(office, fleet) !== 'Registered') throw new Error('This office is not registered in eFleet yet.');
+  const a = accounts_(office).find(x => x.id === id);
+  if (!a) throw new Error('Please pick who is signing in.');
+  return a;
+}
+function getAccounts(office, fleet) {
+  unitOk_(office, fleet);
+  if (unitState_(office, fleet) !== 'Registered') throw new Error('This office is not registered in eFleet yet.');
+  return accounts_(office).map(a => ({ id: a.id, name: a.name, role: a.role, to: mask_(a.email) }));
+}
+function requestOfficeCode(office, fleet, id) { return { to: mailCode_(accountFor_(office, fleet, id).email) }; }
+function verifyOfficeCode(office, fleet, id, code) {
+  const a = accountFor_(office, fleet, id);
+  checkCode_(a.email, code);
+  return { token: newToken_(a.email) };
+}
+
+/* registration: office, official e-mail (confirmed by code), focal person, signed memo addressed to the BOE Director */
+function requestRegCode(office, fleet, email) {
+  unitOk_(office, fleet); email = norm_(email);
+  if (!DPWH_MAIL.test(email)) throw new Error('Use the official DPWH e-mail. It must end with @dpwh.gov.ph; a personal Gmail cannot be used.');
+  const st = unitState_(office, fleet);
+  if (st !== 'Not registered') throw new Error(st === 'Pending' ? 'This office already has a registration waiting for BOE approval.' : 'This office is already registered. Use Sign in.');
+  return { to: mailCode_(email, 'confirmation') };
+}
+function verifyRegCode(office, fleet, email, code) {
+  unitOk_(office, fleet); email = norm_(email);
+  checkCode_(email, code);
+  const t = Utilities.getUuid();
+  CacheService.getScriptCache().put('reg:' + t, JSON.stringify({ office, fleet: fleet || '', email }), 3600);
+  return { regToken: t };
+}
+function memoFolder_() {
+  const p = PropertiesService.getScriptProperties(), id = p.getProperty('MEMO_FOLDER');
+  if (id) { try { return DriveApp.getFolderById(id); } catch (e) {} }
+  const f = DriveApp.createFolder('eFleet Registration Memos');
+  p.setProperty('MEMO_FOLDER', f.getId());
+  return f;
+}
+function boeMails_() {
+  const list = String(settings_()['Admin Emails'] || '').split(/[,;\s]+/).map(norm_).filter(String);
+  return [norm_(Session.getEffectiveUser().getEmail())].concat(list).filter((v, i, a) => v && a.indexOf(v) === i).join(',');
+}
+function submitRegistration(regToken, p) {
+  const c = CacheService.getScriptCache(), raw = c.get('reg:' + regToken);
+  if (!raw) throw new Error('Your e-mail confirmation has expired. Please go back and confirm the e-mail again.');
+  const r = JSON.parse(raw), o = unitOk_(r.office, r.fleet), unit = unitName_(o, r.fleet);
+  const name = String(p.name || '').trim(), pos = String(p.pos || '').trim(), mobile = String(p.mobile || '').trim(), m = p.memo || {};
+  if (!name || !pos) throw new Error('Please type the focal person\'s full name and designation.');
+  if (!m.data) throw new Error('Please attach the signed memorandum (PDF or photo).');
+  if (!/^(application\/pdf|image\/(jpeg|png|webp|heic|heif))$/i.test(m.type || '')) throw new Error('The memorandum must be a PDF or a photo (JPG or PNG).');
+  const bytes = Utilities.base64Decode(m.data);
+  if (bytes.length > 10 * 1024 * 1024) throw new Error('The file is larger than 10 MB. Please scan it at a lower resolution.');
+  const lock = LockService.getScriptLock(); lock.waitLock(30000);
+  try {
+    regsReset_();
+    const st = unitState_(r.office, r.fleet);
+    if (st !== 'Not registered') throw new Error(st === 'Pending' ? 'This office already has a registration waiting for BOE approval.' : 'This office is already registered.');
+    const id = 'REG-' + Utilities.formatDate(new Date(), TZ, 'yyyyMMdd-HHmmss') + '-' + Math.floor(100 + Math.random() * 900);
+    const ext = { 'application/pdf': '.pdf', 'image/jpeg': '.jpg', 'image/png': '.png', 'image/webp': '.webp' }[String(m.type).toLowerCase()] || '';
+    const file = memoFolder_().createFile(Utilities.newBlob(bytes, m.type, id + ' ' + (r.fleet ? BOE + ' ' : '') + unit + ext));
+    regSheet_();
+    append_('Registrations', [[id, r.office, r.fleet, o.region, r.email, name, pos, mobile, file.getUrl(), file.getId(), 'Pending', now_(), '', '', '']]);
+    regsReset_(); c.remove('reg:' + regToken);
+    audit_(r.email, id, 'REGISTRATION SUBMITTED', (r.fleet ? BOE + ' · ' : '') + unit + ' · ' + name);
+    try {
+      mail_(r.email, 'eFleet registration received: ' + unit, 'Good day!<br><br>We have received the eFleet registration of <b>' + unit + '</b> with <b>' + name + '</b> (' + pos + ') as focal person. ' +
+        'The Bureau of Equipment will review the signed memorandum. You will get another e-mail once it is approved.<br><br>Reference: ' + id);
+      mail_(boeMails_(), 'eFleet registration waiting for approval: ' + unit, 'A new eFleet office registration is waiting for BOE approval.<br><br><b>' + unit + '</b> (' + (o.region === 'CO' ? 'Central Office' : 'Region ' + o.region) + ')<br>' +
+        'Focal person: ' + name + ', ' + pos + '<br>E-mail: ' + r.email + (mobile ? '<br>Mobile: ' + mobile : '') + '<br><br>Open eFleet > Registrations to approve or return it: ' + PORTAL);
+    } catch (e) {}
+    return { id, unit, to: r.email };
+  } finally { lock.releaseLock(); }
+}
+function getRegistrations(token) {
+  const w = who_(token);
+  if (!w.boe) throw new Error('Only the Bureau of Equipment can review registrations.');
+  regsReset_();
+  const offs = offices_();
+  return regs_().map(r => Object.assign({}, r, { unit: unitName_(offs[r.office] || { office: r.office, cat: '', region: r.region }, r.fleet) }))
+    .sort((a, b) => (a.status === 'Pending' ? 0 : 1) - (b.status === 'Pending' ? 0 : 1) || (a.at < b.at ? 1 : -1)).slice(0, 400);
+}
+function getMemo(token, id) {
+  const w = who_(token);
+  if (!w.boe) throw new Error('Only the Bureau of Equipment can open registration memos.');
+  const r = regs_().find(x => x.id === id);
+  if (!r || !r.fileId) throw new Error('Memo not found.');
+  const f = DriveApp.getFileById(r.fileId), b = f.getBlob();
+  if (f.getSize() > 9 * 1024 * 1024) return { name: f.getName(), url: f.getUrl() };
+  return { name: f.getName(), type: b.getContentType(), data: Utilities.base64Encode(b.getBytes()), url: f.getUrl() };
+}
+function decideRegistration(token, id, decision, remarks) {
+  const w = who_(token);
+  if (!w.boe) throw new Error('Only the Bureau of Equipment can approve registrations.');
+  remarks = String(remarks || '').trim();
+  if (decision !== 'approve' && decision !== 'return') throw new Error('Unknown decision.');
+  if (decision === 'return' && !remarks) throw new Error('Please say what the office needs to fix.');
+  const lock = LockService.getScriptLock(); lock.waitLock(30000);
+  try {
+    regsReset_();
+    const r = regs_().find(x => x.id === id);
+    if (!r) throw new Error('Registration not found.');
+    if (r.status !== 'Pending') throw new Error('This registration is already ' + r.status.toLowerCase() + '.');
+    const status = decision === 'approve' ? 'Approved' : 'Returned', s = regSheet_(), offs = offices_();
+    const unit = unitName_(offs[r.office] || { office: r.office, cat: '', region: r.region }, r.fleet);
+    s.getRange(r.row, 11).setValue(status);
+    s.getRange(r.row, 13, 1, 3).setValues([[signer_(w), now_(), remarks]]);
+    if (status === 'Approved') {
+      const ex = users_().find(u => u.email === r.email && u.office === r.office && u.role === 'Office');
+      if (ex) sh_('Users').getRange(ex.row, 4).setValue('TRUE');
+      else append_('Users', [[r.email, r.office, 'Office', 'TRUE', now_(), w.email]]);
+    }
+    regsReset_();
+    audit_(w.email, id, 'REGISTRATION ' + status.toUpperCase(), unit + (remarks ? ' · ' + remarks : ''));
+    try {
+      if (status === 'Approved') mail_(r.email, 'eFleet registration approved: ' + unit, 'Good day!<br><br>The eFleet registration of <b>' + unit + '</b> is approved. ' +
+        'You can now sign in: open ' + PORTAL + ', choose your region and office, then enter the code sent to this e-mail.<br><br>' +
+        'You may add your preparers and reviewers in eFleet under Team and access.' + (remarks ? '<br><br>Remarks: ' + remarks : ''));
+      else mail_(r.email, 'eFleet registration returned: ' + unit, 'Good day!<br><br>The eFleet registration of <b>' + unit + '</b> was returned by the Bureau of Equipment.<br><br>' +
+        'Reason: ' + remarks + '<br><br>Please register again at ' + PORTAL + ' after fixing it.');
+    } catch (e) {}
+    return getRegistrations(token);
+  } finally { lock.releaseLock(); }
+}
+
 /* Run once from the editor to warm the caches and check access to the PGD. */
 function setup() {
-  CacheService.getScriptCache().removeAll(['pgd', 'settings', 'cols-ok']);
+  CacheService.getScriptCache().removeAll(['pgd', 'settings', 'cols-ok', 'regs']);
   ensureCols_();
+  regSheet_();
+  Logger.log('Registration memos go to Drive folder: ' + memoFolder_().getName());
   Logger.log(Object.keys(offices_()).length + ' reporting offices from the PGD; ' + sh_('Equipment').getLastRow() + ' equipment rows');
 }
