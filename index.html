@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>eFleet · DPWH Bureau of Equipment</title>
+<meta name="description" content="eFleet, the DPWH heavy equipment portal for monthly ESPMUR and EDAUR reports">
+<style>
+html,body{margin:0;height:100%;background:radial-gradient(120% 90% at 50% 18%,#C4560F 0%,#963A07 48%,#4A1C04 100%) #7a2f06;font-family:Manrope,"Segoe UI",system-ui,sans-serif}
+iframe{position:fixed;inset:0;border:0;width:100%;height:100%;opacity:0;transition:opacity .6s cubic-bezier(.2,.8,.2,1)}
+iframe.on{opacity:1}
+.load{position:fixed;inset:0;display:grid;place-items:center;color:#fff;text-align:center;transition:opacity .5s}
+.load b{display:grid;place-items:center;width:84px;height:84px;margin:0 auto 16px;border-radius:50%;font-size:26px;font-weight:800;
+background:radial-gradient(circle at 32% 28%,#FFA05A,#F2600E 48%,#7A2B05 100%);box-shadow:0 0 0 4px #fff,0 18px 40px rgba(0,0,0,.35);animation:p 1.6s ease-in-out infinite}
+.load a{color:#fff}
+@keyframes p{50%{transform:scale(.94)}}
+</style>
+</head>
+<body>
+<div class="load" id="load"><div><b>eF</b>Opening eFleet…<br><small>If it does not open, <a href="https://script.google.com/macros/s/AKfycbxjgJlp7erILvbLyE2xMnPnEIgkTn1WArYm6yMc1Y868_LgmOxSnjiLxDdH4omQVksodg/exec">use the direct link</a>.</small></div></div>
+<iframe id="app" title="eFleet" src="https://script.google.com/macros/s/AKfycbxjgJlp7erILvbLyE2xMnPnEIgkTn1WArYm6yMc1Y868_LgmOxSnjiLxDdH4omQVksodg/exec"
+ onload="this.classList.add('on');document.getElementById('load').style.opacity=0" allow="clipboard-write"></iframe>
+</body>
+</html>

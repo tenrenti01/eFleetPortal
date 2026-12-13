@@ -1,0 +1,495 @@
+/**
+ * eFleet · DPWH Bureau of Equipment — monthly ESPMUR / EDAUR portal (Apps Script backend)
+ * Database: the "eFleet Database" Google Sheet. Offices and officials come from the PGD (single source of truth).
+ * Deploy: Deploy > New deployment > Web app > Execute as: Me > Who has access: Anyone.
+ */
+const DB_ID = '1wJA6q6uUjMgqiqsoIB4xGSracOskjad7Aj1apgZ-InY';
+const TZ = 'Asia/Manila';
+const BOE = 'Bureau of Equipment';
+const REPORTING = ['District Engineering Office', 'Regional Office'];
+const FLOW = ['Draft', 'Prepared', 'Reviewed', 'Approved', 'Validated', 'Received'];
+const BHME_TYPES = ['H1M', 'H1', 'H2', 'H3L', 'H3H', 'F17', 'L2L', 'L2H', 'LX', 'N1', 'Z18', 'Z1S'];   // EDAUR Form 1 list, DO 134 s2016
+const LOGO = 'https://raw.githubusercontent.com/tenrenti01/eFleetPortal/main/';
+const EXTRA_COLS = { UnitOps: ['Outsourced Labor', 'Work Location', 'End User Office', 'Fuel Type'], Disposal: ['Appraised Value (PhP)'] };
+let DB_ = null;
+
+/* ------------------------------------------------------------------ web app */
+function doGet() {
+  const t = HtmlService.createTemplateFromFile('App');
+  t.boot = JSON.stringify(ownerBoot_());
+  return t.evaluate().setTitle('eFleet · DPWH Bureau of Equipment').setFaviconUrl(LOGO + 'favicon.png')
+    .addMetaTag('viewport', 'width=device-width, initial-scale=1')
+    .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
+}
+function ownerBoot_() {   // the sheet owner opening the app while signed in to Google skips the e-mail code
+  try {
+    const me = (Session.getActiveUser().getEmail() || '').toLowerCase();
+    if (me && me === Session.getEffectiveUser().getEmail().toLowerCase()) return { token: newToken_(me) };
+  } catch (e) {}
+  return {};
+}
+
+/* ------------------------------------------------------------------ sheet helpers */
+function db_() { return DB_ || (DB_ = SpreadsheetApp.openById(DB_ID)); }
+function sh_(name) { const s = db_().getSheetByName(name); if (!s) throw new Error('Missing tab: ' + name); return s; }
+function table_(name, display) {
+  const s = sh_(name), r = s.getDataRange();
+  const v = display ? r.getDisplayValues() : r.getValues();
+  const h = v.shift().map(String);
+  const ix = {}; h.forEach((k, i) => ix[k] = i);
+  return { s, h, ix, rows: v };
+}
+function obj_(h, r) { const o = {}; h.forEach((k, i) => o[k] = r[i]); return o; }
+function now_() { return Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd HH:mm'); }
+function norm_(e) { return String(e || '').trim().toLowerCase(); }
+function num_(v) { if (v === '' || v === null || v === undefined) return ''; const n = Number(String(v).replace(/,/g, '')); return isNaN(n) ? '' : n; }
+function n0_(v) { const n = num_(v); return n === '' ? 0 : n; }
+function flag_(v) { return v === true || /^(true|yes|y|1)$/i.test(String(v || '').trim()); }
+function rid_(office, fleet, period) { return period + ' ' + office + (fleet ? ' (' + fleet + ')' : ''); }
+function settings_() {
+  const c = CacheService.getScriptCache(), hit = c.get('settings');
+  if (hit) return JSON.parse(hit);
+  const o = {}; sh_('Settings').getDataRange().getValues().slice(1).forEach(r => { if (r[0]) o[r[0]] = r[1]; });
+  c.put('settings', JSON.stringify(o), 600);
+  return o;
+}
+function rowsFor_(name, col, value) {          // exact matches in one column -> [{row, v}]
+  const s = sh_(name), last = s.getLastRow();
+  if (last < 2) return [];
+  const hits = s.getRange(2, col, last - 1, 1).createTextFinder(String(value)).matchEntireCell(true).matchCase(true).findAll();
+  if (!hits.length) return [];
+  const nums = hits.map(h => h.getRow()).sort((a, b) => a - b), w = s.getLastColumn(), out = [];
+  let i = 0;
+  while (i < nums.length) {                      // read contiguous blocks in one call each
+    let j = i; while (j + 1 < nums.length && nums[j + 1] === nums[j] + 1) j++;
+    const vals = s.getRange(nums[i], 1, j - i + 1, w).getValues();
+    vals.forEach((v, k) => out.push({ row: nums[i] + k, v }));
+    i = j + 1;
+  }
+  return out;
+}
+function deleteFor_(name, value) {
+  const s = sh_(name), rows = rowsFor_(name, 1, value).map(x => x.row).sort((a, b) => b - a);
+  let i = 0;
+  while (i < rows.length) { let j = i; while (j + 1 < rows.length && rows[j + 1] === rows[j] - 1) j++; s.deleteRows(rows[j], j - i + 1); i = j + 1; }
+}
+function append_(name, rows) {
+  if (!rows.length) return;
+  const s = sh_(name), last = s.getLastRow(), need = last + rows.length - s.getMaxRows();
+  if (need > 0) s.insertRowsAfter(s.getMaxRows(), need);
+  s.getRange(last + 1, 1, rows.length, rows[0].length).setValues(rows);
+}
+function ensureCols_() {   // columns the DO 134 forms need; added once, at the end of the tab
+  const c = CacheService.getScriptCache(); if (c.get('cols-ok')) return;
+  Object.keys(EXTRA_COLS).forEach(n => {
+    const s = sh_(n), h = s.getRange(1, 1, 1, s.getLastColumn()).getValues()[0].map(String);
+    EXTRA_COLS[n].forEach(k => { if (h.indexOf(k) < 0) { if (s.getMaxColumns() <= h.length) s.insertColumnAfter(s.getMaxColumns()); s.getRange(1, h.length + 1).setValue(k); h.push(k); } });
+  });
+  const t = sh_('TypeMonth'), th = t.getRange(1, 1, 1, t.getLastColumn()).getValues()[0], i = th.indexOf('Units 10 y/o & Above');
+  if (i >= 0) t.getRange(1, i + 1).setValue('Units 10 y/o & Below');   // DO 134: "No. of Units 10 y/o & below"
+  c.put('cols-ok', '1', 21600);
+}
+function audit_(email, rid, action, details) { append_('AuditLog', [[now_(), email, rid, action, details || '']]); }
+
+/* ------------------------------------------------------------------ PGD (offices and officials) */
+function pgd_() {
+  const c = CacheService.getScriptCache(), hit = c.get('pgd');
+  if (hit) return JSON.parse(hit);
+  const st = settings_();
+  const v = SpreadsheetApp.openById(st['PGD Spreadsheet ID']).getSheetByName(st['PGD Offices Tab']).getDataRange().getDisplayValues();
+  const hi = v.findIndex(r => r.indexOf('Office / Unit') >= 0), h = v[hi], ix = k => h.indexOf(k);
+  const rows = v.slice(hi + 1).filter(r => r[ix('Office / Unit')]).map(r => ({
+    cat: r[ix('Category')], office: r[ix('Office / Unit')], name: r[ix('Name')], pos: r[ix('Position')],
+    email: norm_(r[ix('Email')]), region: r[ix('Region')], loc: r[ix('Location')], phone: r[ix('Phone')] }));
+  c.put('pgd', JSON.stringify(rows), 21600);
+  return rows;
+}
+function offices_() {
+  const m = {};
+  pgd_().forEach(p => {
+    if (REPORTING.indexOf(p.cat) < 0 && p.office !== BOE) return;
+    const o = m[p.office] || (m[p.office] = { office: p.office, cat: p.office === BOE ? 'Bureau' : p.cat, region: p.office === BOE ? 'CO' : p.region,
+      loc: p.loc, head: '', headPos: '', fleets: p.office === BOE ? ['CO', 'UPMO'] : [''] });
+    if (!o.head && /District Engineer|Regional Director|^(OIC-)?Director/i.test(p.pos) && !/Assistant/i.test(p.pos)) { o.head = p.name; o.headPos = p.pos; }
+  });
+  return m;
+}
+
+/* ------------------------------------------------------------------ sign-in */
+function isAdmin_(email) {
+  const list = String(settings_()['Admin Emails'] || '').split(/[,;\s]+/).map(norm_).filter(String);
+  return email === norm_(Session.getEffectiveUser().getEmail()) || list.indexOf(email) >= 0;
+}
+function users_() {
+  const t = table_('Users', true);
+  return t.rows.filter(r => r[0]).map((r, i) => ({ row: i + 2, email: norm_(r[0]), office: r[1], role: r[2], active: r[3] === '' || flag_(r[3]), addedOn: r[4], addedBy: r[5] }));
+}
+function roleOf_(p) {
+  if (p.office === BOE) return 'BOE';
+  if (/Assistant/i.test(p.pos)) return 'Viewer';
+  if (REPORTING.indexOf(p.cat) >= 0 && /District Engineer|Regional Director|Director/i.test(p.pos)) return 'Approver';
+  return 'Viewer';
+}
+function memberships_(email) {
+  const out = [];
+  if (isAdmin_(email)) out.push({ office: BOE, role: 'Admin', name: 'eFleet administrator', pos: 'Sheet owner' });
+  pgd_().filter(p => p.email && p.email === email).forEach(p => out.push({ office: p.office, role: roleOf_(p), name: p.name, pos: p.pos }));
+  users_().filter(u => u.email === email && u.active).forEach(u => out.push({ office: u.office, role: u.role, name: email, pos: u.role }));
+  return out;
+}
+function requestCode(email) {
+  email = norm_(email);
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) throw new Error('Please type a valid e-mail address.');
+  if (!memberships_(email).length) throw new Error('This e-mail is not in the PGD or the eFleet Users list. Ask your District Engineer, Regional Director or BOE to add you.');
+  const code = String(Math.floor(100000 + Math.random() * 900000));
+  CacheService.getScriptCache().put('otp:' + email, JSON.stringify({ code, n: 0 }), 600);
+  MailApp.sendEmail({ to: email, name: 'eFleet · DPWH Bureau of Equipment', subject: 'eFleet sign-in code: ' + code,
+    htmlBody: '<div style="font-family:Arial,sans-serif;font-size:15px">Your eFleet sign-in code is<br><b style="font-size:30px;letter-spacing:4px;color:#E85A0C">' + code +
+      '</b><br><br>It works for 10 minutes. If you did not ask for it, ignore this e-mail.<br><br>eFleet · DPWH Bureau of Equipment</div>' });
+  return { to: email.replace(/^(.{2})[^@]*(@.*)$/, '$1•••$2') };
+}
+function verifyCode(email, code) {
+  email = norm_(email);
+  const c = CacheService.getScriptCache(), raw = c.get('otp:' + email);
+  if (!raw) throw new Error('The code has expired. Ask for a new one.');
+  const o = JSON.parse(raw);
+  if (String(code).trim() !== o.code) {
+    o.n++; if (o.n >= 5) c.remove('otp:' + email); else c.put('otp:' + email, JSON.stringify(o), 600);
+    throw new Error('Wrong code. Please check the e-mail and try again.');
+  }
+  c.remove('otp:' + email);
+  return { token: newToken_(email) };
+}
+function newToken_(email) { const t = Utilities.getUuid(); CacheService.getScriptCache().put('tok:' + t, email, 21600); return t; }
+function signOut(token) { CacheService.getScriptCache().remove('tok:' + token); return true; }
+function who_(token) {
+  const email = token && CacheService.getScriptCache().get('tok:' + token);
+  if (!email) throw new Error('SESSION');
+  const m = memberships_(email);
+  if (!m.length) throw new Error('SESSION');
+  const roles = m.map(x => x.role);
+  return { email, m, name: (m.find(x => x.role !== 'Admin' && x.name !== email) || m.find(x => x.name !== email) || {}).name || email,
+    admin: roles.indexOf('Admin') >= 0, boe: roles.indexOf('Admin') >= 0 || roles.indexOf('BOE') >= 0,
+    national: roles.some(r => ['Admin', 'BOE', 'Viewer'].indexOf(r) >= 0) };
+}
+function caps_(w, office, offs) {
+  offs = offs || offices_();
+  const o = offs[office] || { region: '', cat: '' };
+  const has = r => w.admin || w.m.some(x => x.office === office && x.role === r);
+  const myRegions = w.m.filter(x => x.role === 'Validator' || x.role === 'Approver').map(x => (offs[x.office] || {}).region).filter(String);
+  const validate = w.admin || (o.cat === 'District Engineering Office' && w.m.some(x => x.role === 'Validator' && (offs[x.office] || {}).region === o.region));
+  const view = w.national || w.m.some(x => x.office === office) || myRegions.indexOf(o.region) >= 0;
+  return { view, prepare: has('Preparer'), review: has('Reviewer'), approve: has('Approver'), validate, receive: w.boe,
+    manage: w.boe || w.m.some(x => x.office === office && x.role === 'Approver') };
+}
+function signer_(w) { return w.name === w.email ? w.email : w.name + ' <' + w.email + '>'; }
+
+/* ------------------------------------------------------------------ dates */
+function workingDay_(period, n) {
+  const st = settings_(), hol = String(st['Holidays'] || '').split(/[,;\s]+/).filter(String);
+  const y = +period.slice(0, 4), m = +period.slice(5, 7);
+  const d = new Date(y, m, 1); let c = 0;                  // month after the period
+  while (true) {
+    const wd = d.getDay(), key = Utilities.formatDate(d, TZ, 'yyyy-MM-dd');
+    if (wd !== 0 && wd !== 6 && hol.indexOf(key) < 0 && ++c === n) return key;
+    d.setDate(d.getDate() + 1);
+  }
+}
+function dueDates_(period) {
+  const st = settings_();
+  return [{ what: 'District report to the RD, Attn: Chief, EMD', day: st['Deadline District (working day)'] || 5, ref: 'DO 134 s2016 Sec. II.5' },
+          { what: 'EMD advance copy to BOE', day: st['Deadline EMD Advance Copy (working day)'] || 10, ref: 'Sec. II.8' },
+          { what: 'Regional reports to BOE', day: st['Deadline RD (working day)'] || 15, ref: 'Sec. II.9' }]
+    .map(x => Object.assign(x, { date: workingDay_(period, Number(x.day)) }));
+}
+function daysIn_(period) { return new Date(+period.slice(0, 4), +period.slice(5, 7), 0).getDate(); }
+
+/* ------------------------------------------------------------------ bootstrap */
+function getHome(token) {
+  const w = who_(token), st = settings_(), offs = offices_();
+  const period = String(st['Reporting Period'] || Utilities.formatDate(new Date(), TZ, 'yyyy-MM'));
+  const codes = sh_('Codes').getDataRange().getValues().slice(1).map(r => ({ set: r[0], code: String(r[1]), meaning: r[2] }));
+  const types = {}; sh_('EquipTypes').getDataRange().getValues().slice(1).forEach(r => { types[r[0]] = { name: r[1], uom: r[2], bench: r[3] }; });
+  const list = Object.keys(offs).map(k => offs[k]).filter(o => caps_(w, o.office, offs).view)
+    .map(o => ({ office: o.office, region: o.region, cat: o.cat, fleets: o.fleets }));
+  return { me: { email: w.email, name: w.name, m: w.m, admin: w.admin, boe: w.boe, national: w.national }, period, due: dueDates_(period),
+    offices: list, codes, types, app: st['App Name'] || 'eFleet' };
+}
+
+/* ------------------------------------------------------------------ office page */
+function reportList_(filter) {
+  const t = table_('Reports', true);
+  return t.rows.map((r, i) => Object.assign(obj_(t.h, r), { _row: i + 2, Period: String(r[0]).slice(0, 7) })).filter(filter);
+}
+function getOffice(token, office, fleet) {
+  const w = who_(token), offs = offices_(), cp = caps_(w, office, offs);
+  if (!cp.view) throw new Error('You cannot open this office.');
+  const o = offs[office] || { office, region: '', cat: '' };
+  const reps = reportList_(r => r['Office / Unit'] === office && String(r['Fleet'] || '') === String(fleet || ''))
+    .sort((a, b) => a['Period'] < b['Period'] ? 1 : -1);
+  const officials = pgd_().filter(p => p.office === office).map(p => ({ name: p.name, pos: p.pos, email: p.email, phone: p.phone }));
+  let last = null;
+  const done = reps.find(r => r['Status'] !== 'Draft' && r['Status'] !== 'Returned');
+  if (done) {
+    const um = rowsFor_('UnitMonth', 1, done['Report ID']);
+    const tot = { A: 0, B: 0, C: 0, D: 0 };
+    um.forEach(x => { tot.A += n0_(x.v[2]); tot.B += n0_(x.v[3]); tot.C += n0_(x.v[4]); tot.D += n0_(x.v[5]); });
+    last = { rid: done['Report ID'], period: done['Period'], status: done['Status'], units: um.length, days: tot };
+  }
+  const t = sh_('Equipment'), col = t.getRange(1, 1, 1, t.getLastColumn()).getValues()[0].indexOf('Office / Unit') + 1;
+  const onRegister = t.getRange(2, col, t.getLastRow() - 1, 1).createTextFinder(office).matchEntireCell(true).findAll().length;
+  return { office: o, caps: cp, officials, onRegister, last,
+    reports: reps.slice(0, 48).map(r => ({ rid: r['Report ID'], period: r['Period'], status: r['Status'], prepared: r['Prepared At'], received: r['Received At'], src: r['Source Files'] })) };
+}
+
+/* ------------------------------------------------------------------ report editor */
+function year_(v) { if (v instanceof Date) return v.getFullYear(); const m = String(v || '').match(/(19|20)\d{2}/); return m ? +m[0] : ''; }
+function equipMap_(want) {   // DPCN -> unit details; also units on the office register
+  const t = table_('Equipment'), I = t.ix, m = {}, reg = {};
+  t.rows.forEach(r => {
+    const d = String(r[I['DPCN']]);
+    const u = () => ({ dpcn: d, type: String(r[I['Type Code']] || ''), desc: r[I['Description']] || '', make: r[I['Make and Model']] || '', plate: r[I['Plate No.']] || '',
+      year: year_(r[I['Model Year']]) || year_(r[I['Date Acquired']]),
+      cost: num_(r[I['Acquisition Cost']]), bhme: flag_(r[I['BHME']]), qre: flag_(r[I['QRE']]), status: r[I['Status']] || '', office: r[I['Office / Unit']] || '', endUser: r[I['End User']] || '',
+      acqDate: r[I['Date Acquired']] instanceof Date ? Utilities.formatDate(r[I['Date Acquired']], TZ, 'yyyy-MM-dd') : String(r[I['Date Acquired']] || ''),
+      seMe: String(r[I['SE/ME']] || ''), esn: String(r[I['Engine Serial No.']] || ''), usn: String(r[I['Unit Serial No.']] || ''), endUserPos: String(r[I['Position/Designation']] || '') });
+    if (want.dpcn[d]) m[d] = u();
+    if (want.office && r[I['Office / Unit']] === want.office) reg[d] = u();
+  });
+  return { m, reg };
+}
+function unitRows_(rid) {   // UnitMonth + UnitOps of one report, by DPCN
+  const out = {};
+  rowsFor_('UnitMonth', 1, rid).forEach(x => { const v = x.v; out[v[1]] = { A: v[2], B: v[3], C: v[4], D: v[5], F: v[6], H: v[7], K: v[8] }; });
+  rowsFor_('UnitOps', 1, rid).forEach(x => {
+    const v = x.v, u = out[v[1]] || (out[v[1]] = {});
+    Object.assign(u, { Cn: v[2], Dn: v[3], eom: String(v[4] || ''), cond: String(v[5] || ''), reading: v[6], util: v[7], fuelL: v[8], fuelCost: v[9],
+      cmQty: v[10], pmQty: v[11], cmCost: v[12], pmCost: v[13], pmStage: v[14], endUser: v[15], remarks: v[16],
+      labOut: v[17] === undefined ? '' : v[17], workLoc: v[18] || '', euOffice: v[19] || '', fuelType: v[20] || '' });
+  });
+  rowsFor_('Disposal', 1, rid).forEach(x => {
+    const v = x.v, u = out[v[1]] || (out[v[1]] = {});
+    Object.assign(u, { disp: String(v[2] || ''), dispLoc: v[3] || '', appraised: v[6] === undefined ? '' : v[6] });
+  });
+  return out;
+}
+function getReport(token, office, fleet, period) {
+  const w = who_(token), offs = offices_(), cp = caps_(w, office, offs);
+  if (!cp.view) throw new Error('You cannot open this office.');
+  fleet = fleet || '';
+  const rid = rid_(office, fleet, period);
+  const reps = reportList_(r => r['Office / Unit'] === office && String(r['Fleet'] || '') === fleet);
+  const rep = reps.find(r => r['Report ID'] === rid) || null;
+  const prev = reps.filter(r => r['Period'] < period && r['Status'] !== 'Draft').sort((a, b) => a['Period'] < b['Period'] ? 1 : -1)[0] || null;
+  const cur = rep ? unitRows_(rid) : {}, old = prev ? unitRows_(prev['Report ID']) : {};
+  const list = Object.keys(rep ? cur : old);
+  const want = { dpcn: {}, office: fleet ? '' : office };
+  list.forEach(d => want.dpcn[d] = 1);
+  const E = equipMap_(want);
+  const demand = {}, prevForm2 = {}, types = [];
+  if (rep || prev) rowsFor_('TypeMonth', 1, rep ? rid : prev['Report ID']).forEach(x => {
+    const v = x.v; if (String(v[1]) === '2') prevForm2[v[2]] = 1;
+    if (rep) { demand[v[1] + '|' + v[2]] = { reg: v[12], quin: v[13], rie: v[14], lel: v[15] }; types.push(v.slice(1, 19)); }
+  });
+  const people = pgd_().filter(p => p.office === office).map(p => ({ name: p.name, pos: p.pos, email: p.email }));
+  users_().filter(u => u.office === office).forEach(u => people.push({ name: '', pos: u.role, email: u.email }));
+  const units = list.map(d => {
+    const e = E.m[d] || { dpcn: d, type: d.split('-')[0], desc: '', make: '', plate: '', year: '', cost: '', bhme: false, qre: false };
+    return Object.assign({}, e, { qre: e.qre || !!prevForm2[e.type], prev: old[d] || null, cur: cur[d] || null });
+  });
+  const extra = Object.keys(E.reg).filter(d => list.indexOf(d) < 0).map(d => E.reg[d]);
+  const status = rep ? rep['Status'] : 'Not started';
+  const editable = cp.prepare && (!rep || status === 'Draft' || status === 'Returned');
+  const isDeo = (offs[office] || {}).cat === 'District Engineering Office';
+  const acts = [];
+  if (rep) {
+    if (status === 'Prepared' && cp.review) acts.push('review');
+    if ((status === 'Prepared' || status === 'Reviewed') && cp.approve) acts.push('approve');
+    if (status === 'Approved' && isDeo && cp.validate) acts.push('validate');
+    if (((status === 'Approved' && !isDeo) || status === 'Validated' || (w.admin && status === 'Approved')) && cp.receive) acts.push('receive');
+    if (['Prepared', 'Reviewed', 'Approved', 'Validated'].indexOf(status) >= 0 && acts.length) acts.push('return');
+  }
+  return { rid, office: offs[office] || { office }, fleet, period, days: daysIn_(period), status, editable, actions: acts, caps: cp,
+    report: rep ? { prepared: [rep['Prepared By'], rep['Prepared At']], reviewed: [rep['Reviewed By'], rep['Reviewed At']], approved: [rep['Approved By'], rep['Approved At']],
+      validated: [rep['Validated By'], rep['Validated At']], received: [rep['Received By'], rep['Received At']], fuelPrice: rep['Fuel Price'], remarks: rep['Remarks'], src: rep['Source Files'] } : null,
+    prevRid: prev ? prev['Report ID'] : '', prevPeriod: prev ? prev['Period'] : '', units, extra, demand, types, people, due: dueDates_(period) };
+}
+function addUnit(token, dpcn) {
+  who_(token);
+  const d = String(dpcn || '').trim().toUpperCase();
+  const E = equipMap_({ dpcn: { [d]: 1 } });
+  if (!E.m[d]) throw new Error('DPCN ' + d + ' is not in the Equipment register. Check the number or ask BOE to register it.');
+  return E.m[d];
+}
+function saveReport(token, p, submit) {
+  const w = who_(token), offs = offices_(), cp = caps_(w, p.office, offs);
+  if (!cp.prepare) throw new Error('Only the preparer of this office can encode its report.');
+  if (!/^\d{4}-\d{2}$/.test(p.period)) throw new Error('Bad period.');
+  const fleet = p.fleet || '', rid = rid_(p.office, fleet, p.period), dim = daysIn_(p.period);
+  const lock = LockService.getScriptLock(); lock.waitLock(30000);
+  try {
+    const rt = table_('Reports', true), ri = rt.rows.findIndex(r => r[0] === rid);
+    const st = ri >= 0 ? rt.rows[ri][rt.ix['Status']] : '';
+    if (st && st !== 'Draft' && st !== 'Returned') throw new Error('This report is already ' + st + ' and can no longer be edited.');
+    const E = equipMap_({ dpcn: p.units.reduce((a, u) => (a[u.dpcn] = 1, a), {}) }).m;
+    ensureCols_();
+    const um = [], ops = [], tm = {}, disp = [], errs = [];
+    const yr = +p.period.slice(0, 4);
+    p.units.forEach(u => {
+      const B = n0_(u.B), Cn = n0_(u.Cn), Cj = n0_(u.Cj), Dn = n0_(u.Dn), Dj = n0_(u.Dj), A = dim - B - Cn - Cj - Dn - Dj;
+      if (A < 0) errs.push(u.dpcn + ': days add up to more than ' + dim);
+      const K = num_(u.K) === '' ? n0_(u.fuelCost) + n0_(u.cmCost) + n0_(u.pmCost) + n0_(u.H) + n0_(u.labOut) : num_(u.K);
+      um.push([rid, u.dpcn, A, B, Cn + Cj, Dn + Dj, num_(u.F), num_(u.H), K]);
+      ops.push([rid, u.dpcn, Cn, Dn, u.eom || '', u.cond || '', num_(u.reading), num_(u.util), num_(u.fuelL), num_(u.fuelCost), num_(u.cmQty), num_(u.pmQty),
+        num_(u.cmCost), num_(u.pmCost), u.pmStage || '', u.endUser || '', u.remarks || '', num_(u.labOut), u.workLoc || '', u.euOffice || '', u.fuelType || '']);
+      if (u.disp) disp.push([rid, u.dpcn, u.disp, u.workLoc || '', u.euOffice || '', u.remarks || '', num_(u.appraised)]);
+      const e = E[u.dpcn] || { type: u.dpcn.split('-')[0], year: '', bhme: false };
+      if (!u.qre && !e.bhme && BHME_TYPES.indexOf(e.type) < 0) return;   // EDAUR Forms 1 and 2 cover BHME and QRE only
+      const form = u.qre ? 2 : 1, key = form + '|' + e.type;
+      const t = tm[key] || (tm[key] = { form, type: e.type, A: 0, B: 0, C: 0, D: 0, f: { A: 0, B: 0, C: 0, D: 0, E: 0 }, util: 0, u10: 0, u20: 0 });
+      t.A += A; t.B += B; t.C += Cn + Cj; t.D += Dn + Dj; t.util += n0_(u.util);
+      const fs = u.disp ? 'E' : String(u.eom || '').charAt(0).toUpperCase(); if (t.f[fs] !== undefined) t.f[fs]++;
+      if (e.year && !u.disp) { if (yr - e.year <= 10) t.u10++; if (yr - e.year >= 20) t.u20++; }
+    });
+    if (submit && errs.length) throw new Error(errs.slice(0, 5).join('\n'));
+    const tmRows = Object.keys(tm).sort().map(k => {
+      const t = tm[k], d = (p.demand || {})[k] || {};
+      return [rid, t.form, t.type, t.A, t.B, t.C, t.D, t.f.A, t.f.B, t.f.C, t.f.D, t.f.E, num_(d.reg), num_(d.quin), num_(d.rie), num_(d.lel), t.util, t.u10, t.u20];
+    });
+    ['UnitMonth', 'UnitOps', 'TypeMonth', 'Disposal'].forEach(n => deleteFor_(n, rid));
+    append_('UnitMonth', um); append_('UnitOps', ops); append_('TypeMonth', tmRows); append_('Disposal', disp);
+    const status = submit ? 'Prepared' : 'Draft', ix = rt.ix;
+    const row = ri >= 0 ? rt.rows[ri].slice() : rt.h.map(() => '');
+    row[ix['Report ID']] = rid; row[ix['Office / Unit']] = p.office; row[ix['Fleet']] = fleet; row[ix['Period']] = p.period;
+    row[ix['Status']] = status; row[ix['Source Files']] = 'eFleet portal'; row[ix['Fuel Price']] = num_(p.fuelPrice);
+    row[ix['Remarks']] = p.remarks || row[ix['Remarks']] || '';
+    if (submit) { row[ix['Prepared By']] = signer_(w); row[ix['Prepared At']] = now_(); }
+    if (ri >= 0) rt.s.getRange(ri + 2, 1, 1, row.length).setValues([row]); else append_('Reports', [row]);
+    audit_(w.email, rid, submit ? 'PREPARED' : 'SAVED DRAFT', p.units.length + ' units, ' + tmRows.length + ' type lines' + (errs.length ? '; ' + errs.length + ' day warnings' : ''));
+    return { rid, status, warnings: errs };
+  } finally { lock.releaseLock(); }
+}
+function act(token, rid, action, remarks) {
+  const w = who_(token), offs = offices_();
+  const lock = LockService.getScriptLock(); lock.waitLock(30000);
+  try {
+    const rt = table_('Reports', true), ri = rt.rows.findIndex(r => r[0] === rid);
+    if (ri < 0) throw new Error('Report not found.');
+    const ix = rt.ix, row = rt.rows[ri].slice(), office = row[ix['Office / Unit']], st = row[ix['Status']];
+    const cp = caps_(w, office, offs), isDeo = (offs[office] || {}).cat === 'District Engineering Office';
+    const rule = {
+      review: [['Prepared'], cp.review, 'Reviewed'], approve: [['Prepared', 'Reviewed'], cp.approve, 'Approved'],
+      validate: [['Approved'], cp.validate && isDeo, 'Validated'], receive: [isDeo && !w.admin ? ['Validated'] : ['Approved', 'Validated'], cp.receive, 'Received'],
+      return: [['Prepared', 'Reviewed', 'Approved', 'Validated'], cp.review || cp.approve || cp.validate || cp.receive, 'Returned'] }[action];
+    if (!rule) throw new Error('Unknown action.');
+    if (rule[0].indexOf(st) < 0) throw new Error('This report is ' + st + '; it cannot be ' + rule[2].toLowerCase() + ' now.');
+    if (!rule[1]) throw new Error('You do not have the role for this step.');
+    if (action === 'return' && !String(remarks || '').trim()) throw new Error('Please say what needs to be corrected.');
+    const put = (k, v) => rt.s.getRange(ri + 2, ix[k] + 1).setValue(v);
+    put('Status', rule[2]);
+    const col = { review: 'Reviewed', approve: 'Approved', validate: 'Validated', receive: 'Received' }[action];
+    if (col) { put(col + ' By', signer_(w)); put(col + ' At', now_()); }
+    if (String(remarks || '').trim()) put('Remarks', (row[ix['Remarks']] ? row[ix['Remarks']] + '\n' : '') + '[' + now_() + ' · ' + rule[2] + ' · ' + w.name + '] ' + String(remarks).trim());
+    audit_(w.email, rid, rule[2].toUpperCase(), remarks || '');
+    return { rid, status: rule[2] };
+  } finally { lock.releaseLock(); }
+}
+
+/* ------------------------------------------------------------------ inbox and national board */
+function getInbox(token) {
+  const w = who_(token), offs = offices_(), out = [];
+  reportList_(r => r['Status'] !== 'Migrated' && r['Status'] !== 'Received').forEach(r => {
+    const office = r['Office / Unit'], cp = caps_(w, office, offs), st = r['Status'], isDeo = (offs[office] || {}).cat === 'District Engineering Office';
+    let why = '';
+    if ((st === 'Draft' || st === 'Returned') && cp.prepare) why = st === 'Returned' ? 'Returned to you for correction' : 'Draft to finish';
+    else if (st === 'Prepared' && (cp.review || cp.approve)) why = cp.review ? 'Waiting for your review' : 'Waiting for your approval';
+    else if (st === 'Reviewed' && cp.approve) why = 'Waiting for your approval';
+    else if (st === 'Approved' && isDeo && cp.validate) why = 'Waiting for EMD validation';
+    else if (((st === 'Approved' && !isDeo) || st === 'Validated') && cp.receive) why = 'Ready for BOE to receive';
+    if (why) out.push({ rid: r['Report ID'], office, fleet: r['Fleet'] || '', period: r['Period'], status: st, why, region: (offs[office] || {}).region || '' });
+  });
+  return out.sort((a, b) => a.period < b.period ? 1 : -1);
+}
+function getBoard(token, period) {
+  const w = who_(token), offs = offices_();
+  const reps = {}, lastP = {};
+  reportList_(() => true).forEach(r => {
+    const k = r['Office / Unit'] + '|' + (r['Fleet'] || '');
+    if (r['Period'] === period) reps[k] = r['Status'];
+    if (r['Status'] !== 'Draft' && (!lastP[k] || r['Period'] > lastP[k])) lastP[k] = r['Period'];
+  });
+  const t = sh_('Equipment'), col = t.getRange(1, 1, 1, t.getLastColumn()).getValues()[0].indexOf('Office / Unit') + 1, cnt = {};
+  t.getRange(2, col, t.getLastRow() - 1, 1).getValues().forEach(r => { cnt[r[0]] = (cnt[r[0]] || 0) + 1; });
+  const rows = [];
+  Object.keys(offs).forEach(k => {
+    const o = offs[k];
+    if (!caps_(w, o.office, offs).view) return;
+    o.fleets.forEach(f => rows.push({ office: o.office, fleet: f, region: o.region, cat: o.cat, head: o.head,
+      status: reps[o.office + '|' + f] || 'Not started', last: lastP[o.office + '|' + f] || '', units: f ? '' : (cnt[o.office] || 0) }));
+  });
+  return { period, due: dueDates_(period), rows };
+}
+
+/* ------------------------------------------------------------------ registry and unit profile */
+function searchUnits(token, q) {
+  who_(token);
+  q = String(q || '').trim().toUpperCase();
+  if (q.length < 2) return [];
+  const t = table_('Equipment'), I = t.ix, out = [];
+  for (const r of t.rows) {
+    const hay = [r[I['DPCN']], r[I['Plate No.']], r[I['Description']], r[I['Make and Model']], r[I['Unit Serial No.']], r[I['Engine Serial No.']], r[I['Office / Unit']]].join(' ').toUpperCase();
+    if (hay.indexOf(q) >= 0) out.push({ dpcn: r[I['DPCN']], type: r[I['Type Code']], desc: r[I['Description']], make: r[I['Make and Model']], plate: r[I['Plate No.']], office: r[I['Office / Unit']], status: r[I['Status']] });
+    if (out.length >= 60) break;
+  }
+  return out;
+}
+function gviz_(tab, tq) {
+  const url = 'https://docs.google.com/spreadsheets/d/' + DB_ID + '/gviz/tq?tqx=out:json&sheet=' + encodeURIComponent(tab) + '&tq=' + encodeURIComponent(tq);
+  const res = UrlFetchApp.fetch(url, { headers: { Authorization: 'Bearer ' + ScriptApp.getOAuthToken() }, muteHttpExceptions: true });
+  const txt = res.getContentText(), j = JSON.parse(txt.slice(txt.indexOf('{'), txt.lastIndexOf('}') + 1));
+  if (j.status === 'error') throw new Error(JSON.stringify(j.errors));
+  return j.table.rows.map(r => r.c.map(c => c ? c.v : null));
+}
+function getUnit(token, dpcn) {
+  who_(token);
+  const t = table_('Equipment'), r = t.rows.find(x => String(x[0]) === String(dpcn));
+  if (!r) throw new Error('Unit not found.');
+  const unit = {}; t.h.forEach((k, i) => unit[k] = r[i] instanceof Date ? Utilities.formatDate(r[i], TZ, 'yyyy-MM-dd') : r[i]);
+  const pr = rowsFor_('PropertyRecords', 1, dpcn)[0], ph = sh_('PropertyRecords').getRange(1, 1, 1, sh_('PropertyRecords').getLastColumn()).getValues()[0];
+  const prop = {}; if (pr) ph.forEach((k, i) => { const v = pr.v[i]; if (v !== '' && v !== null && i) prop[k] = v instanceof Date ? Utilities.formatDate(v, TZ, 'yyyy-MM-dd') : v; });
+  const q = "select A,C,D,E,F,G,H,I where B = '" + String(dpcn).replace(/'/g, "\\'") + "'";
+  let hist;
+  try { hist = gviz_('UnitMonth', q); }
+  catch (e) { hist = rowsFor_('UnitMonth', 2, dpcn).map(x => [x.v[0], x.v[2], x.v[3], x.v[4], x.v[5], x.v[6], x.v[7], x.v[8]]); }
+  hist = hist.map(h => ({ rid: h[0], period: String(h[0]).slice(0, 7), office: String(h[0]).slice(8), A: h[1], B: h[2], C: h[3], D: h[4], F: h[5], H: h[6], K: h[7] }))
+    .sort((a, b) => a.period < b.period ? -1 : 1);
+  return { unit, prop, hist };
+}
+
+/* ------------------------------------------------------------------ team (Users tab) */
+function getTeam(token, office) {
+  const w = who_(token), cp = caps_(w, office);
+  if (!cp.view) throw new Error('You cannot open this office.');
+  return { office, manage: cp.manage, officials: pgd_().filter(p => p.office === office).map(p => ({ name: p.name, pos: p.pos, email: p.email, role: roleOf_(p) })),
+    users: users_().filter(u => u.office === office) };
+}
+function saveUser(token, u) {
+  const w = who_(token), cp = caps_(w, u.office);
+  if (!cp.manage) throw new Error('Only the head of office or BOE can add people to this office.');
+  const roles = w.boe ? ['Preparer', 'Reviewer', 'Approver', 'Validator', 'BOE', 'Viewer'] : ['Preparer', 'Reviewer', 'Validator', 'Viewer'];
+  if (roles.indexOf(u.role) < 0) throw new Error('You cannot give the role ' + u.role + '.');
+  const email = norm_(u.email);
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) throw new Error('Please type a valid e-mail address.');
+  const ex = users_().find(x => x.email === email && x.office === u.office && x.role === u.role), s = sh_('Users');
+  if (ex) s.getRange(ex.row, 4).setValue(u.active === false ? 'FALSE' : 'TRUE');
+  else append_('Users', [[email, u.office, u.role, u.active === false ? 'FALSE' : 'TRUE', now_(), w.email]]);
+  audit_(w.email, '', 'USER ' + (u.active === false ? 'DISABLED' : 'SAVED'), email + ' · ' + u.office + ' · ' + u.role);
+  return getTeam(token, u.office);
+}
+
+/* Run once from the editor to warm the caches and check access to the PGD. */
+function setup() {
+  CacheService.getScriptCache().removeAll(['pgd', 'settings', 'cols-ok']);
+  ensureCols_();
+  Logger.log(Object.keys(offices_()).length + ' reporting offices from the PGD; ' + sh_('Equipment').getLastRow() + ' equipment rows');
+}
