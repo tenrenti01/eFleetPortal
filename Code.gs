@@ -754,6 +754,138 @@ function getFleet(token, q) {
     statuses: Object.keys(f.byStatus).map(k => ({ status: k, n: f.byStatus[k] })).sort((a, b) => b.n - a.n) };
 }
 
+
+/* ------------------------------------------------------------------ water-based equipment (dredgers)
+   Four tabs, one kind of record each, linked by Dredger ID:
+     Dredgers              one dredger (identity and specifications)
+     DredgerAssignments    one period a dredger was assigned to one office  (End Date 2100-12-31 = still assigned)
+     DredgerLocations      one period a dredger stayed at one site          (End Date 2100-12-31 = still there)
+     DredgerStatusChanges  one change of status at one moment (the status in force is the latest change on or before a date)
+   Offices come from the PGD (Office / Unit) and places from the PGD barangay table (Correspondence Code). */
+const OPEN_END = '2100-12-31';
+const DR_TABS = {
+  Dredgers: { key: ['Dredger ID'], link: ['DPCN'], date: ['Date Acquired'], head: ['Dredger ID', 'DPCN', 'Dredger Name', 'Dredger Type', 'Make and Model', 'Hull / Serial No.', 'Year Built', 'Date Acquired', 'Acquisition Cost (PhP)', 'Fund Source', 'Length Overall (m)', 'Breadth (m)', 'Draft (m)', 'Max Dredging Depth (m)', 'Discharge Pipe Diameter (mm)', 'Production Capacity (cu.m./hr)', 'Main Engine', 'Engine Power (hp)', 'Remarks', 'Recorded By', 'Recorded At'] },
+  DredgerAssignments: { key: ['Assignment ID'], link: ['Dredger ID', 'Office / Unit'], date: ['Start Date', 'End Date'], head: ['Assignment ID', 'Dredger ID', 'Office / Unit', 'Start Date', 'End Date', 'Basis (Order / Memo No.)', 'Remarks', 'Recorded By', 'Recorded At'] },
+  DredgerLocations: { key: ['Location ID'], link: ['Dredger ID', 'Correspondence Code'], date: ['Start Date', 'End Date'], head: ['Location ID', 'Dredger ID', 'Start Date', 'End Date', 'Waterway / Site', 'Correspondence Code', 'Latitude', 'Longitude', 'Remarks', 'Recorded By', 'Recorded At'] },
+  DredgerStatusChanges: { key: ['Change ID'], link: ['Dredger ID'], time: ['Changed At'], head: ['Change ID', 'Dredger ID', 'Changed At', 'Status', 'Cause / Details', 'Reference (Report / Memo No.)', 'Recorded By', 'Recorded At'] }
+};
+const DR_STATUS = [['Operational', 'Working or dredging'], ['Idle', 'Serviceable but not working (no work, waiting for a site or weather)'], ['Breakdown', 'Broken down, waiting for repair'], ['Under Repair', 'Repair or maintenance work going on'],
+  ['Dry-docked', 'Lifted out of the water for hull work or maintenance'], ['In Transit', 'Being moved to another site (mobilization or demobilization)'], ['Disposed', 'Removed from the fleet']];
+const DR_TYPES = [['Cutter Suction', 'Cutter suction dredger'], ['Amphibious', 'Amphibious (multipurpose) dredger'], ['Backhoe', 'Backhoe dredger on pontoon'], ['Bucket', 'Bucket or bucket-wheel dredger'], ['Trailing Suction Hopper', 'Trailing suction hopper dredger'], ['Plain Suction', 'Plain (jet) suction dredger'], ['Other', 'Other water-based equipment']];
+function setupDredgers() {   // creates the dredger tabs, allowed codes and README lines once; safe to run again
+  const ss = db_(), made = [];
+  let keyCell = null, plainCell = null;
+  try { const e = sh_('Equipment'), h = e.getRange(1, 1, 1, e.getLastColumn()).getValues()[0]; keyCell = e.getRange(1, h.indexOf('DPCN') + 1); plainCell = e.getRange(1, (h.indexOf('Description') >= 0 ? h.indexOf('Description') : 1) + 1); } catch (e) {}
+  Object.keys(DR_TABS).forEach(name => {
+    const t = DR_TABS[name]; let s = ss.getSheetByName(name);
+    if (!s) { s = ss.insertSheet(name, ss.getSheets().length); made.push(name); }
+    if (String(s.getRange(1, 1).getValue()) !== t.head[0]) s.getRange(1, 1, 1, t.head.length).setValues([t.head]);
+    s.setFrozenRows(1);
+    if (s.getMaxColumns() > t.head.length) s.deleteColumns(t.head.length + 1, s.getMaxColumns() - t.head.length);
+    t.head.forEach((h, i) => {
+      const c = s.getRange(1, i + 1), keyish = t.key.indexOf(h) >= 0 || t.link.indexOf(h) >= 0;
+      if (keyCell && plainCell) (keyish ? keyCell : plainCell).copyFormatToRange(s, i + 1, i + 1, 1, 1); else c.setFontWeight('bold');
+      s.setColumnWidth(i + 1, Math.max(110, Math.min(260, h.length * 9)));
+      const body = s.getRange(2, i + 1, Math.max(1, s.getMaxRows() - 1), 1);
+      if ((t.date || []).indexOf(h) >= 0) body.setNumberFormat('yyyy-mm-dd').setDataValidation(SpreadsheetApp.newDataValidation().requireDate().setAllowInvalid(false).setHelpText('A date, e.g. 2024-03-15. Use 2100-12-31 when it has no end yet.').build());
+      if ((t.time || []).indexOf(h) >= 0) body.setNumberFormat('yyyy-mm-dd hh:mm').setDataValidation(SpreadsheetApp.newDataValidation().requireDate().setAllowInvalid(false).setHelpText('Date and time of the change, e.g. 2024-03-15 08:00').build());
+      if (h === 'Recorded At') body.setNumberFormat('yyyy-mm-dd hh:mm');
+      if (h === 'Dredger ID' && name !== 'Dredgers') body.setDataValidation(SpreadsheetApp.newDataValidation().requireValueInRange(ss.getSheetByName('Dredgers').getRange('A2:A'), false).setAllowInvalid(false).setHelpText('A Dredger ID from the Dredgers tab').build());
+      if (h === 'Status') body.setDataValidation(SpreadsheetApp.newDataValidation().requireValueInList(DR_STATUS.map(x => x[0]), false).setAllowInvalid(false).build());
+      if (h === 'Dredger Type') body.setDataValidation(SpreadsheetApp.newDataValidation().requireValueInList(DR_TYPES.map(x => x[0]), false).setAllowInvalid(true).build());
+      if (h === 'Latitude') body.setDataValidation(SpreadsheetApp.newDataValidation().requireNumberBetween(4, 22).setAllowInvalid(false).setHelpText('Decimal degrees, Philippines: 4 to 22').build());
+      if (h === 'Longitude') body.setDataValidation(SpreadsheetApp.newDataValidation().requireNumberBetween(116, 128).setAllowInvalid(false).setHelpText('Decimal degrees, Philippines: 116 to 128').build());
+      if (h === 'Correspondence Code' || h === 'DPCN' || h === 'Hull / Serial No.') body.setNumberFormat('@');
+    });
+  });
+  // allowed codes
+  const cs = sh_('Codes'), have = {};
+  cs.getDataRange().getValues().slice(1).forEach(r => { have[r[0] + '|' + r[1]] = 1; });
+  const add = [];
+  DR_STATUS.forEach(x => { if (!have['Dredger Status|' + x[0]]) add.push(['Dredger Status', x[0], x[1], 'eFleet dredger status changes']); });
+  DR_TYPES.forEach(x => { if (!have['Dredger Type|' + x[0]]) add.push(['Dredger Type', x[0], x[1], 'eFleet water-based equipment (edit as needed)']); });
+  if (add.length) append_('Codes', add.map(r => r.slice(0, Math.max(3, Math.min(4, cs.getLastColumn())))));
+  // README: one line per new tab and the meaning of the time columns
+  try {
+    const rd = sh_('README'), v = rd.getDataRange().getValues(), col0 = v.map(r => String(r[0]));
+    if (col0.indexOf('Dredgers') < 0) {
+      const after = col0.indexOf('ReviewNotes') + 1;
+      const lines = [['Dredgers', 'One dredger (water-based equipment): identity and specifications', 'Dredger ID', 'DPCN → PropertyRecords when it has one', '=COUNTA(Dredgers!A2:A)'],
+        ['DredgerAssignments', 'One period a dredger was assigned to one office', 'Assignment ID', 'Dredger ID → Dredgers; Office / Unit → PGD', '=COUNTA(DredgerAssignments!A2:A)'],
+        ['DredgerLocations', 'One period a dredger stayed at one site', 'Location ID', 'Dredger ID → Dredgers; Correspondence Code → PGD barangays', '=COUNTA(DredgerLocations!A2:A)'],
+        ['DredgerStatusChanges', 'One change of a dredger\'s status (broke down, restored, went idle, went operational …)', 'Change ID', 'Dredger ID → Dredgers', '=COUNTA(DredgerStatusChanges!A2:A)']];
+      rd.insertRowsAfter(after, lines.length);
+      rd.getRange(after, 1, 1, 5).copyFormatToRange(rd, 1, 5, after + 1, after + lines.length);
+      rd.getRange(after + 1, 1, lines.length, 5).setValues(lines);
+      const v2 = rd.getDataRange().getValues(), last = v2.map(r => String(r[0])).lastIndexOf('TypeMonth') + 1;
+      const notes = [['DredgerAssignments', 'Start Date, End Date', 'Period the dredger was assigned to the office. End Date 2100-12-31 means it is still assigned. Periods of one dredger should not overlap'],
+        ['DredgerLocations', 'Start Date, End Date', 'Period the dredger stayed at the site. End Date 2100-12-31 means it is still there'],
+        ['DredgerLocations', 'Correspondence Code', 'Barangay code from the PGD (tab Philippine Geographic Database PGD); barangay, city/municipality, province and region names are read from there'],
+        ['DredgerStatusChanges', 'Changed At, Status', 'When the dredger changed status, and the status it changed to (see Codes, Dredger Status). The status on any date is the latest change on or before it; events such as broke down, restored, went idle and went operational are worked out from the status before']];
+      if (last > 0) { rd.insertRowsAfter(last, notes.length); rd.getRange(last, 1, 1, 3).copyFormatToRange(rd, 1, 3, last + 1, last + notes.length); rd.getRange(last + 1, 1, notes.length, 3).setValues(notes); }
+    }
+  } catch (e) { Logger.log('README not updated: ' + e.message); }
+  CacheService.getScriptCache().remove('settings');
+  Logger.log('Dredger tabs ready' + (made.length ? ' (new: ' + made.join(', ') + ')' : ''));
+  return made;
+}
+function drRows_(name) {   // rows of a dredger tab as objects; dates as yyyy-MM-dd, times as yyyy-MM-dd HH:mm
+  const s = db_().getSheetByName(name); if (!s || s.getLastRow() < 2) return [];
+  const t = DR_TABS[name], v = s.getRange(1, 1, s.getLastRow(), s.getLastColumn()).getValues(), h = v.shift().map(String);
+  return v.filter(r => String(r[0]).trim()).map(r => { const o = {}; h.forEach((k, i) => {
+    let x = r[i];
+    if (x instanceof Date) x = Utilities.formatDate(x, TZ, (t.time || []).indexOf(k) >= 0 || k === 'Recorded At' ? 'yyyy-MM-dd HH:mm' : 'yyyy-MM-dd');
+    o[k] = typeof x === 'string' ? x.trim() : x; }); return o; });
+}
+function places_(codes) {   // PGD barangay names for Correspondence Codes (cached 6 h per code)
+  const c = CacheService.getScriptCache(), out = {}, want = codes.filter(Boolean).map(String);
+  if (!want.length) return out;
+  const got = c.getAll(want.map(k => 'place:' + k)), miss = [];
+  want.forEach(k => { const g = got['place:' + k]; if (g) out[k] = JSON.parse(g); else miss.push(k); });
+  if (miss.length) {
+    const st = settings_(), sh = SpreadsheetApp.openById(st['PGD Spreadsheet ID']).getSheetByName('Philippine Geographic Database PGD');
+    const v = sh.getRange(1, 1, sh.getLastRow(), 8).getDisplayValues(), h = v.shift(), I = k => h.indexOf(k), need = {}, put = {};
+    miss.forEach(k => need[k] = 1);
+    v.forEach(r => { const k = String(r[I('Correspondence Code')]).trim(); if (!need[k]) return;
+      out[k] = { region: r[I('Region Abbreviation')], province: r[I('Province')], city: r[I('City/Municipality')], barangay: r[I('Barangay')] }; put['place:' + k] = JSON.stringify(out[k]); });
+    try { c.putAll(put, 21600); } catch (e) {}
+  }
+  return out;
+}
+const DR_EVENT = (from, to) => to === 'Breakdown' ? 'Broke down' : to === 'Under Repair' ? 'Repair started' : to === 'Idle' ? 'Went idle'
+  : to === 'Operational' ? (['Breakdown', 'Under Repair', 'Dry-docked'].indexOf(from) >= 0 ? 'Restored' : from ? 'Went operational' : 'Operational')
+  : to === 'Dry-docked' ? 'Dry-docked' : to === 'In Transit' ? 'Moving to another site' : to === 'Disposed' ? 'Disposed' : to;
+function getDredgers(token) {
+  const w = who_(token), offs = offices_(), today = Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd'), now = Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd HH:mm');
+  const D = drRows_('Dredgers'), A = drRows_('DredgerAssignments'), L = drRows_('DredgerLocations'), S = drRows_('DredgerStatusChanges');
+  const mine = {}; w.m.forEach(x => { mine[x.office] = 1; });
+  const by = {}; D.forEach(d => { by[d['Dredger ID']] = { d, asg: [], loc: [], chg: [], issues: [] }; });
+  const orphan = [];
+  [[A, 'asg'], [L, 'loc'], [S, 'chg']].forEach(([rows, k]) => rows.forEach(r => { const x = by[r['Dredger ID']]; if (x) x[k].push(r); else orphan.push({ tab: k, id: r['Dredger ID'] }); }));
+  const pl = places_(L.map(r => r['Correspondence Code']));
+  const end = e => String(e || '') || OPEN_END;
+  const list = Object.keys(by).map(id => {
+    const x = by[id];
+    x.asg.sort((a, b) => a['Start Date'] < b['Start Date'] ? -1 : 1); x.loc.sort((a, b) => a['Start Date'] < b['Start Date'] ? -1 : 1); x.chg.sort((a, b) => a['Changed At'] < b['Changed At'] ? -1 : 1);
+    x.asg.forEach((a, i) => { if (!offs[a['Office / Unit']]) x.issues.push('Office not in the PGD: ' + a['Office / Unit']);
+      if (end(a['End Date']) < a['Start Date']) x.issues.push('Assignment ' + a['Assignment ID'] + ' ends before it starts');
+      const n = x.asg[i + 1]; if (n && n['Start Date'] <= end(a['End Date'])) x.issues.push('Assignments ' + a['Assignment ID'] + ' and ' + n['Assignment ID'] + ' overlap'); });
+    x.loc.forEach((l, i) => { if (l['Correspondence Code'] && !pl[l['Correspondence Code']]) x.issues.push('Correspondence Code not in the PGD: ' + l['Correspondence Code']);
+      const n = x.loc[i + 1]; if (n && n['Start Date'] <= end(l['End Date'])) x.issues.push('Locations ' + l['Location ID'] + ' and ' + n['Location ID'] + ' overlap'); });
+    const asg = x.asg.map(a => ({ id: a['Assignment ID'], office: a['Office / Unit'], region: (offs[a['Office / Unit']] || {}).region || '', start: a['Start Date'], end: end(a['End Date']), basis: a['Basis (Order / Memo No.)'] || '', remarks: a['Remarks'] || '' }));
+    const loc = x.loc.map(l => ({ id: l['Location ID'], site: l['Waterway / Site'] || '', code: String(l['Correspondence Code'] || ''), place: pl[l['Correspondence Code']] || null, lat: l['Latitude'] === '' ? null : +l['Latitude'], lng: l['Longitude'] === '' ? null : +l['Longitude'], start: l['Start Date'], end: end(l['End Date']), remarks: l['Remarks'] || '' }));
+    let prev = ''; const chg = x.chg.map(c => { const e = { id: c['Change ID'], at: c['Changed At'], status: c['Status'], from: prev, event: DR_EVENT(prev, c['Status']), cause: c['Cause / Details'] || '', ref: c['Reference (Report / Memo No.)'] || '' }; prev = c['Status']; return e; });
+    const curA = asg.filter(a => a.start <= today && today <= a.end).pop() || null, curL = loc.filter(l => l.start <= today && today <= l.end).pop() || null;
+    const past = chg.filter(c => c.at <= now), cur = past[past.length - 1] || null;
+    return { id, dpcn: x.d['DPCN'] || '', name: x.d['Dredger Name'] || '', type: x.d['Dredger Type'] || '', make: x.d['Make and Model'] || '', spec: x.d,
+      office: curA ? curA.office : '', region: curA ? curA.region : '', site: curL ? curL.site : '', place: curL ? curL.place : null, lat: curL ? curL.lat : null, lng: curL ? curL.lng : null,
+      status: cur ? cur.status : '', since: cur ? cur.at : '', asg, loc, chg, issues: x.issues };
+  }).filter(r => w.national || r.asg.some(a => mine[a.office]));
+  list.sort((a, b) => (a.name || a.id) < (b.name || b.id) ? -1 : 1);
+  const count = {}; list.forEach(r => { const k = r.status || 'No status yet'; count[k] = (count[k] || 0) + 1; });
+  return { today, openEnd: OPEN_END, statuses: DR_STATUS.map(x => ({ code: x[0], meaning: x[1] })), list, count, orphan: w.national ? orphan.slice(0, 50) : [], sheetUrl: w.boe ? 'https://docs.google.com/spreadsheets/d/' + DB_ID + '/edit' : '' };
+}
+
 /* ------------------------------------------------------------------ registry and unit profile */
 function searchUnits(token, q) {
   who_(token);
@@ -1022,6 +1154,7 @@ function setup() {
   CacheService.getScriptCache().removeAll(['pgd', 'settings', 'cols-ok', 'regs']);
   ensureCols_();
   regSheet_();
+  try { setupDredgers(); } catch (e) { Logger.log('Dredger tabs not set up: ' + e.message); }
   if (!db_().getSheetByName('ReportStats')) try { buildStats(); } catch (e) { Logger.log('ReportStats not built yet: ' + e.message); }
   Logger.log('Registration memos go to Drive folder: ' + memoFolder_().getName());
   Logger.log(Object.keys(offices_()).length + ' reporting offices from the PGD; ' + sh_('Equipment').getLastRow() + ' equipment rows');

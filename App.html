@@ -115,6 +115,31 @@ box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 8px 20px rgba(0,0,0,.4);text-al
 details.more{margin-top:14px;background:#141416;border-radius:18px;padding:4px 16px}
 details.more summary{cursor:pointer;color:var(--or2);font-weight:600;font-size:13px;padding:10px 0}
 details.more[open]{padding-bottom:14px}
+/* dredgers */
+.drp{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;padding:3px 10px 3px 8px;border-radius:999px;background:color-mix(in srgb,var(--c) 22%,#151517);color:#F2F2F4;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 55%,transparent)}
+.drp i{color:var(--c);font-size:13px}
+.drp.none{background:#232326;color:#B9B9BF}
+.urow .mm .drp{padding:3px 10px 3px 8px}
+.drempty{text-align:center;padding:26px 10px 10px}
+.drempty>.ic{width:64px;height:64px;border-radius:20px;font-size:30px;margin:0 auto 14px}
+.drempty h3{margin:0 0 6px;font-size:20px}
+.drempty p{color:var(--mu);max-width:620px;margin:0 auto 18px;line-height:1.5}
+.drtabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;text-align:left;margin-bottom:18px}
+.drtabs .uf b{font-size:13px;font-weight:500;color:#D7D7DB}
+.drtabs .uf small{font-weight:700;color:#fff;font-size:12px}
+.drbar{position:relative;height:26px;border-radius:8px;background:#1C1C1F;overflow:hidden;margin:10px 0 6px}
+.drbar i{position:absolute;top:0;bottom:0;border-right:2px solid #121213;cursor:default;transition:filter .2s}
+.drbar i:hover{filter:brightness(1.2)}
+.drlog{display:grid;gap:8px;margin-top:8px}
+.drrow{display:flex;gap:12px;align-items:center;background:#141416;border-radius:16px;padding:10px 12px}
+.drrow .dot{width:12px;height:12px;border-radius:4px;flex:none}
+.drrow .grow{flex:1;min-width:0}
+.drrow .grow b{display:block;font-size:14px}
+.drrow .grow small{display:block;color:var(--mu);font-size:12px;margin-top:2px}
+.drwarn{display:flex;gap:12px;background:#2A1716;border-radius:16px;padding:12px 14px;margin-bottom:14px;color:#FFD3CF;font-size:13px;line-height:1.5}
+.drwarn>i{color:#FF8C84;font-size:20px}
+.drrow a.btn,.drempty a.btn{color:#fff}
+.drwarn b{display:block;color:#fff;margin-bottom:2px}
 #flL .urow{cursor:pointer;background:#19191C}
 #flL .urow:hover{background:#222226}
 .uprof>.hd{padding-right:46px}
@@ -577,6 +602,7 @@ a.btn{text-decoration:none}
   <button class="db" data-go="forms" aria-label="DO 134 forms"><i class="ti ti-file-spreadsheet"></i><span class="tip">DO 134 forms</span></button>
   <button class="db" data-go="board" aria-label="All offices" id="dkBoard"><i class="ti ti-map-2"></i><span class="tip">All offices</span></button>
   <button class="db" data-go="registry" aria-label="Equipment"><i class="ti ti-bulldozer"></i><span class="tip">Equipment</span></button>
+  <button class="db" data-go="dredgers" aria-label="Dredgers"><i class="ti ti-ship"></i><span class="tip">Dredgers</span></button>
   <button class="db" data-go="team" aria-label="Team"><i class="ti ti-users"></i><span class="tip">Team and access</span></button>
   <button class="db" data-go="regs" aria-label="Registrations" id="dkRegs" hidden><i class="ti ti-building-plus"></i><span class="tip">Registrations</span><span class="bd" id="bdRg" hidden></span></button>
   <div class="sp"></div>
@@ -591,6 +617,7 @@ a.btn{text-decoration:none}
   <div class="wrap">
    <section class="view" id="v-home"></section>
    <section class="view" id="v-dash"></section>
+   <section class="view" id="v-dredgers"></section>
    <section class="view" id="v-report"></section>
    <section class="view" id="v-inbox"></section>
    <section class="view" id="v-board"></section>
@@ -661,6 +688,7 @@ async function warm() {   // after Home: the dashboard, then every other screen,
     () => H.me.national ? cget('getFleet', {}) : cget('getFleet', { office: c.office }),
     () => cget('getTeam', c.office),
     () => H.me.boe ? cget('getRegistrations') : null,
+    () => cget('getDredgers'),
     () => { const d = dashCan(); return d.region && d.reg ? cget('getDashboard', { kind: 'region', region: d.reg }) : null; },
     () => H.me.national ? cget('getDashboard', { kind: 'office', office: c.office, fleet: c.fleet || '' }) : null
   ];
@@ -976,7 +1004,7 @@ function drawReg(el) {
 }
 $('#reload').onclick = async () => {   // drop the saved copies and load this screen again, then the rest in the background
   const b = $('#reload'); if (b.classList.contains('on')) return; b.classList.add('on'); cclear(); DSEEN.clear();
-  try { if (VIEW === 'report' && REP && REP.office) await vReport(REP.office.office || CTX.office, REP.fleet, REP.period); else await ({ home: vHome, dash: vDash, inbox: vInbox, board: vBoard, team: vTeam, regs: vRegs, forms: () => vForms(false), registry: vRegistry })[VIEW](); }
+  try { if (VIEW === 'report' && REP && REP.office) await vReport(REP.office.office || CTX.office, REP.fleet, REP.period); else await ({ home: vHome, dash: vDash, dredgers: vDredgers, inbox: vInbox, board: vBoard, team: vTeam, regs: vRegs, forms: () => vForms(false), registry: vRegistry })[VIEW](); }
   finally { b.classList.remove('on'); } refreshBadge(); warm();
 };
 $('#logout').onclick = async () => { try { await call('signOut', TOKEN); } catch (e) {} signedOut(); };
@@ -1029,7 +1057,7 @@ setDock(store.get('efleet.dock') ? store.get('efleet.dock') === 'wide' : innerWi
 $('#dkTog').onclick = () => setDock(!$('#app').classList.contains('wide'));
 function show(v, quiet) { VIEW = v; $$('.view').forEach(x => x.classList.toggle('on', x.id === 'v-' + v)); $$('.dock [data-go]').forEach(b => b.classList.toggle('on', b.dataset.go === v)); if (!quiet) $('#main').scrollTop = 0; }
 function title(t, s) { $('#ttl').innerHTML = esc(t) + '<small>' + esc(s || '') + '</small>'; }
-function go(v) { show(v); ({ home: vHome, dash: vDash, registry: () => { FL.q = ''; FL.region = ''; FL.office = H.me.national ? '' : CTX.office; vRegistry(); }, report: () => vReport(CTX.office, CTX.fleet, PERIOD), inbox: vInbox, board: vBoard, registry: vRegistry, team: vTeam, forms: () => vForms(false), regs: vRegs })[v](); }
+function go(v) { show(v); ({ home: vHome, dash: vDash, dredgers: vDredgers, registry: () => { FL.q = ''; FL.region = ''; FL.office = H.me.national ? '' : CTX.office; vRegistry(); }, report: () => vReport(CTX.office, CTX.fleet, PERIOD), inbox: vInbox, board: vBoard, registry: vRegistry, team: vTeam, forms: () => vForms(false), regs: vRegs })[v](); }
 async function refreshBadge() { try { const l = await cget('getInbox'); const b = $('#bdIn'); b.hidden = !l.length; b.textContent = l.length; } catch (e) {} }
 
 /* ---------------- dashboard: figures, charts and recommended actions ---------------- */
@@ -1463,6 +1491,81 @@ async function vBoard() {
 }
 
 /* ---------------- registry and unit profile ---------------- */
+/* ---------------- dredgers: water-based equipment with assignment, location and status history ---------------- */
+const DRCOL = { Operational: '#FF6B14', Idle: '#77777F', Breakdown: '#F0483E', 'Under Repair': '#FFB27A', 'Dry-docked': '#5AA9FF', 'In Transit': '#3CCB9A', Disposed: '#4A4A50' };
+const DRICO = { Operational: 'player-play', Idle: 'player-pause', Breakdown: 'alert-triangle', 'Under Repair': 'tool', 'Dry-docked': 'anchor', 'In Transit': 'route', Disposed: 'trash' };
+const DRF = { st: '', q: '' };
+let DRD = null;
+const drPill = s => s ? `<span class="drp" style="--c:${DRCOL[s] || '#77777F'}"><i class="ti ti-${DRICO[s] || 'point'}"></i>${esc(s)}</span>` : '<span class="drp none">No status yet</span>';
+const drDate = d => { if (!d) return ''; if (String(d).slice(0, 10) === '2100-12-31') return 'present'; const p = String(d).slice(0, 10).split('-'); return p.length === 3 ? MON3[+p[1] - 1] + ' ' + (+p[2]) + ', ' + p[0] + (String(d).length > 10 ? ' ' + String(d).slice(11, 16) : '') : String(d); };
+const drSpan = (a, b) => { const e = String(b).slice(0, 10) === '2100-12-31' ? new Date() : new Date(String(b).slice(0, 10)), s = new Date(String(a).slice(0, 10)); const m = Math.max(0, Math.round((e - s) / 2629746000)); return m < 1 ? 'under a month' : m < 24 ? m + ' month' + (m > 1 ? 's' : '') : (Math.round(m / 12 * 10) / 10) + ' years'; };
+const drPlace = p => p ? [p.barangay && 'Brgy. ' + p.barangay, p.city, p.province].filter(Boolean).join(', ') : '';
+async function vDredgers() {
+  title('Dredgers', 'Water-based equipment: who has each dredger, where it is and what state it is in');
+  const el = $('#v-dredgers'); spin(el, 'Reading the dredger records');
+  try { DRD = await cget('getDredgers'); } catch (e) { el.innerHTML = `<div class="ph"><div class="empty">${esc(e.message)}</div></div>`; return; }
+  if (VIEW !== 'dredgers') return;
+  const D = DRD;
+  if (!D.list.length) {
+    el.innerHTML = `<div class="ph"><div class="drempty"><span class="ic"><i class="ti ti-ship"></i></span><h3>No dredgers on file yet</h3>
+      <p>The dredger tables are ready in the eFleet Database. Once the records are in, each dredger shows here with its office, site and status.</p>
+      <div class="drtabs">${[['Dredgers', 'ship', 'One row per dredger: name, type, make, hull no., size, capacity, engine'], ['DredgerAssignments', 'building', 'Which office had it, from Start Date to End Date (2100-12-31 if it still does)'],
+        ['DredgerLocations', 'map-pin', 'Where it stayed, from Start Date to End Date (2100-12-31 if still there), with the PGD barangay code and coordinates'], ['DredgerStatusChanges', 'activity', 'Every change of status with its date and time: broke down, restored, went idle, went operational …']]
+        .map(([t, ic, d]) => `<div class="uf"><span class="ic dk"><i class="ti ti-${ic}"></i></span><div><small>${esc(t)}</small><b>${esc(d)}</b></div></div>`).join('')}</div>
+      ${D.sheetUrl ? `<a class="btn pri" href="${esc(D.sheetUrl)}" target="_blank" rel="noopener"><i class="ti ti-table"></i>Open the eFleet Database</a>` : ''}</div></div>`;
+    return;
+  }
+  const n = s => D.list.filter(x => x.status === s).length, down = n('Breakdown') + n('Under Repair');
+  const tile = (cls, ic, lbl, v, cap) => `<div class="stat ${cls}"><div class="lbl"><span class="ic ${cls === 'or' ? '' : 'dk'}"><i class="ti ti-${ic}"></i></span>${esc(lbl)}</div><div class="v">${v}</div><div class="cap">${cap}</div></div>`;
+  const sts = Object.keys(D.count);
+  el.innerHTML = `<div class="kpis">${tile('or', 'ship', 'Dredgers', N(D.list.length, 0), H.me.national ? 'on file, nationwide' : 'assigned to your office now or before')}
+      ${tile('', 'player-play', 'Operational', N(n('Operational'), 0), 'working or dredging today')}${tile('', 'player-pause', 'Idle', N(n('Idle'), 0), 'serviceable but not working')}
+      ${tile('', 'alert-triangle', 'Broken down or in repair', N(down, 0), N(n('Breakdown'), 0) + ' waiting, ' + N(n('Under Repair'), 0) + ' being repaired')}${tile('', 'anchor', 'Dry-docked or moving', N(n('Dry-docked') + n('In Transit'), 0), 'out of the water or between sites')}</div>
+    ${D.orphan && D.orphan.length ? `<div class="ph" style="margin-top:22px"><div class="cap"><i class="ti ti-alert-triangle" style="color:#FF8C84"></i> ${D.orphan.length} row${D.orphan.length > 1 ? 's point' : ' points'} to a Dredger ID that is not in the Dredgers tab: ${esc([...new Set(D.orphan.map(o => o.id))].slice(0, 8).join(', '))}</div></div>` : ''}
+    <div class="ph" style="margin-top:22px"><div class="hd"><h3><span class="ic"><i class="ti ti-list-details"></i></span>Every dredger<small>Select one for its assignments, locations and status history</small></h3></div>
+      <div class="dsc" style="margin-bottom:12px"><button class="chip${DRF.st ? '' : ' on'}" data-st="">All · ${D.list.length}</button>${sts.map(s => `<button class="chip${DRF.st === s ? ' on' : ''}" data-st="${esc(s)}">${esc(s)} · ${D.count[s]}</button>`).join('')}</div>
+      <input class="inp" id="drQ" placeholder="Find by name, ID, office, river or province" value="${esc(DRF.q)}" style="margin-bottom:12px">
+      <div class="ulist" id="drL"></div></div>`;
+  const draw = () => {
+    const q = DRF.q.toLowerCase(), L = D.list.filter(x => (!DRF.st || (x.status || 'No status yet') === DRF.st) && (!q || [x.name, x.id, x.dpcn, x.type, x.office, x.site, drPlace(x.place)].join(' ').toLowerCase().indexOf(q) >= 0));
+    $('#drL').innerHTML = L.map(x => `<button class="urow" data-dr="${esc(x.id)}"><span class="ic dk" style="width:40px;height:40px;border-radius:13px;font-size:19px"><i class="ti ti-ship"></i></span>
+      <span class="grow"><b>${esc(x.name || x.id)} <span class="cap">${esc(x.id)}</span></b><small>${[x.type, x.make].filter(Boolean).map(esc).join(' · ') || 'No details yet'}</small>
+      <span class="mm">${drPill(x.status)}${x.since ? `<span>since ${esc(drDate(x.since))}</span>` : ''}<span><i class="ti ti-building"></i> ${esc(x.office || 'No office assigned today')}</span>${x.site ? `<span><i class="ti ti-map-pin"></i> ${esc(x.site)}${x.place ? ', ' + esc(x.place.city || '') : ''}</span>` : ''}${x.issues.length ? `<span class="d">${x.issues.length} to check</span>` : ''}</span></span>
+      <i class="ti ti-chevron-right" style="color:var(--mu)"></i></button>`).join('') || '<div class="empty">No dredger matches</div>';
+    $$('#drL [data-dr]').forEach(b => b.onclick = () => dredgerDlg(b.dataset.dr));
+  };
+  draw();
+  $$('#v-dredgers [data-st]').forEach(b => b.onclick = () => { DRF.st = b.dataset.st; $$('#v-dredgers [data-st]').forEach(x => x.classList.toggle('on', x === b)); draw(); });
+  $('#drQ').oninput = () => { DRF.q = $('#drQ').value.trim(); draw(); };
+}
+function dredgerDlg(id) {
+  const x = (DRD && DRD.list || []).find(r => r.id === id); if (!x) return;
+  const s = x.spec || {}, today = DRD.today, num = (v, u) => v === '' || v == null ? '' : N(+v, 2).replace(/\.00$/, '') + (u ? ' ' + u : '');
+  const fact = (ic, k, v) => v === '' || v == null ? '' : `<div class="uf"><span class="ic dk"><i class="ti ti-${ic}"></i></span><div><small>${esc(k)}</small><b>${esc(v)}</b></div></div>`;
+  const yb = +s['Year Built'] || 0, cost = Number(String(s['Acquisition Cost (PhP)'] || '').replace(/,/g, ''));
+  // status over time: one bar from the first change to today
+  const ch = x.chg.filter(c => c.at.slice(0, 10) <= today), t0 = ch.length ? new Date(ch[0].at.slice(0, 10)) : null, t1 = new Date(today), span = t0 ? Math.max(1, t1 - t0) : 1;
+  const segs = ch.map((c, i) => { const a = new Date(c.at.slice(0, 10)), b = ch[i + 1] ? new Date(ch[i + 1].at.slice(0, 10)) : t1; return { c, l: (a - t0) / span * 100, w: Math.max(0.4, (b - a) / span * 100), to: ch[i + 1] ? ch[i + 1].at : '' }; });
+  openSheet(`<div class="uprof"><div class="hd"><h3><span class="ic"><i class="ti ti-ship"></i></span>${esc(x.name || x.id)}<small>${esc(x.id)}${x.dpcn ? ' · DPCN ' + esc(x.dpcn) : ''}</small></h3><div class="chips">${drPill(x.status)}</div></div>
+    ${x.issues.length ? `<div class="drwarn"><i class="ti ti-alert-triangle"></i><div><b>To check in the sheet</b>${x.issues.map(i => `<div>${esc(i)}</div>`).join('')}</div></div>` : ''}
+    <div class="ufacts">${fact('category', 'Type', x.type)}${fact('ship', 'Make and model', x.make)}${fact('barcode', 'Hull / serial no.', s['Hull / Serial No.'])}${fact('calendar', 'Year built', yb ? yb + ' · ' + (new Date().getFullYear() - yb) + ' years old' : '')}
+      ${fact('cash', 'Acquisition cost', cost ? '₱' + N(cost, 2) : '')}${fact('coins', 'Fund source', s['Fund Source'])}${fact('ruler-measure', 'Length · breadth · draft', [num(s['Length Overall (m)'], 'm'), num(s['Breadth (m)'], 'm'), num(s['Draft (m)'], 'm')].filter(Boolean).join(' · '))}
+      ${fact('arrow-bar-to-down', 'Max dredging depth', num(s['Max Dredging Depth (m)'], 'm'))}${fact('circle-dashed', 'Discharge pipe', num(s['Discharge Pipe Diameter (mm)'], 'mm'))}${fact('droplet', 'Production capacity', num(s['Production Capacity (cu.m./hr)'], 'cu.m./hr'))}
+      ${fact('engine', 'Main engine', [s['Main Engine'], num(s['Engine Power (hp)'], 'hp')].filter(Boolean).join(' · '))}${fact('building', 'Office today', x.office)}${fact('map-pin', 'Site today', [x.site, drPlace(x.place)].filter(Boolean).join(' · '))}</div>
+    <div class="ph" style="padding:16px"><div class="hd" style="margin-bottom:6px"><h3 style="font-size:16px">Status over time</h3></div>
+      ${segs.length ? `<div class="klg">${[...new Set(segs.map(g => g.c.status))].map(k => `<span><i class="sq" style="background:${DRCOL[k] || '#77777F'}"></i>${esc(k)}</span>`).join('')}</div>
+      <div class="drbar">${segs.map(g => `<i style="left:${g.l}%;width:${g.w}%;background:${DRCOL[g.c.status] || '#77777F'}" data-tip="${esc(g.c.status + ' · ' + drDate(g.c.at) + ' to ' + (g.to ? drDate(g.to) : 'today') + (g.c.cause ? ' · ' + g.c.cause : ''))}"></i>`).join('')}</div>
+      <div class="lg"><span>${esc(drDate(ch[0].at.slice(0, 10)))}</span><span style="margin-left:auto">Today</span></div>` : '<div class="empty">No status recorded yet</div>'}</div>
+    <h4 style="margin-top:18px">Status changes (${x.chg.length})</h4>
+    <div class="drlog">${x.chg.slice().reverse().map(c => `<div class="drrow"><span class="dot" style="background:${DRCOL[c.status] || '#77777F'}"></span><div class="grow"><b>${esc(c.event)}</b><small>${esc(drDate(c.at))}${c.at > DRD.today + ' 23:59' ? ' · scheduled' : ''}${c.cause ? ' · ' + esc(c.cause) : ''}${c.ref ? ' · ' + esc(c.ref) : ''}</small></div>${drPill(c.status)}</div>`).join('') || '<div class="cap">None yet</div>'}</div>
+    <h4 style="margin-top:18px">Assignments (${x.asg.length})</h4>
+    <div class="drlog">${x.asg.slice().reverse().map(a => `<div class="drrow"><span class="ic dk" style="width:34px;height:34px;border-radius:11px;font-size:16px"><i class="ti ti-building"></i></span><div class="grow"><b>${esc(a.office)}</b><small>${esc(drDate(a.start))} to ${esc(drDate(a.end))} · ${esc(drSpan(a.start, a.end))}${a.basis ? ' · ' + esc(a.basis) : ''}${a.remarks ? ' · ' + esc(a.remarks) : ''}</small></div>${a.end === DRD.openEnd ? '<span class="drp" style="--c:#FF6B14">Current</span>' : ''}</div>`).join('') || '<div class="cap">None yet</div>'}</div>
+    <h4 style="margin-top:18px">Location history (${x.loc.length})</h4>
+    <div class="drlog">${x.loc.slice().reverse().map(l => `<div class="drrow"><span class="ic dk" style="width:34px;height:34px;border-radius:11px;font-size:16px"><i class="ti ti-map-pin"></i></span><div class="grow"><b>${esc(l.site || 'Site not named')}</b><small>${esc(drPlace(l.place) || (l.code ? 'Code ' + l.code : ''))}${l.place && l.place.region ? ' · ' + esc(rgName(l.place.region)) : ''} · ${esc(drDate(l.start))} to ${esc(drDate(l.end))} · ${esc(drSpan(l.start, l.end))}</small></div>
+      ${l.lat != null && l.lng != null ? `<a class="btn sm" href="https://www.google.com/maps?q=${l.lat},${l.lng}" target="_blank" rel="noopener"><i class="ti ti-map-2"></i>Map</a>` : ''}</div>`).join('') || '<div class="cap">None yet</div>'}</div></div>`);
+  $$('.drbar i').forEach(g => { g.onpointermove = e => vtip(e, '<b>' + esc(g.dataset.tip) + '</b>'); g.onpointerleave = () => vtip(); });
+}
+
 /* ---------------- equipment: every unit nationwide (BOE) or of this office, each DPCN opens its profile ---------------- */
 const FL = { region: '', office: '', q: '' };
 const dpl = d => `<span class="dpl" data-dp="${esc(d)}">${esc(d)}</span>`;
