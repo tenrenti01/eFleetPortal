@@ -1585,7 +1585,8 @@ const drPlace = p => p ? [p.barangay && 'Brgy. ' + p.barangay, p.city, p.provinc
 /* ---------------- dredger map: where each dredger is on any date, and every site it has been to ---------------- */
 const DR_LF_JS = 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js', DR_LF_CSS = 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css';
 const DR_TL_MAP = 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png';
-const DR_AT_MAP = '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions" target="_blank" rel="noopener">CARTO</a>';
+const DR_SL = '/' + '/';   // links in strings are built from this: the page server mistakes a written double slash for a comment
+const DR_AT_MAP = '&copy; <a href="https:' + DR_SL + 'www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> &copy; <a href="https:' + DR_SL + 'carto.com/attributions" target="_blank" rel="noopener">CARTO</a>';
 const DR_TL_SAT = 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}';
 const DR_TL_LBL = 'https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}';
 const DR_AT_SAT = 'Imagery &copy; Esri, Maxar, Earthstar Geographics';
