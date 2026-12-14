@@ -155,8 +155,8 @@ details.more[open]{padding-bottom:14px}
 .drticks span{position:absolute;transform:translateX(-50%)}
 @media(max-width:760px){.drticks span.y{display:none}}
 .drsel{width:auto;flex:0 1 230px;padding:9px 14px;border-radius:999px;font-size:13px;appearance:auto}
-.drmapw{position:relative;isolation:isolate;z-index:0}
-.drmap{height:560px;border-radius:24px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),0 18px 40px rgba(0,0,0,.45)}
+.drmapw{position:relative;isolation:isolate;z-index:0;overflow:hidden;border-radius:24px;box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.drmap{height:560px;border-radius:24px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
 .drmap.leaflet-container{background:#0D0D0F;font-family:inherit}
 .drmap.glide .drmk{transition:transform .45s var(--ease)}
 .drmk{background:none;border:0}
@@ -209,7 +209,7 @@ transition:transform .55s var(--ease),opacity .45s}
 .drmsg p{margin:0 0 16px;color:var(--mu);font-size:13px;line-height:1.55}
 .drlegend{margin:14px 0 0}
 .drlegend i.sq.none{background:transparent;box-shadow:inset 0 0 0 1.5px #9A9AA2}
-@media(max-width:760px){.drmap{height:420px}.drside{position:relative;top:auto;right:auto;bottom:auto;width:auto;margin-top:12px;display:none;transform:none;opacity:1}.drside.on{display:block}
+@media(max-width:760px){.drmapw{overflow:visible;border-radius:0;box-shadow:none}.drmap{height:420px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),0 14px 30px rgba(0,0,0,.45)}.drside{position:relative;top:auto;right:auto;bottom:auto;width:auto;margin-top:12px;display:none;transform:none;opacity:1}.drside.on{display:block}
 .drctl{gap:10px}.drwhen{min-width:0;flex:1 1 100%}.drsel{flex:1 1 100%}}
 #flL .urow{cursor:pointer;background:#19191C}
 #flL .urow:hover{background:#222226}
@@ -1584,9 +1584,9 @@ const drSpan = (a, b) => { const e = String(b).slice(0, 10) === '2100-12-31' ? n
 const drPlace = p => p ? [p.barangay && 'Brgy. ' + p.barangay, p.city, p.province].filter(Boolean).join(', ') : '';
 /* ---------------- dredger map: where each dredger is on any date, and every site it has been to ---------------- */
 const DR_LF_JS = 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js', DR_LF_CSS = 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css';
-const DR_TL_MAP = 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png';
-const DR_SL = '/' + '/';   // links in strings are built from this: the page server mistakes a written double slash for a comment
-const DR_AT_MAP = '&copy; <a href="https:' + DR_SL + 'www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> &copy; <a href="https:' + DR_SL + 'carto.com/attributions" target="_blank" rel="noopener">CARTO</a>';
+const DR_TL_MAP = 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}';
+const DR_TL_MAPL = 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}';
+const DR_AT_MAP = 'Map &copy; Esri, HERE, Garmin, &copy; OpenStreetMap contributors';
 const DR_TL_SAT = 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}';
 const DR_TL_LBL = 'https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}';
 const DR_AT_SAT = 'Imagery &copy; Esri, Maxar, Earthstar Geographics';
@@ -1714,16 +1714,19 @@ async function drMapInit(D) {
   if (!document.body.contains(box) || box.classList.contains('leaflet-container')) return;
   if (DRM.map) { try { DRM.map.remove(); } catch (x) {} }
   DRM.mk = {}; DRM.stops = [];
-  const m = DRM.map = LF.map(box, { zoomSnap: .5, minZoom: 5, maxBounds: LF.latLngBounds([[0, 108], [25, 134]]), maxBoundsViscosity: .8 });
-  DRM.base = { map: LF.tileLayer(DR_TL_MAP, { attribution: DR_AT_MAP, subdomains: 'abcd', maxZoom: 19 }),
+  const m = DRM.map = LF.map(box, { zoomSnap: .5, minZoom: 4, maxBounds: LF.latLngBounds([[-15, 88], [35, 160]]), maxBoundsViscosity: .6 });
+  DRM.base = { map: LF.layerGroup([LF.tileLayer(DR_TL_MAP, { attribution: DR_AT_MAP, maxZoom: 19, maxNativeZoom: 16 }), LF.tileLayer(DR_TL_MAPL, { maxZoom: 19, maxNativeZoom: 16 })]),
     sat: LF.layerGroup([LF.tileLayer(DR_TL_SAT, { attribution: DR_AT_SAT, maxZoom: 19, maxNativeZoom: 18 }), LF.tileLayer(DR_TL_LBL, { maxZoom: 19, maxNativeZoom: 18 })]) };
   DRM.base[DRM.layer].addTo(m); m.attributionControl.setPosition('bottomleft');
   DRM.trailL = LF.layerGroup().addTo(m); DRM.marks = LF.layerGroup().addTo(m);
   m.fitBounds(DR_PH);
-  if (!D.list.length) return;
-  drPaint(false);
+  if (D.list.length) drPaint(false);
+  await new Promise(r => setTimeout(r, 250));   // let the page finish laying out, then measure the map again
+  if (DRM.map !== m) return;
+  m.invalidateSize(false);
+  if (!D.list.length) { m.fitBounds(DR_PH); return; }
   const ll = Object.keys(DRM.mk).map(k => DRM.mk[k]).filter(k => DRM.marks.hasLayer(k)).map(k => k.getLatLng());
-  if (ll.length > 1) m.fitBounds(LF.latLngBounds(ll).pad(.2), { maxZoom: 8 }); else if (ll.length) m.setView(ll[0], 9);
+  if (ll.length > 1) m.fitBounds(LF.latLngBounds(ll).pad(.2), { maxZoom: 8 }); else if (ll.length) m.setView(ll[0], 9); else m.fitBounds(DR_PH);
   if (DRM.sel && D.list.some(x => x.id === DRM.sel)) drSelect(DRM.sel, true); else DRM.sel = '';
 }
 function drPaint(glide) {
