@@ -439,7 +439,7 @@ function EFIntro(o){
   const ease = k => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2, c01 = v => Math.max(0, Math.min(1, v));
   let loaded = false, done = false, eng = null, loadAt = 0;
   const boot = $("boot");
-  const finish = () => { if (done) return; done = true; intro.classList.add("gone"); if (!loaded) boot.classList.add("on"); try { frame.focus(); } catch (e) {} };
+  const finish = () => { if (done) return; done = true; intro.classList.add("gone"); $("ictl").classList.remove("on"); if (!loaded) boot.classList.add("on"); try { frame.focus(); } catch (e) {} };
   /* eFleet says when its first screen is on show; fall back to the frame's load event in case that message never comes */
   const appReady = () => { if (loaded) return; loaded = true; frame.classList.add("on"); boot.classList.remove("on"); };
   window.addEventListener("message", e => { if (e.data && e.data.efleet === "ready") appReady(); });
@@ -473,7 +473,7 @@ function EFIntro(o){
       text.style.filter = gone > 0 ? "blur(" + (8 * gone).toFixed(2) + "px)" : "";
       wait.style.opacity = holding && !loaded ? .85 * (1 - gone) : 0;
       if (!intro.classList.contains("live")) intro.classList.add("live");   /* the canvas has drawn its first frame */
-      if (t > 1200) $("ictl").classList.add("on");
+      if (t > 1200 && t < E.scatter) $("ictl").classList.add("on");   /* Sound and Skip only while the opening plays */
     },
     onScatter: () => { intro.classList.add("through"); $("ictl").classList.remove("on"); },
     onEnd: finish });

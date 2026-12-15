@@ -48,6 +48,11 @@ function norm_(e) { return String(e || '').trim().toLowerCase(); }
 function num_(v) { if (v === '' || v === null || v === undefined) return ''; const n = Number(String(v).replace(/,/g, '')); return isNaN(n) ? '' : n; }
 function n0_(v) { const n = num_(v); return n === '' ? 0 : n; }
 function flag_(v) { return v === true || /^(true|yes|y|1)$/i.test(String(v || '').trim()); }
+function fl_(r) { return r['Office / Unit'] === BOE ? '' : String(r['Fleet'] || ''); }   // reports filed earlier under the CO / UPMO motor pools count as the Bureau of Equipment's
+function merge_(list) {   // one entry per office and month: the Bureau of Equipment's old CO and UPMO reports added together
+  const m = {}; list.forEach(x => { const k = x.office + '|' + x.fleet + '|' + x.period; if (!m[k]) m[k] = Object.assign({}, x, { s: x.s.slice() }); else x.s.forEach((v, i) => { m[k].s[i] = (+m[k].s[i] || 0) + (+v || 0); }); });
+  return Object.keys(m).map(k => m[k]);
+}
 function rid_(office, fleet, period) { return period + ' ' + office + (fleet ? ' (' + fleet + ')' : ''); }
 function settings_() {
   const c = CacheService.getScriptCache(), hit = c.get('settings');
@@ -112,7 +117,7 @@ function offices_() {
   pgd_().forEach(p => {
     if (REPORTING.indexOf(p.cat) < 0 && p.office !== BOE) return;
     const o = m[p.office] || (m[p.office] = { office: p.office, cat: p.office === BOE ? 'Bureau' : p.cat, region: p.office === BOE ? 'CO' : p.region,
-      loc: p.loc, tel: '', head: '', headPos: '', fleets: p.office === BOE ? ['CO', 'UPMO'] : [''] });
+      loc: p.loc, tel: '', head: '', headPos: '', fleets: [''] });   // the Central Office is one office, the Bureau of Equipment (no motor pool split)
     if (!o.head && /District Engineer|Regional Director|^(OIC-)?Director/i.test(p.pos) && !/Assistant/i.test(p.pos)) { o.head = p.name; o.headPos = p.pos; if (p.phone) o.tel = p.phone; }
     if (!o.tel && p.phone) o.tel = p.phone;
     if (!o.loc && p.loc) o.loc = p.loc;
@@ -287,7 +292,7 @@ function getOffice(token, office, fleet) {
   const w = who_(token), offs = offices_(), cp = caps_(w, office, offs);
   if (!cp.view) throw new Error('You cannot open this office.');
   const o = offs[office] || { office, region: '', cat: '' };
-  const reps = reportList_(r => r['Office / Unit'] === office && String(r['Fleet'] || '') === String(fleet || ''))
+  const reps = reportList_(r => r['Office / Unit'] === office && fl_(r) === (office === BOE ? '' : String(fleet || '')))
     .sort((a, b) => a['Period'] < b['Period'] ? 1 : -1);
   const officials = pgd_().filter(p => p.office === office).map(p => ({ name: p.name, pos: p.pos, email: p.email, phone: p.phone }));
   let last = null;
@@ -339,9 +344,13 @@ function unitRows_(rid) {   // UnitMonth + UnitOps of one report, by DPCN
 function getReport(token, office, fleet, period) {
   const w = who_(token), offs = offices_(), cp = caps_(w, office, offs);
   if (!cp.view) throw new Error('You cannot open this office.');
-  fleet = fleet || '';
+  fleet = office === BOE ? '' : (fleet || '');
+  if (office === BOE) {   // a month filed earlier under the CO / UPMO motor pools still opens
+    const mo = reportList_(r => r['Office / Unit'] === office && r['Period'] === period);
+    if (mo.length && !mo.some(r => !String(r['Fleet'] || ''))) fleet = String((mo.find(r => r['Fleet'] === 'CO') || mo[0])['Fleet']);
+  }
   const rid = rid_(office, fleet, period);
-  const reps = reportList_(r => r['Office / Unit'] === office && String(r['Fleet'] || '') === fleet);
+  const reps = reportList_(r => r['Office / Unit'] === office && (office === BOE || String(r['Fleet'] || '') === fleet));
   const rep = reps.find(r => r['Report ID'] === rid) || null;
   const prev = reps.filter(r => r['Period'] < period && r['Status'] !== 'Draft').sort((a, b) => a['Period'] < b['Period'] ? 1 : -1)[0] || null;
   const cur = rep ? unitRows_(rid) : {}, old = prev ? unitRows_(prev['Report ID']) : {};
@@ -574,16 +583,16 @@ function getDashboard(token, scope) {
   const hit = c.get(key); if (hit) return JSON.parse(hit);
 
   const st = stats_(), reps = reportList_(() => true);
-  const inScope = r => kind === 'office' ? r['Office / Unit'] === scope.office && String(r['Fleet'] || '') === String(scope.fleet || '')
+  const inScope = r => kind === 'office' ? r['Office / Unit'] === scope.office && fl_(r) === (scope.office === BOE ? '' : String(scope.fleet || ''))
     : kind === 'region' ? (offs[r['Office / Unit']] || {}).region === scope.region : true;
   const list = [], byP = {}, fix = [];
   reps.forEach(r => {
     if (!inScope(r)) return;
     const s = st[r['Report ID']]; if (!s) return;
-    if (s[7]) fix.push({ rid: r['Report ID'], office: r['Office / Unit'], fleet: String(r['Fleet'] || ''), region: (offs[r['Office / Unit']] || {}).region || '', period: r['Period'], bad: s[7] });
+    if (s[7]) fix.push({ rid: r['Report ID'], office: r['Office / Unit'], fleet: fl_(r), region: (offs[r['Office / Unit']] || {}).region || '', period: r['Period'], bad: s[7] });
     if (!s[0]) return;
     const o = offs[r['Office / Unit']] || {};
-    list.push({ rid: r['Report ID'], office: r['Office / Unit'], fleet: String(r['Fleet'] || ''), region: o.region || '', period: r['Period'], s });
+    list.push({ rid: r['Report ID'], office: r['Office / Unit'], fleet: fl_(r), region: o.region || '', period: r['Period'], s });
     sum_(byP[r['Period']] || (byP[r['Period']] = blank_({ p: r['Period'] })), s);
   });
   const periods = Object.keys(byP).sort();
@@ -602,7 +611,7 @@ function getDashboard(token, scope) {
   const units = [];
   Object.keys(offs).forEach(k => { const o = offs[k]; o.fleets.forEach(f => units.push({ office: o.office, fleet: f, region: o.region, cat: o.cat })); });
   const exp = units.filter(u => kind === 'nation' || (kind === 'region' && u.region === scope.region) || (kind === 'office' && u.office === scope.office && u.fleet === String(scope.fleet || '')));
-  const latest = list.filter(x => x.period === lp), filed = {};
+  const latest = merge_(list.filter(x => x.period === lp)), filed = {};
   latest.forEach(x => { filed[x.office + '|' + x.fleet] = x; });
   const missing = exp.filter(u => !filed[u.office + '|' + u.fleet]).map(u => ({ office: u.office, fleet: u.fleet, region: u.region }));
 
@@ -617,7 +626,7 @@ function getDashboard(token, scope) {
   }
   breakdown.sort((a, b) => b.util - a.util);
 
-  const actions = kind === 'office' ? officeActions_(w, scope, list, offs) : areaActions_(kind, scope, latest, missing, lp, P ? list.filter(x => x.period === P.p) : []);
+  const actions = kind === 'office' ? officeActions_(w, scope, list, offs) : areaActions_(kind, scope, latest, missing, lp, P ? merge_(list.filter(x => x.period === P.p)) : []);
   if (fix.length) {   // lines with impossible day counts (more than 31): left out of every figure until corrected
     const n = fix.reduce((t, x) => t + x.bad, 0); fix.sort((a, b) => b.bad - a.bad || (a.period < b.period ? 1 : -1));
     const a = { key: 'fix', tone: 'info', icon: 'database-exclamation', count: n, unit: 'line', title: 'Report lines to correct',
@@ -633,10 +642,11 @@ function getDashboard(token, scope) {
 }
 
 function officeActions_(w, scope, list, offs) {   // unit by unit, from the last three monthly reports of one office
-  const acts = [], mine = list.slice().sort((a, b) => a.period < b.period ? 1 : -1).slice(0, 3), rids = mine.map(x => x.rid);
+  const months = [...new Set(list.map(x => x.period))].sort().reverse().slice(0, 3);
+  const acts = [], mine = list.filter(x => months.indexOf(x.period) >= 0).sort((a, b) => a.period < b.period ? 1 : -1), rids = mine.map(x => x.rid);
   // the report for the current reporting period
   const st = settings_(), cur = String(st['Reporting Period'] || Utilities.formatDate(new Date(), TZ, 'yyyy-MM'));
-  const r = reportList_(x => x['Office / Unit'] === scope.office && String(x['Fleet'] || '') === String(scope.fleet || '') && x['Period'] === cur)[0];
+  const r = reportList_(x => x['Office / Unit'] === scope.office && fl_(x) === (scope.office === BOE ? '' : String(scope.fleet || '')) && x['Period'] === cur)[0];
   const status = r ? r['Status'] : 'Not started';
   if (['Not started', 'Draft', 'Returned'].indexOf(status) >= 0) {
     const due = dueDates_(cur), today = Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd'), d = due[0];
@@ -650,19 +660,20 @@ function officeActions_(w, scope, list, offs) {   // unit by unit, from the last
   try { lines = gviz_('UnitMonth', 'select A, B, C, D, E, F where ' + rids.map(x => "A = '" + String(x).replace(/'/g, "\\'") + "'").join(' or ')); }
   catch (e) { rids.forEach(x => rowsFor_('UnitMonth', 1, x).forEach(h => lines.push(h.v.slice(0, 6)))); }
   const by = {};
-  lines.forEach(v => { if (Math.max(n0_(v[2]), n0_(v[3]), n0_(v[4]), n0_(v[5])) > 31) return; const d = String(v[1]); (by[d] = by[d] || {})[v[0]] = { A: n0_(v[2]), B: n0_(v[3]), C: n0_(v[4]), D: n0_(v[5]) }; });
-  const per = mine.map(x => x.period), year = +Utilities.formatDate(new Date(), TZ, 'yyyy');
+  const pOf = {}; mine.forEach(x => { pOf[x.rid] = x.period; });   // by month, so the Bureau of Equipment's old CO and UPMO reports of one month count as one
+  lines.forEach(v => { if (Math.max(n0_(v[2]), n0_(v[3]), n0_(v[4]), n0_(v[5])) > 31) return; const d = String(v[1]); (by[d] = by[d] || {})[pOf[v[0]]] = { A: n0_(v[2]), B: n0_(v[3]), C: n0_(v[4]), D: n0_(v[5]) }; });
+  const per = months, year = +Utilities.formatDate(new Date(), TZ, 'yyyy');
   const idle = [], down = [], low = [];
   Object.keys(by).forEach(d => {
-    const m = rids.map(x => by[d][x]);
-    if (rids.length >= 3 && m.every(x => x && !x.B && x.D < DOWN_DAYS && x.A > 0)) idle.push(d);
-    else if (rids.length >= 2 && m[0] && m[1] && m[0].D >= DOWN_DAYS && m[1].D >= DOWN_DAYS) down.push(d);
-    else if (rids.length >= 3 && m.every(x => x)) { const b = m.reduce((t, x) => t + x.B, 0); if (b > 0 && b <= 15) low.push(d); }
+    const m = months.map(x => by[d][x]);
+    if (months.length >= 3 && m.every(x => x && !x.B && x.D < DOWN_DAYS && x.A > 0)) idle.push(d);
+    else if (months.length >= 2 && m[0] && m[1] && m[0].D >= DOWN_DAYS && m[1].D >= DOWN_DAYS) down.push(d);
+    else if (months.length >= 3 && m.every(x => x)) { const b = m.reduce((t, x) => t + x.B, 0); if (b > 0 && b <= 15) low.push(d); }
   });
   const want = {}; idle.concat(down, low).forEach(d => want[d] = 1);
   const eq = Object.keys(want).length ? equipMap_({ dpcn: want }).m : {};
   const row = d => { const u = eq[d] || {}; return { dpcn: d, desc: u.desc || '', make: u.make || '', plate: u.plate || '', year: u.year || '', age: u.year ? year - u.year : '',
-    m: rids.map((x, i) => ({ p: per[i], B: (by[d][x] || {}).B || 0, D: (by[d][x] || {}).D || 0 })) }; };
+    m: months.map(x => ({ p: x, B: (by[d][x] || {}).B || 0, D: (by[d][x] || {}).D || 0 })) }; };
   const old = down.filter(d => (eq[d] || {}).year && year - eq[d].year >= 15);
   if (down.length) acts.push({ key: 'down', tone: 'bad', icon: 'tool', count: down.length, unit: 'unit',
     title: 'Waiting for repair for 2 months or more', why: down.length + ' unit' + (down.length > 1 ? 's were' : ' was') + ' down ' + DOWN_DAYS + '+ days in each of the last 2 reports' + (old.length ? '; ' + old.length + ' of them are 15 years or older' : '') + '.',
@@ -757,6 +768,27 @@ function getFleet(token, q) {
     statuses: Object.keys(f.byStatus).map(k => ({ status: k, n: f.byStatus[k] })).sort((a, b) => b.n - a.n) };
 }
 
+function getUnitList(token, q) {   // Equipment screen: the units of one type or one status on the register (nationwide, or one office)
+  const w = who_(token), offs = offices_(); q = q || {};
+  if (q.office) { if (!caps_(w, q.office, offs).view) throw new Error('You cannot open this office.'); }
+  else if (!w.national) throw new Error('Only the Bureau of Equipment and national users can see every office.');
+  const t = table_('Equipment'), I = t.ix, want = q.type !== undefined ? String(q.type).toUpperCase() : null, ws = q.status !== undefined ? String(q.status) : null;
+  const text = String(q.text || '').trim().toLowerCase(), limit = Math.min(+q.limit || 300, 500), units = [], byRegion = {};
+  let total = 0;
+  t.rows.forEach(r => {
+    const off = String(r[I['Office / Unit']] || '');
+    if (q.office && off !== q.office) return;
+    const ty = String(r[I['Type Code']] || '').trim().toUpperCase() || '(NO TYPE)', st = String(r[I['Status']] || '').trim() || 'On the register';
+    if (want !== null && ty !== want) return;
+    if (ws !== null && st !== ws) return;
+    const u = { dpcn: String(r[I['DPCN']]), type: String(r[I['Type Code']] || ''), desc: r[I['Description']] || '', make: r[I['Make and Model']] || '', plate: r[I['Plate No.']] || '',
+      year: year_(r[I['Model Year']]) || year_(r[I['Date Acquired']]) || '', status: r[I['Status']] || '', office: off };
+    if (text && (u.dpcn + ' ' + u.desc + ' ' + u.make + ' ' + u.plate + ' ' + off).toLowerCase().indexOf(text) < 0) return;
+    total++; const rg = (offs[off] || {}).region || 'Other'; byRegion[rg] = (byRegion[rg] || 0) + 1;
+    if (units.length < limit) units.push(u);
+  });
+  return { total, units, byRegion, limit };
+}
 
 /* ------------------------------------------------------------------ water-based equipment (dredgers)
    Four tabs, one kind of record each, linked by Dredger ID:
@@ -1293,6 +1325,32 @@ function searchUnits(token, q) {
     if (hay.indexOf(q) >= 0) out.push({ dpcn: r[I['DPCN']], type: r[I['Type Code']], desc: r[I['Description']], make: r[I['Make and Model']], plate: r[I['Plate No.']], office: r[I['Office / Unit']], status: r[I['Status']] });
     if (out.length >= 60) break;
   }
+  return out;
+}
+function searchAll(token, q) {   // the search bar at the top: units, dredgers and dredging sites, field locations, equipment types, offices
+  const w = who_(token), offs = offices_(); q = String(q || '').trim();
+  const lq = q.toLowerCase(), has = (...v) => v.join(' ').toLowerCase().indexOf(lq) >= 0;
+  const out = { q, units: [], dredgers: [], places: [], types: [], offices: [] };
+  if (q.length < 2) return out;
+  out.units = searchUnits(token, q).slice(0, 8);
+  try {
+    out.dredgers = getDredgers(token).list.filter(d => has(d.id, d.dpcn, d.name, d.type, d.make, d.site, d.office, Object.values(d.place || {}).join(' '), (d.loc || []).map(l => l.site + ' ' + Object.values(l.place || {}).join(' ')).join(' ')))
+      .slice(0, 8).map(d => { const past = (d.loc || []).find(l => has(l.site, Object.values(l.place || {}).join(' ')));
+        return { id: d.id, name: d.name || d.id, type: d.type, site: d.site, office: d.office, status: d.status, matchSite: past && past.site !== d.site ? past.site : '' }; });
+  } catch (e) {}
+  try {
+    const t = table_('UnitLocations'), I = t.ix, seen = {};
+    t.rows.filter(r => has(r[I['Site / Location']])).reverse().forEach(r => { const k = r[I['DPCN']] + '|' + r[I['Site / Location']]; if (seen[k] || out.places.length >= 8) return; seen[k] = 1;
+      out.places.push({ dpcn: String(r[I['DPCN']]), site: String(r[I['Site / Location']]), since: String(r[I['Start Date']] instanceof Date ? Utilities.formatDate(r[I['Start Date']], TZ, 'yyyy-MM-dd') : r[I['Start Date']] || ''),
+        now: String(r[I['End Date']] instanceof Date ? Utilities.formatDate(r[I['End Date']], TZ, 'yyyy-MM-dd') : r[I['End Date']] || '') === OPEN_END }); });
+  } catch (e) {}
+  try {
+    const f = fleetSum_();
+    sh_('EquipTypes').getDataRange().getValues().slice(1).forEach(r => { const code = String(r[0]).toUpperCase(); if (code && has(code, r[1]) && out.types.length < 8) out.types.push({ code, name: String(r[1] || ''), n: f.byType[code] || 0 }); });
+    out.types.sort((a, b) => b.n - a.n);
+  } catch (e) {}
+  out.offices = Object.keys(offs).map(k => offs[k]).filter(o => has(o.office, o.loc || '', o.region) && caps_(w, o.office, offs).view).slice(0, 8)
+    .map(o => ({ office: o.office, region: o.region, cat: o.cat, loc: o.loc || '' }));
   return out;
 }
 function gviz_(tab, tq) {
