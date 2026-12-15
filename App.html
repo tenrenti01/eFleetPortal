@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
-<script>try { if (localStorage.getItem('efleet.theme') !== 'modern') document.documentElement.classList.add('classic'); } catch (e) { document.documentElement.classList.add('classic'); }</script>
+<script>try { if (localStorage.getItem('efleet.look') === 'simple') document.documentElement.classList.add('classic'); } catch (e) {}</script>
 <style>
 :root{color-scheme:dark;--bg:#060606;--s1:#101011;--s2:#18181A;--s3:#232326;--ln:rgba(255,255,255,.08);--tx:#F5F5F6;--mu:#A3A3AA;--di:#6F6F77;
 --or:#FF6B14;--or2:#FF9450;--pe:#FFB27A;--rd:#F0483E;--gn:#3CCB7F;--bl:#5AA9FF;--ease:cubic-bezier(.2,.8,.2,1);
@@ -666,6 +666,7 @@ background:linear-gradient(180deg,#2B2B2E,#18181A);box-shadow:inset 0 1px 0 rgba
 .vbtn:hover{transform:translateY(-1px)}
 .vbtn i{font-size:18px}
 @media(max-width:760px){.vbtn span{display:none}.vbtn{width:44px;padding:0;justify-content:center}}
+html:not(.efhost) #replayBtn,html:not(.efhost) #lReplay{display:none}   /* only on the GitHub page, which can play the opening */
 .statusbar{display:none}
 
 /* =====================================================================
@@ -1201,7 +1202,7 @@ window.addEventListener('error', function (e) {   // a script error shows a mess
   <div class="ltabs" id="lTabs"><button data-lt="in" class="on"><i class="ti ti-key"></i>Sign in</button><button data-lt="reg"><i class="ti ti-building-plus"></i>Register office</button></div>
   <div id="lBody"></div>
   <div class="err" id="lErr"></div>
-  <div class="llinks"><span class="lks"><button class="lk" id="lBoe"><i class="ti ti-shield-check"></i>BOE · sign in by e-mail</button><button class="lk trial" id="lTrial" hidden><i class="ti ti-flask"></i>Trial · admin sign-in</button><button class="lk" id="lTheme"></button></span><span class="cap">eFleet · DPWH Bureau of Equipment</span></div>
+  <div class="llinks"><span class="lks"><button class="lk" id="lBoe"><i class="ti ti-shield-check"></i>BOE · sign in by e-mail</button><button class="lk trial" id="lTrial" hidden><i class="ti ti-flask"></i>Trial · admin sign-in</button><button class="lk" id="lTheme"></button><button class="lk" id="lReplay"><i class="ti ti-player-play"></i>Replay opening</button></span><span class="cap">eFleet · DPWH Bureau of Equipment</span></div>
  </div>
 </section>
 
@@ -1227,6 +1228,7 @@ window.addEventListener('error', function (e) {   // a script error shows a mess
  <main id="main">
   <div class="top">
    <h1 id="ttl">eFleet<small id="sttl"></small></h1>
+   <button class="vbtn" id="replayBtn" title="Play the eFleet opening again"><i class="ti ti-player-play"></i><span>Replay opening</span></button>
    <button class="vbtn" id="themeBtn" title="Switch between the Simple and Modern look"></button>
    <button class="rbtn" id="reload" aria-label="Refresh" title="Load fresh figures"><i class="ti ti-refresh"></i></button>
    <button class="ctx" id="ctxBtn"><span class="av"><i class="ti ti-building"></i></span><span><b id="ctxOff">…</b><span id="ctxRole"></span></span></button>
@@ -1341,6 +1343,10 @@ async function loadDir(force) {
   DIR = await call('getDirectory');
   return DIR;
 }
+window.addEventListener('message', e => {   // the GitHub page answers "ready": it can play the opening again
+  if (e.source === window.top && e.data && e.data.efleet === 'host') document.documentElement.classList.add('efhost');
+});
+function replayOpening() { try { window.top.postMessage({ efleet: 'replay' }, '*'); } catch (e) {} }
 function efReady() {   // tells the GitHub page that the first screen is on show, so its opening can finish
   if (efReady.sent) return; efReady.sent = true;
   try { if (window.top !== window) window.top.postMessage({ efleet: 'ready' }, '*'); } catch (e) {}
@@ -1708,12 +1714,12 @@ function vtNames_() {   // what morphs and when: 1 background, 2 menu and toolba
     add($('#app'), 'vt-app', 0, 1);
     add($('.dock'), 'vt-dock', .45, .9); add($('.brand .mark'), 'vt-mark', .55); add($('.brand .bt'), 'vt-brand', .6);
     $$('.dock .db').forEach((b, i) => { add(b.querySelector('i'), 'vt-dbi' + i, .6 + i * .035, .8); add(b.querySelector('.tip'), 'vt-dbt' + i, .64 + i * .035, .8); });
-    [['.top h1', 'vt-title'], ['#themeBtn', 'vt-theme'], ['#reload', 'vt-reload'], ['#ctxBtn', 'vt-ctx'], ['#sbar', 'vt-sbar']].forEach(([q, n], i) => add($(q), n, .72 + i * .06));
+    [['.top h1', 'vt-title'], ['#replayBtn', 'vt-replay'], ['#themeBtn', 'vt-theme'], ['#reload', 'vt-reload'], ['#ctxBtn', 'vt-ctx'], ['#sbar', 'vt-sbar']].forEach(([q, n], i) => add($(q), n, .72 + i * .06));
     const P = order($$('.view.on .ph, .view.on .stat').filter(e => !e.parentElement.closest('.ph, .stat')));
     const step = P.length > 1 ? Math.min(.1, .9 / (P.length - 1)) : 0;
     P.forEach((e, i) => { const at = 1 + i * step; add(e, 'vt-p' + i, at); inner(e, 'vt-p' + i, at); });
   } else {
-    add($('.lcard'), 'vt-lcard', .45); add($('.lhead'), 'vt-lhead', .6); add($('.ltabs'), 'vt-ltabs', .7); add($('#lTheme'), 'vt-ltheme', .76);
+    add($('.lcard'), 'vt-lcard', .45); add($('.lhead'), 'vt-lhead', .6); add($('.ltabs'), 'vt-ltabs', .7); add($('#lTheme'), 'vt-ltheme', .76); add($('#lReplay'), 'vt-lreplay', .8);
     inner($('.lcard'), 'vt-l', .62);
   }
   let st = $('#vtSeq'); if (!st) { st = document.createElement('style'); st.id = 'vtSeq'; document.head.appendChild(st); }
@@ -1723,7 +1729,7 @@ function vtNames_() {   // what morphs and when: 1 background, 2 menu and toolba
 function setTheme(c) {
   if (VT_BUSY) { if (VT_T && VT_T.skipTransition) VT_T.skipTransition(); return; }   // a second click finishes the switch at once
   const root = document.documentElement;
-  const apply = () => { root.classList.toggle('classic', c); store.set('efleet.theme', c ? 'simple' : 'modern'); themeLbl(); sbar(); };
+  const apply = () => { root.classList.toggle('classic', c); store.set('efleet.look', c ? 'simple' : 'modern'); themeLbl(); sbar(); };
   const after = () => { if (VIEW === 'dredgers' && !$('#app').hidden && $('#drMap')) vDredgers(); if (VIEW === 'field' && !$('#app').hidden && $('#fuMap')) vField(); };   // the map changes to its light or dark base
   if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) { apply(); after(); return; }
   VT_BUSY = true;
@@ -1737,6 +1743,8 @@ document.addEventListener('pointerdown', () => { if (VT_BUSY && VT_T && VT_T.ski
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && VT_BUSY && VT_T && VT_T.skipTransition) VT_T.skipTransition(); });
 $('#themeBtn').onclick = () => setTheme(!isSimple());
 $('#lTheme').onclick = () => setTheme(!isSimple());
+$('#replayBtn').onclick = replayOpening;
+$('#lReplay').onclick = replayOpening;
 themeLbl();
 function sbar() {   // status bar of the Simple view
   const el = $('#sbar'); if (!el || !H || !CTX) return;

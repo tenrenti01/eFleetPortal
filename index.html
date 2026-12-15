@@ -409,7 +409,12 @@ function EFIntro(o){
     ambOut,
     time(){ return tCur; },
     schedule(){ return eff(); },
-    stop(){ playing = false; cancelAnimationFrame(raf); }
+    stop(){ playing = false; cancelAnimationFrame(raf); },
+    restart(timing){   /* back to the start, for the Replay opening button */
+      playing = false; cancelAnimationFrame(raf); ambOut(.2);
+      T = Object.assign({}, EF_TIMING, timing || {}); delayMorph = 0; delayScatter = 0; skipAt = null; skipReq = false; wantEnd = false; prevT = -1; tCur = 0;
+      for (const k in fired) delete fired[k];
+    }
   };
 }
 
@@ -465,6 +470,26 @@ function EFIntro(o){
   };
   img.onerror = finish;
   img.src = LOGO_SRC;
+
+  /* Replay: when eFleet says it is ready, tell it this page can play the opening again, so it shows its Replay opening button.
+     The button sends "replay": the page fades back to dark and the full opening plays over eFleet, ending on the same screen. */
+  let appWin = null;
+  window.addEventListener("message", e => {
+    if (!e.data) return;
+    if (e.data.efleet === "ready") { appWin = e.source; try { e.source.postMessage({ efleet: "host" }, "*"); } catch (x) {} }
+    else if (e.data.efleet === "replay" && e.source && e.source === appWin) replay();
+  });
+  function replay(){
+    if (!done || !img.complete || !img.naturalWidth) return;   /* already playing */
+    done = false;
+    eng.restart(EF_TIMING);
+    intro.classList.remove("gone", "through", "live"); $("ictl").classList.remove("on"); $("ihelp").style.opacity = 0;
+    intro.style.transition = "none"; intro.style.opacity = "0"; void intro.offsetWidth;
+    intro.style.transition = "opacity .6s ease"; intro.style.opacity = "1";
+    setTimeout(() => { intro.style.transition = ""; }, 700);
+    if (SND.on && SND.ac && SND.ac.state !== "running") SND.ac.resume().then(paintSound, paintSound);   /* the click in eFleet lets the sound start */
+    eng.init(); eng.prepare(img); eng.play(); eng.allowEnd(); setTimeout(() => eng.lateAmb(), 80);
+  }
 })();
 </script>
 </body>
