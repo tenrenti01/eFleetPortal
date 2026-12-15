@@ -194,8 +194,15 @@ html.dark .toast{background:#F5F5F6;color:#101114}
 .login h1{font-size:23px;margin:0}
 .login p{margin:6px 0 0}
 .hint{font-size:12px;color:var(--di);margin-top:6px}
-::view-transition-old(root),::view-transition-new(root){animation-duration:1.1s;animation-timing-function:cubic-bezier(.65,0,.25,1)}
-::view-transition-group(*){animation-duration:1.1s;animation-timing-function:cubic-bezier(.65,0,.25,1)}
+::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.85s;animation-timing-function:cubic-bezier(.65,0,.25,1);animation-fill-mode:both}
+::view-transition-old(*),::view-transition-new(*){height:100%;object-fit:fill}
+html[data-vt]::view-transition-old(root),html[data-vt]::view-transition-new(root){animation-duration:1s;animation-delay:0s;mix-blend-mode:normal}
+html[data-vt=dark]::view-transition-old(root){animation-name:ivDimOut}html[data-vt=dark]::view-transition-new(root){animation-name:ivDimIn}
+html[data-vt=light]::view-transition-old(root){animation-name:ivGlowOut}html[data-vt=light]::view-transition-new(root){animation-name:ivGlowIn}
+@keyframes ivDimOut{0%{opacity:1;filter:brightness(1)}100%{opacity:0;filter:brightness(.2)}}
+@keyframes ivDimIn{0%{opacity:0;filter:brightness(.35)}100%{opacity:1;filter:brightness(1)}}
+@keyframes ivGlowOut{0%{opacity:1;filter:brightness(1)}100%{opacity:0;filter:brightness(2.4)}}
+@keyframes ivGlowIn{0%{opacity:0;filter:brightness(1.9)}100%{opacity:1;filter:brightness(1)}}
 </style>
 </head>
 <body>
@@ -268,11 +275,45 @@ function show(html, back) {
 }
 function foot(html) { $('#foot').hidden = !html; $('#footIn').innerHTML = html || ''; }
 function isDark() { return document.documentElement.classList.contains('dark'); }
-function flipTheme() {
-  const d = !isDark(), apply = () => { document.documentElement.classList.toggle('dark', d); store.set('efleet.theme', d ? 'modern' : 'simple'); const b = $('#bTheme i'); if (b) b.className = 'ti ' + (d ? 'ti-sun' : 'ti-moon'); Object.values(MAPS).forEach(x => { try { x.invalidateSize(); } catch (e) {} }); };
-  if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) return apply();
-  document.startViewTransition(apply);
+let VT_T = null, VT_BUSY = false;
+function seqNames() {   /* what changes and when: 1 background, 2 header, 3 cards top to bottom, 4 the parts inside each card */
+  const out = [], css = [], vh = innerHeight;
+  const vis = el => { if (!el) return null; const r = el.getBoundingClientRect(); return r.width && r.height && r.bottom > 0 && r.top < vh * 2.5 ? r : null; };
+  const add = (el, n, at, dur) => {
+    if (out.length >= 90 || !vis(el) || el.style.viewTransitionName) return false;
+    el.style.viewTransitionName = n; out.push(el);
+    css.push('::view-transition-group(' + n + '),::view-transition-old(' + n + '),::view-transition-new(' + n + '){animation-delay:' + at.toFixed(2) + 's;animation-duration:' + (dur || .85).toFixed(2) + 's}');
+    return true;
+  };
+  const order = list => list.filter(e => vis(e)).map(e => ({ e, r: e.getBoundingClientRect() })).sort((a, b) => (Math.round(a.r.top / 8) - Math.round(b.r.top / 8)) || (a.r.left - b.r.left)).map(x => x.e);
+  add($('#bar'), 'iv-bar', .45, .85);
+  order($$('#bar .mark, #bar .ib, #bar .t')).forEach((e, i) => add(e, 'iv-b' + i, .55 + i * .06, .8));
+  const P = order($$('#main .card, #main .row, #main .stats > div, #main .seg, #main .search, #main .two > .btn, #main .brand, #foot'));
+  const step = P.length > 1 ? Math.min(.1, .9 / (P.length - 1)) : 0;
+  P.forEach((e, i) => {
+    const at = .85 + i * step; add(e, 'iv-p' + i, at);
+    const rows = order($$('h2, .tile, .opt, .cond, .ck, .hi, .kv, .geo, .map, .shot, .note, .big, .fld, .chip, .stats > div', e)).slice(0, 14);
+    const rs = rows.length > 1 ? Math.min(.045, .5 / (rows.length - 1)) : 0;
+    rows.forEach((r, j) => add(r, 'iv-p' + i + 'r' + j, at + .25 + j * rs, .75));
+  });
+  let st = document.getElementById('vtSeq'); if (!st) { st = document.createElement('style'); st.id = 'vtSeq'; document.head.appendChild(st); }
+  st.textContent = css.join('\n');
+  return out;
 }
+function flipTheme() {
+  if (VT_BUSY) { if (VT_T && VT_T.skipTransition) VT_T.skipTransition(); return; }
+  const root = document.documentElement, d = !isDark();
+  const apply = () => { root.classList.toggle('dark', d); store.set('efleet.theme', d ? 'modern' : 'simple'); const b = $('#bTheme i'); if (b) b.className = 'ti ' + (d ? 'ti-sun' : 'ti-moon'); Object.values(MAPS).forEach(x => { try { x.invalidateSize(); } catch (e) {} }); };
+  if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) return apply();
+  VT_BUSY = true;
+  const named = seqNames();
+  root.dataset.vt = d ? 'dark' : 'light';
+  try { VT_T = document.startViewTransition(apply); } catch (e) { VT_T = null; apply(); }
+  const done = () => { named.forEach(e => { e.style.viewTransitionName = ''; }); const st = document.getElementById('vtSeq'); if (st) st.textContent = ''; delete root.dataset.vt; VT_BUSY = false; VT_T = null; };
+  if (VT_T && VT_T.finished) VT_T.finished.then(done, done); else done();
+}
+document.addEventListener('pointerdown', () => { if (VT_BUSY && VT_T && VT_T.skipTransition) VT_T.skipTransition(); }, true);
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && VT_BUSY && VT_T && VT_T.skipTransition) VT_T.skipTransition(); });
 
 /* ------------------------------------------------------------ dates */
 const pad = n => String(n).padStart(2, '0');

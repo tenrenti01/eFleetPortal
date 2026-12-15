@@ -647,10 +647,11 @@ a.btn{text-decoration:none}
 .review div{display:flex;flex-direction:column}.review span{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mu)}.review b{font-size:14px;word-break:break-word}
 @media(max-width:760px){.mt-steps .st span{display:none}.mt-steps .st{justify-content:center}.mt-final{grid-template-columns:1fr}.mt-paper{max-height:46vh}.mt-yn{grid-template-columns:1fr}.mt-grid3{grid-template-columns:110px minmax(0,1fr)}.mt-sign-who b{font-size:19px}.mrg{grid-template-columns:repeat(2,minmax(0,1fr))}.row2{grid-template-columns:1fr}}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-/* switching looks: the page slowly darkens or brightens while the window, menu, buttons, icons and panels morph */
-::view-transition-group(*){animation-duration:1.4s;animation-timing-function:cubic-bezier(.65,0,.25,1)}
-::view-transition-old(*),::view-transition-new(*){animation-duration:1.4s;animation-timing-function:cubic-bezier(.65,0,.25,1);height:100%;object-fit:fill}
-html[data-vt]::view-transition-old(root),html[data-vt]::view-transition-new(root){animation-duration:1.8s;animation-timing-function:cubic-bezier(.65,0,.25,1);animation-fill-mode:both;mix-blend-mode:normal}
+/* switching looks, in sequence: the background darkens or brightens first, then the menu and toolbar,
+   then each panel from top to bottom, then the rows inside each panel one after another (delays come from vtNames_) */
+::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.9s;animation-timing-function:cubic-bezier(.65,0,.25,1);animation-fill-mode:both}
+::view-transition-old(*),::view-transition-new(*){height:100%;object-fit:fill}
+html[data-vt]::view-transition-old(root),html[data-vt]::view-transition-new(root){animation-duration:1s;animation-delay:0s;mix-blend-mode:normal}
 html[data-vt=to-modern]::view-transition-old(root){animation-name:vtDimOut}
 html[data-vt=to-modern]::view-transition-new(root){animation-name:vtDimIn}
 html[data-vt=to-simple]::view-transition-old(root){animation-name:vtGlowOut}
@@ -1682,22 +1683,41 @@ function themeLbl() {   // the button names the look you would switch to
   $('#themeBtn').innerHTML = c ? '<i class="ti ti-sparkles"></i><span>Modern view</span>' : '<i class="ti ti-layout-list"></i><span>Simple view</span>';
   $('#lTheme').innerHTML = c ? '<i class="ti ti-sparkles"></i>Modern view' : '<i class="ti ti-layout-list"></i>Simple view';
 }
-let VT_BUSY = false;
-function vtNames_() {   // the pieces that morph from one look into the other: window, menu, toolbar, and what is on screen
-  const out = [], vh = innerHeight, add = (el, n) => { if (!el || out.length > 70) return; const r = el.getBoundingClientRect(); if (!r.width || !r.height || r.bottom < 0 || r.top > vh) return; el.style.viewTransitionName = n; out.push(el); };
+let VT_BUSY = false, VT_T = null;
+function vtNames_() {   // what morphs and when: 1 background, 2 menu and toolbar, 3 panels top to bottom, 4 the rows inside each panel
+  const out = [], css = [], vh = innerHeight, cap = innerWidth < 760 ? 90 : 160;
+  const vis = el => { if (!el) return null; const r = el.getBoundingClientRect(); return r.width && r.height && r.bottom > 0 && r.top < vh * 2.5 ? r : null; };   // also what the denser look brings into view
+  const add = (el, n, at, dur) => {
+    if (out.length >= cap || !vis(el) || el.style.viewTransitionName) return false;
+    el.style.viewTransitionName = n; out.push(el);
+    css.push('::view-transition-group(' + n + '),::view-transition-old(' + n + '),::view-transition-new(' + n + '){animation-delay:' + at.toFixed(2) + 's;animation-duration:' + (dur || .9).toFixed(2) + 's}');
+    return true;
+  };
+  const order = list => list.filter(e => vis(e)).map(e => ({ e, r: e.getBoundingClientRect() })).sort((a, b) => (Math.round(a.r.top / 8) - Math.round(b.r.top / 8)) || (a.r.left - b.r.left)).map(x => x.e);
+  const inner = (box, key, at) => {   // rows, numbers and headings inside one panel, top to bottom
+    add(box.querySelector('.hd .ic, .lbl .ic'), key + 'i', at + .15, .8);
+    const rows = order($$('.hd h3, .lbl, .v, .big, .fbar, .inp, thead tr, tbody tr, .li, .lrow, .uf, .kv, .fuday, .rgb, .chip', box).filter(r => !r.closest('.li') || r.classList.contains('li'))).slice(0, 22);
+    const st = rows.length > 1 ? Math.min(.045, .6 / (rows.length - 1)) : 0;
+    rows.forEach((r, j) => add(r, key + 'r' + j, at + .28 + j * st, .75));
+  };
   if (!$('#app').hidden) {
-    add($('#app'), 'vt-app'); add($('.dock'), 'vt-dock'); add($('.brand .mark'), 'vt-mark'); add($('.brand .bt'), 'vt-brand');
-    $$('.dock .db').forEach((b, i) => { add(b.querySelector('i'), 'vt-dbi' + i); add(b.querySelector('.tip'), 'vt-dbt' + i); });
-    add($('.top h1'), 'vt-title'); add($('#themeBtn'), 'vt-theme'); add($('#reload'), 'vt-reload'); add($('#ctxBtn'), 'vt-ctx'); add($('#sbar'), 'vt-sbar');
-    $$('.view.on .ph, .view.on .stat').forEach((e, i) => add(e, 'vt-p' + i));
-    $$('.view.on .ph>.hd .ic, .view.on .stat .ic').forEach((e, i) => add(e, 'vt-i' + i));
+    add($('#app'), 'vt-app', 0, 1);
+    add($('.dock'), 'vt-dock', .45, .9); add($('.brand .mark'), 'vt-mark', .55); add($('.brand .bt'), 'vt-brand', .6);
+    $$('.dock .db').forEach((b, i) => { add(b.querySelector('i'), 'vt-dbi' + i, .6 + i * .035, .8); add(b.querySelector('.tip'), 'vt-dbt' + i, .64 + i * .035, .8); });
+    [['.top h1', 'vt-title'], ['#themeBtn', 'vt-theme'], ['#reload', 'vt-reload'], ['#ctxBtn', 'vt-ctx'], ['#sbar', 'vt-sbar']].forEach(([q, n], i) => add($(q), n, .72 + i * .06));
+    const P = order($$('.view.on .ph, .view.on .stat').filter(e => !e.parentElement.closest('.ph, .stat')));
+    const step = P.length > 1 ? Math.min(.1, .9 / (P.length - 1)) : 0;
+    P.forEach((e, i) => { const at = 1 + i * step; add(e, 'vt-p' + i, at); inner(e, 'vt-p' + i, at); });
   } else {
-    add($('.lcard'), 'vt-lcard'); add($('.lhead'), 'vt-lhead'); add($('.ltabs'), 'vt-ltabs'); add($('#lTheme'), 'vt-ltheme');
+    add($('.lcard'), 'vt-lcard', .45); add($('.lhead'), 'vt-lhead', .6); add($('.ltabs'), 'vt-ltabs', .7); add($('#lTheme'), 'vt-ltheme', .76);
+    inner($('.lcard'), 'vt-l', .62);
   }
+  let st = $('#vtSeq'); if (!st) { st = document.createElement('style'); st.id = 'vtSeq'; document.head.appendChild(st); }
+  st.textContent = css.join('\n');
   return out;
 }
 function setTheme(c) {
-  if (VT_BUSY) return;
+  if (VT_BUSY) { if (VT_T && VT_T.skipTransition) VT_T.skipTransition(); return; }   // a second click finishes the switch at once
   const root = document.documentElement;
   const apply = () => { root.classList.toggle('classic', c); store.set('efleet.theme', c ? 'simple' : 'modern'); themeLbl(); sbar(); };
   const after = () => { if (VIEW === 'dredgers' && !$('#app').hidden && $('#drMap')) vDredgers(); if (VIEW === 'field' && !$('#app').hidden && $('#fuMap')) vField(); };   // the map changes to its light or dark base
@@ -1705,10 +1725,12 @@ function setTheme(c) {
   VT_BUSY = true;
   const named = vtNames_();
   root.dataset.vt = c ? 'to-simple' : 'to-modern';
-  let t; try { t = document.startViewTransition(apply); } catch (e) { apply(); }
-  const done = () => { named.forEach(e => { e.style.viewTransitionName = ''; }); delete root.dataset.vt; VT_BUSY = false; after(); };
-  if (t && t.finished) t.finished.then(done, done); else done();
+  try { VT_T = document.startViewTransition(apply); } catch (e) { VT_T = null; apply(); }
+  const done = () => { named.forEach(e => { e.style.viewTransitionName = ''; }); const st = $('#vtSeq'); if (st) st.textContent = ''; delete root.dataset.vt; VT_BUSY = false; VT_T = null; after(); };
+  if (VT_T && VT_T.finished) VT_T.finished.then(done, done); else done();
 }
+document.addEventListener('pointerdown', () => { if (VT_BUSY && VT_T && VT_T.skipTransition) VT_T.skipTransition(); }, true);   // during a switch the page is covered, so any click finishes it
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && VT_BUSY && VT_T && VT_T.skipTransition) VT_T.skipTransition(); });
 $('#themeBtn').onclick = () => setTheme(!isSimple());
 $('#lTheme').onclick = () => setTheme(!isSimple());
 themeLbl();
