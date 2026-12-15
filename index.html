@@ -20,7 +20,15 @@
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
 html,body{margin:0;height:100%;background:#050302;font-family:Manrope,"Segoe UI",system-ui,sans-serif;overflow:hidden}
-iframe{position:fixed;inset:0;border:0;width:100%;height:100%}
+iframe{position:fixed;inset:0;border:0;width:100%;height:100%;opacity:0;transition:opacity .6s ease}
+iframe.on{opacity:1}   /* eFleet shows once it says it is ready */
+#boot{position:fixed;inset:0;z-index:4;display:grid;place-content:center;justify-items:center;gap:14px;color:rgba(255,214,180,.85);font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .5s}
+#boot.on{opacity:1;pointer-events:auto}
+#boot i{width:34px;height:34px;border-radius:50%;border:3px solid rgba(255,140,60,.22);border-top-color:#FF6B14;animation:bspin 1s linear infinite}
+@keyframes bspin{to{transform:rotate(360deg)}}
+#boot small{font-size:13px;font-weight:500;color:rgba(255,214,180,.7);opacity:0;transition:opacity .6s}
+#boot small.on{opacity:1}
+#boot a{color:#FFB27A}
 /* the opening: canvas for light and particles, text under the logo, and two small buttons */
 #intro{position:fixed;inset:0;z-index:5;background:#050302;transition:background .4s}
 #intro.live{background:transparent}
@@ -41,8 +49,6 @@ iframe{position:fixed;inset:0;border:0;width:100%;height:100%}
 .ictl button{display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 15px;border-radius:999px;border:1px solid rgba(255,160,90,.28);background:rgba(20,10,4,.55);color:#FFD9BD;font:700 13px Manrope,"Segoe UI",sans-serif;cursor:pointer;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:background .25s,border-color .25s}
 .ictl button:hover{background:rgba(255,107,20,.25);border-color:rgba(255,160,90,.6)}
 .ictl svg{width:17px;height:17px}
-.ihelp{position:absolute;left:0;right:0;bottom:22px;text-align:center;font-size:13px;color:rgba(255,214,180,.75);opacity:0;transition:opacity .6s;pointer-events:auto}
-.ihelp a{color:#FFB27A}
 </style>
 </head>
 <body>
@@ -58,17 +64,17 @@ iframe{position:fixed;inset:0;border:0;width:100%;height:100%}
     <button type="button" id="bSound" aria-label="Turn the sound on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path id="sOn" d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/><path id="sOff" d="m22 9-6 6M16 9l6 6"/></svg><span>Sound</span></button>
     <button type="button" id="bSkip" aria-label="Skip the opening"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 4 10 8-10 8V4ZM19 5v14"/></svg><span>Skip</span></button>
   </div>
-  <div class="ihelp" id="ihelp">eFleet is taking long to open. <a href="https://script.google.com/macros/s/AKfycbxjgJlp7erILvbLyE2xMnPnEIgkTn1WArYm6yMc1Y868_LgmOxSnjiLxDdH4omQVksodg/exec">Use the direct link</a>.</div>
 </div>
+<div id="boot" aria-live="polite"><i></i><span>Opening eFleet…</span><small id="bhelp">Taking long? <a href="https://script.google.com/macros/s/AKfycbxjgJlp7erILvbLyE2xMnPnEIgkTn1WArYm6yMc1Y868_LgmOxSnjiLxDdH4omQVksodg/exec">Use the direct link</a>.</small></div>
 <script>
 /* ===== eFleet opening: the Mind Forge particle opening, in eFleet orange on a dark screen =====
    Same parts and durations as the Mind Forge opening the user picked:
    dark pause, first sparks, burst into two waving seas of light, fly into the logo, glowing logo,
    warm orange light opens from the centre (instead of white daylight), tagline, glow sweep with a TING,
    then the logo breaks into sparks that fly off and eFleet shows underneath.
-   The logo waits on screen until eFleet has loaded (it sends "ready"), so the opening also covers the loading time. */
-const EF_TIMING = {dark:400, appear:600, spread:1500, spreadStagger:150, seaHold:500, fly:1750, fill:1000, darkLogoHold:1500, daylight:1100, taglineDelay:1600, preGlow:1450, glow:1900, tingAt:80, holdAfter:1700, scatter:1400, scatterStagger:300};
-const EF_QUICK = {dark:250, appear:300, spread:750, spreadStagger:100, seaHold:250, fly:900, fill:500, darkLogoHold:750, daylight:550, taglineDelay:800, preGlow:750, glow:950, tingAt:80, holdAfter:850, scatter:700, scatterStagger:150};
+   The whole opening takes 8 seconds. eFleet stays hidden until it says it is ready ("ready"); if it is still loading when
+   the opening ends, a small "Opening eFleet…" spinner shows on the dark screen until it is. */
+const EF_TIMING = {dark:250, appear:300, spread:750, spreadStagger:100, seaHold:250, fly:900, fill:500, darkLogoHold:750, daylight:550, taglineDelay:800, preGlow:750, glow:950, tingAt:80, holdAfter:800, scatter:700, scatterStagger:150};   /* 8.0 s from the first spark to the last */
 const EF_SOUND = {master:100, birth:100, spread:100, sea:100, fly:100, solid:100, daylight:100, shimmer:100, ting:35, scatter:100};
 const LOGO_SRC = 'efleet-wordmark-t.png', LOGO_AR = 893 / 289;
 
@@ -432,16 +438,15 @@ function EFIntro(o){
   const $ = s => document.getElementById(s), intro = $("intro"), frame = $("app");
   const ease = k => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2, c01 = v => Math.max(0, Math.min(1, v));
   let loaded = false, done = false, eng = null, loadAt = 0;
-  const finish = () => { if (done) return; done = true; intro.classList.add("gone"); try { frame.focus(); } catch (e) {} };
+  const boot = $("boot");
+  const finish = () => { if (done) return; done = true; intro.classList.add("gone"); if (!loaded) boot.classList.add("on"); try { frame.focus(); } catch (e) {} };
   /* eFleet says when its first screen is on show; fall back to the frame's load event in case that message never comes */
-  const appReady = () => { if (loaded) return; loaded = true; if (eng) eng.allowEnd(); else finish(); };
+  const appReady = () => { if (loaded) return; loaded = true; frame.classList.add("on"); boot.classList.remove("on"); };
   window.addEventListener("message", e => { if (e.data && e.data.efleet === "ready") appReady(); });
   frame.addEventListener("load", () => { loadAt = Date.now(); setTimeout(appReady, 6000); });
-  setTimeout(() => { $("ihelp").style.opacity = loaded ? 0 : 1; }, 25000);
+  setTimeout(() => { if (!loaded) $("bhelp").classList.add("on"); }, 25000);
   setTimeout(appReady, 40000);
 
-  let quick = false;
-  try { quick = sessionStorage.getItem("efleet.intro") === "seen"; sessionStorage.setItem("efleet.intro", "seen"); } catch (e) {}
   if (matchMedia("(prefers-reduced-motion: reduce)").matches || !window.requestAnimationFrame) { intro.style.transition = "opacity .6s"; const go = () => { intro.style.opacity = 0; setTimeout(finish, 650); }; window.addEventListener("message", e => { if (e.data && e.data.efleet === "ready") go(); }); frame.addEventListener("load", () => setTimeout(go, 1500)); return; }
 
   /* sound: on when the browser allows it; the Sound button turns it on otherwise */
@@ -459,7 +464,7 @@ function EFIntro(o){
   document.addEventListener("keydown", e => { if (e.key === "Escape" && eng) eng.skip(); });
 
   const sub = $("isub"), tag = $("itag"), path = tag.querySelector("path"), text = $("itext"), wait = $("iwait");
-  eng = EFIntro({ canvas: $("fx"), timing: quick ? EF_QUICK : EF_TIMING, sound,
+  eng = EFIntro({ canvas: $("fx"), timing: EF_TIMING, sound,
     onLayout: L => { text.style.top = Math.round(L.y + L.h + Math.max(10, L.h * .12)) + "px"; },
     onTick: (t, E, holding) => {
       const gone = ease(c01((t - E.scatter) / 600)), k1 = ease(c01((t - E.crisp) / 800)), k2 = ease(c01((t - E.crisp - 200) / 800)), k3 = ease(c01((t - E.crisp - 350) / 1100));
@@ -470,11 +475,11 @@ function EFIntro(o){
       if (!intro.classList.contains("live")) intro.classList.add("live");   /* the canvas has drawn its first frame */
       if (t > 1200) $("ictl").classList.add("on");
     },
-    onScatter: () => { intro.classList.add("through"); $("ictl").classList.remove("on"); $("ihelp").style.opacity = 0; },
+    onScatter: () => { intro.classList.add("through"); $("ictl").classList.remove("on"); },
     onEnd: finish });
   const img = new Image();
   img.onload = () => {
-    const start = () => { eng.init(); eng.prepare(img); eng.play(); if (loaded) eng.allowEnd(); setTimeout(() => eng.lateAmb(), 60); };
+    const start = () => { eng.init(); eng.prepare(img); eng.play(); eng.allowEnd(); setTimeout(() => eng.lateAmb(), 60); };   /* never holds: always 8 s */
     if (document.fonts && document.fonts.load) Promise.race([document.fonts.load('800 20px Manrope'), new Promise(r => setTimeout(r, 900))]).then(start, start); else start();
   };
   img.onerror = finish;
@@ -492,7 +497,7 @@ function EFIntro(o){
     if (!done || !img.complete || !img.naturalWidth) return;   /* already playing */
     done = false;
     eng.restart(EF_TIMING);
-    intro.classList.remove("gone", "through", "live"); $("ictl").classList.remove("on"); $("ihelp").style.opacity = 0;
+    intro.classList.remove("gone", "through", "live"); $("ictl").classList.remove("on");
     intro.style.transition = "none"; intro.style.opacity = "0"; void intro.offsetWidth;
     intro.style.transition = "opacity .6s ease"; intro.style.opacity = "1";
     setTimeout(() => { intro.style.transition = ""; }, 700);
