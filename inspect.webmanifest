@@ -1,0 +1,17 @@
+{
+  "id": "./inspect.html",
+  "name": "eFleet Inspector · DPWH Bureau of Equipment",
+  "short_name": "Inspector",
+  "description": "eFleet Inspector: field updates of DPWH equipment location, status, condition and photos",
+  "start_url": "./inspect.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0B5CAD",
+  "theme_color": "#0B5CAD",
+  "icons": [
+    { "src": "inspect-icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "inspect-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "inspect-icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "inspect-icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
