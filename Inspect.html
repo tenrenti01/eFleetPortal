@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<base target="_top">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>eFleet Inspector</title>
+<link rel="icon" type="image/png" href="https://raw.githubusercontent.com/tenrenti01/eFleetPortal/main/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<script>try { if (localStorage.getItem('efleet.theme') === 'modern') document.documentElement.classList.add('dark'); } catch (e) {}</script>
+<script>
+window.addEventListener('error', function (e) {
+  var d = document.getElementById('err'); if (!d) return;
+  d.hidden = false;
+  d.textContent = 'The inspector app could not start: ' + (e.message || 'unknown error') + (e.lineno ? ' (line ' + e.lineno + ')' : '') + '. Please tell your office.';
+});
+</script>
+<style>
+:root{color-scheme:light;--bg:#EDEFF2;--s1:#FFFFFF;--s2:#F5F6F8;--s3:#E7E9ED;--ln:#D3D6DC;--tx:#101114;--mu:#4D5159;--di:#7B808A;
+--ac:#0078D7;--ac2:#005FB0;--act:#FFFFFF;--acs:rgba(0,120,215,.12);--gn:#107C10;--am:#A35F00;--rd:#C42B1C;--bl:#0063B1;
+--sh:0 1px 2px rgba(16,17,20,.06),0 8px 22px rgba(16,17,20,.07);--sh2:0 2px 4px rgba(16,17,20,.08),0 18px 40px rgba(16,17,20,.14);
+--r:16px;--ease:cubic-bezier(.2,.8,.2,1);--font:"Segoe UI",Tahoma,system-ui,-apple-system,Roboto,Arial,sans-serif;
+--tile1:linear-gradient(160deg,#2B8FE6,#005FB0);--tile2:linear-gradient(160deg,#3A4150,#1B1F27)}
+html.dark{color-scheme:dark;--bg:#060606;--s1:#131315;--s2:#1A1A1D;--s3:#232326;--ln:rgba(255,255,255,.09);--tx:#F5F5F6;--mu:#A9A9B0;--di:#74747C;
+--ac:#FF6B14;--ac2:#FF9450;--act:#FFFFFF;--acs:rgba(255,107,20,.16);--gn:#3CCB7F;--am:#FFB547;--rd:#F0483E;--bl:#5AA9FF;
+--sh:0 1px 0 rgba(255,255,255,.04) inset,0 10px 26px rgba(0,0,0,.45);--sh2:0 1px 0 rgba(255,255,255,.05) inset,0 22px 50px rgba(0,0,0,.6);
+--font:Manrope,"Segoe UI",system-ui,sans-serif;--tile1:linear-gradient(160deg,#FF8A3D,#E0520A);--tile2:linear-gradient(160deg,#3A3A40,#1D1D21)}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 var(--font)}
+body{min-height:100vh;min-height:100dvh}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--ac)}
+.err{position:fixed;left:12px;right:12px;top:12px;z-index:99;padding:14px 16px;border-radius:12px;background:#C42B1C;color:#fff;font-weight:600;box-shadow:var(--sh2)}
+#app{max-width:640px;margin:0 auto;padding:0 14px calc(110px + env(safe-area-inset-bottom))}
+.bar{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:10px;margin:0 -14px 6px;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;
+background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--ln)}
+.bar .t{flex:1;line-height:1.2}
+.bar .t b{display:block;font-size:17px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar .t small{display:block;color:var(--mu);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mark{width:38px;height:38px;border-radius:11px;background:var(--tile1);display:grid;place-items:center;color:#fff;font-weight:800;font-size:14px;letter-spacing:-.5px;box-shadow:0 4px 12px rgba(0,0,0,.18);flex:none}
+.ib{width:42px;height:42px;border-radius:12px;border:1px solid var(--ln);background:var(--s1);display:grid;place-items:center;box-shadow:var(--sh);flex:none;transition:transform .25s var(--ease),background .25s}
+.ib:active{transform:scale(.94)}
+.ib i{font-size:21px}
+main{animation:in .42s var(--ease) both}
+main.back{animation-name:inb}
+@keyframes in{from{opacity:0;transform:translateX(22px)}to{opacity:1;transform:none}}
+@keyframes inb{from{opacity:0;transform:translateX(-22px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){main,main.back,.card,.sheet .pan{animation:none!important;transition:none!important}}
+.card{background:var(--s1);border:1px solid var(--ln);border-radius:var(--r);box-shadow:var(--sh);padding:16px;margin:12px 0}
+.card h2{font-size:15px;margin:0 0 10px;display:flex;align-items:center;gap:10px}
+.card h2 .n{width:26px;height:26px;border-radius:8px;background:var(--tile1);color:#fff;display:grid;place-items:center;font-size:13px;flex:none}
+.card h2 small{margin-left:auto;font-weight:500;color:var(--mu);font-size:12px}
+.mu{color:var(--mu)}.di{color:var(--di)}.sm{font-size:12.5px}
+.hello{display:flex;gap:14px;align-items:center}
+.hello .tile{width:54px;height:54px;font-size:26px}
+.tile{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;color:#fff;flex:none;box-shadow:0 6px 14px rgba(0,0,0,.18)}
+.tile.u{background:var(--tile1)}.tile.d{background:linear-gradient(160deg,#16A2B8,#0B6A80)}
+html.dark .tile.d{background:linear-gradient(160deg,#3CCB9A,#178A64)}
+.tile i{font-size:24px;color:#fff}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.stats div{background:var(--s2);border:1px solid var(--ln);border-radius:12px;padding:10px;text-align:center}
+.stats b{display:block;font-size:24px;line-height:1.1}
+.stats span{font-size:11.5px;color:var(--mu)}
+.search{position:relative;margin:12px 0}
+.search i{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--di);font-size:19px}
+.search input{width:100%;height:48px;border-radius:14px;border:1px solid var(--ln);background:var(--s1);padding:0 14px 0 42px;box-shadow:var(--sh);outline:0}
+.search input:focus,.fld:focus{border-color:var(--ac);box-shadow:0 0 0 3px var(--acs)}
+.seg{display:flex;background:var(--s3);border-radius:14px;padding:4px;gap:4px;margin:12px 0;position:relative}
+.seg button{flex:1;height:40px;border:0;background:transparent;border-radius:10px;font-weight:600;font-size:13.5px;color:var(--mu);position:relative;z-index:1;transition:color .3s}
+.seg button.on{color:var(--tx)}
+.seg .pill{position:absolute;top:4px;bottom:4px;border-radius:10px;background:var(--s1);box-shadow:var(--sh);transition:left .4s var(--ease),width .4s var(--ease)}
+.seg button em{font-style:normal;font-weight:500;color:var(--di);margin-left:3px}
+.list{display:grid;gap:10px}
+.row{display:flex;gap:12px;align-items:center;text-align:left;width:100%;background:var(--s1);border:1px solid var(--ln);border-radius:var(--r);box-shadow:var(--sh);padding:12px;transition:transform .25s var(--ease)}
+.row:active{transform:scale(.985)}
+.row .m{flex:1}
+.row .m b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .m .s{font-size:12.5px;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .m .x{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;align-items:center}
+.row > .ti-chevron-right{color:var(--di);font-size:20px}
+.chip{display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 9px;border-radius:999px;font-size:12px;font-weight:600;border:1px solid transparent;white-space:nowrap}
+.chip i{font-size:14px}
+.chip.g{background:color-mix(in srgb,var(--gn) 14%,transparent);color:var(--gn)}
+.chip.a{background:color-mix(in srgb,var(--am) 16%,transparent);color:var(--am)}
+.chip.r{background:color-mix(in srgb,var(--rd) 14%,transparent);color:var(--rd)}
+.chip.b{background:color-mix(in srgb,var(--bl) 14%,transparent);color:var(--bl)}
+.chip.n{background:var(--s3);color:var(--mu)}
+.chip.k{background:var(--ac);color:var(--act)}
+.empty{text-align:center;color:var(--mu);padding:30px 16px}
+.empty i{font-size:40px;color:var(--di);display:block;margin-bottom:8px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:13.5px}
+.kv dt{color:var(--mu)}.kv dd{margin:0;font-weight:600;text-align:right;word-break:break-word}
+.big{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:54px;border-radius:15px;border:0;background:var(--ac);color:var(--act);font-weight:700;font-size:16px;
+box-shadow:0 10px 24px color-mix(in srgb,var(--ac) 35%,transparent);transition:transform .25s var(--ease),opacity .25s,background .25s}
+.big:active{transform:scale(.98)}
+.big:disabled{opacity:.55}
+.big i{font-size:21px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--ln);background:var(--s1);font-weight:600;box-shadow:var(--sh);transition:transform .25s var(--ease)}
+.btn:active{transform:scale(.97)}
+.btn i{font-size:19px}
+.btn.ac{background:var(--ac);border-color:var(--ac);color:var(--act)}
+.btn.w{width:100%}
+.foot{position:fixed;left:0;right:0;bottom:0;z-index:25;padding:12px 14px calc(12px + env(safe-area-inset-bottom));
+background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--ln)}
+.foot > div{max-width:612px;margin:0 auto}
+.foot .sum{font-size:12px;color:var(--mu);text-align:center;margin-bottom:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+label.l{display:block;font-size:13px;font-weight:600;margin:12px 0 6px}
+.fld{width:100%;min-height:48px;border-radius:12px;border:1px solid var(--ln);background:var(--s2);padding:12px 14px;outline:0;transition:border-color .2s,box-shadow .2s}
+textarea.fld{min-height:84px;resize:vertical}
+.pin{letter-spacing:10px;font-size:22px;text-align:center;font-weight:700}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;text-align:left;padding:11px;border-radius:13px;border:1.5px solid var(--ln);background:var(--s2);transition:border-color .25s,background .25s,transform .25s var(--ease)}
+.opt:active{transform:scale(.98)}
+.opt .oi{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;background:var(--s3);color:var(--mu);flex:none;transition:background .25s,color .25s}
+.opt .oi i{font-size:18px}
+.opt b{display:block;font-size:13.5px;line-height:1.2}
+.opt small{display:block;font-size:11.5px;color:var(--mu);line-height:1.25;margin-top:2px}
+.opt.on{border-color:var(--ac);background:var(--acs)}
+.opt.on .oi{background:var(--ac);color:var(--act)}
+.conds{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.cond{height:64px;border-radius:13px;border:1.5px solid var(--ln);background:var(--s2);display:grid;place-items:center;align-content:center;gap:2px;transition:border-color .25s,background .25s}
+.cond b{font-size:17px}.cond small{font-size:10.5px;color:var(--mu)}
+.cond.on{border-color:var(--ac);background:var(--ac);color:var(--act)}
+.cond.on small{color:var(--act);opacity:.85}
+.geo{display:flex;gap:12px;align-items:center;padding:12px;border-radius:13px;background:var(--s2);border:1px solid var(--ln)}
+.geo .gi{width:40px;height:40px;border-radius:12px;background:var(--tile1);display:grid;place-items:center;color:#fff;flex:none}
+.geo .gi i{font-size:21px}
+.geo.live .gi i{animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.45;transform:scale(.88)}}
+.geo .gt{flex:1;font-size:13px;line-height:1.35}
+.geo .gt b{font-size:14px;display:block}
+.map{height:210px;border-radius:13px;margin-top:10px;overflow:hidden;border:1px solid var(--ln);background:var(--s3);display:none}
+.map.on{display:block}
+.note{display:flex;gap:8px;align-items:flex-start;margin-top:10px;padding:10px 12px;border-radius:12px;font-size:13px;background:var(--acs)}
+.note i{font-size:18px;color:var(--ac);flex:none;margin-top:1px}
+.note.warn{background:color-mix(in srgb,var(--rd) 12%,transparent)}
+.note.warn i{color:var(--rd)}
+.ck{border-top:1px solid var(--ln);padding:10px 0}
+.ck:first-of-type{border-top:0}
+.ck .q{font-size:13.5px;font-weight:600;margin-bottom:7px}
+.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.tri button{height:52px;border-radius:11px;border:1.5px solid var(--ln);background:var(--s2);font-size:12px;font-weight:600;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;white-space:nowrap;transition:background .2s,border-color .2s,color .2s}
+.tri button i{font-size:18px}
+.tri button.on[data-r="OK"]{background:var(--gn);border-color:var(--gn);color:#fff}
+.tri button.on[data-r="Needs attention"]{background:var(--am);border-color:var(--am);color:#fff}
+.tri button.on[data-r="Not working"]{background:var(--rd);border-color:var(--rd);color:#fff}
+.ck .fld{margin-top:7px;min-height:40px;padding:8px 12px;font-size:13.5px}
+.shots{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px}
+.shot{position:relative;border-radius:13px;overflow:hidden;border:1px solid var(--ln);background:var(--s2)}
+.shot img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.shot input{width:100%;border:0;border-top:1px solid var(--ln);background:var(--s1);padding:8px 10px;font-size:12.5px;outline:0}
+.shot .rm{position:absolute;top:6px;right:6px;width:32px;height:32px;border-radius:50%;border:0;background:rgba(0,0,0,.62);color:#fff;display:grid;place-items:center}
+.shot .st{position:absolute;left:6px;top:6px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.hist{display:grid;gap:8px}
+.hi{display:flex;gap:10px;padding:10px 0;border-top:1px solid var(--ln)}
+.hi:first-child{border-top:0}
+.hi .dt{width:52px;flex:none;text-align:center;line-height:1.1}
+.hi .dt b{display:block;font-size:18px}.hi .dt small{font-size:11px;color:var(--mu)}
+.hi .m{flex:1;font-size:13px}
+.hi.un{opacity:.55}
+.over{position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:color-mix(in srgb,var(--bg) 70%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);opacity:0;pointer-events:none;transition:opacity .35s}
+.over.on{opacity:1;pointer-events:auto}
+.over .box{width:min(340px,86vw);background:var(--s1);border:1px solid var(--ln);border-radius:20px;box-shadow:var(--sh2);padding:22px;text-align:center}
+.spin{width:44px;height:44px;border-radius:50%;border:4px solid var(--s3);border-top-color:var(--ac);margin:0 auto 12px;animation:sp .9s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.prog{height:8px;border-radius:99px;background:var(--s3);overflow:hidden;margin-top:12px}
+.prog i{display:block;height:100%;width:0;background:var(--ac);border-radius:99px;transition:width .5s var(--ease)}
+.done{text-align:center;padding:18px 6px 6px}
+.done .ok{width:86px;height:86px;border-radius:50%;margin:6px auto 14px;display:grid;place-items:center;background:var(--gn);color:#fff;box-shadow:0 14px 30px color-mix(in srgb,var(--gn) 40%,transparent);animation:pop .7s var(--ease) both}
+.done .ok i{font-size:46px}
+@keyframes pop{0%{transform:scale(.4);opacity:0}60%{transform:scale(1.08);opacity:1}100%{transform:none}}
+.said{list-style:none;margin:12px 0 0;padding:0;text-align:left}
+.said li{display:flex;gap:8px;padding:8px 0;border-top:1px solid var(--ln);font-size:14px}
+.said li:first-child{border-top:0}
+.said li i{color:var(--gn);font-size:18px;flex:none}
+.toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translate(-50%,20px);z-index:70;width:max-content;max-width:min(92vw,520px);padding:12px 16px;border-radius:14px;background:#1B1D22;color:#fff;font-size:13.5px;box-shadow:var(--sh2);opacity:0;pointer-events:none;transition:opacity .35s,transform .45s var(--ease)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+html.dark .toast{background:#F5F5F6;color:#101114}
+.sheet{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .35s}
+.sheet.on{opacity:1;pointer-events:auto}
+.sheet .pan{position:absolute;left:0;right:0;bottom:0;max-width:640px;margin:0 auto;max-height:88vh;overflow:auto;background:var(--s1);border-radius:22px 22px 0 0;box-shadow:var(--sh2);padding:10px 16px calc(18px + env(safe-area-inset-bottom));transform:translateY(100%);transition:transform .45s var(--ease)}
+.sheet.on .pan{transform:none}
+.sheet .grab{width:44px;height:5px;border-radius:99px;background:var(--s3);margin:2px auto 10px}
+.menu button{display:flex;align-items:center;gap:12px;width:100%;height:52px;border:0;background:transparent;border-top:1px solid var(--ln);font-weight:600;text-align:left;padding:0 4px}
+.menu button:first-child{border-top:0}
+.menu button i{font-size:21px;color:var(--ac)}
+.login{min-height:calc(100vh - 40px);min-height:calc(100dvh - 40px);display:grid;align-content:center;padding:20px 0}
+.login .brand{text-align:center;margin-bottom:8px}
+.login .brand .mark{width:68px;height:68px;border-radius:20px;font-size:24px;margin:0 auto 12px}
+.login h1{font-size:23px;margin:0}
+.login p{margin:6px 0 0}
+.hint{font-size:12px;color:var(--di);margin-top:6px}
+::view-transition-old(root),::view-transition-new(root){animation-duration:1.1s;animation-timing-function:cubic-bezier(.65,0,.25,1)}
+::view-transition-group(*){animation-duration:1.1s;animation-timing-function:cubic-bezier(.65,0,.25,1)}
+</style>
+</head>
+<body>
+<div id="err" class="err" hidden></div>
+<div id="app">
+  <header class="bar" id="bar"></header>
+  <main id="main"></main>
+</div>
+<div class="foot" id="foot" hidden><div id="footIn"></div></div>
+<div class="over" id="over"><div class="box"><div class="spin"></div><b id="overT">Saving…</b><div class="mu sm" id="overS"></div><div class="prog" id="overP" hidden><i></i></div></div></div>
+<div class="sheet" id="sheet"><div class="pan"><div class="grab"></div><div id="sheetIn"></div></div></div>
+<div class="toast" id="toast"></div>
+<input type="file" id="camIn" accept="image/*" capture="environment" hidden>
+<input type="file" id="galIn" accept="image/*" multiple hidden>
+<script>
+const SL = '/' + '/';
+const EXEC = 'https:' + SL + 'script.google.com/macros/s/AKfycbxjgJlp7erILvbLyE2xMnPnEIgkTn1WArYm6yMc1Y868_LgmOxSnjiLxDdH4omQVksodg/exec';
+const LF_JS = 'https:' + SL + 'cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js';
+const LF_CSS = 'https:' + SL + 'cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css';
+const TL_SAT = 'https:' + SL + 'server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}';
+const TL_LBL = 'https:' + SL + 'server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}';
+const MAX_PHOTOS = 10, MOVE_M = 300;
+const $ = (s, r) => (r || document).querySelector(s), $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} } };
+const ST_ICON = { Operational: 'player-play', Idle: 'player-pause', 'Under Maintenance': 'tool', Breakdown: 'alert-triangle', 'Under Repair': 'tool', 'Dry-docked': 'anchor', 'In Transit': 'route' };
+const ST_TONE = { Operational: 'g', Idle: 'n', 'Under Maintenance': 'a', Breakdown: 'r', 'Under Repair': 'a', 'Dry-docked': 'b', 'In Transit': 'b' };
+const COND_NAME = { VG: 'Very good', G: 'Good', F: 'Fair', P: 'Poor', S: 'Scrap' };
+const RES_ICON = { OK: 'check', 'Needs attention': 'alert-circle', 'Not working': 'x' };
+let TOKEN = store.get('efleet.itok') || '', H = null, TAB = 'Unit', Q = '', VIEW = '', F = null, MAPS = {};
+
+function call(fn) {
+  const a = Array.prototype.slice.call(arguments, 1);
+  return new Promise((res, rej) => {
+    if (!window.google || !google.script || !google.script.run) return rej(new Error('Open this page from the eFleet inspector link.'));
+    google.script.run.withSuccessHandler(res).withFailureHandler(e => rej(e instanceof Error ? e : new Error(String((e && e.message) || e))))[fn].apply(null, a);
+  });
+}
+function friendly(e) {
+  const m = String((e && e.message) || e || '');
+  if (/NetworkError|HTTP 0|Failed to fetch|network|timed? ?out/i.test(m)) return 'No signal, or the server is busy. Check your connection and try again.';
+  return m.replace(/^(Exception|Error):\s*/, '');
+}
+async function run(fn) {
+  try { return await call.apply(null, arguments); }
+  catch (e) { if (/SESSION/.test(e.message)) { TOKEN = ''; store.set('efleet.itok', null); vSignIn('Please sign in again.'); } throw e; }
+}
+function untoast() { clearTimeout(toast.t); $('#toast').classList.remove('on'); }
+function toast(m, ms) { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('on'), ms || 3200); }
+function over(on, title, sub, pct) {
+  $('#over').classList.toggle('on', !!on); if (!on) return;
+  $('#overT').textContent = title || 'Please wait…'; $('#overS').textContent = sub || '';
+  $('#overP').hidden = pct == null; if (pct != null) $('#overP i').style.width = Math.round(pct * 100) + '%';
+}
+function sheet(html) { if (html == null) { $('#sheet').classList.remove('on'); return; } $('#sheetIn').innerHTML = html; $('#sheet').classList.add('on'); }
+$('#sheet').addEventListener('click', e => { if (e.target.id === 'sheet') sheet(null); });
+
+function bar(o) {
+  const left = o.back ? '<button class="ib" id="bBack" aria-label="Back"><i class="ti ti-arrow-left"></i></button>' : '<div class="mark">eF</div>';
+  const right = (o.theme !== false ? '<button class="ib" id="bTheme" aria-label="Switch look"><i class="ti ' + (isDark() ? 'ti-sun' : 'ti-moon') + '"></i></button>' : '') +
+    (o.menu ? '<button class="ib" id="bMenu" aria-label="Menu"><i class="ti ti-user-circle"></i></button>' : '');
+  $('#bar').innerHTML = left + '<div class="t"><b>' + esc(o.title) + '</b>' + (o.sub ? '<small>' + esc(o.sub) + '</small>' : '') + '</div>' + right;
+  if (o.back) $('#bBack').onclick = o.back;
+  if ($('#bTheme')) $('#bTheme').onclick = flipTheme;
+  if ($('#bMenu')) $('#bMenu').onclick = vMenu;
+}
+function show(html, back) {
+  const m = $('#main'); m.style.animation = 'none'; m.className = back ? 'back' : ''; m.innerHTML = html; void m.offsetWidth; m.style.animation = '';
+  window.scrollTo(0, 0);
+}
+function foot(html) { $('#foot').hidden = !html; $('#footIn').innerHTML = html || ''; }
+function isDark() { return document.documentElement.classList.contains('dark'); }
+function flipTheme() {
+  const d = !isDark(), apply = () => { document.documentElement.classList.toggle('dark', d); store.set('efleet.theme', d ? 'modern' : 'simple'); const b = $('#bTheme i'); if (b) b.className = 'ti ' + (d ? 'ti-sun' : 'ti-moon'); Object.values(MAPS).forEach(x => { try { x.invalidateSize(); } catch (e) {} }); };
+  if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) return apply();
+  document.startViewTransition(apply);
+}
+
+/* ------------------------------------------------------------ dates */
+const pad = n => String(n).padStart(2, '0');
+const stampNow = () => { const d = new Date(); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes()); };
+const stampOf = ms => { const d = new Date(ms); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes()); };
+const toD = s => s ? new Date(String(s).replace(' ', 'T')) : null;
+const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+function nice(s) { const d = toD(s); if (!d || isNaN(d)) return ''; return MON[d.getMonth()] + ' ' + d.getDate() + ', ' + d.getFullYear() + (String(s).length > 10 ? ' ' + (d.getHours() % 12 || 12) + ':' + pad(d.getMinutes()) + (d.getHours() < 12 ? ' AM' : ' PM') : ''); }
+function ago(s) {
+  const d = toD(s); if (!d || isNaN(d)) return '';
+  const m = (Date.now() - d.getTime()) / 6e4;
+  if (m < 2) return 'just now'; if (m < 60) return Math.round(m) + ' min ago'; if (m < 1440) return Math.round(m / 60) + ' h ago';
+  const days = Math.round(m / 1440); if (days === 1) return 'yesterday'; if (days < 31) return days + ' days ago';
+  return nice(String(s).slice(0, 10));
+}
+function meters(a1, o1, a2, o2) { const R = 6371000, r = Math.PI / 180, dA = (a2 - a1) * r, dO = (o2 - o1) * r; const h = Math.sin(dA / 2) ** 2 + Math.cos(a1 * r) * Math.cos(a2 * r) * Math.sin(dO / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(h)); }
+const dist = m => m < 1000 ? Math.round(m) + ' m' : (m / 1000).toFixed(m < 10000 ? 1 : 0) + ' km';
+const inPH = (a, o) => a >= 4 && a <= 22 && o >= 116 && o <= 128;
+const gmap = (a, o) => 'https:' + SL + 'www.google.com/maps?q=' + a + ',' + o;
+function chip(st) { return st ? '<span class="chip ' + (ST_TONE[st] || 'n') + '"><i class="ti ti-' + (ST_ICON[st] || 'point') + '"></i>' + esc(st) + '</span>' : '<span class="chip n">No status yet</span>'; }
+const ico = a => a.kind === 'Dredger' ? 'ship' : 'bulldozer';
+
+/* ------------------------------------------------------------ sign in */
+function vSignIn(msg) {
+  VIEW = 'signin'; foot(null); sheet(null);
+  $('#bar').innerHTML = ''; $('#bar').style.display = 'none';
+  show('<div class="login"><div class="brand"><div class="mark">eF</div><h1>eFleet Inspector</h1><p class="mu">DPWH Bureau of Equipment · field updates</p></div>' +
+    '<div class="card"><form id="fIn" autocomplete="off">' +
+    '<label class="l" for="iUser">Username</label><input class="fld" id="iUser" autocapitalize="none" autocorrect="off" spellcheck="false" value="' + esc(store.get('efleet.iuser') || '') + '">' +
+    '<label class="l" for="iPin">PIN</label><input class="fld pin" id="iPin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="current-password">' +
+    '<div class="hint">Your office gives you a username and a 6-digit PIN.</div>' +
+    (msg ? '<div class="note warn" id="inMsg"><i class="ti ti-alert-circle"></i><div>' + esc(msg) + '</div></div>' : '<div id="inMsg"></div>') +
+    '<div style="height:14px"></div><button class="big" id="bIn" type="submit"><i class="ti ti-login-2"></i>Sign in</button></form></div>' +
+    '<p class="di sm" style="text-align:center">Forgot your PIN? Ask your office to reset it in eFleet → Team and access.</p></div>');
+  const u = $('#iUser'), p = $('#iPin');
+  (u.value ? p : u).focus();
+  $('#fIn').onsubmit = async e => {
+    e.preventDefault();
+    const b = $('#bIn'); b.disabled = true; b.innerHTML = '<i class="ti ti-loader-2"></i>Signing in…';
+    try {
+      const r = await call('inspSignIn', u.value.trim(), p.value.trim());
+      TOKEN = r.token; store.set('efleet.itok', TOKEN); store.set('efleet.iuser', u.value.trim().toLowerCase());
+      $('#bar').style.display = '';
+      if (r.mustChange) return vPin(true, p.value.trim());
+      await loadHome(); vHome();
+    } catch (er) {
+      $('#inMsg').outerHTML = '<div class="note warn" id="inMsg"><i class="ti ti-alert-circle"></i><div>' + esc(friendly(er)) + '</div></div>';
+      b.disabled = false; b.innerHTML = '<i class="ti ti-login-2"></i>Sign in'; p.value = ''; p.focus();
+    }
+  };
+}
+function vPin(forced, oldPin) {
+  VIEW = 'pin'; foot(null); sheet(null); $('#bar').style.display = '';
+  const must = forced || (H && H.me.mustChange);
+  bar({ title: must ? 'Set your own PIN' : 'Change PIN', sub: must ? 'First sign-in' : '', back: must ? null : () => vHome(true) });
+  show('<div class="card"><h2><span class="n"><i class="ti ti-lock"></i></span>' + (forced ? 'Choose a PIN only you know' : 'Change your PIN') + '</h2>' +
+    (forced ? '<p class="mu sm" style="margin:0">The PIN your office gave you works only once. Choose your own 6 digits now.</p>' : '') +
+    (forced ? '' : '<label class="l" for="pOld">Current PIN</label><input class="fld pin" id="pOld" type="password" inputmode="numeric" maxlength="6">') +
+    '<label class="l" for="pNew">New PIN</label><input class="fld pin" id="pNew" type="password" inputmode="numeric" maxlength="6" autocomplete="new-password">' +
+    '<label class="l" for="pNew2">Type it again</label><input class="fld pin" id="pNew2" type="password" inputmode="numeric" maxlength="6" autocomplete="new-password">' +
+    '<div class="hint">6 digits, not all the same and not in order (not 123456).</div><div id="pMsg"></div>' +
+    '<div style="height:14px"></div><button class="big" id="bPin"><i class="ti ti-check"></i>Save PIN</button></div>');
+  ($('#pOld') || $('#pNew')).focus();
+  $('#bPin').onclick = async () => {
+    const o = forced ? oldPin : $('#pOld').value.trim(), n = $('#pNew').value.trim(), n2 = $('#pNew2').value.trim(), msg = t => { $('#pMsg').innerHTML = '<div class="note warn"><i class="ti ti-alert-circle"></i><div>' + esc(t) + '</div></div>'; };
+    if (!/^\d{6}$/.test(n)) return msg('The new PIN must be exactly 6 digits.');
+    if (n !== n2) return msg('The two new PINs are not the same.');
+    const b = $('#bPin'); b.disabled = true;
+    try { await run('inspSetPin', TOKEN, o, n); toast('Your PIN is saved.'); if (H) H.me.mustChange = false; else await loadHome(); vHome(); }
+    catch (e) { if (!/SESSION/.test(e.message)) { msg(friendly(e)); b.disabled = false; } }
+  };
+}
+function vMenu() {
+  sheet('<div style="display:flex;gap:12px;align-items:center;margin-bottom:8px"><div class="tile u"><i class="ti ti-user"></i></div><div><b>' + esc(H.me.name) + '</b><div class="mu sm">' + esc(H.me.pos || 'Inspector') + ' · ' + esc(H.me.username) + '</div><div class="mu sm">' + esc(H.me.office) + '</div></div></div>' +
+    '<div class="menu"><button id="mRef"><i class="ti ti-refresh"></i>Refresh the list</button><button id="mPin"><i class="ti ti-lock"></i>Change PIN</button><button id="mOut"><i class="ti ti-logout"></i>Sign out</button></div>');
+  $('#mRef').onclick = async () => { sheet(null); over(true, 'Refreshing…'); try { await loadHome(); vHome(); } catch (e) { if (!/SESSION/.test(e.message)) toast(friendly(e)); } over(false); };
+  $('#mPin').onclick = () => { sheet(null); vPin(false); };
+  $('#mOut').onclick = () => { sheet(null); call('inspSignOut', TOKEN).catch(() => {}); TOKEN = ''; H = null; store.set('efleet.itok', null); vSignIn(); };
+}
+
+/* ------------------------------------------------------------ home */
+async function loadHome() { H = await run('inspHome', TOKEN); return H; }
+function greet() { const h = new Date().getHours(); return h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening'; }
+function first(n) { return String(n || '').split(/\s+/)[0]; }
+function vHome(back) {
+  VIEW = 'home'; foot(null); $('#bar').style.display = '';
+  if (H.me.mustChange) return vPin(false);
+  bar({ title: 'eFleet Inspector', sub: H.me.office, menu: true });
+  const all = H.units.concat(H.dredgers), today = all.filter(a => a.last && String(a.last.at).slice(0, 10) === H.today).length;
+  show('<div class="card hello"><div class="tile u"><i class="ti ti-clipboard-check"></i></div><div><b style="font-size:17px">' + greet() + ', ' + esc(first(H.me.name)) + '</b><div class="mu sm">' + esc(H.me.pos || 'Inspector') + ' · ' + esc(H.me.office) + '</div></div></div>' +
+    '<div class="stats"><div><b>' + H.units.length + '</b><span>Land units</span></div><div><b>' + H.dredgers.length + '</b><span>Dredgers</span></div><div><b>' + today + '</b><span>Inspected today</span></div></div>' +
+    '<div class="search"><i class="ti ti-search"></i><input id="q" placeholder="Search DPCN, plate, name or site" value="' + esc(Q) + '" autocomplete="off"></div>' +
+    '<div class="seg" id="seg"><span class="pill"></span>' +
+    [['Unit', 'Land units', H.units.length], ['Dredger', 'Dredgers', H.dredgers.length], ['Mine', 'My updates', H.mine.length]].map(t => '<button data-t="' + t[0] + '"' + (TAB === t[0] ? ' class="on"' : '') + '>' + t[1] + '<em>' + t[2] + '</em></button>').join('') + '</div>' +
+    '<div class="list" id="list"></div>', back);
+  $('#q').oninput = e => { Q = e.target.value; paintList(); };
+  $$('#seg button').forEach(b => b.onclick = () => { TAB = b.dataset.t; $$('#seg button').forEach(x => x.classList.toggle('on', x === b)); movePill(); paintList(); });
+  movePill(true); paintList();
+}
+function movePill(now) {
+  const b = $('#seg button.on'), p = $('#seg .pill'); if (!b || !p) return;
+  if (now) p.style.transition = 'none';
+  p.style.left = b.offsetLeft + 'px'; p.style.width = b.offsetWidth + 'px';
+  if (now) { void p.offsetWidth; p.style.transition = ''; }
+}
+window.addEventListener('resize', () => movePill(true));
+function paintList() {
+  const L = $('#list'); if (!L) return;
+  const q = Q.trim().toLowerCase(), hit = s => !q || String(s || '').toLowerCase().indexOf(q) >= 0;
+  if (TAB === 'Mine') {
+    const rows = H.mine.filter(r => hit(r.eq) || hit(r.site) || hit(r.status) || hit(nameOf(r.kind, r.eq)));
+    L.innerHTML = rows.length ? rows.map(r => '<button class="row" data-u="' + esc(r.id) + '"><div class="tile ' + (r.kind === 'Dredger' ? 'd' : 'u') + '"><i class="ti ti-' + (r.kind === 'Dredger' ? 'ship' : 'bulldozer') + '"></i></div><div class="m"><b>' + esc(nameOf(r.kind, r.eq)) + '</b>' +
+      '<div class="s">' + esc(r.eq) + ' · ' + esc(nice(r.at)) + '</div><div class="x">' + (r.undone ? '<span class="chip r"><i class="ti ti-arrow-back-up"></i>Undone by office</span>' : chip(r.status)) +
+      (r.cond ? '<span class="chip n">' + esc(COND_NAME[r.cond] || r.cond) + '</span>' : '') + (r.photos ? '<span class="chip n"><i class="ti ti-photo"></i>' + r.photos + '</span>' : '') + '</div></div><i class="ti ti-chevron-right"></i></button>').join('')
+      : '<div class="empty"><i class="ti ti-clipboard-list"></i>' + (q ? 'Nothing matches your search.' : 'Your field updates will show here.') + '</div>';
+    $$('[data-u]', L).forEach(b => b.onclick = () => vMineOne(H.mine.find(x => x.id === b.dataset.u)));
+    return;
+  }
+  const src = TAB === 'Unit' ? H.units : H.dredgers;
+  const rows = src.filter(a => hit(a.id) || hit(a.desc) || hit(a.plate) || hit(a.site) || hit(a.type) || hit(a.make) || hit(a.status));
+  L.innerHTML = rows.length ? rows.map(a => {
+    const t = a.last && String(a.last.at).slice(0, 10) === H.today;
+    return '<button class="row" data-a="' + esc(a.id) + '"><div class="tile ' + (a.kind === 'Dredger' ? 'd' : 'u') + '"><i class="ti ti-' + ico(a) + '"></i></div><div class="m"><b>' + esc(a.desc || a.type || a.id) + '</b>' +
+      '<div class="s">' + esc(a.id) + (a.plate ? ' · ' + esc(a.plate) : '') + (a.site ? ' · ' + esc(a.site) : '') + '</div>' +
+      '<div class="x">' + chip(a.status) + (t ? '<span class="chip k"><i class="ti ti-check"></i>Today</span>' : '<span class="di sm">' + (a.last ? 'Inspected ' + esc(ago(a.last.at)) : 'Not yet inspected') + '</span>') + '</div></div><i class="ti ti-chevron-right"></i></button>';
+  }).join('') : '<div class="empty"><i class="ti ti-' + (TAB === 'Unit' ? 'bulldozer' : 'ship') + '"></i>' + (q ? 'Nothing matches your search.' : TAB === 'Unit' ? 'No land units are on your office\'s register.' : 'No dredger is assigned to your office today.') + '</div>';
+  $$('[data-a]', L).forEach(b => b.onclick = () => vAsset(TAB, b.dataset.a));
+}
+function asset(kind, id) { return (kind === 'Dredger' ? H.dredgers : H.units).find(a => a.id === id); }
+function nameOf(kind, id) { const a = asset(kind, id); return a ? (a.desc || a.type || id) : id; }
+
+/* ------------------------------------------------------------ one unit or dredger */
+async function vAsset(kind, id, back) {
+  const a = asset(kind, id); if (!a) return vHome(true);
+  VIEW = 'asset'; sheet(null);
+  bar({ title: a.desc || a.type || a.id, sub: a.id, back: () => vHome(true) });
+  const kv = [[kind === 'Dredger' ? 'Dredger ID' : 'DPCN', a.id], ['Type', a.type], ['Make and model', a.make], [kind === 'Dredger' ? 'Hull / serial no.' : 'Plate no.', a.plate], [kind === 'Dredger' ? 'Year built' : 'Model year', a.year], ['On the register', a.reg]].filter(x => x[1]);
+  show('<div class="card"><div style="display:flex;gap:14px;align-items:center"><div class="tile ' + (kind === 'Dredger' ? 'd' : 'u') + '" style="width:58px;height:58px"><i class="ti ti-' + ico(a) + '" style="font-size:30px"></i></div>' +
+    '<div><b style="font-size:17px">' + esc(a.desc || a.type || a.id) + '</b><div class="mu sm">' + (kind === 'Dredger' ? 'Dredger' : 'Land-based unit') + ' · ' + esc(H.me.office) + '</div></div></div>' +
+    '<dl class="kv" style="margin:14px 0 0">' + kv.map(x => '<dt>' + esc(x[0]) + '</dt><dd>' + esc(x[1]) + '</dd>').join('') + '</dl></div>' +
+    '<div class="card"><h2><span class="n"><i class="ti ti-map-pin"></i></span>Where and how it is now</h2>' +
+    '<dl class="kv"><dt>Site</dt><dd>' + esc(a.site || 'Not recorded') + '</dd><dt>Status</dt><dd>' + chip(a.status) + '</dd>' + (a.since ? '<dt>Since</dt><dd>' + esc(nice(a.since)) + '</dd>' : '') +
+    (a.lat != null ? '<dt>Position</dt><dd><a href="' + gmap(a.lat, a.lng) + '" target="_blank" rel="noopener">' + a.lat.toFixed(5) + ', ' + a.lng.toFixed(5) + ' <i class="ti ti-external-link"></i></a></dd>' : '') + '</dl>' +
+    '<div class="map" id="amap"></div></div>' +
+    '<div class="card"><h2><span class="n"><i class="ti ti-history"></i></span>Field updates<small id="hN"></small></h2><div class="hist" id="hist"><div class="mu sm">Loading…</div></div></div>', back);
+  foot('<button class="big" id="bStart"><i class="ti ti-clipboard-plus"></i>Start inspection</button>');
+  $('#bStart').onclick = () => vForm(kind, id);
+  if (a.lat != null) miniMap('amap', a, null);
+  try {
+    const h = await run('inspHistory', TOKEN, kind, id);
+    if (VIEW !== 'asset') return;
+    $('#hN').textContent = h.length ? h.length + (h.length === 15 ? '+' : '') : '';
+    $('#hist').innerHTML = h.length ? h.map(r => { const d = toD(r.at); return '<div class="hi' + (r.undone ? ' un' : '') + '"><div class="dt"><b>' + d.getDate() + '</b><small>' + MON[d.getMonth()] + ' ' + String(d.getFullYear()).slice(2) + '</small></div><div class="m">' +
+      '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:4px">' + (r.undone ? '<span class="chip r"><i class="ti ti-arrow-back-up"></i>Undone</span>' : '') + (r.status ? chip(r.status) : '') + (r.cond ? '<span class="chip n">' + esc(COND_NAME[r.cond] || r.cond) + '</span>' : '') + (r.photos ? '<span class="chip n"><i class="ti ti-photo"></i>' + r.photos + '</span>' : '') + '</div>' +
+      '<div class="mu">' + esc(r.by) + ' · ' + esc(nice(r.at).replace(/^.*?\d{4} /, '')) + (r.site ? ' · ' + esc(r.site) : '') + (r.reading !== '' && r.reading != null ? ' · ' + esc(r.readType || 'Reading') + ' ' + esc(r.reading) : '') + '</div>' +
+      (r.defects ? '<div style="margin-top:3px"><i class="ti ti-alert-triangle" style="color:var(--am)"></i> ' + esc(r.defects) + '</div>' : '') + '</div></div>'; }).join('')
+      : '<div class="mu sm">No field updates yet. Yours will be the first.</div>';
+  } catch (e) { if (!/SESSION/.test(e.message) && $('#hist')) $('#hist').innerHTML = '<div class="note warn"><i class="ti ti-wifi-off"></i><div>' + esc(friendly(e)) + '</div></div>'; }
+}
+
+/* ------------------------------------------------------------ the map */
+let LFP = null;
+function loadLeaflet() {
+  if (window.L) return Promise.resolve(window.L);
+  if (LFP) return LFP;
+  LFP = new Promise((res, rej) => {
+    const c = document.createElement('link'); c.rel = 'stylesheet'; c.href = LF_CSS; document.head.appendChild(c);
+    const s = document.createElement('script'); s.src = LF_JS; s.onload = () => res(window.L); s.onerror = () => { LFP = null; rej(new Error('Map could not load')); }; document.head.appendChild(s);
+  });
+  return LFP;
+}
+async function miniMap(elId, site, fix) {
+  const el = document.getElementById(elId); if (!el) return;
+  const hasSite = site && site.lat != null, hasFix = fix && fix.lat != null;
+  if (!hasSite && !hasFix) { el.classList.remove('on'); return; }
+  el.classList.add('on');
+  let L; try { L = await loadLeaflet(); } catch (e) { el.innerHTML = '<div class="mu sm" style="padding:14px">The map could not load. The position is still saved.</div>'; return; }
+  if (!document.getElementById(elId)) return;
+  let m = MAPS[elId];
+  if (!m || m._container !== el) {
+    m = MAPS[elId] = L.map(el, { zoomControl: false, attributionControl: true, maxBounds: [[-15, 88], [35, 160]], minZoom: 4 });
+    L.tileLayer(TL_SAT, { maxZoom: 19, attribution: 'Imagery &copy; Esri' }).addTo(m);
+    L.tileLayer(TL_LBL, { maxZoom: 19 }).addTo(m);
+    L.control.zoom({ position: 'topright' }).addTo(m);
+    m._lay = L.layerGroup().addTo(m);
+  }
+  m._lay.clearLayers();
+  const pts = [];
+  if (hasSite) { const p = [site.lat, site.lng]; pts.push(p); L.circleMarker(p, { radius: 9, color: '#fff', weight: 3, fillColor: '#FF6B14', fillOpacity: 1 }).bindTooltip('Recorded site' + (site.site ? ': ' + site.site : ''), { direction: 'top' }).addTo(m._lay); }
+  if (hasFix) {
+    const p = [fix.lat, fix.lng]; pts.push(p);
+    L.circle(p, { radius: Math.max(5, fix.acc || 0), color: '#1E90FF', weight: 1, fillColor: '#1E90FF', fillOpacity: .15 }).addTo(m._lay);
+    L.circleMarker(p, { radius: 8, color: '#fff', weight: 3, fillColor: '#1E90FF', fillOpacity: 1 }).bindTooltip('You are here', { direction: 'top' }).addTo(m._lay);
+    if (hasSite) L.polyline([[site.lat, site.lng], p], { color: '#fff', weight: 2, dashArray: '6 6', opacity: .9 }).addTo(m._lay);
+  }
+  setTimeout(() => { m.invalidateSize(); if (pts.length === 1) m.setView(pts[0], 16); else m.fitBounds(pts, { padding: [36, 36], maxZoom: 17 }); }, 60);
+}
+
+/* ------------------------------------------------------------ the inspection form */
+const draftKey = (k, id) => 'efleet.idraft.' + k + '|' + id;
+function vForm(kind, id) {
+  const a = asset(kind, id); if (!a) return vHome(true);
+  VIEW = 'form'; sheet(null);
+  const items = H.checks[kind] || [], stats = kind === 'Dredger' ? H.statusD : H.statusU;
+  F = { kind, id, a, fix: null, site: a.site || '', status: a.status || '', cond: '', readType: 'Hour meter', reading: '', defects: '', remarks: '', checks: {}, notes: {}, photos: [] };
+  let restored = false;
+  try {
+    const d = JSON.parse(store.get(draftKey(kind, id)) || 'null');
+    if (d && Date.now() - d.t < 3 * 864e5) { ['site', 'status', 'cond', 'readType', 'reading', 'defects', 'remarks', 'checks', 'notes'].forEach(k => { if (d[k] !== undefined) F[k] = d[k]; }); if (d.fix && Date.now() - d.fix.t < 30 * 6e4) F.fix = d.fix; restored = true; }
+  } catch (e) {}
+  bar({ title: 'Inspection', sub: (a.desc || a.type || a.id) + ' · ' + a.id, back: () => { stopGeo(); vAsset(kind, id, true); } });
+  show(
+    '<div class="card"><h2><span class="n">1</span>Where is it now?</h2>' +
+    '<div class="geo" id="geo"></div><div class="map" id="fmap"></div>' +
+    '<label class="l" for="fSite">' + (kind === 'Dredger' ? 'Waterway or site' : 'Site or location') + '</label><input class="fld" id="fSite" value="' + esc(F.site) + '" placeholder="' + (kind === 'Dredger' ? 'e.g. Pansipit River, Lemery' : 'e.g. Motor pool, or the project site') + '">' +
+    '<div class="hint">Change the name only if it is somewhere else.</div><div id="move"></div></div>' +
+    '<div class="card"><h2><span class="n">2</span>Status<small>' + (a.status ? 'Now: ' + esc(a.status) : '') + '</small></h2><div class="opts" id="fStat">' +
+    stats.map(s => '<button class="opt' + (F.status === s.code ? ' on' : '') + '" data-v="' + esc(s.code) + '"><span class="oi"><i class="ti ti-' + (ST_ICON[s.code] || 'point') + '"></i></span><span><b>' + esc(s.code) + '</b><small>' + esc(s.meaning) + '</small></span></button>').join('') + '</div></div>' +
+    '<div class="card"><h2><span class="n">3</span>Physical condition</h2><div class="conds" id="fCond">' +
+    H.conds.map(c => '<button class="cond' + (F.cond === c.code ? ' on' : '') + '" data-v="' + esc(c.code) + '"><b>' + esc(c.code) + '</b><small>' + esc(COND_NAME[c.code] || c.meaning) + '</small></button>').join('') + '</div></div>' +
+    '<div class="card"><h2><span class="n">4</span>' + (kind === 'Dredger' ? 'Hour meter' : 'Hour meter or odometer') + '</h2>' +
+    (kind === 'Dredger' ? '' : '<div class="seg" id="fRt" style="margin-top:0"><span class="pill"></span>' + ['Hour meter', 'Odometer (km)'].map(t => '<button data-v="' + t + '"' + (F.readType === t ? ' class="on"' : '') + '>' + t + '</button>').join('') + '</div>') +
+    '<input class="fld" id="fRead" inputmode="decimal" placeholder="Reading shown on the meter" value="' + esc(F.reading) + '" style="font-size:18px;font-weight:700"></div>' +
+    '<div class="card"><h2><span class="n">5</span>Checklist<small id="ckN"></small></h2><button class="btn w" id="allOk" style="margin-bottom:6px"><i class="ti ti-checks"></i>Mark the rest OK</button><div id="fChecks">' +
+    items.map((it, i) => '<div class="ck" data-i="' + i + '"><div class="q">' + esc(it) + '</div><div class="tri">' +
+      ['OK', 'Needs attention', 'Not working'].map(r => '<button data-r="' + r + '"' + (F.checks[it] === r ? ' class="on"' : '') + '><i class="ti ti-' + RES_ICON[r] + '"></i>' + (r === 'Needs attention' ? 'Attention' : r) + '</button>').join('') + '</div>' +
+      '<input class="fld" placeholder="What is wrong?" value="' + esc(F.notes[it] || '') + '"' + (F.checks[it] && F.checks[it] !== 'OK' ? '' : ' hidden') + '></div>').join('') + '</div></div>' +
+    '<div class="card"><h2><span class="n">6</span>Defects found</h2><textarea class="fld" id="fDef" placeholder="Describe any damage, leaks, missing parts. Leave blank if none.">' + esc(F.defects) + '</textarea></div>' +
+    '<div class="card"><h2><span class="n">7</span>Photos<small id="phN"></small></h2><div class="two"><button class="btn" id="bCam"><i class="ti ti-camera"></i>Take photo</button><button class="btn" id="bGal"><i class="ti ti-photo-plus"></i>From gallery</button></div>' +
+    '<div class="hint">Up to ' + MAX_PHOTOS + ' photos. Take the whole unit, the plate or hull number, the meter, and each defect.</div><div class="shots" id="shots"></div></div>' +
+    '<div class="card"><h2><span class="n">8</span>Remarks</h2><textarea class="fld" id="fRem" placeholder="Anything else the office should know">' + esc(F.remarks) + '</textarea></div>');
+  foot('<div class="sum" id="sum"></div><button class="big" id="bSave"><i class="ti ti-cloud-upload"></i>Save field update</button>');
+  if (restored) toast('Your unsaved answers were brought back.');
+  $('#fSite').oninput = e => { F.site = e.target.value; paintMove(); saveDraft(); };
+  $$('#fStat .opt').forEach(b => b.onclick = () => { F.status = F.status === b.dataset.v ? '' : b.dataset.v; $$('#fStat .opt').forEach(x => x.classList.toggle('on', x.dataset.v === F.status)); paintSum(); saveDraft(); });
+  $$('#fCond .cond').forEach(b => b.onclick = () => { F.cond = F.cond === b.dataset.v ? '' : b.dataset.v; $$('#fCond .cond').forEach(x => x.classList.toggle('on', x.dataset.v === F.cond)); paintSum(); saveDraft(); });
+  if ($('#fRt')) { $$('#fRt button').forEach(b => b.onclick = () => { F.readType = b.dataset.v; $$('#fRt button').forEach(x => x.classList.toggle('on', x === b)); pillIn('#fRt'); saveDraft(); }); pillIn('#fRt', true); }
+  $('#fRead').oninput = e => { F.reading = e.target.value; paintSum(); saveDraft(); };
+  $('#fDef').oninput = e => { F.defects = e.target.value; paintSum(); saveDraft(); };
+  $('#fRem').oninput = e => { F.remarks = e.target.value; saveDraft(); };
+  $$('#fChecks .ck').forEach(row => {
+    const it = items[+row.dataset.i], note = $('input', row);
+    $$('.tri button', row).forEach(b => b.onclick = () => {
+      F.checks[it] = F.checks[it] === b.dataset.r ? '' : b.dataset.r;
+      $$('.tri button', row).forEach(x => x.classList.toggle('on', x.dataset.r === F.checks[it]));
+      note.hidden = !F.checks[it] || F.checks[it] === 'OK'; if (!note.hidden && !note.value) note.focus();
+      paintSum(); saveDraft();
+    });
+    note.oninput = () => { F.notes[it] = note.value; saveDraft(); };
+  });
+  $('#allOk').onclick = () => { items.forEach(it => { if (!F.checks[it]) F.checks[it] = 'OK'; }); $$('#fChecks .ck').forEach(row => { const it = items[+row.dataset.i]; $$('.tri button', row).forEach(x => x.classList.toggle('on', x.dataset.r === F.checks[it])); }); paintSum(); saveDraft(); };
+  $('#bCam').onclick = () => { if (F.photos.length >= MAX_PHOTOS) return toast('You can add up to ' + MAX_PHOTOS + ' photos.'); $('#camIn').value = ''; $('#camIn').click(); };
+  $('#bGal').onclick = () => { if (F.photos.length >= MAX_PHOTOS) return toast('You can add up to ' + MAX_PHOTOS + ' photos.'); $('#galIn').value = ''; $('#galIn').click(); };
+  $('#bSave').onclick = save;
+  paintGeo(); paintMove(); paintShots(); paintSum();
+  if (!F.fix) locate();
+}
+function pillIn(sel, now) {
+  const b = $(sel + ' button.on'), p = $(sel + ' .pill'); if (!p) return;
+  if (!b) { p.style.width = '0'; return; }
+  if (now) p.style.transition = 'none';
+  p.style.left = b.offsetLeft + 'px'; p.style.width = b.offsetWidth + 'px';
+  if (now) { void p.offsetWidth; p.style.transition = ''; }
+}
+let draftT = 0;
+function saveDraft() {
+  clearTimeout(draftT);
+  draftT = setTimeout(() => { if (!F) return; store.set(draftKey(F.kind, F.id), JSON.stringify({ t: Date.now(), fix: F.fix, site: F.site, status: F.status, cond: F.cond, readType: F.readType, reading: F.reading, defects: F.defects, remarks: F.remarks, checks: F.checks, notes: F.notes })); }, 350);
+}
+function paintSum() {
+  if (!F || !$('#sum')) return;
+  const items = H.checks[F.kind] || [], done = items.filter(it => F.checks[it]).length, bad = items.filter(it => F.checks[it] && F.checks[it] !== 'OK').length;
+  $('#ckN').textContent = done + ' of ' + items.length + (bad ? ' · ' + bad + ' issue' + (bad > 1 ? 's' : '') : '');
+  $('#phN').textContent = F.photos.length ? F.photos.length + ' added' : '';
+  const parts = [F.fix ? 'GPS ±' + F.fix.acc + ' m' : 'No GPS', F.status || 'No status', F.cond ? COND_NAME[F.cond] : 'No condition', done + '/' + items.length + ' checks', F.photos.length + ' photo' + (F.photos.length === 1 ? '' : 's')];
+  $('#sum').textContent = parts.join(' · ');
+}
+
+/* ------------------------------------------------------------ position */
+function geoAllowed() { try { const p = document.permissionsPolicy || document.featurePolicy; return !p || !p.allowsFeature || p.allowsFeature('geolocation'); } catch (e) { return true; } }
+function stopGeo() { if (F && F.watch != null && navigator.geolocation) navigator.geolocation.clearWatch(F.watch); if (F) { F.watch = null; F.fixing = false; clearTimeout(F.geoT); } }
+function locate() {
+  if (!F) return;
+  F.geoErr = '';
+  if (!navigator.geolocation) { F.geoErr = 'This phone or browser cannot give a position. Type the site name instead.'; return paintGeo(); }
+  if (!geoAllowed()) { F.geoErr = 'blocked'; return paintGeo(); }
+  stopGeo(); F.fixing = true; F.fix = null; paintGeo();
+  const t0 = Date.now();
+  F.watch = navigator.geolocation.watchPosition(p => {
+    if (!F) return;
+    const c = p.coords;
+    if (!F.fix || c.accuracy <= F.fix.acc) { F.fix = { lat: +c.latitude.toFixed(6), lng: +c.longitude.toFixed(6), acc: Math.max(1, Math.round(c.accuracy)), t: Date.now() }; paintGeo(); paintMove(); paintSum(); saveDraft(); }
+    if (c.accuracy <= 12 || Date.now() - t0 > 20000) { stopGeo(); paintGeo(); }
+  }, err => {
+    stopGeo();
+    F.geoErr = err.code === 1 ? 'Location permission is off. Allow location for this page in your browser, then tap Try again. Or just type the site name.' : err.code === 2 ? 'The phone cannot find its position. Turn on GPS or go outside, then tap Try again.' : 'Finding the position took too long. Tap Try again.';
+    paintGeo();
+  }, { enableHighAccuracy: true, maximumAge: 0, timeout: 30000 });
+  F.geoT = setTimeout(() => { stopGeo(); paintGeo(); }, 25000);
+}
+function paintGeo() {
+  const g = $('#geo'); if (!g || !F) return;
+  let ic = 'current-location', t, btn = '';
+  if (F.geoErr === 'blocked') {
+    ic = 'map-pin-off'; t = '<b>Position is blocked here</b>This page is shown inside another page, so the phone will not share its position. <a href="' + EXEC + '?app=inspect" target="_blank" rel="noopener">Open the inspector on its own</a>, or type the site name.';
+  } else if (F.geoErr) { ic = 'map-pin-off'; t = '<b>No position</b>' + esc(F.geoErr); btn = '<button class="btn" id="gTry">Try again</button>'; }
+  else if (F.fixing && !F.fix) { t = '<b>Finding your position…</b>Hold the phone still for a moment.'; }
+  else if (F.fix) {
+    t = '<b>' + F.fix.lat.toFixed(5) + ', ' + F.fix.lng.toFixed(5) + '</b>Accurate to about ' + F.fix.acc + ' m' + (F.fixing ? ' · improving…' : '') + (F.fix.acc > 100 ? ' · weak, try again in the open' : '');
+    btn = F.fixing ? '' : '<button class="btn" id="gTry" aria-label="Get the position again"><i class="ti ti-refresh"></i></button>';
+  } else { t = '<b>Position not taken</b>Tap to record where the equipment is.'; btn = '<button class="btn ac" id="gTry">Get position</button>'; }
+  g.className = 'geo' + (F.fixing ? ' live' : '');
+  g.innerHTML = '<div class="gi"><i class="ti ti-' + ic + '"></i></div><div class="gt">' + t + '</div>' + btn;
+  if ($('#gTry')) $('#gTry').onclick = locate;
+  miniMap('fmap', F.a, F.fix);
+}
+function paintMove() {
+  const el = $('#move'); if (!el || !F) return;
+  const a = F.a, nm = F.site.trim(), cur = (a.site || '').trim(), same = nm.toLowerCase() === cur.toLowerCase();
+  let h = '';
+  if (F.fix && !inPH(F.fix.lat, F.fix.lng)) h = '<div class="note warn"><i class="ti ti-alert-triangle"></i><div>This position is outside the Philippines and cannot be saved. Get the position again.</div></div>';
+  else if (!nm && !F.fix) h = '';
+  else if (!same && nm) h = '<div class="note"><i class="ti ti-arrows-move"></i><div>' + (cur ? 'This will record a <b>new site</b>: ' + esc(nm) + ' (was ' + esc(cur) + ').' : 'This will record the site: ' + esc(nm) + '.') + '</div></div>';
+  else if (F.fix && a.lat != null) {
+    const d = meters(a.lat, a.lng, F.fix.lat, F.fix.lng);
+    h = d > MOVE_M ? '<div class="note"><i class="ti ti-arrows-move"></i><div>You are <b>' + dist(d) + '</b> from the recorded position, so this will be saved as a new position of ' + esc(nm || 'the site') + '.</div></div>'
+      : '<div class="note"><i class="ti ti-circle-check"></i><div>Same place as recorded (' + dist(d) + ' away). The site will be confirmed.</div></div>';
+  } else if (F.fix && nm) h = '<div class="note"><i class="ti ti-map-pin-plus"></i><div>The position will be added to ' + esc(nm) + '.</div></div>';
+  el.innerHTML = h;
+}
+
+/* ------------------------------------------------------------ photos */
+function shrink(file) {
+  return new Promise((res, rej) => {
+    const url = URL.createObjectURL(file), img = new Image();
+    img.onload = () => {
+      try {
+        const k = Math.min(1, 1600 / Math.max(img.naturalWidth, img.naturalHeight)), c = document.createElement('canvas');
+        c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
+        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+        res(c.toDataURL('image/jpeg', .82));
+      } catch (e) { rej(e); } finally { URL.revokeObjectURL(url); }
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); rej(new Error('This photo cannot be read. Try taking it again.')); };
+    img.src = url;
+  });
+}
+async function addFiles(files, target) {
+  target = target || F; if (!target) return;
+  for (const f of Array.from(files || [])) {
+    if (target.photos.length >= MAX_PHOTOS) { toast('You can add up to ' + MAX_PHOTOS + ' photos.'); break; }
+    if (String(f.type || 'image/').indexOf('image/') !== 0) { toast('That file is not a photo.'); continue; }
+    try {
+      const src = await shrink(f);
+      const fx = F && F.fix ? F.fix : null;
+      target.photos.push({ src, cap: '', at: f.lastModified && Date.now() - f.lastModified < 7 * 864e5 ? stampOf(f.lastModified) : stampNow(), lat: fx ? fx.lat : '', lng: fx ? fx.lng : '', st: '' });
+    } catch (e) { toast(friendly(e)); }
+  }
+  paintShots(target); paintSum();
+}
+$('#camIn').onchange = e => addFiles(e.target.files, ADDTO);
+$('#galIn').onchange = e => addFiles(e.target.files, ADDTO);
+let ADDTO = null;
+function paintShots(target) {
+  target = target || F; const el = $('#shots'); if (!el || !target) return;
+  el.innerHTML = target.photos.map((p, i) => '<div class="shot"><img src="' + p.src + '" alt="Photo ' + (i + 1) + '">' +
+    (p.st === 'ok' ? '<span class="chip g st"><i class="ti ti-check"></i>Sent</span>' : p.st === 'bad' ? '<span class="chip r st"><i class="ti ti-alert-triangle"></i>Not sent</span>' : '') +
+    (p.st === 'ok' ? '' : '<button class="rm" data-i="' + i + '" aria-label="Remove photo"><i class="ti ti-x"></i></button>') +
+    '<input data-c="' + i + '" placeholder="What does it show?" value="' + esc(p.cap) + '" maxlength="200"' + (p.st === 'ok' ? ' disabled' : '') + '></div>').join('');
+  $$('.rm', el).forEach(b => b.onclick = () => { target.photos.splice(+b.dataset.i, 1); paintShots(target); paintSum(); });
+  $$('[data-c]', el).forEach(inp => inp.oninput = () => { target.photos[+inp.dataset.c].cap = inp.value; });
+}
+async function sendPhotos(insId, list) {
+  const todo = list.filter(p => p.st !== 'ok'); let n = 0;
+  for (const p of todo) {
+    n++; over(true, 'Sending photos…', 'Photo ' + n + ' of ' + todo.length, (n - 1) / todo.length);
+    try { await run('inspPhoto', TOKEN, insId, p.src, p.cap, p.at, p.lat, p.lng); p.st = 'ok'; }
+    catch (e) { if (/SESSION/.test(e.message)) throw e; p.st = 'bad'; p.err = friendly(e); }
+  }
+  over(true, 'Sending photos…', 'Done', 1);
+  return list.filter(p => p.st === 'bad');
+}
+
+/* ------------------------------------------------------------ saving */
+async function save() {
+  if (!F) return;
+  const items = H.checks[F.kind] || [], reading = String(F.reading).replace(/,/g, '').trim();
+  if (reading && isNaN(Number(reading))) return toast('The meter reading must be a number.');
+  if (F.fix && !inPH(F.fix.lat, F.fix.lng)) return toast('The position is outside the Philippines. Get it again first.');
+  const site = F.site.trim();
+  const p = { kind: F.kind, id: F.id, lat: F.fix ? F.fix.lat : '', lng: F.fix ? F.fix.lng : '', acc: F.fix ? F.fix.acc : '', site: site, status: F.status, cond: F.cond,
+    readType: F.kind === 'Dredger' ? 'Hour meter' : F.readType, reading: reading, defects: F.defects.trim(), remarks: F.remarks.trim(), photos: F.photos.length,
+    checks: items.filter(it => F.checks[it]).map(it => ({ item: it, result: F.checks[it], note: F.checks[it] === 'OK' ? '' : (F.notes[it] || '') })) };
+  if (!p.lat && !site && !p.status && !p.cond && !p.reading && !p.defects && !p.remarks && !p.checks.length && !p.photos) return toast('Nothing to save yet.');
+  if (navigator.onLine === false) return toast('No signal. Your answers stay on this phone; tap Save again when you have signal.', 5000);
+  stopGeo(); untoast(); $('#bSave').disabled = true;
+  over(true, 'Saving the field update…', F.photos.length ? 'Photos go next' : '');
+  let res;
+  try { res = await run('inspSave', TOKEN, p); }
+  catch (e) { over(false); if ($('#bSave')) $('#bSave').disabled = false; if (!/SESSION/.test(e.message)) toast(friendly(e) + ' Your answers are kept.', 6000); return; }
+  store.set(draftKey(F.kind, F.id), null);
+  let failed = [];
+  if (F.photos.length) { try { failed = await sendPhotos(res.id, F.photos); } catch (e) { over(false); return; } }
+  over(false);
+  const done = { res, kind: F.kind, id: F.id, photos: F.photos, failed };
+  F = null;
+  loadHome().catch(() => {});
+  vDone(done);
+}
+function vDone(d) {
+  VIEW = 'done'; foot(null);
+  const a = asset(d.kind, d.id) || { desc: d.id, id: d.id };
+  bar({ title: 'Saved', sub: (a.desc || a.type || a.id) + ' · ' + a.id, back: null });
+  const sent = d.photos.filter(p => p.st === 'ok').length;
+  show('<div class="card done"><div class="ok"><i class="ti ti-check"></i></div><b style="font-size:19px">Field update saved</b><div class="mu sm">' + esc(nice(d.res.at)) + ' · ' + esc(d.res.id) + '</div>' +
+    '<ul class="said">' + d.res.said.map(s => '<li><i class="ti ti-circle-check"></i><span>' + esc(s) + '</span></li>').join('') +
+    (d.photos.length ? '<li><i class="ti ti-' + (d.failed.length ? 'alert-triangle" style="color:var(--rd)' : 'photo-check') + '"></i><span>' + sent + ' of ' + d.photos.length + ' photo' + (d.photos.length > 1 ? 's' : '') + ' sent</span></li>' : '') + '</ul>' +
+    (d.failed.length ? '<div class="note warn"><i class="ti ti-wifi-off"></i><div>' + d.failed.length + ' photo' + (d.failed.length > 1 ? 's were' : ' was') + ' not sent: ' + esc(d.failed[0].err || '') + ' Keep this page open and tap Send again when you have signal.</div></div><div style="height:10px"></div><button class="big" id="bRe"><i class="ti ti-refresh"></i>Send the photos again</button>' : '') +
+    '<p class="mu sm" style="margin:14px 0 0">Your office can see this update now. If something is wrong, tell them; they can undo it.</p></div>' +
+    '<div class="two"><button class="btn" id="bAgain"><i class="ti ti-clipboard-plus"></i>Inspect again</button><button class="btn ac" id="bList"><i class="ti ti-list"></i>Back to list</button></div>');
+  $('#bList').onclick = async () => { if (d.failed.length && !confirmLeave(d)) return; vHome(true); };
+  $('#bAgain').onclick = () => { if (d.failed.length && !confirmLeave(d)) return; vForm(d.kind, d.id); };
+  if ($('#bRe')) $('#bRe').onclick = async () => {
+    try { d.failed = await sendPhotos(d.res.id, d.photos); } catch (e) { over(false); return; }
+    over(false); loadHome().catch(() => {}); vDone(d);
+  };
+}
+function confirmLeave(d) {
+  if (confirmLeave.ok === d) return true;
+  confirmLeave.ok = d; toast('Some photos are not sent yet. Tap again to leave without them.', 4500); return false;
+}
+
+/* ------------------------------------------------------------ my updates */
+function vMineOne(r) {
+  if (!r) return;
+  const within = !r.undone && (Date.now() - toD(r.at).getTime()) < 47.5 * 36e5;
+  sheet('<div style="display:flex;gap:12px;align-items:center"><div class="tile ' + (r.kind === 'Dredger' ? 'd' : 'u') + '"><i class="ti ti-' + (r.kind === 'Dredger' ? 'ship' : 'bulldozer') + '"></i></div><div><b>' + esc(nameOf(r.kind, r.eq)) + '</b><div class="mu sm">' + esc(r.eq) + ' · ' + esc(nice(r.at)) + '</div></div></div>' +
+    '<dl class="kv" style="margin:14px 0">' + [['Site', r.site], ['Status', r.status], ['Condition', COND_NAME[r.cond] || r.cond], ['Photos', String(r.photos || 0)], ['Update no.', r.id]].filter(x => x[1]).map(x => '<dt>' + x[0] + '</dt><dd>' + esc(x[1]) + '</dd>').join('') + '</dl>' +
+    (r.undone ? '<div class="note warn"><i class="ti ti-arrow-back-up"></i><div>Your office undid this update. Ask them why if you are not sure.</div></div>' : '') +
+    (within ? '<div class="two"><button class="btn" id="mCam"><i class="ti ti-camera"></i>Take photo</button><button class="btn" id="mGal"><i class="ti ti-photo-plus"></i>From gallery</button></div><div class="shots" id="shots"></div><div style="height:10px"></div><button class="big" id="mSend" disabled><i class="ti ti-cloud-upload"></i>Add these photos</button>'
+      : (!r.undone ? '<div class="hint">Photos can be added within 48 hours of an update.</div>' : '')) +
+    '<div style="height:8px"></div><button class="btn w" id="mOpen"><i class="ti ti-external-link"></i>Open this ' + (r.kind === 'Dredger' ? 'dredger' : 'unit') + '</button>');
+  $('#mOpen').onclick = () => { sheet(null); vAsset(r.kind, r.eq); };
+  if (!within) return;
+  const T = { photos: [] }; ADDTO = T;
+  const upd = () => { $('#mSend').disabled = !T.photos.filter(p => p.st !== 'ok').length; };
+  const pick = id => { if (T.photos.length >= MAX_PHOTOS) return toast('You can add up to ' + MAX_PHOTOS + ' photos.'); const i = $(id); i.value = ''; i.onchange = async e => { await addFiles(e.target.files, T); upd(); }; i.click(); };
+  $('#mCam').onclick = () => pick('#camIn'); $('#mGal').onclick = () => pick('#galIn');
+  $('#mSend').onclick = async () => {
+    let bad; try { bad = await sendPhotos(r.id, T.photos); } catch (e) { over(false); return; }
+    over(false); paintShots(T); upd();
+    if (bad.length) toast(bad.length + ' not sent: ' + (bad[0].err || ''), 5000);
+    else { toast('Photos added.'); r.photos = (r.photos || 0) + T.photos.length; sheet(null); ADDTO = null; restoreInputs(); loadHome().then(() => { if (VIEW === 'home') paintList(); }).catch(() => {}); }
+  };
+}
+function restoreInputs() { $('#camIn').onchange = e => addFiles(e.target.files, ADDTO); $('#galIn').onchange = e => addFiles(e.target.files, ADDTO); }
+$('#sheet').addEventListener('transitionend', () => { if (!$('#sheet').classList.contains('on')) { ADDTO = null; restoreInputs(); } });
+
+/* ------------------------------------------------------------ start */
+(async function start() {
+  if (!TOKEN) return vSignIn();
+  $('#bar').style.display = '';
+  bar({ title: 'eFleet Inspector', sub: 'Loading…', theme: false });
+  show('<div class="card"><div class="spin"></div><div class="mu" style="text-align:center">Loading your equipment…</div></div>');
+  try { await loadHome(); vHome(); }
+  catch (e) { if (!/SESSION/.test(e.message)) vSignIn(friendly(e)); }
+})();
+</script>
+</body>
+</html>

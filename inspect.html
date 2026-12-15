@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B5CAD">
+<title>eFleet Inspector · DPWH Bureau of Equipment</title>
+<meta name="description" content="eFleet Inspector: field updates of DPWH equipment location, status, condition and photos">
+<style>
+html,body{margin:0;height:100%;background:radial-gradient(120% 90% at 50% 18%,#2B8FE6 0%,#0B5CAD 48%,#062E59 100%) #0B5CAD;font-family:Manrope,"Segoe UI",system-ui,sans-serif}
+iframe{position:fixed;inset:0;border:0;width:100%;height:100%;opacity:0;transition:opacity .6s cubic-bezier(.2,.8,.2,1)}
+iframe.on{opacity:1}
+.load{position:fixed;inset:0;display:grid;place-items:center;color:#fff;text-align:center;transition:opacity .5s}
+.load b{display:grid;place-items:center;width:84px;height:84px;margin:0 auto 16px;border-radius:50%;font-size:26px;font-weight:800;
+background:radial-gradient(circle at 32% 28%,#7CC0FF,#1683E6 48%,#063D7A 100%);box-shadow:0 0 0 4px #fff,0 18px 40px rgba(0,0,0,.35);animation:p 1.6s ease-in-out infinite}
+.load a{color:#fff}
+@keyframes p{50%{transform:scale(.94)}}
+</style>
+</head>
+<body>
+<div class="load" id="load"><div><b>eF</b>Opening eFleet Inspector…<br><small>If it does not open, <a href="https://script.google.com/macros/s/AKfycbxjgJlp7erILvbLyE2xMnPnEIgkTn1WArYm6yMc1Y868_LgmOxSnjiLxDdH4omQVksodg/exec?app=inspect">use the direct link</a>.</small></div></div>
+<iframe id="app" title="eFleet Inspector" src="https://script.google.com/macros/s/AKfycbxjgJlp7erILvbLyE2xMnPnEIgkTn1WArYm6yMc1Y868_LgmOxSnjiLxDdH4omQVksodg/exec?app=inspect"
+ onload="this.classList.add('on');document.getElementById('load').style.opacity=0" allow="geolocation *; camera *; clipboard-write"></iframe>
+</body>
+</html>

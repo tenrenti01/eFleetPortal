@@ -1096,6 +1096,89 @@ html.classic .drmsg p{color:#444;font-size:12px;margin-bottom:10px}
 html.classic .drlegend{margin-top:6px}
 html.classic .drlegend i.sq.none{box-shadow:inset 0 0 0 1px #707070}
 @media(max-width:760px){html.classic .drmapw{border:0}html.classic .drmap{height:400px;border:1px solid #A0A0A0}html.classic .drside{border:1px solid #A0A0A0;box-shadow:none;margin-top:8px}}
+/* field updates and inspectors (both looks) */
+.pill.fu-g{background:#123323;color:#6EE7A8}.pill.fu-a{background:#3A2A12;color:#FFC37A}.pill.fu-r{background:#3D1715;color:#FF9C94}.pill.fu-b{background:#14273D;color:#8CC4FF}.pill.fu-n{background:#26262A;color:#B8B8C0}
+.fusep{width:1px;height:22px;background:var(--ln);margin:0 4px}
+.fumapw{position:relative;border-radius:24px;overflow:hidden;margin-top:6px}
+.fumap{height:420px;background:#0d0d0e}
+@media(max-width:760px){.fumap{height:300px}}
+.fuday{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mu);margin:18px 4px 8px}
+.fuday:first-child{margin-top:0}
+.fuli .fuid,.li .fuid{font-weight:500;color:var(--mu);font-size:12px;margin-left:6px}
+.fuch{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;max-width:46%}
+.li.un,.fuli.un{opacity:.55}
+@media(max-width:760px){.fuli{flex-wrap:wrap}.fuch{max-width:none;width:100%;justify-content:flex-start;padding-left:56px}}
+.fudlg .hd{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:16px;padding-right:48px}
+html.classic .fudlg .hd{padding-right:0}
+.fudlg .hd h3{flex-wrap:nowrap}
+.fudlg .hd h3>span:last-child{flex:1 1 0;min-width:0;overflow-wrap:anywhere}
+.fudlg .hd h3{display:flex;align-items:center;gap:12px;margin:0;font-size:20px}
+.fudlg .hd h3 small{display:block;font-size:12px;font-weight:500;color:var(--mu)}
+.fudlg .chips{display:flex;gap:6px;flex-wrap:wrap}
+.fudlg h4{margin:22px 0 10px;font-size:15px;display:flex;align-items:baseline;gap:10px}
+.funote{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:18px;background:#1B1B1E;margin-top:14px;font-size:14px}
+.funote>i{font-size:20px;color:var(--or);flex:none}
+.funote b{display:block;margin-bottom:2px}
+.funote.warn{background:#2B200F}.funote.warn>i{color:#FFC37A}
+.funote.bad{background:#341413}.funote.bad>i{color:#FF9C94}
+.fuck{display:flex;flex-direction:column;gap:2px}
+.fuckr{display:flex;gap:12px;align-items:center;padding:8px 2px;border-bottom:1px solid var(--ln)}
+.fuckr .pill{min-width:132px;justify-content:center}
+.fuckr .grow{flex:1;min-width:0}
+.fuckr b{font-weight:600;font-size:14px}
+.fuckr small{display:block;color:var(--mu);font-size:12.5px}
+.fuphs{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.fuphs figure{margin:0;border-radius:18px;overflow:hidden;background:#1B1B1E;box-shadow:0 8px 20px rgba(0,0,0,.35)}
+.fuphs img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#111}
+.fuphs figcaption{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:9px 12px;font-size:13px}
+.fuphs figcaption a{color:var(--mu);font-size:17px}
+.fuundo{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:22px;padding:16px;border-radius:18px;background:#1B1B1E;border:1px solid #3D1715}
+.fuundo b{display:block}
+.fulink{display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:18px;background:#1B1B1E;margin-top:4px;flex-wrap:wrap}
+.fulink .grow{flex:1;min-width:180px}
+.fulink small{display:block;color:var(--mu);font-size:12px}
+.fulink b{font-size:14px;overflow-wrap:anywhere}
+.fuadd{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0 10px}
+@media(max-width:760px){.fuadd{grid-template-columns:1fr}}
+.fupin{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fupin>div{background:#1B1B1E;border-radius:18px;padding:16px;text-align:center}
+.fupin small{display:block;color:var(--mu);font-size:12px;margin-bottom:4px}
+.fupin b{font-size:28px;letter-spacing:.06em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.fuunit{margin-top:18px;padding:18px}
+.inact{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+@media(max-width:760px){.hd h3{flex-wrap:wrap}.hd h3 small{flex-basis:100%}.inli{flex-wrap:wrap}.inli .inact{width:100%;justify-content:flex-start;padding-left:56px}}
+.fuunit .hd{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+
+/* Simple look */
+html.classic .pill.fu-g{background:#DFF6DD;border-color:#107C10;color:#0B5A0B}
+html.classic .pill.fu-a{background:#FFF4CE;border-color:#A35F00;color:#6B3E00}
+html.classic .pill.fu-r{background:#FDE7E9;border-color:#C42B1C;color:#8A1A10}
+html.classic .pill.fu-b{background:#DEECF9;border-color:#0063B1;color:#004578}
+html.classic .pill.fu-n{background:#F3F3F3;border-color:#8A8A8A;color:#333}
+html.classic .fusep{background:#A0A0A0;height:16px}
+html.classic .fumapw{border-radius:0;border:1px solid #A0A0A0}
+html.classic .fumap{background:#E9E9E9}
+html.classic .fuday{font:bold 11px Tahoma,Arial,sans-serif;letter-spacing:0;text-transform:none;color:#000;margin:10px 0 4px;padding:2px 6px;background:linear-gradient(#FFFFFF,#E9E9E9);border:1px solid #C8C8C8}
+html.classic .fuli .fuid,html.classic .li .fuid{font:11px Tahoma,Arial,sans-serif;color:#444}
+html.classic .fudlg .hd h3{font:bold 14px Tahoma,Arial,sans-serif}
+html.classic .fudlg h4{font:bold 12px Tahoma,Arial,sans-serif;margin:14px 0 6px;padding-bottom:3px;border-bottom:1px solid #C8C8C8}
+html.classic .funote{border-radius:0;background:#F3F3F3;border:1px solid #C8C8C8;font-size:12px;padding:8px 10px}
+html.classic .funote>i{color:#0078D7}
+html.classic .funote.warn{background:#FFF4CE;border-color:#E3C26B}html.classic .funote.warn>i{color:#A35F00}
+html.classic .funote.bad{background:#FDE7E9;border-color:#E8A2A8}html.classic .funote.bad>i{color:#C42B1C}
+html.classic .fuckr{padding:4px 2px;border-bottom:1px solid #E3E3E3}
+html.classic .fuckr .pill{min-width:110px}
+html.classic .fuckr b{font:12px Tahoma,Arial,sans-serif}
+html.classic .fuckr small{font-size:11px;color:#444}
+html.classic .fuphs figure{border-radius:0;background:#fff;border:1px solid #A0A0A0;box-shadow:none}
+html.classic .fuphs figcaption{font:11px Tahoma,Arial,sans-serif;padding:4px 6px;border-top:1px solid #C8C8C8}
+html.classic .fuundo{border-radius:0;background:#FDE7E9;border:1px solid #E8A2A8;padding:8px 10px}
+html.classic .fulink{border-radius:0;background:#F3F3F3;border:1px solid #C8C8C8;padding:6px 8px}
+html.classic .fulink small{font-size:11px;color:#444}
+html.classic .fulink b{font:bold 12px Tahoma,Arial,sans-serif}
+html.classic .fupin>div{border-radius:0;background:#fff;border:1px solid #A0A0A0}
+html.classic .fupin b{font:bold 22px Consolas,"Courier New",monospace}
+html.classic .fuunit{padding:8px 10px}
 </style>
 <script>
 window.addEventListener('error', function (e) {   // a script error shows a message instead of a blank page
@@ -1134,6 +1217,7 @@ window.addEventListener('error', function (e) {   // a script error shows a mess
   <button class="db" data-go="board" aria-label="All offices" id="dkBoard"><i class="ti ti-map-2"></i><span class="tip">All offices</span></button>
   <button class="db" data-go="registry" aria-label="Equipment"><i class="ti ti-bulldozer"></i><span class="tip">Equipment</span></button>
   <button class="db" data-go="dredgers" aria-label="Dredgers"><i class="ti ti-ship"></i><span class="tip">Dredgers</span></button>
+  <button class="db" data-go="field" aria-label="Field updates"><i class="ti ti-clipboard-check"></i><span class="tip">Field updates</span></button>
   <button class="db" data-go="team" aria-label="Team"><i class="ti ti-users"></i><span class="tip">Team and access</span></button>
   <button class="db" data-go="regs" aria-label="Registrations" id="dkRegs" hidden><i class="ti ti-building-plus"></i><span class="tip">Registrations</span><span class="bd" id="bdRg" hidden></span></button>
   <div class="sp"></div>
@@ -1150,6 +1234,7 @@ window.addEventListener('error', function (e) {   // a script error shows a mess
    <section class="view" id="v-home"></section>
    <section class="view" id="v-dash"></section>
    <section class="view" id="v-dredgers"></section>
+   <section class="view" id="v-field"></section>
    <section class="view" id="v-report"></section>
    <section class="view" id="v-inbox"></section>
    <section class="view" id="v-board"></section>
@@ -1222,6 +1307,8 @@ async function warm() {   // after Home: the dashboard, then every other screen,
     () => cget('getTeam', c.office),
     () => H.me.boe ? cget('getRegistrations') : null,
     () => cget('getDredgers'),
+    () => cget('getFieldUpdates', fuQ()),
+    () => cget('getInspectors', c.office),
     () => { const d = dashCan(); return d.region && d.reg ? cget('getDashboard', { kind: 'region', region: d.reg }) : null; },
     () => H.me.national ? cget('getDashboard', { kind: 'office', office: c.office, fleet: c.fleet || '' }) : null
   ];
@@ -1613,7 +1700,7 @@ function setTheme(c) {
   if (VT_BUSY) return;
   const root = document.documentElement;
   const apply = () => { root.classList.toggle('classic', c); store.set('efleet.theme', c ? 'simple' : 'modern'); themeLbl(); sbar(); };
-  const after = () => { if (VIEW === 'dredgers' && !$('#app').hidden && $('#drMap')) vDredgers(); };   // the map changes to its light or dark base
+  const after = () => { if (VIEW === 'dredgers' && !$('#app').hidden && $('#drMap')) vDredgers(); if (VIEW === 'field' && !$('#app').hidden && $('#fuMap')) vField(); };   // the map changes to its light or dark base
   if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) { apply(); after(); return; }
   VT_BUSY = true;
   const named = vtNames_();
@@ -1636,7 +1723,7 @@ function sbar() {   // status bar of the Simple view
 }
 function show(v, quiet) { VIEW = v; $$('.view').forEach(x => x.classList.toggle('on', x.id === 'v-' + v)); $$('.dock [data-go]').forEach(b => b.classList.toggle('on', b.dataset.go === v)); if (!quiet) $('#main').scrollTop = 0; sbar(); }
 function title(t, s) { $('#ttl').innerHTML = esc(t) + '<small>' + esc(s || '') + '</small>'; }
-function go(v) { show(v); ({ home: vHome, dash: vDash, dredgers: vDredgers, registry: () => { FL.q = ''; FL.region = ''; FL.office = H.me.national ? '' : CTX.office; vRegistry(); }, report: () => vReport(CTX.office, CTX.fleet, PERIOD), inbox: vInbox, board: vBoard, registry: vRegistry, team: vTeam, forms: () => vForms(false), regs: vRegs })[v](); }
+function go(v) { show(v); ({ home: vHome, dash: vDash, dredgers: vDredgers, field: vField, registry: () => { FL.q = ''; FL.region = ''; FL.office = H.me.national ? '' : CTX.office; vRegistry(); }, report: () => vReport(CTX.office, CTX.fleet, PERIOD), inbox: vInbox, board: vBoard, registry: vRegistry, team: vTeam, forms: () => vForms(false), regs: vRegs })[v](); }
 async function refreshBadge() { try { const l = await cget('getInbox'); const b = $('#bdIn'); b.hidden = !l.length; b.textContent = l.length; } catch (e) {} }
 
 /* ---------------- dashboard: figures, charts and recommended actions ---------------- */
@@ -2477,6 +2564,7 @@ async function unitDlg(d) {
       ${fact('cash', 'Acquisition cost', cost ? '₱' + N(cost, 2) : '')}${fact('calendar-event', 'Date acquired', u['Date Acquired'])}${fact('engine', 'Engine serial no.', u['Engine Serial No.'])}${fact('barcode', 'Unit serial no.', u['Unit Serial No.'])}</div>
     <div class="ukp">${kp('or', 'Utilization, last ' + l12.length + ' months', tt ? N(pc(T.B, tt), 0) + '%' : '—', 'working days of all days on file')}${kp('', 'Days worked', N(T.B, 0), 'in the last ' + l12.length + ' reports')}
       ${kp('', 'Waiting for repair', N(T.D, 0), 'days in the last ' + l12.length + ' reports')}${kp('', 'Last report', L ? esc(shortP(L.period)) : '—', L ? esc(L.office) : 'never reported')}</div>
+    ${fuUnitPanel(U.field)}
     <div class="ph" style="padding:16px"><div class="klg">${['B', 'A', 'C', 'D'].map(k => `<span><i class="sq" style="background:${DCOL[k]}"></i>${DNAME[k]}</span>`).join('')}</div>
       ${hs.length ? `<svg class="hist" viewBox="0 0 ${W} ${Hh}" preserveAspectRatio="none" role="img" aria-label="Days by status per month">${bars}</svg><div class="lg"><span>${esc(fmtP(hs[0].period))}</span><span style="margin-left:auto">${esc(fmtP(hs[hs.length - 1].period))}</span></div>` : '<div class="empty">No monthly report has this unit yet</div>'}
       ${bad ? `<div class="cap" style="margin-top:8px">${bad} month${bad > 1 ? 's' : ''} with a day count above 31 ${bad > 1 ? 'are' : 'is'} left out (listed under Report lines to correct).</div>` : ''}</div>
@@ -2484,6 +2572,207 @@ async function unitDlg(d) {
     ${U.hist.slice().reverse().map(h => `<tr${ok(h) ? '' : ' style="color:#FF8C84"'}><td>${esc(fmtP(h.period))} <span class="cap">${esc(h.office)}</span></td><td>${N(h.B, 1)}</td><td>${N(h.A, 1)}</td><td>${N(h.C, 1)}</td><td>${N(h.D, 1)}</td><td>${N(h.F)}</td><td>${N(h.K)}</td></tr>`).join('')}</tbody></table></div>
     <details class="more"><summary>All register details</summary><dl class="kv">${kv(u)}</dl></details>
     <details class="more"><summary>Property records (DPCN Database)</summary>${Object.keys(U.prop).length ? `<dl class="kv">${kv(U.prop)}</dl>` : '<div class="cap">None in the DPCN Database</div>'}</details></div>`;
+  $$('#shB [data-fuu]').forEach(b => b.onclick = () => fieldDlg(b.dataset.fuu));
+}
+
+/* ---------------- field updates from inspectors ---------------- */
+const INSP_URL = 'https:' + '/' + '/tenrenti01.github.io/eFleetPortal/inspect.html';
+const FU = { days: 30, kind: '', q: '', issues: false, all: true, map: null, mk: {} };
+let FUD = null;
+const FU_TONE = { Operational: 'g', Idle: 'n', 'Under Maintenance': 'a', Breakdown: 'r', 'Under Repair': 'a', 'Dry-docked': 'b', 'In Transit': 'b' };
+const FU_ICO = { Operational: 'player-play', Idle: 'player-pause', 'Under Maintenance': 'tool', Breakdown: 'alert-triangle', 'Under Repair': 'tool', 'Dry-docked': 'anchor', 'In Transit': 'route' };
+const FU_HEX = { g: '#3CCB7F', n: '#8A8A92', a: '#FFB547', r: '#F0483E', b: '#5AA9FF' };
+const FU_COND = { VG: 'Very good', G: 'Good', F: 'Fair', P: 'Poor', S: 'Scrap' };
+const FU_RES = { OK: ['g', 'check'], 'Needs attention': ['a', 'alert-circle'], 'Not working': ['r', 'x'] };
+const fuPill = s => s ? `<span class="pill fu-${FU_TONE[s] || 'n'}"><i class="ti ti-${FU_ICO[s] || 'point'}"></i>${esc(s)}</span>` : '';
+const fuD = s => s ? new Date(String(s).replace(' ', 'T')) : null;
+const MON3S = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+function fuWhen(s) { const d = fuD(s); if (!d || isNaN(d)) return ''; return MON3S[d.getMonth()] + ' ' + d.getDate() + ', ' + d.getFullYear() + (String(s).length > 10 ? ' · ' + (d.getHours() % 12 || 12) + ':' + String(d.getMinutes()).padStart(2, '0') + (d.getHours() < 12 ? ' AM' : ' PM') : ''); }
+function fuTime(s) { const d = fuD(s); return d && !isNaN(d) ? (d.getHours() % 12 || 12) + ':' + String(d.getMinutes()).padStart(2, '0') + (d.getHours() < 12 ? ' AM' : ' PM') : ''; }
+function fuDay(s) {
+  const d = fuD(String(s).slice(0, 10)), t = new Date(); t.setHours(0, 0, 0, 0);
+  const n = Math.round((t - d) / 864e5);
+  return n === 0 ? 'Today' : n === 1 ? 'Yesterday' : ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'][d.getDay()] + ', ' + fuWhen(String(s).slice(0, 10));
+}
+const fuIssue = x => x.issues > 0 || !!x.defects || x.status === 'Breakdown' || x.status === 'Under Repair';
+function fuQ() { return H.me.national && FU.all ? { days: FU.days } : { office: CTX.office, days: FU.days }; }
+
+async function vField() {
+  title('Field updates', 'What inspectors recorded on site: where each unit is, its status, condition, readings and photos');
+  const el = $('#v-field');
+  if (FU.map) { try { FU.map.remove(); } catch (x) {} FU.map = null; }
+  spin(el, 'Reading the field updates');
+  try { FUD = await cget('getFieldUpdates', fuQ()); } catch (e) { el.innerHTML = `<div class="ph"><div class="empty">${esc(e.message)}</div></div>`; return; }
+  if (VIEW !== 'field') return;
+  const D = FUD, L = D.list, live = L.filter(x => !x.undone);
+  const eqs = k => new Set(live.filter(x => x.kind === k).map(x => x.eq)).size;
+  const issues = live.filter(fuIssue).length, photos = live.reduce((t, x) => t + (x.photos || 0), 0);
+  const tile = (cls, ic, lbl, v, cap) => `<div class="stat ${cls}"><div class="lbl"><span class="ic ${cls === 'or' ? '' : 'dk'}"><i class="ti ti-${ic}"></i></span>${esc(lbl)}</div><div class="v">${v}</div><div class="cap">${cap}</div></div>`;
+  const per = FU.days === 365 ? 'the last 12 months' : 'the last ' + FU.days + ' days';
+  el.innerHTML = `<div class="kpis">${tile('or', 'clipboard-check', 'Field updates', N(live.length, 0), 'in ' + per + (L.length > live.length ? ' · ' + (L.length - live.length) + ' undone' : ''))}
+      ${tile('', 'bulldozer', 'Land units seen', N(eqs('Unit'), 0), 'inspected at least once')}${tile('', 'ship', 'Dredgers seen', N(eqs('Dredger'), 0), 'inspected at least once')}
+      ${tile('', 'alert-triangle', 'With problems', N(issues, 0), 'breakdown, repair, defects or a failed check')}${tile('', 'photo', 'Photos', N(photos, 0), D.inspectors + ' active inspector' + (D.inspectors === 1 ? '' : 's'))}</div>
+    <div class="ph fuph" style="margin-top:22px"><div class="hd"><h3><span class="ic"><i class="ti ti-map-pin-check"></i></span>Where the inspectors found them<small>Latest position from each field update in ${esc(per)}. Click a pin to open the update.</small></h3></div>
+      <div class="fumapw"><div id="fuMap" class="fumap"></div></div></div>
+    <div class="ph" style="margin-top:22px"><div class="hd"><h3><span class="ic"><i class="ti ti-list-details"></i></span>All updates<small id="fuN"></small></h3>
+      <button class="btn sm" id="fuTeam"><i class="ti ti-users"></i>Inspectors</button></div>
+      <div class="fbar">${H.me.national ? `<button class="chip ${FU.all ? 'on' : ''}" data-fs="1">All offices</button><button class="chip ${FU.all ? '' : 'on'}" data-fs="0">${esc(CTX.office)}</button><span class="fusep"></span>` : ''}
+        ${[[7, '7 days'], [30, '30 days'], [90, '90 days'], [365, '12 months']].map(([d, t]) => `<button class="chip ${FU.days === d ? 'on' : ''}" data-fd="${d}">${t}</button>`).join('')}<span class="fusep"></span>
+        ${[['', 'All'], ['Unit', 'Land units'], ['Dredger', 'Dredgers']].map(([k, t]) => `<button class="chip ${FU.kind === k ? 'on' : ''}" data-fk="${k}">${t}</button>`).join('')}
+        <button class="chip ${FU.issues ? 'on' : ''}" id="fuIss"><i class="ti ti-alert-triangle"></i> With problems</button></div>
+      <input class="inp" id="fuQ" placeholder="Search DPCN, dredger, site, inspector or office" value="${esc(FU.q)}" style="margin-top:14px">
+      <div id="fuList" style="margin-top:14px"></div></div>`;
+  $$('#v-field [data-fs]').forEach(b => b.onclick = () => { FU.all = b.dataset.fs === '1'; vField(); });
+  $$('#v-field [data-fd]').forEach(b => b.onclick = () => { FU.days = +b.dataset.fd; vField(); });
+  $$('#v-field [data-fk]').forEach(b => b.onclick = () => { FU.kind = b.dataset.fk; $$('#v-field [data-fk]').forEach(x => x.classList.toggle('on', x === b)); fuList(); fuPins(); });
+  $('#fuIss').onclick = () => { FU.issues = !FU.issues; $('#fuIss').classList.toggle('on', FU.issues); fuList(); fuPins(); };
+  $('#fuQ').oninput = e => { FU.q = e.target.value; fuList(); fuPins(); };
+  $('#fuTeam').onclick = () => go('team');
+  fuList(); fuMapInit();
+}
+function fuRows() {
+  const q = FU.q.trim().toLowerCase(), hit = s => String(s || '').toLowerCase().indexOf(q) >= 0;
+  return (FUD ? FUD.list : []).filter(x => (!FU.kind || x.kind === FU.kind) && (!FU.issues || (fuIssue(x) && !x.undone)) && (!q || hit(x.eq) || hit(x.what) || hit(x.site) || hit(x.by) || hit(x.office) || hit(x.status)));
+}
+function fuList() {
+  const box = $('#fuList'); if (!box) return;
+  const R = fuRows();
+  $('#fuN').textContent = R.length + ' of ' + FUD.list.length + ' shown, newest first';
+  if (!R.length) {
+    box.innerHTML = FUD.list.length ? '<div class="empty"><i class="ti ti-search"></i>Nothing matches these filters</div>'
+      : `<div class="empty"><i class="ti ti-clipboard-off"></i>No field updates yet.<br>Add inspectors under Team and access and send them the inspector link.</div>`;
+    return;
+  }
+  let day = '', out = '';
+  R.forEach(x => {
+    const d = String(x.at).slice(0, 10);
+    if (d !== day) { if (day) out += '</div>'; day = d; out += `<div class="fuday">${esc(fuDay(d))}</div><div class="list">`; }
+    out += `<button class="li fuli${x.undone ? ' un' : ''}" data-fu="${esc(x.id)}"><span class="ic ${x.kind === 'Dredger' ? 'dk' : ''}"><i class="ti ti-${x.kind === 'Dredger' ? 'ship' : 'bulldozer'}"></i></span>
+      <span class="grow"><b>${esc(x.what || x.eq)} <span class="fuid">${esc(x.eq)}</span></b><small>${esc(fuTime(x.at))} · ${esc(x.by)}${FUD.offices > 1 || H.me.national ? ' · ' + esc(x.office) : ''}${x.site ? ' · ' + esc(x.site) : ''}</small></span>
+      <span class="fuch">${x.undone ? '<span class="pill fu-r"><i class="ti ti-arrow-back-up"></i>Undone</span>' : fuPill(x.status)}${x.cond ? `<span class="pill">${esc(FU_COND[x.cond] || x.cond)}</span>` : ''}
+        ${x.issues ? `<span class="pill fu-a"><i class="ti ti-alert-circle"></i>${x.issues} check${x.issues > 1 ? 's' : ''}</span>` : ''}${x.defects ? '<span class="pill fu-a"><i class="ti ti-tool"></i>Defects</span>' : ''}${x.photos ? `<span class="pill"><i class="ti ti-photo"></i>${x.photos}</span>` : ''}</span></button>`;
+  });
+  box.innerHTML = out + '</div>';
+  $$('#fuList [data-fu]').forEach(b => b.onclick = () => fieldDlg(b.dataset.fu));
+}
+async function fuMapInit() {
+  const box = $('#fuMap'); if (!box) return;
+  let LF; try { LF = await drLeaflet(); } catch (e) { box.innerHTML = `<div class="empty" style="padding:40px">${esc(e.message)}</div>`; return; }
+  if (!document.body.contains(box) || box.classList.contains('leaflet-container')) return;
+  const m = FU.map = LF.map(box, { zoomSnap: .5, minZoom: 4, maxBounds: LF.latLngBounds([[-15, 88], [35, 160]]), maxBoundsViscosity: .6 });
+  const lite = isSimple();
+  LF.tileLayer(lite ? DR_TL_LT : DR_TL_MAP, { attribution: DR_AT_MAP, maxZoom: 19, maxNativeZoom: 16 }).addTo(m);
+  LF.tileLayer(lite ? DR_TL_LTL : DR_TL_MAPL, { maxZoom: 19, maxNativeZoom: 16 }).addTo(m);
+  m.attributionControl.setPosition('bottomleft');
+  FU.lay = LF.layerGroup().addTo(m);
+  m.fitBounds(DR_PH);
+  fuPins();
+  setTimeout(() => { if (FU.map === m) { m.invalidateSize(); fuPins(true); } }, 250);
+}
+function fuPins(refit) {
+  const m = FU.map; if (!m || !window.L) return;
+  FU.lay.clearLayers();
+  const seen = {}, pts = [];
+  fuRows().filter(x => !x.undone && x.lat != null).forEach(x => {   /* newest first: keep one pin per unit or dredger */
+    const k = x.kind + '|' + x.eq; if (seen[k]) return; seen[k] = 1;
+    const c = FU_HEX[FU_TONE[x.status] || 'n'];
+    const mk = L.circleMarker([x.lat, x.lng], { radius: 8, color: isSimple() ? '#000' : '#fff', weight: 2, fillColor: c, fillOpacity: 1 })
+      .bindTooltip(`<b>${esc(x.what || x.eq)}</b><br>${esc(x.eq)} · ${esc(x.status || 'no status')}<br>${esc(fuWhen(x.at))}`, { direction: 'top', offset: [0, -6] }).addTo(FU.lay);
+    mk.on('click', () => fieldDlg(x.id));
+    pts.push([x.lat, x.lng]);
+  });
+  if (pts.length === 1) m.setView(pts[0], 13);
+  else if (pts.length) m.fitBounds(pts, { padding: [40, 40], maxZoom: 13 });
+  else if (refit) m.fitBounds(DR_PH);
+}
+async function fieldDlg(id) {
+  openSheet('<div class="spin" style="min-height:240px"><div><i class="ti ti-loader-2"></i><div>Opening the field update</div></div></div>');
+  let F; try { F = await call('getFieldUpdate', TOKEN, id); } catch (e) { $('#shB').innerHTML = `<div class="empty">${esc(e.message)}</div>`; return; }
+  const row = FUD && FUD.list.find(x => x.id === id), canUndo = !!F.canUndo;
+  const kv = [['Inspected', fuWhen(F.at)], ['Inspector', [F.by, F.byPos].filter(Boolean).join(', ') + (F.byUser ? ' (' + F.byUser + ')' : '')], ['Office', F.office], ['Site', F.site],
+    ['Condition', F.cond ? F.cond + ' · ' + (FU_COND[F.cond] || '') : ''], [F.readType || 'Reading', F.reading === '' || F.reading == null ? '' : N(F.reading, 1)]].filter(x => x[1]);
+  const pos = F.lat != null ? `<a href="${esc(mapUrl(F.lat, F.lng))}" target="_blank" rel="noopener">${F.lat.toFixed(5)}, ${F.lng.toFixed(5)} <i class="ti ti-external-link"></i></a>${F.acc ? ` <span class="cap">±${esc(F.acc)} m</span>` : ''}` : '';
+  const bad = F.checks.filter(c => c.result !== 'OK');
+  $('#shB').innerHTML = `<div class="fudlg"><div class="hd"><h3><span class="ic ${F.kind === 'Dredger' ? 'dk' : ''}"><i class="ti ti-${F.kind === 'Dredger' ? 'ship' : 'bulldozer'}"></i></span><span>${esc(F.eq)}<small>${esc(F.kind === 'Dredger' ? 'Dredger' : 'Land-based unit')} · field update ${esc(F.id)}</small></span></h3>
+      <div class="chips">${F.undone ? '<span class="pill fu-r"><i class="ti ti-arrow-back-up"></i>Undone</span>' : ''}${fuPill(F.status)}</div></div>
+    ${F.undone ? `<div class="funote bad"><i class="ti ti-arrow-back-up"></i><div><b>Undone ${esc(fuWhen(F.undone.at))}</b> by ${esc(F.undone.by)}${F.undone.why ? ': ' + esc(F.undone.why) : ''}. The site and status it recorded were taken back.</div></div>` : ''}
+    <dl class="kv">${kv.map(x => `<dt>${esc(x[0])}</dt><dd>${esc(x[1])}</dd>`).join('')}${pos ? `<dt>Position</dt><dd>${pos}</dd>` : ''}</dl>
+    ${F.defects ? `<div class="funote warn"><i class="ti ti-tool"></i><div><b>Defects found</b>${esc(F.defects)}</div></div>` : ''}
+    ${F.remarks ? `<div class="funote"><i class="ti ti-message"></i><div><b>Remarks</b>${esc(F.remarks)}</div></div>` : ''}
+    ${F.checks.length ? `<h4>Checklist <span class="cap">${F.checks.length - bad.length} OK${bad.length ? ' · ' + bad.length + ' with problems' : ''}</span></h4><div class="fuck">${F.checks.map(c => { const r = FU_RES[c.result] || ['n', 'point'];
+      return `<div class="fuckr"><span class="pill fu-${r[0]}"><i class="ti ti-${r[1]}"></i>${esc(c.result)}</span><span class="grow"><b>${esc(c.item)}</b>${c.note ? `<small>${esc(c.note)}</small>` : ''}</span></div>`; }).join('')}</div>` : ''}
+    <h4>Photos <span class="cap">${F.photos.length || 'none'}</span></h4>
+    ${F.photos.length ? `<div class="fuphs">${F.photos.map(p => `<figure>${p.src ? `<img src="${p.src}" alt="${esc(p.caption || 'Field photo')}" loading="lazy">` : '<div class="empty"><i class="ti ti-photo-off"></i>Cannot show</div>'}<figcaption><span>${esc(p.caption || 'No caption')}</span><a href="${esc(p.url)}" target="_blank" rel="noopener" title="Open in Google Drive"><i class="ti ti-external-link"></i></a></figcaption></figure>`).join('')}</div>` : '<div class="cap">No photos with this update.</div>'}
+    ${canUndo ? `<div class="fuundo" id="fuUndo"><div><b>Wrong update?</b><span class="cap">Undo takes back the site and status it recorded. The record stays, marked as undone.</span></div><button class="btn" id="fuU1"><i class="ti ti-arrow-back-up"></i>Undo this update</button></div>` : ''}
+    ${!F.undone && !canUndo && F.changes ? '<div class="cap" style="margin-top:14px">Only the office account, the head of office or BOE can undo, and only the latest update that changed the site or status of this equipment.</div>' : ''}</div>`;
+  const u1 = $('#fuU1');
+  if (u1) u1.onclick = () => {
+    $('#fuUndo').innerHTML = `<div style="flex:1"><b>Undo field update ${esc(F.id)}?</b><input class="inp" id="fuWhy" placeholder="Reason (for example: wrong unit, wrong site)" style="margin-top:8px"></div><div class="fbar"><button class="btn" id="fuU0">Keep it</button><button class="btn pri" id="fuU2"><i class="ti ti-arrow-back-up"></i>Undo</button></div>`;
+    $('#fuWhy').focus();
+    $('#fuU0').onclick = () => fieldDlg(id);
+    $('#fuU2').onclick = async () => {
+      const b = $('#fuU2'); b.disabled = true;
+      try { const r = await call('undoFieldUpdate', TOKEN, id, $('#fuWhy').value); afterWrite(); toast('Undone. ' + r.reverted + ' change' + (r.reverted === 1 ? '' : 's') + ' taken back.'); closeSheet(); if (VIEW === 'field') vField(); else if (VIEW === 'dredgers') { DRD = null; vDredgers(); } }
+      catch (e) { b.disabled = false; toast(e.message, true); }
+    };
+  };
+}
+
+/* inspectors panel inside Team and access */
+async function vInspectors(box) {
+  let I; try { I = await cget('getInspectors', CTX.office); } catch (e) { box.innerHTML = `<div class="ph"><div class="empty">${esc(e.message)}</div></div>`; return; }
+  if (VIEW !== 'team') return;
+  const act = I.list.filter(x => x.active).length;
+  box.innerHTML = `<div class="ph"><div class="hd"><h3><span class="ic"><i class="ti ti-clipboard-check"></i></span>Field inspectors<small>Phone sign-in with a username and PIN. They can only send field updates of ${esc(CTX.office)}'s equipment.</small></h3><span class="pill">${act} active</span></div>
+    <div class="fulink"><span class="ic dk"><i class="ti ti-device-mobile"></i></span><div class="grow"><small>Inspector app link · send this to your inspectors</small><b>${esc(INSP_URL.slice(8))}</b></div>
+      <button class="btn sm" id="iCopy"><i class="ti ti-copy"></i>Copy</button><a class="btn sm" href="${esc(INSP_URL)}" target="_blank" rel="noopener"><i class="ti ti-external-link"></i>Open</a></div>
+    <div class="list" style="margin-top:14px">${I.list.map(x => `<div class="li inli${x.active ? '' : ' un'}"><span class="ic dk"><i class="ti ti-user-check"></i></span><span class="grow"><b>${esc(x.name)} <span class="fuid">${esc(x.username)}</span></b>
+        <small>${esc([x.pos, x.mobile].filter(Boolean).join(' · ') || 'Inspector')} · ${x.lastIn ? 'last signed in ' + esc(fuWhen(x.lastIn)) : 'never signed in'}</small></span>
+        <span class="inact">${!x.active ? '<span class="pill">Disabled</span>' : x.mustChange ? '<span class="pill fu-a"><i class="ti ti-lock"></i>PIN not set yet</span>' : '<span class="pill fu-g"><i class="ti ti-check"></i>Active</span>'}
+        ${I.manage ? `<button class="btn sm" data-ir="${esc(x.id)}" title="Make a new one-time PIN"><i class="ti ti-key"></i>Reset PIN</button><button class="btn sm ${x.active ? '' : 'pri'}" data-ia="${esc(x.id)}|${x.active ? 0 : 1}">${x.active ? 'Disable' : 'Enable'}</button>` : ''}</span></div>`).join('') || '<div class="empty"><i class="ti ti-user-plus"></i>No inspectors yet</div>'}</div>
+    ${I.manage ? `<div class="fuadd"><input class="inp" id="iN" placeholder="Full name"><input class="inp" id="iP" placeholder="Position (e.g. Equipment Inspector)"><input class="inp" id="iM" placeholder="Mobile no. (optional)" inputmode="tel"><input class="inp" id="iU" placeholder="Username (optional, made from the name)"></div>
+      <div class="err" id="iErr"></div><button class="btn pri" id="iAdd"><i class="ti ti-user-plus"></i>Add inspector to ${esc(CTX.office)}</button>` : '<div class="cap" style="margin-top:12px">The office account, the head of office or BOE adds and manages inspectors.</div>'}</div>`;
+  $('#iCopy').onclick = () => copyText(INSP_URL, 'Link copied');
+  const pinCard = (r, fresh) => {
+    const txt = 'eFleet Inspector\nLink: ' + INSP_URL + '\nUsername: ' + r.username + '\nPIN: ' + r.pin + '\nChange the PIN when you first sign in.';
+    openSheet(`<div class="fudlg"><div class="hd"><h3><span class="ic"><i class="ti ti-key"></i></span>${fresh ? 'Inspector added' : 'New PIN made'}<small>${esc(r.name)}</small></h3></div>
+      <div class="fupin"><div><small>Username</small><b>${esc(r.username)}</b></div><div><small>One-time PIN</small><b>${esc(r.pin)}</b></div></div>
+      <div class="funote warn"><i class="ti ti-eye-off"></i><div><b>This PIN is shown only once.</b>Give it to ${esc(first_(r.name))} privately. eFleet keeps only a scrambled copy, so no one can look it up later. They must choose their own PIN when they first sign in.</div></div>
+      <div class="fbar" style="margin-top:16px"><button class="btn pri" id="pcCopy"><i class="ti ti-copy"></i>Copy sign-in details</button><button class="btn" id="pcDone">Done</button></div></div>`);
+    $('#pcCopy').onclick = () => copyText(txt, 'Sign-in details copied');
+    $('#pcDone').onclick = closeSheet;
+  };
+  const add = $('#iAdd');
+  if (add) add.onclick = async () => {
+    add.disabled = true; $('#iErr').textContent = '';
+    try { const r = await call('saveInspector', TOKEN, { office: CTX.office, name: $('#iN').value, pos: $('#iP').value, mobile: $('#iM').value, username: $('#iU').value }); afterWrite(); pinCard(r.made, true); vTeam(); }
+    catch (e) { $('#iErr').textContent = e.message; add.disabled = false; }
+  };
+  $$('#v-team [data-ir]').forEach(b => b.onclick = async () => {
+    const x = I.list.find(y => y.id === b.dataset.ir);
+    if (b.dataset.ok !== '1') { b.dataset.ok = '1'; b.innerHTML = '<i class="ti ti-alert-triangle"></i>Sure? Old PIN stops'; b.classList.add('pri'); setTimeout(() => { if (document.body.contains(b)) { b.dataset.ok = ''; b.innerHTML = '<i class="ti ti-key"></i>Reset PIN'; b.classList.remove('pri'); } }, 5000); return; }
+    b.disabled = true;
+    try { const r = await call('resetInspectorPin', TOKEN, x.id); afterWrite(); pinCard(r, false); vTeam(); } catch (e) { b.disabled = false; toast(e.message, true); }
+  });
+  $$('#v-team [data-ia]').forEach(b => b.onclick = async () => {
+    const [id, a] = b.dataset.ia.split('|'); b.disabled = true;
+    try { await call('saveInspector', TOKEN, { office: CTX.office, id, active: a === '1' }); afterWrite(); toast(a === '1' ? 'Enabled' : 'Disabled. They are signed out now.'); vTeam(); } catch (e) { b.disabled = false; toast(e.message, true); }
+  });
+}
+const first_ = n => String(n || '').split(/\s+/)[0];
+function copyText(t, ok) {
+  const done = () => toast(ok || 'Copied'), fall = () => { const a = document.createElement('textarea'); a.value = t; a.style.position = 'fixed'; a.style.opacity = '0'; document.body.appendChild(a); a.select(); try { document.execCommand('copy'); done(); } catch (e) { toast('Copy did not work. Select the text and copy it.', true); } a.remove(); };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done, fall); else fall();
+}
+
+/* latest field update on a unit's profile */
+function fuUnitPanel(f) {
+  if (!f || (!f.site && !f.status && !(f.recent || []).length)) return '';
+  return `<div class="ph fuunit"><div class="hd"><h3><span class="ic"><i class="ti ti-clipboard-check"></i></span>From the field<small>What inspectors recorded on site</small></h3>${fuPill(f.status)}</div>
+    <div class="ufacts">${f.site ? `<div class="uf"><span class="ic dk"><i class="ti ti-map-pin"></i></span><div><small>Site${f.since ? ' since ' + esc(fuWhen(f.since)) : ''}</small><b>${esc(f.site)}</b></div></div>` : ''}
+      ${f.lat != null ? `<div class="uf"><span class="ic dk"><i class="ti ti-current-location"></i></span><div><small>Position</small><b><a href="${esc(mapUrl(f.lat, f.lng))}" target="_blank" rel="noopener">${f.lat.toFixed(4)}, ${f.lng.toFixed(4)}</a></b></div></div>` : ''}
+      ${f.status ? `<div class="uf"><span class="ic dk"><i class="ti ti-${FU_ICO[f.status] || 'activity'}"></i></span><div><small>Status since ${esc(fuWhen(f.statusAt))}</small><b>${esc(f.status)}</b></div></div>` : ''}</div>
+    ${(f.recent || []).length ? `<div class="list" style="margin-top:12px">${f.recent.map(r => `<button class="li fuli" data-fuu="${esc(r.id)}"><span class="ic dk"><i class="ti ti-clipboard-text"></i></span><span class="grow"><b>${esc(fuWhen(r.at))}</b><small>${esc(r.by)}${r.site ? ' · ' + esc(r.site) : ''}${r.reading !== '' && r.reading != null ? ' · ' + esc(r.readType || 'Reading') + ' ' + esc(N(r.reading, 1)) : ''}</small></span><span class="fuch">${fuPill(r.status)}${r.photos ? `<span class="pill"><i class="ti ti-photo"></i>${r.photos}</span>` : ''}</span></button>`).join('')}</div>` : ''}</div>`;
 }
 
 /* ---------------- team ---------------- */
@@ -2496,6 +2785,8 @@ async function vTeam() {
    <div class="ph"><div class="hd"><h3><span class="ic"><i class="ti ti-users-plus"></i></span>eFleet users of this office<small>Preparers, reviewers and validators not named in the PGD</small></h3></div>
      <div class="list">${T.users.map(u => `<div class="li"><span class="ic dk"><i class="ti ti-user"></i></span><span class="grow"><b>${esc(u.email)}</b><small>${esc(u.role)} · added ${esc(u.addedOn)} by ${esc(u.addedBy)}</small></span>${T.manage ? `<button class="btn sm ${u.active ? '' : 'pri'}" data-t="${esc(u.email)}|${esc(u.role)}|${u.active ? 0 : 1}">${u.active ? 'Disable' : 'Enable'}</button>` : `<span class="pill">${u.active ? 'Active' : 'Disabled'}</span>`}</div>`).join('') || '<div class="empty"><i class="ti ti-user-off"></i>No one added yet</div>'}</div>
      ${T.manage ? `<div class="duo" style="margin-top:16px"><input class="inp" id="tE" placeholder="name@dpwh.gov.ph"><select class="inp" id="tR">${roles.map(r => `<option>${r}</option>`).join('')}</select></div><div class="err" id="tErr"></div><button class="btn pri" id="tAdd"><i class="ti ti-user-plus"></i>Add to ${esc(CTX.office)}</button>` : ''}</div></div>`;
+  el.insertAdjacentHTML('beforeend', '<div id="inspBox" style="margin-top:22px"><div class="ph"><div class="spin"><div><i class="ti ti-loader-2"></i><div>Reading the inspectors</div></div></div></div></div>');
+  vInspectors($('#inspBox'));
   const put = async u => { try { await call('saveUser', TOKEN, u); afterWrite(); toast('Saved'); vTeam(); } catch (e) { toast(e.message, true); } };
   const add = $('#tAdd'); if (add) add.onclick = () => put({ email: $('#tE').value, role: $('#tR').value, office: CTX.office, active: true });
   $$('#v-team [data-t]').forEach(b => b.onclick = () => { const [e, r, a] = b.dataset.t.split('|'); put({ email: e, role: r, office: CTX.office, active: a === '1' }); });

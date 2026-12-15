@@ -14,7 +14,10 @@ const EXTRA_COLS = { UnitOps: ['Outsourced Labor', 'Work Location', 'End User Of
 let DB_ = null;
 
 /* ------------------------------------------------------------------ web app */
-function doGet() {
+function doGet(e) {
+  if (e && e.parameter && e.parameter.app === 'inspect')   // the inspectors' phone app
+    return HtmlService.createHtmlOutputFromFile('Inspect').setTitle('eFleet Inspector · DPWH Bureau of Equipment').setFaviconUrl(LOGO + 'favicon.png')
+      .addMetaTag('viewport', 'width=device-width, initial-scale=1, viewport-fit=cover').setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
   const t = HtmlService.createTemplateFromFile('App');
   t.boot = JSON.stringify(ownerBoot_());
   return t.evaluate().setTitle('eFleet · DPWH Bureau of Equipment').setFaviconUrl(LOGO + 'favicon.png')
@@ -831,7 +834,7 @@ function setupDredgers() {   // creates the dredger tabs, allowed codes and READ
 }
 function drRows_(name) {   // rows of a dredger tab as objects; dates as yyyy-MM-dd, times as yyyy-MM-dd HH:mm
   const s = db_().getSheetByName(name); if (!s || s.getLastRow() < 2) return [];
-  const t = DR_TABS[name], v = s.getRange(1, 1, s.getLastRow(), s.getLastColumn()).getValues(), h = v.shift().map(String);
+  const t = DR_TABS[name] || IN_TABS[name] || {}, v = s.getRange(1, 1, s.getLastRow(), s.getLastColumn()).getValues(), h = v.shift().map(String);
   return v.filter(r => String(r[0]).trim()).map(r => { const o = {}; h.forEach((k, i) => {
     let x = r[i];
     if (x instanceof Date) x = Utilities.formatDate(x, TZ, (t.time || []).indexOf(k) >= 0 || k === 'Recorded At' ? 'yyyy-MM-dd HH:mm' : 'yyyy-MM-dd');
@@ -886,6 +889,399 @@ function getDredgers(token) {
   return { today, openEnd: OPEN_END, statuses: DR_STATUS.map(x => ({ code: x[0], meaning: x[1] })), list, count, orphan: w.national ? orphan.slice(0, 50) : [], sheetUrl: w.boe ? 'https://docs.google.com/spreadsheets/d/' + DB_ID + '/edit' : '' };
 }
 
+/* ------------------------------------------------------------------ inspectors: field sub-users with a username and PIN, and their field updates */
+const IN_TABS = {
+  Inspectors: { key: ['Inspector ID'], link: ['Office / Unit'], time: ['PIN Set At', 'Added At', 'Last Sign-in'], head: ['Inspector ID', 'Username', 'Full Name', 'Position', 'Mobile', 'Office / Unit', 'PIN Hash', 'PIN Set At', 'Must Change PIN', 'Active', 'Added By', 'Added At', 'Last Sign-in'] },
+  Inspections: { key: ['Inspection ID'], link: ['Equipment ID', 'Office / Unit', 'Inspector ID'], time: ['Inspected At', 'Undone At'], head: ['Inspection ID', 'Equipment Kind', 'Equipment ID', 'Office / Unit', 'Inspector ID', 'Inspected At', 'Latitude', 'Longitude', 'Accuracy (m)', 'Site / Location', 'Status', 'Physical Condition', 'Defects Found', 'Reading Type', 'Reading', 'Remarks', 'Photos', 'Changes Made', 'Recorded At', 'Undone At', 'Undone By', 'Undo Reason'] },
+  InspectionChecks: { key: [], link: ['Inspection ID'], head: ['Inspection ID', 'Item', 'Result', 'Note'] },
+  InspectionPhotos: { key: ['Photo ID'], link: ['Inspection ID', 'Equipment ID'], time: ['Taken At', 'Uploaded At'], head: ['Photo ID', 'Inspection ID', 'Equipment ID', 'Drive File ID', 'Caption', 'Taken At', 'Latitude', 'Longitude', 'Uploaded At'] },
+  UnitLocations: { key: ['Location ID'], link: ['DPCN', 'Correspondence Code'], date: ['Start Date', 'End Date'], head: ['Location ID', 'DPCN', 'Start Date', 'End Date', 'Site / Location', 'Correspondence Code', 'Latitude', 'Longitude', 'Remarks', 'Recorded By', 'Recorded At'] },
+  UnitStatusChanges: { key: ['Change ID'], link: ['DPCN'], time: ['Changed At'], head: ['Change ID', 'DPCN', 'Changed At', 'Status', 'Cause / Details', 'Reference (Report / Memo No.)', 'Recorded By', 'Recorded At'] }
+};
+const UNIT_STATUS = [['Operational', 'Working on a project or task'], ['Idle', 'Serviceable but not working'], ['Under Maintenance', 'Preventive maintenance or servicing'],
+  ['Breakdown', 'Broken down, waiting for repair'], ['Under Repair', 'Repair work going on'], ['In Transit', 'Being moved to another site']];
+const COND = [['VG', 'Very good'], ['G', 'Good'], ['F', 'Fair'], ['P', 'Poor'], ['S', 'Scrap / unserviceable']];
+const CHECK_RESULTS = ['OK', 'Needs attention', 'Not working', 'Not checked'];
+const CHECKS_DEFAULT = {
+  Unit: ['Engine and oil level', 'Coolant and radiator', 'Hydraulic system (hoses, leaks)', 'Tires or tracks', 'Brakes', 'Lights, horn and alarms', 'Battery and wiring', 'Body, cab and glass', 'Attachments (bucket, blade, boom)', 'Fire extinguisher and safety gear', 'Documents (registration, logbook)'],
+  Dredger: ['Main engine', 'Dredge pump', 'Cutter head and ladder', 'Hydraulic system (hoses, leaks)', 'Discharge pipeline and floaters', 'Hull and pontoons (leaks, corrosion)', 'Spuds, anchors and winches', 'Electrical and navigation lights', 'Life vests, fire extinguisher and safety gear', 'Logbook and documents']
+};
+const MOVE_M = 300;   // a position more than 300 m from the recorded site counts as a new site
+const ymd_ = d => Utilities.formatDate(d || new Date(), TZ, 'yyyy-MM-dd');
+const dAt_ = s => Utilities.parseDate(String(s).slice(0, 10), TZ, 'yyyy-MM-dd');
+const tAt_ = s => Utilities.parseDate(String(s).slice(0, 16), TZ, 'yyyy-MM-dd HH:mm');
+const stamp_ = p => p + '-' + Utilities.formatDate(new Date(), TZ, 'yyMMddHHmmss') + '-' + Utilities.getUuid().replace(/-/g, '').slice(0, 5).toUpperCase();
+function meters_(a1, o1, a2, o2) { const R = 6371000, r = Math.PI / 180, dA = (a2 - a1) * r, dO = (o2 - o1) * r; const h = Math.sin(dA / 2) ** 2 + Math.cos(a1 * r) * Math.cos(a2 * r) * Math.sin(dO / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(h)); }
+
+function setupInspections() {   // creates the inspector and field-update tabs, codes and README lines once; safe to run again
+  const ss = db_(), made = [];
+  let keyCell = null, plainCell = null;
+  try { const e = sh_('Equipment'), h = e.getRange(1, 1, 1, e.getLastColumn()).getValues()[0]; keyCell = e.getRange(1, h.indexOf('DPCN') + 1); plainCell = e.getRange(1, (h.indexOf('Description') >= 0 ? h.indexOf('Description') : 1) + 1); } catch (e) {}
+  Object.keys(IN_TABS).forEach(name => {
+    const t = IN_TABS[name]; let s = ss.getSheetByName(name);
+    if (!s) { s = ss.insertSheet(name, ss.getSheets().length); made.push(name); }
+    if (String(s.getRange(1, 1).getValue()) !== t.head[0]) s.getRange(1, 1, 1, t.head.length).setValues([t.head]);
+    s.setFrozenRows(1);
+    if (s.getMaxColumns() > t.head.length) s.deleteColumns(t.head.length + 1, s.getMaxColumns() - t.head.length);
+    t.head.forEach((h, i) => {
+      const c = s.getRange(1, i + 1), keyish = t.key.indexOf(h) >= 0 || t.link.indexOf(h) >= 0;
+      if (keyCell && plainCell) (keyish ? keyCell : plainCell).copyFormatToRange(s, i + 1, i + 1, 1, 1); else c.setFontWeight('bold');
+      s.setColumnWidth(i + 1, Math.max(110, Math.min(260, h.length * 9)));
+      const body = s.getRange(2, i + 1, Math.max(1, s.getMaxRows() - 1), 1);
+      if ((t.date || []).indexOf(h) >= 0) body.setNumberFormat('yyyy-mm-dd').setDataValidation(SpreadsheetApp.newDataValidation().requireDate().setAllowInvalid(false).setHelpText('A date, e.g. 2024-03-15. Use 2100-12-31 when it has no end yet.').build());
+      if ((t.time || []).indexOf(h) >= 0 || h === 'Recorded At') body.setNumberFormat('yyyy-mm-dd hh:mm');
+      if (h === 'Status' && name === 'UnitStatusChanges') body.setDataValidation(SpreadsheetApp.newDataValidation().requireValueInList(UNIT_STATUS.map(x => x[0]), false).setAllowInvalid(false).build());
+      if (h === 'Latitude') body.setDataValidation(SpreadsheetApp.newDataValidation().requireNumberBetween(4, 22).setAllowInvalid(false).setHelpText('Decimal degrees, Philippines: 4 to 22').build());
+      if (h === 'Longitude') body.setDataValidation(SpreadsheetApp.newDataValidation().requireNumberBetween(116, 128).setAllowInvalid(false).setHelpText('Decimal degrees, Philippines: 116 to 128').build());
+      if (['DPCN', 'Equipment ID', 'Correspondence Code', 'Username', 'Mobile', 'Drive File ID', 'Reading'].indexOf(h) >= 0) body.setNumberFormat('@');
+      if (h === 'Must Change PIN' || h === 'Active') body.insertCheckboxes();
+    });
+    if (name === 'Inspectors') s.hideColumns(t.head.indexOf('PIN Hash') + 1);
+  });
+  const cs = sh_('Codes'), have = {};
+  cs.getDataRange().getValues().slice(1).forEach(r => { have[r[0] + '|' + r[1]] = 1; });
+  const add = [];
+  UNIT_STATUS.forEach(x => { if (!have['Unit Status|' + x[0]]) add.push(['Unit Status', x[0], x[1], 'eFleet land-based unit status changes']); });
+  ['Unit', 'Dredger'].forEach(k => CHECKS_DEFAULT[k].forEach((x, i) => { if (!have['Inspection Item (' + k + ')|' + x]) add.push(['Inspection Item (' + k + ')', x, 'Checklist item ' + (i + 1), 'eFleet inspector checklist (edit, add or remove rows)']); }));
+  if (add.length) append_('Codes', add.map(r => r.slice(0, Math.max(3, Math.min(4, cs.getLastColumn())))));
+  try {
+    const rd = sh_('README'), v = rd.getDataRange().getValues(), col0 = v.map(r => String(r[0]));
+    if (col0.indexOf('Inspectors') < 0) {
+      const after = Math.max(col0.indexOf('DredgerStatusChanges'), col0.indexOf('ReviewNotes')) + 1;
+      const lines = [['Inspectors', 'One field inspector (sub-user) of an office: username, name, PIN (hashed, hidden column)', 'Inspector ID', 'Office / Unit → PGD', '=COUNTA(Inspectors!A2:A)'],
+        ['Inspections', 'One field update of one unit or dredger by an inspector: position, status, condition, reading, defects', 'Inspection ID', 'Equipment ID → Equipment (DPCN) or Dredgers; Inspector ID → Inspectors', '=COUNTA(Inspections!A2:A)'],
+        ['InspectionChecks', 'One checklist item of one field update', 'Inspection ID + Item', 'Inspection ID → Inspections', '=COUNTA(InspectionChecks!A2:A)'],
+        ['InspectionPhotos', 'One photo taken during a field update (file in Drive)', 'Photo ID', 'Inspection ID → Inspections', '=COUNTA(InspectionPhotos!A2:A)'],
+        ['UnitLocations', 'One period a land-based unit stayed at one site', 'Location ID', 'DPCN → Equipment; Correspondence Code → PGD barangays', '=COUNTA(UnitLocations!A2:A)'],
+        ['UnitStatusChanges', 'One change of a land-based unit\'s status', 'Change ID', 'DPCN → Equipment', '=COUNTA(UnitStatusChanges!A2:A)']];
+      rd.insertRowsAfter(after, lines.length);
+      rd.getRange(after, 1, 1, 5).copyFormatToRange(rd, 1, 5, after + 1, after + lines.length);
+      rd.getRange(after + 1, 1, lines.length, 5).setValues(lines);
+    }
+  } catch (e) { Logger.log('README not updated: ' + e.message); }
+  if (!PropertiesService.getScriptProperties().getProperty('INSP_PEPPER')) PropertiesService.getScriptProperties().setProperty('INSP_PEPPER', Utilities.getUuid() + Utilities.getUuid());
+  CacheService.getScriptCache().remove('settings');
+  Logger.log('Inspector tabs ready' + (made.length ? ' (new: ' + made.join(', ') + ')' : ''));
+  return made;
+}
+
+/* ---------- accounts */
+function inTabs_() { if (!db_().getSheetByName('InspectionPhotos') || !db_().getSheetByName('UnitStatusChanges')) setupInspections(); }   // first use makes the tabs
+function pepper_() {
+  const p = PropertiesService.getScriptProperties(); let v = p.getProperty('INSP_PEPPER');
+  if (!v) { v = Utilities.getUuid() + Utilities.getUuid(); p.setProperty('INSP_PEPPER', v); }
+  return v;
+}
+const pinHash_ = (id, pin) => sha_(pepper_() + '|' + id + '|' + String(pin));
+function newPin_() { let p; do { p = String(Math.floor(Math.random() * 1e6)).padStart(6, '0'); } while (weakPin_(p)); return p; }
+function weakPin_(p) { return !/^\d{6}$/.test(p) || /^(\d)\1+$/.test(p) || '0123456789012'.indexOf(p) >= 0 || '9876543210987'.indexOf(p) >= 0; }
+function inspectors_() {
+  const s = db_().getSheetByName('Inspectors'); if (!s || s.getLastRow() < 2) return [];
+  const v = s.getRange(1, 1, s.getLastRow(), IN_TABS.Inspectors.head.length).getValues(), h = v.shift().map(String), I = k => h.indexOf(k);
+  const f = x => x instanceof Date ? Utilities.formatDate(x, TZ, 'yyyy-MM-dd HH:mm') : String(x || '');
+  return v.map((r, i) => ({ row: i + 2, id: String(r[I('Inspector ID')]).trim(), username: norm_(r[I('Username')]), name: String(r[I('Full Name')] || ''), pos: String(r[I('Position')] || ''), mobile: String(r[I('Mobile')] || ''),
+    office: String(r[I('Office / Unit')] || ''), hash: String(r[I('PIN Hash')] || ''), mustChange: flag_(r[I('Must Change PIN')]), active: r[I('Active')] === '' || flag_(r[I('Active')]),
+    addedBy: String(r[I('Added By')] || ''), addedAt: f(r[I('Added At')]), lastIn: f(r[I('Last Sign-in')]) })).filter(x => x.id);
+}
+function inspCol_(name) { return IN_TABS.Inspectors.head.indexOf(name) + 1; }
+function inspWho_(token) {
+  const id = token && CacheService.getScriptCache().get('itok:' + token);
+  if (!id) throw new Error('SESSION');
+  const me = inspectors_().find(x => x.id === id);
+  if (!me || !me.active) throw new Error('SESSION');
+  return me;
+}
+function inspSignIn(username, pin) {
+  const u = norm_(username), c = CacheService.getScriptCache(), k = 'inspfail:' + u, n = +(c.get(k) || 0);
+  if (!u || !pin) throw new Error('Type your username and PIN.');
+  if (n >= 5) throw new Error('Too many wrong tries. Wait 15 minutes, or ask your office to reset your PIN.');
+  const me = inspectors_().find(x => x.username === u);
+  if (!me || !me.active || me.hash !== pinHash_(me.id, String(pin).trim())) { c.put(k, String(n + 1), 900); throw new Error('Wrong username or PIN.' + (n + 1 >= 3 ? ' ' + (5 - n - 1) + ' tries left.' : '')); }
+  c.remove(k);
+  sh_('Inspectors').getRange(me.row, inspCol_('Last Sign-in')).setValue(tAt_(now_()));
+  const t = Utilities.getUuid(); c.put('itok:' + t, me.id, 21600);
+  return { token: t, mustChange: me.mustChange, name: me.name };
+}
+function inspSignOut(token) { CacheService.getScriptCache().remove('itok:' + token); return true; }
+function inspSetPin(token, oldPin, newPin) {
+  const me = inspWho_(token);
+  if (me.hash !== pinHash_(me.id, String(oldPin || '').trim())) throw new Error('Your current PIN is not right.');
+  newPin = String(newPin || '').trim();
+  if (weakPin_(newPin)) throw new Error('Choose 6 digits that are not all the same and not in order (like 123456).');
+  const s = sh_('Inspectors');
+  s.getRange(me.row, inspCol_('PIN Hash')).setValue(pinHash_(me.id, newPin));
+  s.getRange(me.row, inspCol_('PIN Set At')).setValue(tAt_(now_()));
+  s.getRange(me.row, inspCol_('Must Change PIN')).setValue(false);
+  return true;
+}
+function getInspectors(token, office) {
+  const w = who_(token), cp = caps_(w, office);
+  if (!cp.view) throw new Error('You cannot open this office.');
+  return { office, manage: cp.manage, list: inspectors_().filter(x => x.office === office).map(x => ({ id: x.id, username: x.username, name: x.name, pos: x.pos, mobile: x.mobile, active: x.active, mustChange: x.mustChange, addedBy: x.addedBy, addedAt: x.addedAt, lastIn: x.lastIn })) };
+}
+function saveInspector(token, p) {
+  const w = who_(token), cp = caps_(w, p.office);
+  if (!cp.manage) throw new Error('Only the office account, the head of office or BOE can manage inspectors.');
+  if (!offices_()[p.office]) throw new Error('Office not in the PGD: ' + p.office);
+  inTabs_();
+  const lock = LockService.getScriptLock(); lock.waitLock(30000);
+  try {
+    const all = inspectors_(), s = sh_('Inspectors');
+    if (p.id) {
+      const me = all.find(x => x.id === p.id && x.office === p.office); if (!me) throw new Error('Inspector not found.');
+      if (p.name !== undefined) { if (!String(p.name).trim()) throw new Error('Type the full name.'); s.getRange(me.row, inspCol_('Full Name')).setValue(String(p.name).trim()); }
+      if (p.pos !== undefined) s.getRange(me.row, inspCol_('Position')).setValue(String(p.pos || '').trim());
+      if (p.mobile !== undefined) s.getRange(me.row, inspCol_('Mobile')).setValue(String(p.mobile || '').trim());
+      if (p.active !== undefined) s.getRange(me.row, inspCol_('Active')).setValue(!!p.active);
+      audit_(w.email, '', 'INSPECTOR ' + (p.active === false ? 'DISABLED' : p.active === true ? 'ENABLED' : 'EDITED'), me.username + ' · ' + p.office);
+      return { list: getInspectors(token, p.office).list };
+    }
+    const name = String(p.name || '').trim(); if (!name) throw new Error('Type the inspector\'s full name.');
+    let user = norm_(p.username || '').replace(/[^a-z0-9._]/g, '');
+    if (!user) { const parts = name.toLowerCase().replace(/[^a-z\s]/g, ' ').split(/\s+/).filter(String); user = (parts.length > 1 ? parts[0][0] + parts.slice(1).join('') : parts[0] || 'inspector').slice(0, 20); }
+    if (user.length < 3) throw new Error('The username needs at least 3 letters or numbers.');
+    let u = user, k = 2; while (all.some(x => x.username === u)) { if (p.username) throw new Error('Username "' + user + '" is taken. Choose another.'); u = user + k++; }
+    const id = 'INSP-' + String(all.length + 1).padStart(4, '0') + '-' + Math.floor(100 + Math.random() * 900), pin = newPin_();
+    append_('Inspectors', [[id, u, name, String(p.pos || '').trim(), String(p.mobile || '').trim(), p.office, pinHash_(id, pin), tAt_(now_()), true, true, w.email, tAt_(now_()), '']]);
+    audit_(w.email, '', 'INSPECTOR ADDED', u + ' · ' + name + ' · ' + p.office);
+    return { list: getInspectors(token, p.office).list, made: { id, username: u, name, pin } };
+  } finally { lock.releaseLock(); }
+}
+function resetInspectorPin(token, id) {
+  const w = who_(token), me = inspectors_().find(x => x.id === id);
+  if (!me) throw new Error('Inspector not found.');
+  if (!caps_(w, me.office).manage) throw new Error('Only the office account, the head of office or BOE can reset a PIN.');
+  const pin = newPin_(), s = sh_('Inspectors');
+  s.getRange(me.row, inspCol_('PIN Hash')).setValue(pinHash_(me.id, pin));
+  s.getRange(me.row, inspCol_('PIN Set At')).setValue(tAt_(now_()));
+  s.getRange(me.row, inspCol_('Must Change PIN')).setValue(true);
+  CacheService.getScriptCache().remove('inspfail:' + me.username);
+  audit_(w.email, '', 'INSPECTOR PIN RESET', me.username + ' · ' + me.office);
+  return { username: me.username, name: me.name, pin };
+}
+
+/* ---------- what an inspector works on */
+function rowsOf_(name, col, id) {   // rows of one equipment in a history tab, as objects keyed by header (dates as text)
+  const s = db_().getSheetByName(name); if (!s || s.getLastRow() < 2) return [];
+  const h = s.getRange(1, 1, 1, s.getLastColumn()).getValues()[0].map(String), t = DR_TABS[name] || IN_TABS[name] || {};
+  return rowsFor_(name, col, id).map(x => { const o = { _row: x.row }; h.forEach((k, i) => { let v = x.v[i];
+    if (v instanceof Date) v = Utilities.formatDate(v, TZ, (t.time || []).indexOf(k) >= 0 || k === 'Recorded At' ? 'yyyy-MM-dd HH:mm' : 'yyyy-MM-dd');
+    o[k] = typeof v === 'string' ? v.trim() : v; }); return o; });
+}
+function groupBy_(rows, k) { const o = {}; rows.forEach(r => { (o[r[k]] = o[r[k]] || []).push(r); }); return o; }
+function curLoc_(rows, day) { return rows.filter(r => r['Start Date'] && r['Start Date'] <= day && day <= (r['End Date'] || OPEN_END)).sort((a, b) => a['Start Date'] < b['Start Date'] ? -1 : 1).pop() || null; }
+function curStat_(rows, at) { return rows.filter(r => r['Changed At'] && r['Changed At'] <= at).sort((a, b) => a['Changed At'] < b['Changed At'] ? -1 : 1).pop() || null; }
+function checkItems_() {
+  const out = { Unit: [], Dredger: [] };
+  try { sh_('Codes').getDataRange().getValues().slice(1).forEach(r => { const m = String(r[0]).match(/^Inspection Item \((Unit|Dredger)\)$/); if (m && String(r[1]).trim()) out[m[1]].push(String(r[1]).trim()); }); } catch (e) {}
+  ['Unit', 'Dredger'].forEach(k => { if (!out[k].length) out[k] = CHECKS_DEFAULT[k].slice(); });
+  return out;
+}
+function inspRows_(filter) {   // Inspections tab as objects
+  const s = db_().getSheetByName('Inspections'); if (!s || s.getLastRow() < 2) return [];
+  const v = s.getRange(1, 1, s.getLastRow(), IN_TABS.Inspections.head.length).getValues(), h = v.shift().map(String), t = IN_TABS.Inspections;
+  const out = [];
+  v.forEach((r, i) => { if (!String(r[0]).trim()) return; const o = { _row: i + 2 }; h.forEach((k, j) => { let x = r[j];
+    if (x instanceof Date) x = Utilities.formatDate(x, TZ, (t.time || []).indexOf(k) >= 0 || k === 'Recorded At' ? 'yyyy-MM-dd HH:mm' : 'yyyy-MM-dd');
+    o[k] = typeof x === 'string' ? x.trim() : x; }); if (!filter || filter(o)) out.push(o); });
+  return out;
+}
+function myAssets_(office) {   // land units on the office register and dredgers assigned to the office today, with their latest site and status
+  const today = ymd_(), now = now_(), t = table_('Equipment'), I = t.ix;
+  const rows = t.rows.filter(r => String(r[I['Office / Unit']]) === office && String(r[I['DPCN']]).trim());
+  const ul = groupBy_(drRows_('UnitLocations'), 'DPCN'), us = groupBy_(drRows_('UnitStatusChanges'), 'DPCN');
+  const last = {}; inspRows_(r => r['Office / Unit'] === office && !r['Undone At']).forEach(r => { const k = r['Equipment Kind'] + '|' + r['Equipment ID']; if (!last[k] || r['Inspected At'] > last[k].at) last[k] = { id: r['Inspection ID'], at: r['Inspected At'], status: r['Status'], cond: r['Physical Condition'] }; });
+  const units = rows.map(r => { const id = String(r[I['DPCN']]).trim(), l = curLoc_(ul[id] || [], today), s = curStat_(us[id] || [], now);
+    return { kind: 'Unit', id, type: String(r[I['Type Code']] || ''), desc: String(r[I['Description']] || ''), make: String(r[I['Make and Model']] || ''), plate: String(r[I['Plate No.']] || ''), year: year_(r[I['Model Year']]), reg: String(r[I['Status']] || ''),
+      site: l ? l['Site / Location'] : String(r[I['Current Location']] || ''), lat: l && l['Latitude'] !== '' ? +l['Latitude'] : null, lng: l && l['Longitude'] !== '' ? +l['Longitude'] : null,
+      status: s ? s['Status'] : '', since: s ? s['Changed At'] : '', last: last['Unit|' + id] || null }; });
+  const A = drRows_('DredgerAssignments').filter(a => a['Office / Unit'] === office && a['Start Date'] <= today && today <= (a['End Date'] || OPEN_END)), want = {};
+  A.forEach(a => { want[a['Dredger ID']] = 1; });
+  const dl = groupBy_(drRows_('DredgerLocations'), 'Dredger ID'), ds = groupBy_(drRows_('DredgerStatusChanges'), 'Dredger ID');
+  const dredgers = drRows_('Dredgers').filter(d => want[d['Dredger ID']]).map(d => { const id = d['Dredger ID'], l = curLoc_(dl[id] || [], today), s = curStat_(ds[id] || [], now);
+    return { kind: 'Dredger', id, type: d['Dredger Type'] || '', desc: d['Dredger Name'] || id, make: d['Make and Model'] || '', plate: d['Hull / Serial No.'] || '', year: d['Year Built'] || '', reg: '',
+      site: l ? l['Waterway / Site'] : '', lat: l && l['Latitude'] !== '' ? +l['Latitude'] : null, lng: l && l['Longitude'] !== '' ? +l['Longitude'] : null,
+      status: s ? s['Status'] : '', since: s ? s['Changed At'] : '', last: last['Dredger|' + id] || null }; });
+  return { units, dredgers };
+}
+function inspHome(token) {
+  const me = inspWho_(token), a = myAssets_(me.office), o = offices_()[me.office] || {};
+  const mine = inspRows_(r => r['Inspector ID'] === me.id).sort((x, y) => x['Inspected At'] < y['Inspected At'] ? 1 : -1).slice(0, 20)
+    .map(r => ({ id: r['Inspection ID'], kind: r['Equipment Kind'], eq: r['Equipment ID'], at: r['Inspected At'], status: r['Status'], cond: r['Physical Condition'], site: r['Site / Location'], photos: +r['Photos'] || 0, undone: !!r['Undone At'] }));
+  return { me: { name: me.name, pos: me.pos, username: me.username, office: me.office, region: o.region || '', mustChange: me.mustChange }, units: a.units, dredgers: a.dredgers,
+    statusU: UNIT_STATUS.map(x => ({ code: x[0], meaning: x[1] })), statusD: DR_STATUS.filter(x => x[0] !== 'Disposed').map(x => ({ code: x[0], meaning: x[1] })),
+    conds: COND.map(x => ({ code: x[0], meaning: x[1] })), checks: checkItems_(), results: CHECK_RESULTS, mine, today: ymd_() };
+}
+
+/* ---------- saving a field update: the inspection, its checklist, and the location and status it changes */
+function inspSave(token, p) {
+  const me = inspWho_(token), kind = p.kind === 'Dredger' ? 'Dredger' : 'Unit', id = String(p.id || '').trim();
+  const T = kind === 'Unit' ? { loc: 'UnitLocations', chg: 'UnitStatusChanges', key: 'DPCN', site: 'Site / Location' } : { loc: 'DredgerLocations', chg: 'DredgerStatusChanges', key: 'Dredger ID', site: 'Waterway / Site' };
+  const a = myAssets_(me.office), asset = (kind === 'Unit' ? a.units : a.dredgers).find(x => x.id === id);
+  if (!asset) throw new Error(kind === 'Unit' ? 'This unit is not on ' + me.office + '\'s register.' : 'This dredger is not assigned to ' + me.office + ' today.');
+  const okStatus = (kind === 'Unit' ? UNIT_STATUS : DR_STATUS.filter(x => x[0] !== 'Disposed')).map(x => x[0]);
+  const status = String(p.status || '').trim(); if (status && okStatus.indexOf(status) < 0) throw new Error('Unknown status: ' + status);
+  const cond = String(p.cond || '').trim(); if (cond && !COND.some(x => x[0] === cond)) throw new Error('Unknown condition: ' + cond);
+  let lat = p.lat === '' || p.lat == null ? null : +p.lat, lng = p.lng === '' || p.lng == null ? null : +p.lng;
+  if (lat !== null && (isNaN(lat) || isNaN(lng) || lat < 4 || lat > 22 || lng < 116 || lng > 128)) throw new Error('The position is outside the Philippines. Try getting the location again.');
+  const site = String(p.site || '').trim().slice(0, 200), reading = num_(p.reading);
+  if (!status && !cond && lat === null && !site && reading === '' && !String(p.defects || '').trim() && !String(p.remarks || '').trim() && !(p.checks || []).some(c => c.result && c.result !== 'Not checked') && !(+p.photos > 0))
+    throw new Error('Nothing to save yet. Add the location, status, condition, a reading, the checklist or a photo.');
+  inTabs_();
+  const lock = LockService.getScriptLock(); lock.waitLock(30000);
+  try {
+    const nowS = now_(), today = nowS.slice(0, 10), insId = stamp_('INS'), by = 'Inspector ' + me.username, ops = [], said = [];
+    // location
+    if (lat !== null || site) {
+      const L = rowsOf_(T.loc, 2, id), cur = curLoc_(L, today), h = sh_(T.loc).getRange(1, 1, 1, sh_(T.loc).getLastColumn()).getValues()[0].map(String), C = k => h.indexOf(k) + 1;
+      const curSite = cur ? String(cur[T.site] || '') : '', hasC = cur && cur['Latitude'] !== '' && cur['Longitude'] !== '';
+      const moved = !cur || (site && norm_(site) !== norm_(curSite)) || (lat !== null && hasC && meters_(+cur['Latitude'], +cur['Longitude'], lat, lng) > MOVE_M);
+      const setCell = (row, col, val, rowId) => { const r = sh_(T.loc).getRange(row, C(col)); ops.push({ op: 'set', tab: T.loc, id: rowId, col, old: r.getValue() instanceof Date ? ymd_(r.getValue()) : r.getValue() }); r.setValue(val); };
+      if (moved && cur && cur['Start Date'] === today) {
+        if (site) setCell(cur._row, T.site, site, cur[h[0]]);
+        if (lat !== null) { setCell(cur._row, 'Latitude', lat, cur[h[0]]); setCell(cur._row, 'Longitude', lng, cur[h[0]]); }
+        said.push('Today\'s site updated: ' + (site || curSite));
+      } else if (moved) {
+        if (cur) { setCell(cur._row, 'End Date', dAt_(Utilities.formatDate(new Date(dAt_(today).getTime() - 864e5), TZ, 'yyyy-MM-dd')), cur[h[0]]); }
+        const lid = stamp_('LOC'), row = {}; h.forEach(k => row[k] = '');
+        row[h[0]] = lid; row[T.key] = id; row['Start Date'] = dAt_(today); row['End Date'] = dAt_(OPEN_END); row[T.site] = site || (lat !== null ? 'Position from field update' : '');
+        row['Latitude'] = lat === null ? '' : lat; row['Longitude'] = lng === null ? '' : lng; row['Remarks'] = 'From field update ' + insId; row['Recorded By'] = by; row['Recorded At'] = tAt_(nowS);
+        append_(T.loc, [h.map(k => row[k])]); ops.push({ op: 'add', tab: T.loc, id: lid });
+        said.push(cur ? 'Moved to a new site: ' + (site || 'position recorded') : 'Site recorded: ' + (site || 'position recorded'));
+      } else {
+        if (lat !== null && !hasC) { setCell(cur._row, 'Latitude', lat, cur[h[0]]); setCell(cur._row, 'Longitude', lng, cur[h[0]]); said.push('Position added to the current site'); }
+        else said.push('Site confirmed: ' + curSite);
+      }
+    }
+    // status
+    if (status) {
+      const cur = curStat_(rowsOf_(T.chg, 2, id), nowS);
+      if (!cur || cur['Status'] !== status) {
+        const h = sh_(T.chg).getRange(1, 1, 1, sh_(T.chg).getLastColumn()).getValues()[0].map(String), cid = stamp_('CHG'), row = {};
+        h.forEach(k => row[k] = ''); row[h[0]] = cid; row[T.key] = id; row['Changed At'] = tAt_(nowS); row['Status'] = status;
+        row['Cause / Details'] = String(p.defects || p.remarks || 'Field update').trim().slice(0, 250); row['Reference (Report / Memo No.)'] = insId; row['Recorded By'] = by; row['Recorded At'] = tAt_(nowS);
+        append_(T.chg, [h.map(k => row[k])]); ops.push({ op: 'add', tab: T.chg, id: cid });
+        said.push((cur ? cur['Status'] + ' → ' : 'Status set: ') + status);
+      } else said.push('Status confirmed: ' + status);
+    }
+    const acc = num_(p.acc);
+    append_('Inspections', [[insId, kind, id, me.office, me.id, tAt_(nowS), lat === null ? '' : lat, lng === null ? '' : lng, acc === '' ? '' : Math.round(acc), site, status, cond,
+      String(p.defects || '').trim().slice(0, 1000), reading === '' ? '' : String(p.readType || 'Hour meter'), reading, String(p.remarks || '').trim().slice(0, 1000), 0, JSON.stringify(ops), tAt_(nowS), '', '', '']]);
+    const checks = (p.checks || []).filter(c => c && c.item && CHECK_RESULTS.indexOf(c.result) >= 0 && c.result !== 'Not checked').map(c => [insId, String(c.item).slice(0, 120), c.result, String(c.note || '').slice(0, 300)]);
+    if (checks.length) append_('InspectionChecks', checks);
+    return { id: insId, said, at: nowS };
+  } finally { lock.releaseLock(); }
+}
+function inspFolder_(office) {
+  const p = PropertiesService.getScriptProperties(); let id = p.getProperty('INSP_FOLDER'), root = null;
+  try { if (id) root = DriveApp.getFolderById(id); } catch (e) {}
+  if (!root) { root = DriveApp.createFolder('eFleet Inspection Photos'); p.setProperty('INSP_FOLDER', root.getId()); }
+  const it = root.getFoldersByName(office); return it.hasNext() ? it.next() : root.createFolder(office);
+}
+function inspPhoto(token, insId, dataUrl, caption, takenAt, lat, lng) {
+  const me = inspWho_(token), r = inspRows_(x => x['Inspection ID'] === insId)[0];
+  if (!r || r['Inspector ID'] !== me.id) throw new Error('Field update not found.');
+  if (r['Undone At']) throw new Error('This field update was undone by the office.');
+  const age = (new Date().getTime() - tAt_(r['Recorded At']).getTime()) / 36e5; if (age > 48) throw new Error('Photos can be added within 48 hours of the update.');
+  const m = String(dataUrl || '').match(/^data:(image\/(jpeg|png|webp));base64,(.+)$/); if (!m) throw new Error('That file is not a photo.');
+  const bytes = Utilities.base64Decode(m[3]); if (bytes.length > 8 * 1024 * 1024) throw new Error('The photo is too large (over 8 MB).');
+  const n = (+r['Photos'] || 0) + 1, name = r['Equipment ID'] + ' ' + String(r['Inspected At']).replace(/[: ]/g, '') + ' ' + n + (m[2] === 'png' ? '.png' : '.jpg');
+  const file = inspFolder_(r['Office / Unit']).createFile(Utilities.newBlob(bytes, m[1], name));
+  file.setDescription('eFleet field update ' + insId + ' · ' + r['Equipment ID'] + ' · by ' + me.name + (caption ? ' · ' + caption : ''));
+  const pid = stamp_('PHO'), la = num_(lat), lo = num_(lng);
+  const lock = LockService.getScriptLock(); lock.waitLock(30000);
+  try {
+    append_('InspectionPhotos', [[pid, insId, r['Equipment ID'], file.getId(), String(caption || '').slice(0, 200), takenAt && /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}/.test(takenAt) ? tAt_(takenAt) : tAt_(now_()),
+      la !== '' && la >= 4 && la <= 22 ? la : '', lo !== '' && lo >= 116 && lo <= 128 ? lo : '', tAt_(now_())]]);
+    const fresh = inspRows_(x => x['Inspection ID'] === insId)[0];
+    sh_('Inspections').getRange(fresh._row, IN_TABS.Inspections.head.indexOf('Photos') + 1).setValue((+fresh['Photos'] || 0) + 1);
+  } finally { lock.releaseLock(); }
+  return { photoId: pid, n };
+}
+function inspHistory(token, kind, id) {
+  const me = inspWho_(token), names = {}; inspectors_().forEach(x => { names[x.id] = x.name; });
+  return inspRows_(r => r['Equipment ID'] === id && r['Equipment Kind'] === kind && r['Office / Unit'] === me.office).sort((a, b) => a['Inspected At'] < b['Inspected At'] ? 1 : -1).slice(0, 15)
+    .map(r => ({ id: r['Inspection ID'], at: r['Inspected At'], by: names[r['Inspector ID']] || r['Inspector ID'], status: r['Status'], cond: r['Physical Condition'], site: r['Site / Location'], reading: r['Reading'], readType: r['Reading Type'], defects: r['Defects Found'], photos: +r['Photos'] || 0, undone: !!r['Undone At'] }));
+}
+
+/* ---------- the office side: field updates, and undoing one */
+function fieldScope_(w, office) {   // offices whose field updates this person may see
+  if (office) { if (!caps_(w, office).view) throw new Error('You cannot open this office.'); return o => o === office; }
+  if (w.national) return () => true;
+  const mine = {}; w.m.forEach(x => { mine[x.office] = 1; }); return o => !!mine[o];
+}
+function lastChanger_(rows, r) {   // the latest field update of this equipment that changed something and is not undone
+  return rows.filter(x => x['Equipment ID'] === r['Equipment ID'] && x['Equipment Kind'] === r['Equipment Kind'] && !x['Undone At'] && String(x['Changes Made'] || '[]') !== '[]')
+    .sort((a, b) => a['Recorded At'] < b['Recorded At'] ? -1 : a['Recorded At'] > b['Recorded At'] ? 1 : a._row - b._row).pop() || null;   // same minute: the lower row was saved first
+}
+function getFieldUpdates(token, q) {
+  q = q || {};
+  const w = who_(token), inScope = fieldScope_(w, q.office), days = Math.min(365, Math.max(1, +q.days || 30));
+  const since = Utilities.formatDate(new Date(new Date().getTime() - days * 864e5), TZ, 'yyyy-MM-dd');
+  const all = inspRows_(r => inScope(r['Office / Unit'])), rows = all.filter(r => r['Inspected At'] >= since).sort((a, b) => a['Inspected At'] < b['Inspected At'] ? 1 : -1).slice(0, 400);
+  const names = {}; inspectors_().forEach(x => { names[x.id] = x; });
+  const want = { dpcn: {} }; rows.filter(r => r['Equipment Kind'] === 'Unit').forEach(r => { want.dpcn[r['Equipment ID']] = 1; }); const eq = equipMap_(want).m;
+  const dn = {}; drRows_('Dredgers').forEach(d => { dn[d['Dredger ID']] = d['Dredger Name'] || ''; });
+  const issues = {}; const ck = db_().getSheetByName('InspectionChecks');
+  if (ck && ck.getLastRow() > 1) { const want = {}; rows.forEach(r => { want[r['Inspection ID']] = 1; });
+    ck.getRange(2, 1, ck.getLastRow() - 1, 3).getValues().forEach(c => { if (want[c[0]] && c[2] !== 'OK') issues[c[0]] = (issues[c[0]] || 0) + 1; }); }
+  const list = rows.map(r => { const u = eq[r['Equipment ID']] || {}, ins = names[r['Inspector ID']] || {}, lc = lastChanger_(all, r);
+    return { id: r['Inspection ID'], kind: r['Equipment Kind'], eq: r['Equipment ID'], what: r['Equipment Kind'] === 'Dredger' ? dn[r['Equipment ID']] || 'Dredger' : (u.desc || u.type || ''), office: r['Office / Unit'],
+      by: ins.name || r['Inspector ID'], at: r['Inspected At'], lat: r['Latitude'] === '' ? null : +r['Latitude'], lng: r['Longitude'] === '' ? null : +r['Longitude'], site: r['Site / Location'], status: r['Status'], cond: r['Physical Condition'],
+      defects: r['Defects Found'], readType: r['Reading Type'], reading: r['Reading'], photos: +r['Photos'] || 0, issues: issues[r['Inspection ID']] || 0, undone: r['Undone At'] ? { at: r['Undone At'], by: r['Undone By'], why: r['Undo Reason'] } : null,
+      canUndo: !r['Undone At'] && caps_(w, r['Office / Unit']).manage && (String(r['Changes Made'] || '[]') === '[]' || (lc && lc['Inspection ID'] === r['Inspection ID'])) }; });
+  const offs = {}; list.forEach(x => { offs[x.office] = 1; });
+  return { days, list, inspectors: inspectors_().filter(x => inScope(x.office) && x.active).length, offices: Object.keys(offs).length };
+}
+function getFieldUpdate(token, id) {
+  const w = who_(token), r = inspRows_(x => x['Inspection ID'] === id)[0];
+  if (!r || !fieldScope_(w)(r['Office / Unit']) && !caps_(w, r['Office / Unit']).view) throw new Error('Field update not found.');
+  const checks = rowsOf_('InspectionChecks', 1, id).map(c => ({ item: c['Item'], result: c['Result'], note: c['Note'] }));
+  const photos = rowsOf_('InspectionPhotos', 2, id).map(ph => { let src = '';
+    try { const b = DriveApp.getFileById(ph['Drive File ID']).getBlob(); src = 'data:' + b.getContentType() + ';base64,' + Utilities.base64Encode(b.getBytes()); } catch (e) {}
+    return { id: ph['Photo ID'], caption: ph['Caption'], at: ph['Taken At'], src, url: 'https://drive.google.com/file/d/' + ph['Drive File ID'] + '/view' }; });
+  const ins = inspectors_().find(x => x.id === r['Inspector ID']) || {};
+  let ops = []; try { ops = JSON.parse(r['Changes Made'] || '[]'); } catch (e) {}
+  const lc = ops.length ? lastChanger_(inspRows_(x => x['Equipment ID'] === r['Equipment ID']), r) : null;
+  const canUndo = !r['Undone At'] && caps_(w, r['Office / Unit']).manage && (!ops.length || (lc && lc['Inspection ID'] === id));
+  return { id, canUndo: !!canUndo, kind: r['Equipment Kind'], eq: r['Equipment ID'], office: r['Office / Unit'], by: ins.name || r['Inspector ID'], byPos: ins.pos || '', byUser: ins.username || '', at: r['Inspected At'],
+    lat: r['Latitude'] === '' ? null : +r['Latitude'], lng: r['Longitude'] === '' ? null : +r['Longitude'], acc: r['Accuracy (m)'], site: r['Site / Location'], status: r['Status'], cond: r['Physical Condition'],
+    defects: r['Defects Found'], readType: r['Reading Type'], reading: r['Reading'], remarks: r['Remarks'], checks, photos, changes: ops.length,
+    undone: r['Undone At'] ? { at: r['Undone At'], by: r['Undone By'], why: r['Undo Reason'] } : null };
+}
+function undoFieldUpdate(token, id, reason) {
+  const w = who_(token), lock = LockService.getScriptLock(); lock.waitLock(30000);
+  try {
+    const all = inspRows_(), r = all.find(x => x['Inspection ID'] === id);
+    if (!r) throw new Error('Field update not found.');
+    if (!caps_(w, r['Office / Unit']).manage) throw new Error('Only the office account, the head of office or BOE can undo a field update.');
+    if (r['Undone At']) throw new Error('This field update was already undone.');
+    let ops = []; try { ops = JSON.parse(r['Changes Made'] || '[]'); } catch (e) { throw new Error('The changes of this update cannot be read, so it cannot be undone here. Fix the rows in the sheet.'); }
+    if (ops.length) { const lc = lastChanger_(all, r); if (!lc || lc['Inspection ID'] !== id) throw new Error('A later field update of this equipment changed its site or status. Undo that one first.'); }
+    ops.slice().reverse().forEach(o => {
+      const s = sh_(o.tab), found = rowsFor_(o.tab, 1, o.id)[0];
+      if (!found) return;
+      if (o.op === 'add') s.deleteRow(found.row);
+      else if (o.op === 'set') { const h = s.getRange(1, 1, 1, s.getLastColumn()).getValues()[0].map(String), c = h.indexOf(o.col) + 1;
+        if (c) s.getRange(found.row, c).setValue(/^\d{4}-\d{2}-\d{2}$/.test(String(o.old)) ? dAt_(o.old) : o.old); }
+    });
+    const s = sh_('Inspections'), H = IN_TABS.Inspections.head;
+    s.getRange(r._row, H.indexOf('Undone At') + 1, 1, 3).setValues([[tAt_(now_()), w.email, String(reason || '').trim().slice(0, 300)]]);
+    audit_(w.email, '', 'FIELD UPDATE UNDONE', id + ' · ' + r['Equipment ID'] + (reason ? ' · ' + reason : ''));
+    return { id, reverted: ops.length };
+  } finally { lock.releaseLock(); }
+}
+function unitField_(dpcn) {   // latest field site and status of one land unit, for its profile
+  try {
+    const today = ymd_(), l = curLoc_(rowsOf_('UnitLocations', 2, dpcn), today), s = curStat_(rowsOf_('UnitStatusChanges', 2, dpcn), now_());
+    const names = {}; inspectors_().forEach(x => { names[x.id] = x.name; });
+    const ins = inspRows_(r => r['Equipment Kind'] === 'Unit' && r['Equipment ID'] === String(dpcn) && !r['Undone At']).sort((a, b) => a['Inspected At'] < b['Inspected At'] ? 1 : -1).slice(0, 5)
+      .map(r => ({ id: r['Inspection ID'], at: r['Inspected At'], by: names[r['Inspector ID']] || '', status: r['Status'], cond: r['Physical Condition'], site: r['Site / Location'], reading: r['Reading'], readType: r['Reading Type'], photos: +r['Photos'] || 0 }));
+    return { site: l ? l['Site / Location'] : '', since: l ? l['Start Date'] : '', lat: l && l['Latitude'] !== '' ? +l['Latitude'] : null, lng: l && l['Longitude'] !== '' ? +l['Longitude'] : null,
+      status: s ? s['Status'] : '', statusAt: s ? s['Changed At'] : '', recent: ins };
+  } catch (e) { return null; }
+}
+
 /* ------------------------------------------------------------------ registry and unit profile */
 function searchUnits(token, q) {
   who_(token);
@@ -919,7 +1315,7 @@ function getUnit(token, dpcn) {
   catch (e) { hist = rowsFor_('UnitMonth', 2, dpcn).map(x => [x.v[0], x.v[2], x.v[3], x.v[4], x.v[5], x.v[6], x.v[7], x.v[8]]); }
   hist = hist.map(h => ({ rid: h[0], period: String(h[0]).slice(0, 7), office: String(h[0]).slice(8), A: h[1], B: h[2], C: h[3], D: h[4], F: h[5], H: h[6], K: h[7] }))
     .sort((a, b) => a.period < b.period ? -1 : 1);
-  return { unit, prop, hist };
+  return { unit, prop, hist, field: unitField_(dpcn) };
 }
 
 /* ------------------------------------------------------------------ team (Users tab) */
@@ -1155,6 +1551,7 @@ function setup() {
   ensureCols_();
   regSheet_();
   try { setupDredgers(); } catch (e) { Logger.log('Dredger tabs not set up: ' + e.message); }
+  try { setupInspections(); } catch (e) { Logger.log('Inspector tabs not set up: ' + e.message); }
   if (!db_().getSheetByName('ReportStats')) try { buildStats(); } catch (e) { Logger.log('ReportStats not built yet: ' + e.message); }
   Logger.log('Registration memos go to Drive folder: ' + memoFolder_().getName());
   Logger.log(Object.keys(offices_()).length + ' reporting offices from the PGD; ' + sh_('Equipment').getLastRow() + ' equipment rows');
