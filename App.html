@@ -20,6 +20,10 @@ button,input,select,textarea{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--or2);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 [hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@media (hover:none) and (pointer:coarse){   /* phones and tablets: Safari zooms the page into any text box under 16 px, so every box is 16 px */
+ input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not(.code),select,textarea{font-size:16px!important}
+}
 
 /* sign-in */
 .lcard{width:min(440px,100%);background:linear-gradient(180deg,#121213,#0A0A0B);border-radius:38px;padding:34px 30px 30px;position:relative;
@@ -100,8 +104,8 @@ html.classic .dktab{display:none}
 main{overflow:auto;padding:20px 26px 120px;scroll-behavior:smooth}
 .top{display:flex;align-items:center;gap:12px;margin:0 auto 18px;max-width:1500px;flex-wrap:wrap}
 .top h1{flex:1;font-size:22px;font-weight:600;margin:0;letter-spacing:-.01em}
-.top h1 small{display:block;font-size:13px;color:var(--mu);font-weight:500;white-space:nowrap}
-.top h1{flex:1 0 auto}   /* the title keeps its line; the search bar gives way */
+.top h1 small{display:block;font-size:13px;color:var(--mu);font-weight:500}
+@media(min-width:761px){.top h1{flex:1 0 auto}.top h1 small{white-space:nowrap}}   /* wide screens: the title keeps its line, the search bar gives way */
 /* search bar at the top: units, dredgers and dredging sites, field locations, types, offices */
 .gs{position:relative;flex:0 1 460px;min-width:240px;display:flex;align-items:center;gap:10px;height:44px;padding:0 12px 0 16px;border-radius:999px;
 background:linear-gradient(180deg,#1C1C1F,#141416);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),0 8px 20px rgba(0,0,0,.35);transition:box-shadow .3s}
@@ -2036,7 +2040,7 @@ function drawDash(D) {
   drawCharts(D, first);
   requestAnimationFrame(() => requestAnimationFrame(() => {
     $$('#dSeg i').forEach(s => s.style.flexBasis = 'calc((100% - 6px) * ' + (+s.dataset.w / 100) + ')');
-    $$('#dBars .hb').forEach(r => { const w = r.querySelector('i').dataset.w; r.querySelector('i').style.width = w + '%'; r.querySelector('em').style.left = w + '%'; });
+    $$('#dBars .hb').forEach(r => { const w = r.querySelector('i').dataset.w; r.querySelector('i').style.width = w + '%'; r.querySelector('em').style.left = 'min(' + w + '%, calc(100% - ' + (r.querySelector('em').offsetWidth + 2) + 'px))'; });
   }));
   $$('#dSeg i').forEach(s => { const k = s.dataset.k; s.onpointermove = e => vtip(e, `<b>${DNAME[k]} (${k})</b>${trow(DCOL[k], 'Days', N(dd[k], 0))}${trow('', 'Share', N(pc(dd[k], tot), 1) + '%')}`); s.onpointerleave = () => vtip(); });
   $('#dTbl').onclick = () => {
@@ -2749,7 +2753,7 @@ async function drawFleet() {
           <div class="dlist">${F.statuses.slice(0, 8).map(t => `<div class="dl" role="button" tabindex="0" data-st="${esc(t.status)}"><i style="background:#77777F"></i>${esc(t.status)}<b>${N(t.n, 0)}</b><small>${N(pc(t.n, F.total), 1)}%</small><em class="ti ti-chevron-right"></em></div>`).join('')}</div></div></div></div>`;
   $$('#fb .dl').forEach(x => { const open = () => x.dataset.ty !== undefined ? unitListDlg({ type: x.dataset.ty }, x.dataset.lb, 'Type ' + x.dataset.ty) : unitListDlg({ status: x.dataset.st }, x.dataset.st, 'Status on the register');
     x.onclick = open; x.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } }; });
-  requestAnimationFrame(() => requestAnimationFrame(() => $$('#flBars .hb').forEach(r => { const i = r.querySelector('i'), w = i.dataset.w; i.style.width = w + '%'; r.querySelector('em').style.left = w + '%'; })));
+  requestAnimationFrame(() => requestAnimationFrame(() => $$('#flBars .hb').forEach(r => { const i = r.querySelector('i'), w = i.dataset.w; i.style.width = w + '%'; r.querySelector('em').style.left = 'min(' + w + '%, calc(100% - ' + (r.querySelector('em').offsetWidth + 2) + 'px))'; })));
   $$('#flBars [data-r]').forEach(x => x.onclick = () => { FL.region = x.dataset.r; drawFleet(); $('#main').scrollTop = 0; });
   $$('#flBars [data-o]').forEach(x => x.onclick = () => { FL.office = x.dataset.o; drawFleet(); $('#main').scrollTop = 0; });
   const bk = $('#flBack'); if (bk) bk.onclick = () => { FL.region = ''; drawFleet(); };
