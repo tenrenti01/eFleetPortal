@@ -5,20 +5,467 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>eFleet · DPWH Bureau of Equipment</title>
 <meta name="description" content="eFleet, the DPWH heavy equipment portal for monthly ESPMUR and EDAUR reports">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preload" as="image" href="efleet-wordmark-t.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
-html,body{margin:0;height:100%;background:radial-gradient(120% 90% at 50% 18%,#C4560F 0%,#963A07 48%,#4A1C04 100%) #7a2f06;font-family:Manrope,"Segoe UI",system-ui,sans-serif}
-iframe{position:fixed;inset:0;border:0;width:100%;height:100%;opacity:0;transition:opacity .6s cubic-bezier(.2,.8,.2,1)}
-iframe.on{opacity:1}
-.load{position:fixed;inset:0;display:grid;place-items:center;color:#fff;text-align:center;transition:opacity .5s}
-.load b{display:grid;place-items:center;width:84px;height:84px;margin:0 auto 16px;border-radius:50%;font-size:26px;font-weight:800;
-background:radial-gradient(circle at 32% 28%,#FFA05A,#F2600E 48%,#7A2B05 100%);box-shadow:0 0 0 4px #fff,0 18px 40px rgba(0,0,0,.35);animation:p 1.6s ease-in-out infinite}
-.load a{color:#fff}
-@keyframes p{50%{transform:scale(.94)}}
+html,body{margin:0;height:100%;background:#050302;font-family:Manrope,"Segoe UI",system-ui,sans-serif;overflow:hidden}
+iframe{position:fixed;inset:0;border:0;width:100%;height:100%}
+/* the opening: canvas for light and particles, text under the logo, and two small buttons */
+#intro{position:fixed;inset:0;z-index:5;background:#050302;transition:background .4s}
+#intro.live{background:transparent}
+#intro.gone{display:none}
+#intro.through{pointer-events:none}
+#intro canvas{position:absolute;inset:0;width:100%;height:100%}
+.itext{position:absolute;left:0;right:0;display:grid;justify-items:center;gap:10px;pointer-events:none}
+.isub{display:flex;align-items:center;gap:14px;font-size:clamp(10px,1.3vw,14px);font-weight:700;letter-spacing:.42em;color:#FFB27A;text-transform:uppercase;opacity:0}
+.isub span{margin-right:-.42em}
+.isub i{display:block;width:40px;height:2px;border-radius:2px;background:linear-gradient(90deg,rgba(255,107,20,0),#FF6B14);transform:scaleX(0)}
+.isub i:last-child{background:linear-gradient(90deg,#FF6B14,rgba(255,107,20,0))}
+.itag{display:grid;justify-items:center;font-size:clamp(14px,1.7vw,20px);font-weight:800;font-style:italic;color:#FFF4EA;opacity:0}
+.itag svg{width:clamp(150px,18vw,230px);height:14px;margin-top:2px}
+.itag path{stroke-dasharray:240;stroke-dashoffset:240}
+.iwait{font-size:13px;font-weight:600;color:rgba(255,214,180,.7);opacity:0;transition:opacity .6s}
+.ictl{position:absolute;right:18px;bottom:18px;display:flex;gap:8px;opacity:0;transition:opacity .8s}
+.ictl.on{opacity:1}
+.ictl button{display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 15px;border-radius:999px;border:1px solid rgba(255,160,90,.28);background:rgba(20,10,4,.55);color:#FFD9BD;font:700 13px Manrope,"Segoe UI",sans-serif;cursor:pointer;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:background .25s,border-color .25s}
+.ictl button:hover{background:rgba(255,107,20,.25);border-color:rgba(255,160,90,.6)}
+.ictl svg{width:17px;height:17px}
+.ihelp{position:absolute;left:0;right:0;bottom:22px;text-align:center;font-size:13px;color:rgba(255,214,180,.75);opacity:0;transition:opacity .6s;pointer-events:auto}
+.ihelp a{color:#FFB27A}
 </style>
 </head>
 <body>
-<div class="load" id="load"><div><b>eF</b>Opening eFleet…<br><small>If it does not open, <a href="https://script.google.com/macros/s/AKfycbxjgJlp7erILvbLyE2xMnPnEIgkTn1WArYm6yMc1Y868_LgmOxSnjiLxDdH4omQVksodg/exec">use the direct link</a>.</small></div></div>
-<iframe id="app" title="eFleet" src="https://script.google.com/macros/s/AKfycbxjgJlp7erILvbLyE2xMnPnEIgkTn1WArYm6yMc1Y868_LgmOxSnjiLxDdH4omQVksodg/exec"
- onload="this.classList.add('on');document.getElementById('load').style.opacity=0" allow="clipboard-write"></iframe>
+<iframe id="app" title="eFleet" src="https://script.google.com/macros/s/AKfycbxjgJlp7erILvbLyE2xMnPnEIgkTn1WArYm6yMc1Y868_LgmOxSnjiLxDdH4omQVksodg/exec" allow="clipboard-write"></iframe>
+<div id="intro" aria-label="eFleet opening">
+  <canvas id="fx" aria-hidden="true"></canvas>
+  <div class="itext" id="itext">
+    <div class="isub" id="isub"><i></i><span>DPWH · Bureau of Equipment</span><i></i></div>
+    <div class="itag" id="itag"><span>One record for the whole fleet.</span><svg viewBox="0 0 240 16" aria-hidden="true"><path d="M4 12C70 4 150 2 236 6" fill="none" stroke="#FF6B14" stroke-width="3" stroke-linecap="round"/></svg></div>
+    <div class="iwait" id="iwait">Opening eFleet…</div>
+  </div>
+  <div class="ictl" id="ictl">
+    <button type="button" id="bSound" aria-label="Turn the sound on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path id="sOn" d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/><path id="sOff" d="m22 9-6 6M16 9l6 6"/></svg><span>Sound</span></button>
+    <button type="button" id="bSkip" aria-label="Skip the opening"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 4 10 8-10 8V4ZM19 5v14"/></svg><span>Skip</span></button>
+  </div>
+  <div class="ihelp" id="ihelp">eFleet is taking long to open. <a href="https://script.google.com/macros/s/AKfycbxjgJlp7erILvbLyE2xMnPnEIgkTn1WArYm6yMc1Y868_LgmOxSnjiLxDdH4omQVksodg/exec">Use the direct link</a>.</div>
+</div>
+<script>
+/* ===== eFleet opening: the Mind Forge particle opening, in eFleet orange on a dark screen =====
+   Same parts and durations as the Mind Forge opening the user picked:
+   dark pause, first sparks, burst into two waving seas of light, fly into the logo, glowing logo,
+   warm orange light opens from the centre (instead of white daylight), tagline, glow sweep with a TING,
+   then the logo breaks into sparks that fly off and eFleet shows underneath.
+   The logo waits on screen until eFleet has loaded (it sends "ready"), so the opening also covers the loading time. */
+const EF_TIMING = {dark:400, appear:600, spread:1500, spreadStagger:150, seaHold:500, fly:1750, fill:1000, darkLogoHold:1500, daylight:1100, taglineDelay:1600, preGlow:1450, glow:1900, tingAt:80, holdAfter:1700, scatter:1400, scatterStagger:300};
+const EF_QUICK = {dark:250, appear:300, spread:750, spreadStagger:100, seaHold:250, fly:900, fill:500, darkLogoHold:750, daylight:550, taglineDelay:800, preGlow:750, glow:950, tingAt:80, holdAfter:850, scatter:700, scatterStagger:150};
+const EF_SOUND = {master:100, birth:100, spread:100, sea:100, fly:100, solid:100, daylight:100, shimmer:100, ting:35, scatter:100};
+const LOGO_SRC = 'efleet-wordmark-t.png', LOGO_AR = 893 / 289;
+
+function efSchedule(T){
+  const s = {};
+  s.appear = T.dark; s.spread = s.appear + T.appear; s.seaFull = s.spread + T.spread + T.spreadStagger;
+  s.morph = s.seaFull + T.seaHold; s.full = s.morph + T.fly + T.fill; s.bright = s.full + T.darkLogoHold;
+  s.crisp = s.bright + T.taglineDelay; s.sweep = s.bright + T.daylight + T.preGlow; s.ting = s.sweep + T.glow * T.tingAt / 100;
+  s.scatter = s.sweep + T.glow + T.holdAfter; s.end = s.scatter + T.scatterStagger + T.scatter + 300;
+  return s;
+}
+
+/* ---------- sounds, made in the browser (same as Mind Forge) ---------- */
+function makeSfx(ac, levels){
+  let LV = Object.assign({}, EF_SOUND, levels || {}), cur = "master";
+  const master = ac.createGain(); master.gain.value = .85 * LV.master / 100;
+  const comp = ac.createDynamicsCompressor(); comp.threshold.value = -16; comp.ratio.value = 3;
+  master.connect(comp); comp.connect(ac.destination);
+  const verb = ac.createConvolver(), n = Math.floor(ac.sampleRate * 2.6), ir = ac.createBuffer(2, n, ac.sampleRate);
+  for (let c = 0; c < 2; c++){ const d = ir.getChannelData(c); for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 2.6); }
+  verb.buffer = ir; const wet = ac.createGain(); wet.gain.value = .8; verb.connect(wet); wet.connect(master);
+  const nb = ac.createBuffer(1, ac.sampleRate * 2, ac.sampleRate); { const d = nb.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; }
+  const send = (node, dry, w) => { const p = ac.createGain(); p.gain.value = (LV[cur] == null ? 100 : LV[cur]) / 100; node.connect(p); const a = ac.createGain(); a.gain.value = dry; p.connect(a); a.connect(master); if (w) { const b = ac.createGain(); b.gain.value = w; p.connect(b); b.connect(verb); } };
+  const noise = (t, dur) => { const s = ac.createBufferSource(); s.buffer = nb; s.loop = true; s.start(t, Math.random()); s.stop(t + dur); return s; };
+  const env = (g, t, a, peak, rel) => { g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(peak, t + a); g.gain.exponentialRampToValueAtTime(.0001, t + a + rel); };
+  const tone = (t, f, type, peak, a, rel, dry, w, det) => { const o = ac.createOscillator(), g = ac.createGain(); o.type = type; o.frequency.setValueAtTime(f, t); o.detune.value = det || 0; env(g, t, a, peak, rel); o.connect(g); send(g, dry, w); o.start(t); o.stop(t + a + rel + .05); };
+  return {
+    birth(t){ cur = "birth";
+      const o = ac.createOscillator(), g = ac.createGain(); o.type = "sine"; o.frequency.setValueAtTime(660, t); o.frequency.exponentialRampToValueAtTime(1320, t + .9);
+      g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.08, t + .5); g.gain.exponentialRampToValueAtTime(.0001, t + 1.8); o.connect(g); send(g, .6, .8); o.start(t); o.stop(t + 1.9);
+      this.sparkles(t + .1, .7, 12, 2640); },
+    spread(t, dur){ cur = "spread"; this.air(t, dur, 7000, 2600, .05); this.sparkles(t, dur * .8, 30, 1320); },
+    ambience(t){ cur = "sea";
+      const out = ac.createGain(); out.gain.setValueAtTime(.0001, t); out.gain.exponentialRampToValueAtTime(1, t + 1.2); send(out, .7, .8);
+      const k = [1, 1.125, 1.25, 1.5, 1.667, 2];
+      for (let i = 0; i < 70; i++) { const at = t + i * .17 + Math.random() * .12, o = ac.createOscillator(), g = ac.createGain();
+        o.type = "sine"; o.frequency.value = 1760 * k[(Math.random() * k.length) | 0]; env(g, at, .01, .022 + Math.random() * .022, .5 + Math.random() * .4); o.connect(g); g.connect(out); o.start(at); o.stop(at + 1); }
+      return out; },
+    air(t, dur, f0, f1, peak){ const s = noise(t, dur + .1), hp = ac.createBiquadFilter(), g = ac.createGain(); hp.type = "highpass"; hp.Q.value = .7; hp.frequency.setValueAtTime(f0, t); hp.frequency.exponentialRampToValueAtTime(f1, t + dur); g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(peak, t + dur * .6); g.gain.exponentialRampToValueAtTime(.0001, t + dur); s.connect(hp); hp.connect(g); send(g, .7, .6); },
+    sparkles(t, dur, count, lo){ const k = [1, 1.125, 1.25, 1.5, 1.667, 2, 2.25, 2.5, 3]; for (let i = 0; i < count; i++) tone(t + Math.pow(Math.random(), .85) * dur, lo * k[(Math.random() * k.length) | 0], "sine", .014 + Math.random() * .018, .004, .25 + Math.random() * .4, .45, .8); },
+    morph(t, dur){ cur = "fly"; this.sparkles(t + .1, dur, 90, 1320); [1320, 1480, 1760, 1980, 2217, 2640].forEach((f, i) => tone(t + dur * (.12 + .14 * i), f, "sine", .07, .01, 1.2, .5, .8)); },
+    form(t){ cur = "solid";
+      const s = noise(t - .7, .72), lp = ac.createBiquadFilter(), sg = ac.createGain(); lp.type = "highpass"; lp.frequency.setValueAtTime(1800, t - .7); lp.frequency.exponentialRampToValueAtTime(6500, t); sg.gain.setValueAtTime(.0001, t - .7); sg.gain.exponentialRampToValueAtTime(.07, t - .02); sg.gain.linearRampToValueAtTime(.0001, t + .03); s.connect(lp); lp.connect(sg); send(sg, .7, .4);
+      const o = ac.createOscillator(), g = ac.createGain(); o.type = "sine"; o.frequency.setValueAtTime(130, t); o.frequency.exponentialRampToValueAtTime(90, t + .35); env(g, t, .01, .22, .45); o.connect(g); send(g, .9, .25); o.start(t); o.stop(t + .6);
+      [440, 554.37, 659.25, 880, 1108.73].forEach((f, i) => tone(t + .02 * i, f, "sine", .04, .2, 2.4, .6, .7, i % 2 ? 4 : -4)); },
+    swell(t, dur){ cur = "daylight";
+      const lp = ac.createBiquadFilter(), g = ac.createGain(); lp.type = "lowpass"; lp.Q.value = .7; lp.frequency.setValueAtTime(1200, t); lp.frequency.exponentialRampToValueAtTime(6000, t + dur); g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.17, t + dur * .75); g.gain.exponentialRampToValueAtTime(.0001, t + dur + 1.4); lp.connect(g); send(g, .7, .8);
+      [659.25, 880, 1108.73, 1318.51, 1760].forEach((f, i) => { const o = ac.createOscillator(), og = ac.createGain(); o.type = "sine"; o.frequency.value = f; o.detune.value = i % 2 ? 7 : -7; og.gain.value = .22; o.connect(og); og.connect(lp); o.start(t); o.stop(t + dur + 1.5); });
+      this.air(t, dur, 1500, 6000, .07); },
+    shimmer(t, dur){ cur = "shimmer"; const s = noise(t, dur + .1), hp = ac.createBiquadFilter(), g = ac.createGain(); hp.type = "highpass"; hp.frequency.setValueAtTime(3000, t); hp.frequency.exponentialRampToValueAtTime(9000, t + dur); g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.11, t + dur * .5); g.gain.exponentialRampToValueAtTime(.0001, t + dur); s.connect(hp); hp.connect(g); send(g, .6, .6); this.sparkles(t, dur * .9, 22, 2640); },
+    ting(t){ cur = "ting"; const f = 1760;
+      [[1, .48, 3.6], [2.0, .11, 1.7], [2.76, .2, 2.0], [5.40, .09, .9], [8.93, .045, .5]].forEach(([m, a, d]) => tone(t, f * m, "sine", a, .002, d, .8, .6));
+      tone(t, f * 1.004, "sine", .17, .002, 3.0, .5, .55);
+      const s = noise(t, .04), hp = ac.createBiquadFilter(), g = ac.createGain(); hp.type = "highpass"; hp.frequency.value = 6000; env(g, t, .001, .07, .03); s.connect(hp); hp.connect(g); send(g, .6, .2); },
+    scatter(t){ cur = "scatter"; this.air(t, 1.3, 3000, 7000, .05); this.sparkles(t, 1.2, 28, 1760); }
+  };
+}
+
+/* ---------- the opening ---------- */
+function EFIntro(o){
+  const cv = o.canvas;
+  let T = Object.assign({}, EF_TIMING, o.timing || {});
+  const DOT = [255, 140, 60], CORE = [255, 218, 178];
+  let W = 0, H = 0, DPR = 1, ctx = null, bgc = null, wbg = null, sprite = null;
+  let N = 0, NL = 0, LR = 1.6, F = 1, NEAR = .8, FAR = 9.4, XR = 8, H0 = 1.25, RS = 6;
+  let wx, wz, side, seed, uFly, curv, lx, ly, lc, ldist, gx, gy, uSc, curv2, jx, jy, uSp;
+  let L = null, ready = false, raf = 0, playing = false, t0 = 0, prevT = -1, tCur = 0;
+  let delayMorph = 0, delayScatter = 0, skipAt = null, skipReq = false, wantEnd = false, amb = null;
+  const fired = {};
+  const ease = k => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+  const clamp01 = v => v < 0 ? 0 : v > 1 ? 1 : v;
+  const mk = (w, h) => { const c = document.createElement("canvas"); c.width = Math.max(1, Math.round(w)); c.height = Math.max(1, Math.round(h)); return c; };
+
+  function eff(){
+    const s = efSchedule(T), m = delayMorph, E = Object.assign({}, s, { bDur: T.daylight });
+    ["morph", "full", "bright", "crisp", "sweep", "ting", "scatter"].forEach(k => E[k] = s[k] + m);
+    E.scatter += delayScatter;
+    if (skipAt !== null && skipAt < E.scatter) {
+      E.scatter = skipAt;
+      if (E.bright > E.scatter) { E.bright = E.scatter; E.bDur = 520; }
+      ["morph", "full", "crisp", "sweep", "ting"].forEach(k => { if (E[k] > E.scatter) E[k] = Infinity; });
+    }
+    E.end = E.scatter + T.scatterStagger + T.scatter + 300;
+    return E;
+  }
+
+  function size(){
+    W = Math.max(200, innerWidth); H = Math.max(200, innerHeight); DPR = Math.min(window.devicePixelRatio || 1, 2);
+    cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR); ctx = cv.getContext("2d");
+    F = .9 * H; XR = (W / 2) / F * FAR * 1.15; RS = 6.2 * Math.min(1.25, H / 860);
+    /* the deep light behind the seas: warm orange instead of teal */
+    bgc = mk(cv.width, cv.height);
+    let g = bgc.getContext("2d"); g.scale(DPR, DPR);
+    g.fillStyle = "#050302"; g.fillRect(0, 0, W, H);
+    let r = g.createRadialGradient(W / 2, H / 2, 0, W / 2, H / 2, Math.max(W, H) * .75);
+    r.addColorStop(0, "rgba(110,40,6,.55)"); r.addColorStop(1, "rgba(5,3,2,0)"); g.fillStyle = r; g.fillRect(0, 0, W, H);
+    for (const y of [0, H]) {
+      r = g.createRadialGradient(W / 2, y, 0, W / 2, y, Math.max(W * .55, H * .7));
+      r.addColorStop(0, "rgba(255,112,26,.42)"); r.addColorStop(.45, "rgba(140,52,8,.18)"); r.addColorStop(1, "rgba(5,3,2,0)");
+      g.fillStyle = r; g.fillRect(0, 0, W, H);
+    }
+    g.globalCompositeOperation = "lighter";
+    const Lr = Math.hypot(W, H) * .6;
+    for (let i = 0; i < 150; i++) {
+      const a = Math.random() * Math.PI * 2, ex = W / 2 + Math.cos(a) * Lr, ey = H / 2 + Math.sin(a) * Lr;
+      const lg = g.createLinearGradient(W / 2, H / 2, ex, ey), al = .015 + Math.random() * .045;
+      lg.addColorStop(0, "rgba(255,150,70,0)"); lg.addColorStop(.35, "rgba(255,150,70," + al + ")"); lg.addColorStop(1, "rgba(255,150,70,0)");
+      g.strokeStyle = lg; g.lineWidth = .6 + Math.random() * 2.2; g.beginPath(); g.moveTo(W / 2, H / 2); g.lineTo(ex, ey); g.stroke();
+    }
+    g.globalCompositeOperation = "source-over";
+    const band = g.createLinearGradient(0, H * .3, 0, H * .7);
+    band.addColorStop(0, "rgba(5,3,2,0)"); band.addColorStop(.5, "rgba(5,3,2,.55)"); band.addColorStop(1, "rgba(5,3,2,0)");
+    g.fillStyle = band; g.fillRect(0, H * .3, W, H * .4);
+    /* the warm light that opens from the centre: dark screen lit in orange, with the logo's corner arcs */
+    wbg = mk(cv.width, cv.height);
+    g = wbg.getContext("2d"); g.scale(DPR, DPR);
+    g.fillStyle = "#070403"; g.fillRect(0, 0, W, H);
+    const M = Math.max(W, H);
+    r = g.createRadialGradient(W / 2, H * .45, 0, W / 2, H * .45, M * .6); r.addColorStop(0, "rgba(255,107,20,.16)"); r.addColorStop(1, "rgba(255,107,20,0)"); g.fillStyle = r; g.fillRect(0, 0, W, H);
+    r = g.createRadialGradient(W * .96, -H * .1, 0, W * .96, -H * .1, M * .62); r.addColorStop(0, "rgba(255,107,20,.30)"); r.addColorStop(1, "rgba(255,107,20,0)"); g.fillStyle = r; g.fillRect(0, 0, W, H);
+    r = g.createRadialGradient(W * .02, H * 1.1, 0, W * .02, H * 1.1, M * .55); r.addColorStop(0, "rgba(255,107,20,.22)"); r.addColorStop(1, "rgba(255,107,20,0)"); g.fillStyle = r; g.fillRect(0, 0, W, H);
+    const arc = (cx, cy, rad, a0, a1, w, al) => { g.save(); g.globalCompositeOperation = "lighter"; g.shadowColor = "rgba(255,110,25," + al + ")"; g.shadowBlur = 28;
+      const lg = g.createLinearGradient(cx - rad, cy - rad, cx + rad, cy + rad); lg.addColorStop(0, "rgba(255,150,60," + al + ")"); lg.addColorStop(1, "rgba(200,70,10," + al * .6 + ")");
+      g.strokeStyle = lg; g.lineWidth = w; g.lineCap = "round"; g.beginPath(); g.arc(cx, cy, rad, a0, a1); g.stroke(); g.restore(); };
+    const m = Math.min(W, H);
+    arc(-m * .05, -m * .08, m * .42, .05, 1.45, m * .022, .55); arc(-m * .05, -m * .08, m * .5, .1, 1.4, m * .006, .35);
+    arc(W + m * .05, H + m * .08, m * .46, Math.PI + .05, Math.PI + 1.45, m * .026, .6); arc(W + m * .05, H + m * .08, m * .55, Math.PI + .1, Math.PI + 1.4, m * .007, .35);
+    sprite = mk(64, 64);
+    const sg = sprite.getContext("2d"), sr = sg.createRadialGradient(32, 32, 0, 32, 32, 32);
+    sr.addColorStop(0, "rgba(255,244,228,1)"); sr.addColorStop(.22, "rgba(255,172,92,.55)"); sr.addColorStop(.55, "rgba(240,108,28,.14)"); sr.addColorStop(1, "rgba(200,80,10,0)");
+    sg.fillStyle = sr; sg.fillRect(0, 0, 64, 64);
+  }
+
+  function particles(){
+    NL = W * H > 900000 ? 2800 : W < 700 ? 1500 : 2300;
+    N = W < 700 ? 3000 : W * H > 900000 ? 6500 : 5400;
+    const A = k => new Float32Array(k);
+    wx = A(N); wz = A(N); side = A(N); seed = A(N); uFly = A(N); curv = A(N); lx = A(N); ly = A(N); lc = new Uint8Array(N * 3); ldist = A(N);
+    gx = A(N); gy = A(N); uSc = A(N); curv2 = A(N); jx = A(N); jy = A(N); uSp = A(N);
+    const R0 = Math.hypot(W, H) * .62;
+    for (let i = 0; i < N; i++) {
+      wx[i] = (Math.random() * 2 - 1) * XR; wz[i] = NEAR + Math.random() * (FAR - NEAR); side[i] = i % 2 ? 1 : -1;
+      seed[i] = Math.random() * 6.283; uFly[i] = Math.random(); curv[i] = (Math.random() - .5) * .6;
+      uSc[i] = Math.random(); curv2[i] = (Math.random() - .5) * .35; uSp[i] = Math.random();
+      const rr = 4 * Math.sqrt(Math.random()), aa = Math.random() * 6.283; jx[i] = Math.cos(aa) * rr; jy[i] = Math.sin(aa) * rr;
+      /* where each spark flies when the logo breaks up: out past the edges of the screen */
+      const a = Math.random() * 6.283, d = R0 * (.75 + Math.random() * .6); gx[i] = W / 2 + Math.cos(a) * d; gy[i] = H / 2 + Math.sin(a) * d;
+    }
+  }
+
+  /* the eFleet wordmark: drawn once at screen size and sampled into particle targets */
+  function targets(img){
+    const lw = Math.min(W * (W < 700 ? .84 : .56), 700), lh = lw / LOGO_AR;
+    const x0 = Math.round(W / 2 - lw / 2), y0 = Math.round(H * .43 - lh / 2), bw = Math.round(lw), bh = Math.round(lh);
+    const col = mk(bw * DPR, bh * DPR), cg = col.getContext("2d", { willReadFrequently: true });
+    cg.imageSmoothingQuality = "high"; cg.drawImage(img, 0, 0, col.width, col.height);
+    /* luminous version for the dark scene: the same shapes, brighter and warmer */
+    const lum = mk(col.width, col.height), id = cg.getImageData(0, 0, col.width, col.height), d = id.data;
+    for (let i = 0; i < d.length; i += 4) { d[i] = Math.min(255, d[i] * 1.12 + 40); d[i + 1] = Math.min(255, d[i + 1] * 1.25 + 46); d[i + 2] = Math.min(255, d[i + 2] * 1.15 + 34); }
+    lum.getContext("2d").putImageData(id, 0, 0);
+    const pad = 34, g1 = mk((bw + pad * 2) / 4, (bh + pad * 2) / 4), g2 = mk((bw + pad * 2) / 10, (bh + pad * 2) / 10);
+    g1.getContext("2d").drawImage(lum, pad / 4, pad / 4, bw / 4, bh / 4);
+    g2.getContext("2d").drawImage(g1, 0, 0, g2.width, g2.height);
+    const cx = x0 + bw / 2, cy = y0 + bh / 2;
+    L = { x: x0, y: y0, w: bw, h: bh, cx, cy, col, lum, glow: g2, pad, sw: mk(col.width, col.height), gs: mk(g2.width, g2.height), m1: mk(col.width, col.height), m2: mk(col.width, col.height), maxD: 1 };
+    const c1 = mk(bw, bh), g = c1.getContext("2d", { willReadFrequently: true }); g.drawImage(col, 0, 0, bw, bh);
+    const dd = g.getImageData(0, 0, bw, bh).data;
+    let ink = 0; for (let i = 3; i < dd.length; i += 4) if (dd[i] > 140) ink++;
+    const step = Math.max(1.6, Math.sqrt(ink / NL)), pts = [];
+    for (let y = 0; y < bh; y += step) for (let x = 0; x < bw; x += step) {
+      const qx = Math.min(bw - 1, (x + Math.random() * step) | 0), qy = Math.min(bh - 1, (y + Math.random() * step) | 0), k = (qy * bw + qx) * 4;
+      if (dd[k + 3] > 140) pts.push([x0 + qx + .5, y0 + qy + .5, dd[k], dd[k + 1], dd[k + 2]]);
+    }
+    if (!pts.length) return false;
+    for (let i = pts.length - 1; i > 0; i--) { const j = (Math.random() * (i + 1)) | 0; const t = pts[i]; pts[i] = pts[j]; pts[j] = t; }
+    let maxD = 1; pts.forEach(p => { maxD = Math.max(maxD, Math.hypot(p[0] - cx, p[1] - cy)); }); L.maxD = maxD;
+    for (let i = 0; i < NL; i++) {
+      const p = pts[i % pts.length], extra = i >= pts.length;
+      lx[i] = p[0] + (extra ? (Math.random() - .5) * step : 0); ly[i] = p[1] + (extra ? (Math.random() - .5) * step : 0);
+      lc[i * 3] = p[2]; lc[i * 3 + 1] = p[3]; lc[i * 3 + 2] = p[4];
+      ldist[i] = Math.hypot(lx[i] - cx, ly[i] - cy) / maxD;
+    }
+    LR = Math.max(.9, Math.min(2.3, step * .55));
+    if (o.onLayout) o.onLayout(L);
+    return true;
+  }
+
+  /* the solid logo fills in from its centre outward, where the particles land */
+  function drawLogo(t, E, b){
+    if (!L || E.morph === Infinity) return;
+    const Rf = (t - E.morph - T.fly + 260) / Math.max(1, T.fill) * L.maxD;
+    if (Rf <= 0) return;
+    const edge = L.maxD * .2 + 14, full = Rf >= L.maxD + edge;
+    const la = 1 - clamp01((t - E.scatter) / 550);
+    if (la <= .002) return;
+    const e = ease(b), dpx = (L.cx - L.x) * DPR, dpy = (L.cy - L.y) * DPR;
+    const mask = (src, cvs, stops) => {
+      const g = cvs.getContext("2d"); g.globalCompositeOperation = "copy"; g.drawImage(src, 0, 0); g.globalCompositeOperation = "destination-in";
+      const R1 = Math.max(1, (Rf + edge) * DPR), gr = g.createRadialGradient(dpx, dpy, 0, dpx, dpy, R1);
+      stops.forEach(([p, a]) => gr.addColorStop(clamp01(p), "rgba(0,0,0," + a + ")"));
+      g.fillStyle = gr; g.fillRect(0, 0, cvs.width, cvs.height); g.globalCompositeOperation = "source-over"; return cvs;
+    };
+    const fill = p => full ? p.src : mask(p.src, p.cvs, [[0, 1], [Rf / (Rf + edge), 1], [1, 0]]);
+    const frac = clamp01(Rf / (L.maxD + edge)), gx0 = L.x - L.pad, gy0 = L.y - L.pad, gw = L.w + L.pad * 2, gh = L.h + L.pad * 2;
+    const u = (t - E.full) / 1100;   /* a soft flash of light when the last part lands */
+    if (u > -.3 && u < 1) {
+      const R = Math.max(L.w, L.h) * (.7 + .5 * Math.max(0, u)), fl = ctx.createRadialGradient(L.cx, L.cy, 0, L.cx, L.cy, R);
+      fl.addColorStop(0, "rgba(255,186,110,.55)"); fl.addColorStop(1, "rgba(255,150,60,0)");
+      ctx.globalCompositeOperation = "lighter"; ctx.globalAlpha = Math.sin(Math.PI * clamp01((u + .3) / 1.3)) * (1 - e * .6) * .75 * la; ctx.fillStyle = fl; ctx.fillRect(L.cx - R, L.cy - R, R * 2, R * 2);
+    }
+    ctx.globalCompositeOperation = "lighter"; ctx.globalAlpha = la * (1 - e * .65) * .5 * frac; ctx.drawImage(L.glow, gx0, gy0, gw, gh);
+    ctx.globalCompositeOperation = "source-over";
+    if (e < 1) { ctx.globalAlpha = la * (1 - e); ctx.drawImage(fill({ src: L.lum, cvs: L.m1 }), L.x, L.y, L.w, L.h); }
+    if (e > 0) { ctx.globalAlpha = la * e; ctx.drawImage(fill({ src: L.col, cvs: L.m1 }), L.x, L.y, L.w, L.h); }
+    if (!full && e < 1) {   /* a bright rim where the particles are landing */
+      const band = mask(L.lum, L.m2, [[0, 0], [(Rf - edge * .9) / (Rf + edge), 0], [Rf / (Rf + edge), 1], [1, 0]]);
+      ctx.globalCompositeOperation = "lighter"; ctx.globalAlpha = la * (1 - e) * .8; ctx.drawImage(band, L.x, L.y, L.w, L.h); ctx.globalCompositeOperation = "source-over";
+    }
+    const v = (t - E.sweep) / Math.max(1, T.glow);   /* the glow passing over the logo */
+    if (v > 0 && v < 1) {
+      const p = -.25 * L.w + ease(v) * 1.5 * L.w, bandG = (g, sc) => { const gr = g.createLinearGradient((p - 110) * sc, -40 * sc, (p + 110) * sc, 40 * sc); gr.addColorStop(0, "rgba(255,255,255,0)"); gr.addColorStop(.38, "rgba(255,214,166,.55)"); gr.addColorStop(.5, "rgba(255,255,255,.98)"); gr.addColorStop(.62, "rgba(255,214,166,.55)"); gr.addColorStop(1, "rgba(255,255,255,0)"); return gr; };
+      const src = e > .5 ? L.col : L.lum, sg = L.sw.getContext("2d"); sg.globalCompositeOperation = "copy"; sg.drawImage(src, 0, 0); sg.globalCompositeOperation = "source-atop"; sg.fillStyle = bandG(sg, DPR); sg.fillRect(0, 0, L.sw.width, L.sw.height);
+      ctx.globalAlpha = la; ctx.drawImage(L.sw, L.x, L.y, L.w, L.h);
+      const hg = L.gs.getContext("2d"), k = L.gs.width / gw; hg.globalCompositeOperation = "copy"; hg.drawImage(L.glow, 0, 0);
+      hg.globalCompositeOperation = "source-in"; hg.setTransform(1, 0, 0, 1, L.pad * k, L.pad * k); hg.fillStyle = bandG(hg, k); hg.fillRect(-L.pad * k, -L.pad * k, L.gs.width, L.gs.height); hg.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.globalCompositeOperation = "lighter"; ctx.globalAlpha = la * .95; ctx.drawImage(L.gs, gx0, gy0, gw, gh); ctx.globalCompositeOperation = "source-over";
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  function draw(t, E){
+    const tt = t / 1000, b = clamp01((t - E.bright) / E.bDur), e = ease(b);
+    const wA = 1 - ease(clamp01((t - E.scatter) / Math.max(1, (T.scatterStagger + T.scatter) * .85)));   /* the screen clears to show eFleet */
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0); ctx.globalCompositeOperation = "source-over"; ctx.globalAlpha = 1; ctx.clearRect(0, 0, W, H);
+    if (b < 1) {
+      ctx.fillStyle = "#050302"; ctx.fillRect(0, 0, W, H);
+      const bgA = ease(clamp01((t - E.spread) / Math.max(1, T.spread + T.spreadStagger)));
+      if (bgA > 0) { ctx.globalAlpha = bgA; ctx.drawImage(bgc, 0, 0, W, H); ctx.globalAlpha = 1; }
+      if (b > 0) {   /* warm light opens from the centre outward */
+        const D = Math.hypot(W, H) / 2, R = e * D * 3.3, hole = ctx.createRadialGradient(W / 2, H / 2, R * .31, W / 2, H / 2, Math.max(1, R));
+        hole.addColorStop(0, "rgba(0,0,0,1)"); hole.addColorStop(1, "rgba(0,0,0,0)");
+        ctx.globalCompositeOperation = "destination-out"; ctx.fillStyle = hole; ctx.fillRect(0, 0, W, H); ctx.globalCompositeOperation = "source-over";
+      }
+    }
+    if (b > 0 && wA > 0) {
+      ctx.globalCompositeOperation = "destination-over"; ctx.globalAlpha = wA; ctx.drawImage(wbg, 0, 0, W, H); ctx.globalCompositeOperation = "source-over"; ctx.globalAlpha = 1;
+      if (b < 1) {   /* the bright orange edge of the light as it travels out */
+        const D = Math.hypot(W, H) / 2, R = e * D * 3.3, rim = ctx.createRadialGradient(W / 2, H / 2, R * .3, W / 2, H / 2, Math.max(1, R * .95));
+        rim.addColorStop(0, "rgba(255,140,50,0)"); rim.addColorStop(.62, "rgba(255,150,60,.42)"); rim.addColorStop(.8, "rgba(255,214,160,.22)"); rim.addColorStop(1, "rgba(255,140,50,0)");
+        ctx.globalCompositeOperation = "lighter"; ctx.globalAlpha = 1 - b; ctx.fillStyle = rim; ctx.fillRect(0, 0, W, H); ctx.globalCompositeOperation = "source-over"; ctx.globalAlpha = 1;
+      }
+    } else if (b <= 0 && wA < 1) {
+      ctx.globalCompositeOperation = "destination-in"; ctx.globalAlpha = 1; ctx.fillStyle = "rgba(0,0,0," + wA + ")"; ctx.fillRect(0, 0, W, H); ctx.globalCompositeOperation = "source-over";
+    }
+    const X = new Float32Array(N), Y = new Float32Array(N), Rr = new Float32Array(N), Aa = new Float32Array(N), C = new Uint8Array(N * 3), G = new Float32Array(N).fill(1);
+    const SPAN = FAR - NEAR, spd = .32 * tt, em = clamp01((t - E.scatter) / 260);
+    for (let i = 0; i < N; i++) {
+      /* the two seas of light, drifting slowly toward the viewer */
+      let z = wz[i] - spd; z = NEAR + ((z - NEAR) % SPAN + SPAN) % SPAN;
+      const x = wx[i], s = seed[i];
+      const wv = .5 * Math.sin(.7 * x + .65 * tt + s) + .35 * Math.sin(1.3 * z - 1.0 * tt) + .4 * Math.sin(.4 * x + .6 * z + .38 * tt + s * .3);
+      const y = side[i] * (H0 + .42 * wv);
+      let px = W / 2 + x * F / z, py = H / 2 + y * F / z, r = Math.min(7, RS / z), a = clamp01((FAR - z) / .5) * clamp01((z - NEAR) / .6) * (z < 1.7 ? .45 : 1) * (.62 + .38 * Math.sin(tt * 1.6 + s * 3));
+      let cr = CORE[0], cg = CORE[1], cb = CORE[2];
+      /* 1. fine sparks fly out of the centre and settle into the seas */
+      const us = uSp[i], dep = us < .08 ? E.appear + us / .08 * T.appear : E.spread + (us - .08) / .92 * T.spreadStagger;
+      const lin = clamp01((t - dep) / Math.max(1, T.spread));
+      if (lin < 1) {
+        const sp = 1 - Math.pow(1 - lin, 3), ox = W / 2 + jx[i], oy = H / 2 + jy[i], dx = px - ox, dy = py - oy, bend = Math.sin(Math.PI * sp) * curv2[i] * 1.6;
+        px = ox + dx * sp - dy * bend; py = oy + dy * sp + dx * bend; r = .7 + (r - .7) * sp;
+        a = t < dep ? 0 : (.9 + (a - .9) * sp) * clamp01(lin * 14); G[i] = clamp01(sp * 3);
+      }
+      /* 2. fly into the logo; each one sinks into the solid logo as it lands */
+      const ld = i < NL ? ldist[i] * T.fill + uFly[i] * 70 : uFly[i] * T.fill;
+      const u = clamp01((t - E.morph - ld) / Math.max(1, T.fly)), k = ease(u);
+      if (k > 0) {
+        if (i < NL) {
+          const dx = lx[i] - px, dy = ly[i] - py, bend = Math.sin(Math.PI * k) * curv[i];
+          px += dx * k - dy * bend; py += dy * k + dx * bend; r += (LR - r) * k; a += (.95 - a) * k; a *= 1 - clamp01((u - .74) / .26);
+        } else a *= 1 - k;
+      }
+      if (b > 0) { const tc = i < NL && k > 0 ? [lc[i * 3], lc[i * 3 + 1], lc[i * 3 + 2]] : DOT; cr += (tc[0] - cr) * e; cg += (tc[1] - cg) * e; cb += (tc[2] - cb) * e; }
+      /* 3. the logo breaks into sparks that fly off the screen */
+      if (t > E.scatter) {
+        const q = ease(clamp01((t - E.scatter - uSc[i] * T.scatterStagger) / Math.max(1, T.scatter)));
+        const a0 = i < NL && u >= 1 ? Math.max(a, .95 * em) : a;
+        const dx = gx[i] - px, dy = gy[i] - py, bend = Math.sin(Math.PI * q) * curv2[i];
+        px += dx * q - dy * bend; py += dy * q + dx * bend; r += (1.2 - r) * q; a = a0 * (1 - q);
+        cr += (DOT[0] - cr) * q; cg += (DOT[1] - cg) * q; cb += (DOT[2] - cb) * q;
+      }
+      X[i] = px; Y[i] = py; Rr[i] = r; Aa[i] = a; C[i * 3] = cr; C[i * 3 + 1] = cg; C[i * 3 + 2] = cb;
+    }
+    const glow = 1 - e * .55;
+    ctx.globalCompositeOperation = "lighter";
+    for (let i = 0; i < N; i++) { const a = Aa[i] * glow * .6 * G[i]; if (a < .01) continue; const sz = Rr[i] * 6; ctx.globalAlpha = a; ctx.drawImage(sprite, X[i] - sz / 2, Y[i] - sz / 2, sz, sz); }
+    ctx.globalCompositeOperation = "source-over";
+    let last = "";
+    for (let i = 0; i < N; i++) {
+      const a = Aa[i]; if (a < .01) continue;
+      const col = "rgb(" + (C[i * 3] | 0) + "," + (C[i * 3 + 1] | 0) + "," + (C[i * 3 + 2] | 0) + ")"; if (col !== last) { ctx.fillStyle = col; last = col; }
+      ctx.globalAlpha = a; const r = Rr[i];
+      if (r < 1.25) ctx.fillRect(X[i] - r, Y[i] - r, r * 2, r * 2); else { ctx.beginPath(); ctx.arc(X[i], Y[i], r, 0, 6.2832); ctx.fill(); }
+    }
+    ctx.globalAlpha = 1;
+    drawLogo(t, E, b);
+  }
+
+  function cues(a, b, E){
+    const S = o.sound ? o.sound() : null;
+    const list = [["birth", E.appear], ["spread", E.spread, (T.spread + T.spreadStagger) / 1000], ["amb", E.spread + 250], ["morph", E.morph, (T.fly + T.fill) / 1000],
+      ["form", E.full - 900, null, .7], ["swell", E.bright, E.bDur / 1000], ["shimmer", E.sweep, T.glow / 1000], ["ting", E.ting], ["scatter", E.scatter]];
+    list.forEach(([name, at, arg, lead]) => {
+      if (fired[name] || !(at > a && at <= b)) return;
+      fired[name] = 1;
+      if (skipAt !== null && name !== "scatter" && at > skipAt) return;
+      if (!S) return;
+      if (name === "amb") { if (!amb && b < E.bright) amb = S.fx.ambience(S.ac.currentTime + .02); return; }
+      S.fx[name](S.ac.currentTime + .02 + (lead || 0), arg);
+    });
+    if (E.bright > a && E.bright <= b) ambOut(1.8);
+    if (E.scatter > a && E.scatter <= b) ambOut(1.2);
+  }
+  function ambOut(sec){ const S = o.sound ? o.sound() : null; if (amb && S){ const g = amb.gain, t = S.ac.currentTime; g.cancelScheduledValues(t); g.setValueAtTime(Math.max(.0001, g.value), t); g.exponentialRampToValueAtTime(.0001, t + sec); } amb = null; }
+
+  function step(t){
+    const s = efSchedule(T);
+    if (!ready && t >= s.morph + delayMorph) delayMorph = t - s.morph;   /* logo not drawn yet: wait in the seas */
+    let E = eff();
+    if (!wantEnd && t >= E.scatter) { delayScatter += t - E.scatter; E = eff(); }   /* eFleet not loaded yet: hold the logo */
+    draw(t, E);
+    if (playing) cues(prevT, t, E);
+    if (o.onTick) o.onTick(t, E, !wantEnd && (skipReq || t >= E.scatter - 1));
+    if (playing && prevT < E.scatter && t >= E.scatter && o.onScatter) o.onScatter();
+    if (playing && t >= E.end) { playing = false; if (o.onEnd) o.onEnd(); }
+    prevT = t; tCur = t;
+  }
+  function loop(){ if (!playing) return; step(performance.now() - t0); if (playing) raf = requestAnimationFrame(loop); }
+
+  return {
+    init(){ size(); particles(); },
+    prepare(img){ ready = targets(img); return ready; },
+    play(){ t0 = performance.now(); prevT = -.001; playing = true; raf = requestAnimationFrame(loop); },
+    skip(){ skipReq = true; if (wantEnd) this.skipNow(); },   /* before eFleet has loaded, the skip waits for it */
+    skipNow(){ if (!playing) return; const t = performance.now() - t0; if (t < eff().scatter) skipAt = t; },
+    allowEnd(){ wantEnd = true; if (skipReq) this.skipNow(); },
+    lateAmb(){ const S = o.sound ? o.sound() : null, E = eff(); if (S && !amb && playing && skipAt === null && tCur >= E.spread && tCur < E.bright) amb = S.fx.ambience(S.ac.currentTime + .02); },
+    ambOut,
+    time(){ return tCur; },
+    schedule(){ return eff(); },
+    stop(){ playing = false; cancelAnimationFrame(raf); }
+  };
+}
+
+/* ---------- start: play the opening over eFleet while it loads ---------- */
+(function(){
+  const $ = s => document.getElementById(s), intro = $("intro"), frame = $("app");
+  const ease = k => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2, c01 = v => Math.max(0, Math.min(1, v));
+  let loaded = false, done = false, eng = null, loadAt = 0;
+  const finish = () => { if (done) return; done = true; intro.classList.add("gone"); try { frame.focus(); } catch (e) {} };
+  /* eFleet says when its first screen is on show; fall back to the frame's load event in case that message never comes */
+  const appReady = () => { if (loaded) return; loaded = true; if (eng) eng.allowEnd(); else finish(); };
+  window.addEventListener("message", e => { if (e.data && e.data.efleet === "ready") appReady(); });
+  frame.addEventListener("load", () => { loadAt = Date.now(); setTimeout(appReady, 6000); });
+  setTimeout(() => { $("ihelp").style.opacity = loaded ? 0 : 1; }, 25000);
+  setTimeout(appReady, 40000);
+
+  let quick = false;
+  try { quick = sessionStorage.getItem("efleet.intro") === "seen"; sessionStorage.setItem("efleet.intro", "seen"); } catch (e) {}
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches || !window.requestAnimationFrame) { intro.style.transition = "opacity .6s"; const go = () => { intro.style.opacity = 0; setTimeout(finish, 650); }; window.addEventListener("message", e => { if (e.data && e.data.efleet === "ready") go(); }); frame.addEventListener("load", () => setTimeout(go, 1500)); return; }
+
+  /* sound: on when the browser allows it; the Sound button turns it on otherwise */
+  const SND = { ac: null, fx: null, on: true };
+  try { const C = window.AudioContext || window.webkitAudioContext; if (C) { SND.ac = new C(); SND.fx = makeSfx(SND.ac); } } catch (e) { SND.ac = null; }
+  const sound = () => (SND.on && SND.ac && SND.ac.state === "running") ? SND : null;
+  const paintSound = () => { const on = !!sound(); $("sOn").style.display = on ? "" : "none"; $("sOff").style.display = on ? "none" : ""; $("bSound").setAttribute("aria-label", on ? "Turn the sound off" : "Turn the sound on"); $("bSound").querySelector("span").textContent = on ? "Sound on" : "Sound"; };
+  paintSound();
+  if (SND.ac) SND.ac.onstatechange = paintSound;
+  $("bSound").onclick = () => {
+    if (sound()) { SND.on = false; eng && eng.ambOut(.3); paintSound(); return; }
+    SND.on = true; if (SND.ac) SND.ac.resume().then(() => { paintSound(); eng && eng.lateAmb(); }, paintSound); paintSound();
+  };
+  $("bSkip").onclick = () => eng && eng.skip();
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && eng) eng.skip(); });
+
+  const sub = $("isub"), tag = $("itag"), path = tag.querySelector("path"), text = $("itext"), wait = $("iwait");
+  eng = EFIntro({ canvas: $("fx"), timing: quick ? EF_QUICK : EF_TIMING, sound,
+    onLayout: L => { text.style.top = Math.round(L.y + L.h + Math.max(10, L.h * .12)) + "px"; },
+    onTick: (t, E, holding) => {
+      const gone = ease(c01((t - E.scatter) / 600)), k1 = ease(c01((t - E.crisp) / 800)), k2 = ease(c01((t - E.crisp - 200) / 800)), k3 = ease(c01((t - E.crisp - 350) / 1100));
+      sub.style.opacity = k1 * (1 - gone); sub.style.transform = "translateY(" + (6 * (1 - k1)).toFixed(2) + "px)"; sub.querySelectorAll("i").forEach(i => i.style.transform = "scaleX(" + k1.toFixed(3) + ")");
+      tag.style.opacity = k2 * (1 - gone); tag.style.transform = "translateY(" + (6 * (1 - k2)).toFixed(2) + "px)"; path.style.strokeDashoffset = (240 * (1 - k3)).toFixed(1);
+      text.style.filter = gone > 0 ? "blur(" + (8 * gone).toFixed(2) + "px)" : "";
+      wait.style.opacity = holding && !loaded ? .85 * (1 - gone) : 0;
+      if (!intro.classList.contains("live")) intro.classList.add("live");   /* the canvas has drawn its first frame */
+      if (t > 1200) $("ictl").classList.add("on");
+    },
+    onScatter: () => { intro.classList.add("through"); $("ictl").classList.remove("on"); $("ihelp").style.opacity = 0; },
+    onEnd: finish });
+  const img = new Image();
+  img.onload = () => {
+    const start = () => { eng.init(); eng.prepare(img); eng.play(); if (loaded) eng.allowEnd(); setTimeout(() => eng.lateAmb(), 60); };
+    if (document.fonts && document.fonts.load) Promise.race([document.fonts.load('800 20px Manrope'), new Promise(r => setTimeout(r, 900))]).then(start, start); else start();
+  };
+  img.onerror = finish;
+  img.src = LOGO_SRC;
+})();
+</script>
 </body>
 </html>

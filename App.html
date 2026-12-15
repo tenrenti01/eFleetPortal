@@ -1341,10 +1341,14 @@ async function loadDir(force) {
   DIR = await call('getDirectory');
   return DIR;
 }
+function efReady() {   // tells the GitHub page that the first screen is on show, so its opening can finish
+  if (efReady.sent) return; efReady.sent = true;
+  try { if (window.top !== window) window.top.postMessage({ efleet: 'ready' }, '*'); } catch (e) {}
+}
 function signedOut() {
   WARM++; cclear(); TOKEN = ''; store.set('efleet.tok', null); $('#app').hidden = true; $('#login').hidden = false;
   if (LS.mode === 'code') LS.mode = 'office';
-  drawLogin();
+  Promise.resolve(drawLogin()).then(efReady, efReady);
 }
 async function drawLogin() {
   $$('#lTabs [data-lt]').forEach(b => b.classList.toggle('on', b.dataset.lt === LS.tab));
@@ -1634,7 +1638,7 @@ $('#logout').onclick = async () => { try { await call('signOut', TOKEN); } catch
 async function start() {
   if (!TOKEN) return signedOut();
   $('#login').hidden = true; $('#app').hidden = false; spin($('#v-home'), 'Opening eFleet'); show('home', true);
-  try { H = await call('getHome', TOKEN); } catch (e) { if (TOKEN) toast(e.message, true); return; }
+  try { H = await call('getHome', TOKEN); } catch (e) { if (TOKEN) toast(e.message, true); efReady(); return; }
   store.set('efleet.tok', TOKEN);
   PERIOD = H.period;
   const saved = JSON.parse(store.get('efleet.ctx') || 'null');
@@ -1642,7 +1646,7 @@ async function start() {
   CTX = (saved && H.offices.some(o => o.office === saved.office)) ? saved : { office: firstWork.office, fleet: firstWork.office === 'Bureau of Equipment' ? 'CO' : '' };
   $('#dkBoard').hidden = !(H.me.national || H.me.m.some(x => x.role === 'Validator' || x.role === 'Approver'));
   $('#dkRegs').hidden = !H.me.boe; $('#bdRg').hidden = !H.regPending; $('#bdRg').textContent = H.regPending || '';
-  setCtx(CTX); show('home'); await vHome(); refreshBadge(); warm();
+  setCtx(CTX); show('home'); try { await vHome(); } finally { efReady(); } refreshBadge(); warm();
 }
 function rolesHere() { return H.me.admin ? ['Admin'] : H.me.m.filter(x => x.office === CTX.office).map(x => x.role).concat(H.me.boe ? ['BOE'] : []).filter((v, i, a) => a.indexOf(v) === i); }
 function setCtx(c) {
