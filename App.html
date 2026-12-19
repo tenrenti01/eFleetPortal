@@ -288,6 +288,9 @@ transition:transform .55s var(--ease),opacity .45s}
 .wrap{max-width:1500px;margin:0 auto}
 .view{display:none}
 .view.on{display:block;animation:rise .55s var(--ease)}
+[data-quiet] *,[data-quiet] *::before,[data-quiet] *::after{animation:none!important}   /* updated in the background: no slide-in replay */
+[data-quiet] .chart .draw{stroke-dashoffset:0}[data-quiet] .chart .fade{opacity:1}[data-quiet] .chart .grow{transform:none}
+[data-quiet] .spin i,[data-quiet] .ti-loader-2{animation:sp 1.1s linear infinite!important}
 @keyframes rise{from{opacity:0;transform:translateY(16px) scale(.99)}to{opacity:1;transform:none}}
 @media(max-width:760px){
  .app{inset:0;border-radius:0;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}
@@ -1388,15 +1391,19 @@ function cload(k) { try { const raw = localStorage.getItem(cns() + k); if (!raw)
 function csave(k, e) { try { const j = JSON.stringify(e); if (j.length < 700000) localStorage.setItem(cns() + k, j); } catch (x) {} }
 function cnet(fn, a, k) {   // fetch, keep the copy, and redraw the screen on show if the figures changed
   return call(fn, TOKEN, ...a).then(d => { const old = CACHE.get(k), n = { t: Date.now(), d }; CACHE.set(k, n); csave(k, n);
-    if (old && old.d !== undefined && JSON.stringify(old.d) !== JSON.stringify(d)) cchanged(fn); return d; });
+    if (old && old.d !== undefined && csig(old.d) !== csig(d)) cchanged(fn); return d; });
+}
+function csig(d) { return JSON.stringify(d, (k, v) => k === 'asOf' ? undefined : v); }   // the "as of" time changes on every call; only real figures count as a change
+function quietRedraw(v, f) {   // fresh figures came in the background: update the screen in place, without replaying its entrance motion
+  const el = $('#v-' + v); if (el) el.dataset.quiet = '1'; f();
 }
 function cchanged(fn) {
   clearTimeout(cchanged.t); cchanged.t = setTimeout(() => {
     if (!TOKEN || $('#sheet').classList.contains('on')) return;
-    if (VIEW === 'home' && (fn === 'getOffice' || fn === 'getDashboard')) vHome();
-    else if (VIEW === 'dash' && fn === 'getDashboard') vDash();
-    else if (VIEW === 'registry' && fn === 'getFleet') drawFleet();
-  }, 400);
+    if (VIEW === 'home' && (fn === 'getOffice' || fn === 'getDashboard')) quietRedraw('home', vHome);
+    else if (VIEW === 'dash' && fn === 'getDashboard') quietRedraw('dash', vDash);
+    else if (VIEW === 'registry' && fn === 'getFleet') quietRedraw('registry', drawFleet);
+  }, 900);
 }
 function cget(fn, ...a) {   // cached read: the saved copy opens at once (no loading); one over 15 minutes old is refreshed in the background
   const k = ckey(fn, a), e = CACHE.get(k) || cload(k);
@@ -2068,7 +2075,7 @@ function sbar() {   // status bar of the Simple view
     + `<span><i class="ti ti-user"></i>${esc((H.me.name || H.me.email) + ' · ' + (r.length ? r.join(', ') : 'Viewer'))}</span>`
     + (H.trial ? '<span class="sbt">Trial</span>' : '') + '<span>eFleet · DPWH Bureau of Equipment</span>';
 }
-function show(v, quiet) { VIEW = v; $$('.view').forEach(x => x.classList.toggle('on', x.id === 'v-' + v)); $$('.dock [data-go]').forEach(b => b.classList.toggle('on', b.dataset.go === v)); if (!quiet) $('#main').scrollTop = 0; sbar(); }
+function show(v, quiet) { VIEW = v; const ve = $('#v-' + v); if (ve) delete ve.dataset.quiet;   /* opened by the user: its motions play as normal */ $$('.view').forEach(x => x.classList.toggle('on', x.id === 'v-' + v)); $$('.dock [data-go]').forEach(b => b.classList.toggle('on', b.dataset.go === v)); if (!quiet) $('#main').scrollTop = 0; sbar(); }
 function title(t, s) { $('#ttl').innerHTML = esc(t) + '<small>' + esc(s || '') + '</small>'; }
 function go(v) { show(v); ({ home: vHome, dash: vDash, dredgers: vDredgers, field: vField, registry: () => { FL.q = ''; FL.region = ''; FL.office = H.me.national ? '' : CTX.office; vRegistry(); }, report: () => vReport(CTX.office, CTX.fleet, PERIOD), inbox: vInbox, board: vBoard, registry: vRegistry, team: vTeam, forms: () => vForms(false), regs: vRegs })[v](); }
 async function refreshBadge() { try { const l = await cget('getInbox'); const b = $('#bdIn'); b.hidden = !l.length; b.textContent = l.length; } catch (e) {} }
