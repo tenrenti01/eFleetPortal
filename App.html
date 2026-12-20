@@ -504,7 +504,7 @@ table.g{border-collapse:separate;border-spacing:0;font-size:13px;min-width:100%}
 .dem th,.dem td{padding:8px;border-bottom:1px solid var(--ln);text-align:left}
 .dem input{width:84px;background:#1D1D20;border:1px solid transparent;border-radius:10px;padding:6px 8px;text-align:right;outline:0}
 .dem input:focus{border-color:var(--or)}
-.foot{position:sticky;bottom:0;margin-top:18px;z-index:4;display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:rgba(14,14,15,.92);backdrop-filter:blur(10px);
+.foot{position:sticky;bottom:-106px;margin-top:18px;z-index:4;display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:rgba(14,14,15,.92);backdrop-filter:blur(10px);
 border-radius:26px;padding:12px 14px 12px 20px;box-shadow:0 -10px 30px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,255,255,.07)}
 .foot .sum{flex:1;display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--mu)}
 .foot .sum b{color:var(--tx);font-size:16px;margin-right:4px}
@@ -1020,7 +1020,7 @@ html.classic .g tr.bad .calc.a{color:#B00000}
 html.classic .g tr.bad .u{box-shadow:inset 3px 0 0 #B00000}
 html.classic .g .cp{color:#555}
 html.classic .dem th,html.classic .dem td{border-bottom:1px solid #E3E3E3;padding:3px 6px}
-html.classic .foot{background:#F0F0F0;border:1px solid #A0A0A0;border-radius:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;padding:4px 8px;margin-top:8px}
+html.classic .foot{bottom:-30px;background:#F0F0F0;border:1px solid #A0A0A0;border-radius:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;padding:4px 8px;margin-top:8px}
 html.classic .foot .sum{color:#444;font-size:11px}
 html.classic .foot .sum b{color:#000;font-size:13px}
 html.classic .foot .sum .warn b{color:#B00000}
@@ -1691,7 +1691,7 @@ html.clean [style*="color:#FF8C84"]{color:#C2281C!important}
 html.clean [style*="color:#ddd"]{color:var(--mu)!important}
 html.clean [style*="background:#3A3A3E"]{background:#D4D4D8!important}
 html.clean .spin i{color:var(--or)}
-html.clean .foot{background:rgba(255,255,255,.94);border-radius:24px;box-shadow:var(--cs2);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+html.clean .foot{bottom:-106px;background:rgba(255,255,255,.94);border-radius:24px;box-shadow:var(--cs2);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
 html.clean .foot .sum b{font-family:var(--disp);font-weight:800;letter-spacing:-.03em;color:var(--ink)}
 /* sheet, toast */
 html.clean .shade{background:rgba(22,22,26,.3);backdrop-filter:blur(6px)}
@@ -1753,6 +1753,7 @@ html.clean .llinks .lk{font-family:var(--disp)}
  .cam{position:fixed;top:auto;left:8px;right:8px;width:auto;bottom:calc(10px + env(safe-area-inset-bottom))}
  html.clean main{padding:0 16px 110px}
  html.clean .chero{padding:26px 0 22px}
+ html.clean .foot{bottom:calc(env(safe-area-inset-bottom) - 96px)}
  .chero h2{font-size:clamp(34px,10.5vw,46px)}
  .chero .hk{font-size:14px}
  html.clean .ph,html.clean .ph.warm{border-radius:26px;padding:20px}
