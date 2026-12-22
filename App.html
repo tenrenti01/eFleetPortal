@@ -1323,7 +1323,7 @@ html.classic .fuunit{padding:8px 10px}
 .drtools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 auto 14px;max-width:1240px;color:#fff;font-size:13px}
 .drtools .inp{height:38px;width:auto;padding:0 10px}
 @media(max-width:900px){.drctl{grid-template-columns:minmax(0,1fr)}.drfig{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:520px){.drfig{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.drfig{grid-template-columns:repeat(2,minmax(0,1fr))}.drforms .chip{max-width:100%;white-space:normal;text-align:left;line-height:1.25;height:auto;min-height:36px}}
 
 .dpaper{font:11px/1.35 Calibri,Carlito,"Segoe UI",Arial,sans-serif;color:#000;padding:30px 34px 34px}
 .dpaper.port{width:780px;min-width:0}
@@ -1431,6 +1431,68 @@ html.classic .fuunit{padding:8px 10px}
 .dpaper .dck{display:inline-flex;align-items:center;gap:3px;margin-right:12px;cursor:pointer}
 .dpaper .dck input{width:auto;margin:0}
 .nop{font-weight:400;color:#0B3D91;margin-left:8px}
+/* Dredging screen on wide screens: a side column (dredge and month, forms, buttons) beside the form. Phones and tablets keep the stacked layout. */
+.dlay{display:grid;grid-template-columns:clamp(340px,calc(100% - 830px),460px) minmax(0,1fr);gap:20px;align-items:stretch}
+.dlside{display:flex;flex-direction:column;gap:16px;position:sticky;top:16px;align-self:start;min-width:0;container:dside/inline-size}
+#dlSide>.ph{margin:0}
+.dlmain{display:flex;flex-direction:column;min-width:0}
+.dlmain>.drwrap{flex:1;margin:0;padding:15px}
+#drPaper{scroll-margin-top:16px}
+.dlay .drtop .hd{flex-direction:column;align-items:flex-start;gap:12px;padding-right:0}
+.dlay .drtop .hd h3{flex:none;width:100%;flex-wrap:nowrap}
+.dlnm{display:flex;flex-direction:column;min-width:0;flex:1}
+.dlay .dlnm small{flex-basis:auto;margin-top:3px}
+html.classic .dlay .dlnm small{margin-left:0}
+.dlay .drctl{grid-template-columns:minmax(0,1fr);gap:12px}
+.dlay .drmf{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.dlay .drctl .drmf>span{margin:0}
+.dlay .drmon{height:40px}
+.dlay .drsec{margin:22px 2px 10px;font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mu)}
+.dlay .ph>.drsec:first-child{margin-top:0}
+.dlay .drfig{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:0}
+.dlay .drfig>div{padding:11px 12px}
+.dlay .drfig>div b{font-size:20px}
+.dlay .drforms{display:flex;flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:2px;margin:0}
+.dlay .drforms .chip{display:flex;align-items:center;gap:11px;width:100%;justify-content:flex-start;text-align:left;white-space:normal;line-height:1.25;padding:9px 12px;border-radius:12px;min-height:40px;font-size:13.5px}
+.dlay .drforms .chip .ti{font-size:18px;margin:0;flex:none;width:20px;text-align:center}
+html:not(.classic) .dlay .drforms .chip:not(.on){background:transparent;box-shadow:none}
+html:not(.classic) .dlay .drforms .chip:not(.on):hover{background:rgba(255,255,255,.07)}
+.dlabout{margin-top:16px;padding-top:16px;border-top:1px solid rgba(255,255,255,.08)}
+.dlay .drhead{display:block;margin:0}
+.dlay .drhead b{font-size:16px;line-height:1.3}
+.dlay .drhead small{margin-top:4px;line-height:1.45}
+.dlay .drhead>.pill,.dlay .drhint{margin-top:12px}
+.dlay .drhint{display:flex;align-items:flex-start}
+.dlay .drhint i{margin-top:2px}
+.dlay .dlabout .fnote{margin:10px 0 0;line-height:1.5}
+.dlay .drbtns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin:0}
+.dlay .drbtns .btn{grid-column:1/-1;width:100%;justify-content:center;margin:0;min-width:0}
+.dlay .drbtns #drPrint,.dlay .drbtns #drPrintAll{grid-column:auto;font-size:13px;padding-left:8px;padding-right:8px}
+.dlay .drdirty{grid-column:1/-1;justify-content:center}
+.dlay .drdirty[hidden]{display:none}
+.dlfh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:-6px -6px 6px 0}
+.dlfh .drsec{margin:0 2px}
+.dltog{width:36px;height:36px;flex:none;border:0;border-radius:12px;background:transparent;color:var(--mu);display:grid;place-items:center;cursor:pointer;font-size:19px;transition:background .2s,color .2s}
+.dltog:hover{background:rgba(255,255,255,.08);color:var(--tx)}
+.dltog:focus-visible{outline:2px solid var(--or);outline-offset:2px}
+/* the strip of icons */
+.dlay.rail #dlSide>.ph.drtop,.dlay.rail .dlabout,.dlay.rail .drsec,.dlay.rail .dlbl{display:none}
+.dlay.rail #dlSide>.ph{padding:10px 0;display:flex;flex-direction:column;align-items:center;border-radius:24px}
+.dlay.rail .dlfh{margin:0 0 6px;justify-content:center}
+.dlay.rail .drforms{align-items:center;gap:4px}
+.dlay.rail .drforms .chip{width:46px;height:46px;min-height:0;padding:0;justify-content:center;border-radius:14px}
+.dlay.rail .drbtns{display:flex;flex-direction:column;align-items:center;gap:6px}
+.dlay.rail .drbtns .btn{width:46px;height:46px;padding:0;justify-content:center;border-radius:14px;font-size:0}
+.dlay.rail .drbtns .btn .ti{font-size:19px;margin:0}
+.dlay.rail .drdirty{font-size:0;height:14px}
+.dlay.rail .drdirty .ti{font-size:16px}
+.dlin{animation:dlin .42s var(--ease,cubic-bezier(.2,.8,.2,1))}
+@keyframes dlin{from{opacity:.25;transform:translateX(-10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.dlin{animation:none}}
+@container dside (min-width:420px){
+ .dlay .drfig{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .dlay .drbtns .btn{grid-column:auto}
+}
 @media print{
  @page dport{size:8.5in 13in;margin:.4in}
  #printRoot .dpaper{padding:0;width:auto}
@@ -1448,6 +1510,10 @@ html.clean .drfig>div.or{background:linear-gradient(155deg,#FF8133,#F2600E 55%,#
 html.clean .drfig>div.or b{color:#fff}
 html.clean .drhead b{font-family:var(--disp);font-weight:700;letter-spacing:-.02em;color:var(--ink)}
 html.clean .drtools{color:var(--ink)}
+html.classic .dlabout{border-top-color:#C8C8C8}
+html.classic .dltog{border-radius:0}
+html.classic .dlay .drctl,html.classic .dlay .drctl .field{margin-bottom:0}
+html.classic .dlay.rail #dlSide>.ph{border-radius:0}
 html.clean .st-Submitted{background:#EAF2FE;color:#1D5FBF}
 html.classic .drnote{border-radius:0;background:#FFFFE1;border:1px solid #A0A0A0;color:#000}
 html.classic .drfig>div{border-radius:0;background:#fff;border:1px solid #A0A0A0}
@@ -1658,6 +1724,9 @@ html.clean .drnote{background:rgba(22,22,26,0.035)}
 html.clean .drnote.bad i{color:#BD1B0F}
 html.clean .drfig>div{background:rgba(22,22,26,0.035)}
 html.clean .drtools{color:#16161A}
+html.clean:not(.classic) .dlay .drforms .chip:not(.on):hover{background:rgba(22,22,26,0.049)}
+html.clean .dlabout{border-top:1px solid rgba(22,22,26,0.088)}
+html.clean .dltog:hover{background:rgba(22,22,26,0.056)}
 html.clean .st-Submitted{color:#0F60BD}
 /* ---- Clean look: the page, the header, the hero ---- */
 .chd,.chero,.lkm{display:none}
@@ -1847,7 +1916,7 @@ html.clean .stat.or .delta{background:rgba(0,0,0,.16);color:#fff}
 html.clean .delta.gd i{color:#1F9D5B}html.clean .delta.bd i{color:#D93A30}html.clean .stat.or .delta i{color:#fff}
 html.clean .cap{color:var(--mu)}
 html.clean .chip{background:#F3F3F5;color:#3A3A40;box-shadow:none;font-weight:600}
-html.clean button.chip:hover{background:#ECECEF}
+html.clean button.chip:not(.on):hover{background:#ECECEF}
 html.clean .chip.on,html.clean .dsc .chip.on{background:var(--ink);color:#fff;box-shadow:0 10px 20px -10px rgba(22,22,26,.6)}
 html.clean .ph.org .chip{background:rgba(255,255,255,.2);color:#fff}
 html.clean .ph.org .chip.on{background:#fff;color:#E2560A}
@@ -1963,6 +2032,7 @@ html.clean .llinks .lk{font-family:var(--disp)}
 </style>
 <script>
 window.addEventListener('error', function (e) {   // a script error shows a message instead of a blank page
+  if (/ResizeObserver loop/.test(e.message || '')) return;   // a harmless browser notice, not an error
   try {
     var d = document.getElementById('crash') || document.createElement('div'); d.id = 'crash';
     d.style.cssText = 'position:fixed;left:16px;right:16px;bottom:16px;z-index:2147483647;background:#fff;color:#B42318;border-radius:14px;padding:14px 16px;font:600 13px/1.45 Manrope,system-ui,sans-serif;box-shadow:0 12px 40px rgba(0,0,0,.35)';
@@ -4292,26 +4362,38 @@ function dDraw() {
   const opts = DR.list.map(x => `<option value="${esc(dKeyOf(x))}" ${dKeyOf(x) === DR.key ? 'selected' : ''}>${esc((x.name || x.id) + (x.dpcn ? ' · ' + x.dpcn : '') + (H.me.national && x.office ? ' · ' + x.office : ''))}</option>`).join('');
   const isOther = DR.key.indexOf('NAME:') === 0 || !DR.list.length;
   const F = DFORMS.find(f => f[0] === DR.form) || DFORMS[0];
-  el.innerHTML = `<div class="ph drtop"><div class="hd"><h3><span class="ic"><i class="ti ti-ship"></i></span>${esc(DR.name || 'Choose a dredge')}<small>${esc(DR.office || CTX.office)} · ${esc(fmtP(DR.period))}${R && R.rep && R.rep.updatedAt ? ' · saved ' + esc(R.rep.updatedAt) : ''}</small></h3>${pill(st)}</div>
+  // two layouts from the same pieces: wide screens get a side column (dredge, forms, buttons) beside the form; phones and tablets get them stacked
+  const wide = !!R && (el.clientWidth || el.parentElement.clientWidth) >= DR_WIDE; DR.wide = wide;
+  const sub = `${esc(DR.office || CTX.office)} · ${esc(fmtP(DR.period))}${R && R.rep && R.rep.updatedAt ? ' · saved ' + esc(R.rep.updatedAt) : ''}`;
+  const head = `<div class="hd"><h3><span class="ic"><i class="ti ti-ship"></i></span>${wide ? `<span class="dlnm">${esc(DR.name || 'Choose a dredge')}<small>${sub}</small></span>` : `${esc(DR.name || 'Choose a dredge')}<small>${sub}</small>`}</h3>${pill(st)}</div>
     <div class="drctl"><label class="field"><span>Dredge</span><select class="inp" id="drSel">${opts}<option value="__other" ${isOther ? 'selected' : ''}>Another dredge (not on the register yet)…</option></select></label>
       <label class="field" id="drOtherBox" ${isOther ? '' : 'hidden'}><span>Name of the dredge</span><input class="inp" id="drOther" value="${esc(isOther ? DR.name : '')}" placeholder="e.g. DPWH Dredger Pansipit"></label>
-      <div class="field"><span>Month</span><div class="drmon"><button class="btn sm" id="drPrev" aria-label="Previous month"><i class="ti ti-chevron-left"></i></button><b>${esc(fmtP(DR.period))}</b><button class="btn sm" id="drNext" aria-label="Next month"><i class="ti ti-chevron-right"></i></button></div></div></div>
+      <div class="field drmf"><span>Month</span><div class="drmon"><button class="btn sm" id="drPrev" aria-label="Previous month"><i class="ti ti-chevron-left"></i></button><b>${esc(fmtP(DR.period))}</b><button class="btn sm" id="drNext" aria-label="Next month"><i class="ti ti-chevron-right"></i></button></div></div></div>
     ${R && R.rep && R.rep.remarks && st === 'Returned' ? `<div class="drnote bad"><i class="ti ti-arrow-back-up"></i><span><b>Returned by the BOE</b>${esc(R.rep.remarks)}</span></div>` : ''}
-    ${!DR.list.length ? `<div class="drnote"><i class="ti ti-info-circle"></i><span>No dredge on the register is assigned to ${esc(CTX.office)} yet. Type the dredge's name above to start its reports; they are kept under that name until the dredge is added to the Dredgers tab.</span></div>` : ''}
-    <div class="fbar drforms">${DFORMS.map(f => `<button class="chip ${DR.form === f[0] ? 'on' : ''}" data-df="${f[0]}"><i class="ti ti-${f[3]}"></i>${esc(f[0] === 'mdar' ? 'MDAR' : f[1])}</button>`).join('')}</div>
-    ${R ? `<div class="drfig" id="drFig"></div>
-    <div class="fbar drbtns">${R.canEdit ? `<button class="btn pri" id="drSave"><i class="ti ti-device-floppy"></i>Save draft</button><button class="btn" id="drSubmit"><i class="ti ti-send"></i>Submit to the BOE</button>` : ''}
-      ${R.canReceive && st === 'Submitted' ? `<button class="btn pri" id="drRecv"><i class="ti ti-circle-check"></i>Mark as received</button><button class="btn" id="drRet"><i class="ti ti-arrow-back-up"></i>Return with remarks</button>` : ''}
-      <button class="btn" id="drPrint"><i class="ti ti-printer"></i>Print this form</button><button class="btn" id="drPrintAll"><i class="ti ti-files"></i>Print all seven</button>
-      <span class="drdirty" id="drDirty" ${DR.dirty ? '' : 'hidden'}><i class="ti ti-point-filled"></i>Unsaved changes</span></div>` : ''}</div>
-    ${R ? `<div class="drhead"><div><b>${esc(F[0] === 'mdar' ? 'Monthly Dredging Accomplishment Report (MDAR)' : F[1])}</b><small>${esc(F[2])}${F[0] === 'mdar' ? ' · official title: Monthly Dredging Output and Operational Status Report' : ''}</small></div>${DR.ro ? '<span class="pill">View only</span>' : '<span class="drhint"><i class="ti ti-sparkles"></i>Grey figures are worked out for you; type over them to change</span>'}</div>
-    <div class="fwrap drwrap" id="drPaper"></div>${dHelp()}` : ''}`;
+    ${!DR.list.length ? `<div class="drnote"><i class="ti ti-info-circle"></i><span>No dredge on the register is assigned to ${esc(CTX.office)} yet. Type the dredge's name ${wide ? 'in the box above' : 'above'} to start its reports; they are kept under that name until the dredge is added to the Dredgers tab.</span></div>` : ''}`;
+  const forms = `<div class="fbar drforms">${DFORMS.map(f => `<button class="chip ${DR.form === f[0] ? 'on' : ''}" data-df="${f[0]}" title="${esc(f[1])}"><i class="ti ti-${f[3]}"></i><span class="dlbl">${esc(f[0] === 'mdar' && !wide ? 'MDAR' : f[1])}</span></button>`).join('')}</div>`;
+  const btns = R ? `<div class="fbar drbtns">${R.canEdit ? `<button class="btn pri" id="drSave" title="Save draft"><i class="ti ti-device-floppy"></i><span class="dlbl">Save draft</span></button><button class="btn" id="drSubmit" title="Submit to the BOE"><i class="ti ti-send"></i><span class="dlbl">Submit to the BOE</span></button>` : ''}
+      ${R.canReceive && st === 'Submitted' ? `<button class="btn pri" id="drRecv" title="Mark as received"><i class="ti ti-circle-check"></i><span class="dlbl">Mark as received</span></button><button class="btn" id="drRet" title="Return with remarks"><i class="ti ti-arrow-back-up"></i><span class="dlbl">Return with remarks</span></button>` : ''}
+      <button class="btn" id="drPrint" title="Print this form"><i class="ti ti-printer"></i><span class="dlbl">Print this form</span></button><button class="btn" id="drPrintAll" title="Print all seven"><i class="ti ti-files"></i><span class="dlbl">Print all seven</span></button>
+      <span class="drdirty" id="drDirty" title="Unsaved changes" ${DR.dirty ? '' : 'hidden'}><i class="ti ti-point-filled"></i><span class="dlbl">Unsaved changes</span></span></div>` : '';
+  const about = R ? `<div class="drhead"><div><b>${esc(F[0] === 'mdar' ? 'Monthly Dredging Accomplishment Report (MDAR)' : F[1])}</b><small>${esc(F[2])}${F[0] === 'mdar' ? ' · official title: Monthly Dredging Output and Operational Status Report' : ''}</small></div>${DR.ro ? '<span class="pill">View only</span>' : '<span class="drhint"><i class="ti ti-sparkles"></i>Grey figures are worked out for you; type over them to change</span>'}</div>` : '';
+  el.innerHTML = wide
+    ? `<div class="dlay"><div class="dlside" id="dlSide">
+        <div class="ph drtop">${head}<div class="drsec">This month</div><div class="drfig" id="drFig"></div></div>
+        <div class="ph dlforms"><div class="dlfh"><div class="drsec">Forms</div><button class="dltog" id="dlTog"><i class="ti ti-layout-sidebar-left-collapse"></i></button></div>${forms}<div class="dlabout">${about}${dHelp()}</div></div>
+        <div class="ph dlact">${btns}</div></div>
+      <div class="dlmain"><div class="fwrap drwrap" id="drPaper"></div></div></div>`
+    : `<div class="ph drtop">${head}${forms}${R ? `<div class="drfig" id="drFig"></div>${btns}` : ''}</div>
+    ${R ? `${about}<div class="fwrap drwrap" id="drPaper"></div>${dHelp()}` : ''}`;
+  DR.fitOnce = false; dStick(); dWatch();
+  const tg = $('#dlTog'); if (tg) tg.onclick = () => { DR.pin = $('#v-dredge .dlay').classList.contains('rail') ? 'full' : 'rail'; dFit(true); };
   const sel = $('#drSel');
   sel.onchange = async () => { if (sel.value === '__other') { $('#drOtherBox').hidden = false; $('#drOther').focus(); return; } await dSwitch(() => { DR.key = sel.value; }); };
   const oth = $('#drOther'); if (oth) oth.onchange = async () => { const v = oth.value.trim(); if (!v) return; await dSwitch(() => { DR.key = 'NAME:' + v; }); };
   $('#drPrev').onclick = () => dSwitch(() => { DR.period = addM(DR.period, -1); });
   $('#drNext').onclick = () => dSwitch(() => { DR.period = addM(DR.period, 1); });
-  $$('#v-dredge [data-df]').forEach(b => b.onclick = () => { DR.form = b.dataset.df; $$('#v-dredge [data-df]').forEach(x => x.classList.toggle('on', x === b)); dPaper(); cnavSync();
+  $$('#v-dredge [data-df]').forEach(b => b.onclick = () => { DR.form = b.dataset.df; $$('#v-dredge [data-df]').forEach(x => x.classList.toggle('on', x.dataset.df === b.dataset.df)); dPaper(); cnavSync();
+    const pp = $('#drPaper'), sc = pp && pp.closest('main'); if (pp && sc) { const dy = pp.getBoundingClientRect().top - sc.getBoundingClientRect().top; if (dy < 0) sc.scrollTo({ top: sc.scrollTop + dy - 16, behavior: 'smooth' }); }
     const F2 = DFORMS.find(f => f[0] === DR.form); const hb = $('.drhead b'), hs = $('.drhead small'); if (hb) hb.textContent = DR.form === 'mdar' ? 'Monthly Dredging Accomplishment Report (MDAR)' : F2[1]; if (hs) hs.textContent = F2[2] + (DR.form === 'mdar' ? ' · official title: Monthly Dredging Output and Operational Status Report' : ''); });
   if (!R) return;
   dPaper();
@@ -4329,6 +4411,39 @@ function dDraw() {
   if ($('#drRet')) $('#drRet').onclick = () => { const r = prompt('What needs fixing? (the office sees this)'); if (r && r.trim()) save('return', r.trim()); };
   $('#drPrint').onclick = () => dPrint([DR.form]);
   $('#drPrintAll').onclick = () => dPrint(DFORMS.map(f => f[0]));
+}
+const DR_WIDE = 1170;   // width of the content area (px) from which the form sits beside the side column
+let dStickRO = null, dWatchRO = null;
+// Wide screens: the side column folds into a strip of icons when the open form does not fit beside it (the 1240 px landscape forms on a laptop);
+// the button at the top of the forms card switches between the two, and that choice is kept until it is pressed again.
+function dFit(anim) {
+  const lay = $('#v-dredge .dlay'); if (!lay) return;
+  const W = lay.clientWidth; if (!W) return;
+  const papers = $$('#drPaper .dpaper'); papers.forEach(x => x.style.zoom = '');
+  const pw = papers.reduce((m, x) => Math.max(m, x.offsetWidth), 0) || 780, need = pw + 30;
+  const full = Math.max(340, Math.min(460, W - 830)), fits = W - full - 20 >= need;
+  if (anim && DR.pin && (DR.pin === 'rail') === !fits) DR.pin = null;   // pressing the button back to what fits returns to automatic
+  const rail = DR.pin ? DR.pin === 'rail' : !fits, sw = rail ? 72 : full, was = lay.classList.contains('rail');
+  lay.classList.toggle('rail', rail); lay.style.gridTemplateColumns = sw + 'px minmax(0,1fr)';
+  const room = W - sw - 20 - 30, z = room / pw;   // a slight shrink keeps a landscape form whole; below 85% it scrolls sideways instead
+  papers.forEach(x => x.style.zoom = z < 1 && z >= .85 ? z.toFixed(3) : '');
+  const tg = $('#dlTog'); if (tg) { tg.title = rail ? 'Show the side panel' : 'Fold the side panel to icons'; tg.setAttribute('aria-label', tg.title); tg.innerHTML = `<i class="ti ti-layout-sidebar-left-${rail ? 'expand' : 'collapse'}"></i>`; }
+  if (was !== rail && (anim || DR.fitOnce)) { const sd = $('#dlSide'); if (sd) { sd.classList.remove('dlin'); void sd.offsetWidth; sd.classList.add('dlin'); } }
+  DR.fitOnce = true; dStick();
+}
+function dWatch() {
+  const el = $('#v-dredge'); if (dWatchRO || !el || !window.ResizeObserver) return;
+  dWatchRO = new ResizeObserver(() => requestAnimationFrame(() => { if (!DR.R || !el.classList.contains('on') || !el.clientWidth) return;
+    const w = el.clientWidth >= DR_WIDE; if (w !== !!DR.wide) dDraw(); else dFit(); }));
+  dWatchRO.observe(el);
+}
+function dStick() {
+  const side = $('#dlSide'); if (dStickRO) { dStickRO.disconnect(); dStickRO = null; } if (!side) return;
+  const set = () => { if (getComputedStyle(side).position !== 'sticky') { side.style.top = ''; return; }
+    const sc = side.closest('main') || document.scrollingElement, vh = sc === document.scrollingElement ? innerHeight : sc.clientHeight, h = side.offsetHeight;
+    side.style.top = (h + 32 <= vh ? 16 : vh - h - 16) + 'px'; };
+  set(); if (window.ResizeObserver) { dStickRO = new ResizeObserver(() => requestAnimationFrame(set)); dStickRO.observe(side); dStickRO.observe(document.body); }
+  if (!dStick.on) { dStick.on = 1; addEventListener('resize', () => { const sd = $('#dlSide'); if (sd) dStick(); }); }
 }
 async function dSwitch(fn) {
   if (DR.dirty && DR.D) store.set(dLocalKey(), JSON.stringify({ at: Date.now(), D: DR.D }));   // kept on this device; put back when the month or dredge is opened again
@@ -4351,6 +4466,7 @@ function dPaper() {
   dCalc(); DPR = false;
   const tools = DR.form === 'safety' && !DR.ro ? `<div class="drtools"><span>Fill a day:</span><select class="inp" id="sfDay">${Array.from({ length: dDim(DR.period) }, (_, i) => `<option>${i + 1}</option>`).join('')}</select><select class="inp" id="sfVal">${[1, 2, 3, 4, 5, 6].map(x => `<option value="${x}">${x} · ${DLEGEND[x - 1][0]}</option>`).join('')}</select><button class="btn sm" id="sfFill"><i class="ti ti-check"></i>Rate every blank checkpoint</button><button class="btn sm" id="sfLog"><i class="ti ti-calendar-check"></i>Rate 1 (OK) on every day with dredging</button></div>` : '';
   box.innerHTML = tools + DRENDER[DR.form]();
+  dFit();
   const h = $('#drHelp'); if (h) h.outerHTML = dHelp();
   dFigDraw();
   box.oninput = e => { const t = e.target; if (!t.dataset.k) return;
