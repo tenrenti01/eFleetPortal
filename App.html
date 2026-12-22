@@ -1432,9 +1432,17 @@ html.classic .fuunit{padding:8px 10px}
 .dpaper .dck input{width:auto;margin:0}
 .nop{font-weight:400;color:#0B3D91;margin-left:8px}
 /* Dredging screen on wide screens: a side column (dredge and month, forms, buttons) beside the form. Phones and tablets keep the stacked layout. */
-.dlay{display:grid;grid-template-columns:clamp(340px,calc(100% - 830px),460px) minmax(0,1fr);gap:20px;align-items:stretch}
+.dlay{display:grid;grid-template-columns:clamp(340px,calc(100% - 830px),460px) 20px minmax(0,1fr);gap:0;align-items:stretch}
+/* the divider: a thin line with a grip that stays in view while scrolling */
+.dlsplit{position:relative;cursor:col-resize;touch-action:none;outline:0;min-height:100%}
+.dlsplit::before{content:"";position:absolute;top:8px;bottom:8px;left:50%;width:2px;margin-left:-1px;border-radius:2px;background:transparent;transition:background .2s}
+.dlsplit:hover::before,.dlsplit:focus-visible::before,.dlay.dragging .dlsplit::before{background:var(--or)}
+.dlgrip{position:sticky;top:calc(50% - 26px);display:block;width:6px;height:52px;margin:140px auto 0;border-radius:6px;background:rgba(255,255,255,.2);transition:background .2s,height .2s}
+.dlsplit:hover .dlgrip,.dlsplit:focus-visible .dlgrip,.dlay.dragging .dlgrip{background:var(--or);height:64px}
+.dlay.dragging,.dlay.dragging *{cursor:col-resize!important;user-select:none!important}
+.dlay.dragging .dlmain{pointer-events:none}
 main:has(#v-dredge.on .dlay) #chero{display:none}
-html.clean .dlay{margin-top:clamp(34px,6.5vh,76px)}
+html.clean .dlay{margin-top:18px}
 html.clean .dlay .dlhero{padding:0 4px 10px}
 #dlSide>.dlhero .hk{font-size:14.5px;margin-bottom:14px}
 #dlSide>.dlhero h2{font-size:min(60px,12.4cqw);max-width:none}
@@ -1518,6 +1526,9 @@ html.clean .drhead b{font-family:var(--disp);font-weight:700;letter-spacing:-.02
 html.clean .drtools{color:var(--ink)}
 html.classic .dlabout{border-top-color:#C8C8C8}
 html.classic .dltog{border-radius:0}
+html.classic .dlgrip{border-radius:0;background:#A0A0A0}
+html.clean .dlsplit .dlgrip{background:#CFCFD6}
+html.clean .dlsplit:hover .dlgrip,html.clean .dlsplit:focus-visible .dlgrip,html.clean .dlay.dragging .dlsplit .dlgrip{background:var(--or)}
 html.classic .dlay .drctl,html.classic .dlay .drctl .field{margin-bottom:0}
 html.classic .dlay.rail #dlSide>.ph{border-radius:0}
 html.clean .st-Submitted{background:#EAF2FE;color:#1D5FBF}
@@ -1730,6 +1741,7 @@ html.clean .drnote{background:rgba(22,22,26,0.035)}
 html.clean .drnote.bad i{color:#BD1B0F}
 html.clean .drfig>div{background:rgba(22,22,26,0.035)}
 html.clean .drtools{color:#16161A}
+html.clean .dlgrip{background:rgba(22,22,26,0.06)}
 html.clean:not(.classic) .dlay .drforms .chip:not(.on):hover{background:rgba(22,22,26,0.049)}
 html.clean .dlabout{border-top:1px solid rgba(22,22,26,0.088)}
 html.clean .dltog:hover{background:rgba(22,22,26,0.056)}
@@ -4389,10 +4401,11 @@ function dDraw() {
         <div class="ph drtop">${head}<div class="drsec">This month</div><div class="drfig" id="drFig"></div></div>
         <div class="ph dlforms"><div class="dlfh"><div class="drsec">Forms</div><button class="dltog" id="dlTog"><i class="ti ti-layout-sidebar-left-collapse"></i></button></div>${forms}<div class="dlabout">${about}${dHelp()}</div></div>
         <div class="ph dlact">${btns}</div></div>
+      <div class="dlsplit" id="dlSplit" role="separator" aria-orientation="vertical" aria-label="Resize the side panel" tabindex="0" title="Drag to resize · double-click for the automatic width"><span class="dlgrip"></span></div>
       <div class="dlmain"><div class="fwrap drwrap" id="drPaper"></div></div></div>`
     : `<div class="ph drtop">${head}${forms}${R ? `<div class="drfig" id="drFig"></div>${btns}` : ''}</div>
     ${R ? `${about}<div class="fwrap drwrap" id="drPaper"></div>${dHelp()}` : ''}`;
-  DR.fitOnce = false; dStick(); dWatch();
+  DR.fitOnce = false; dStick(); dWatch(); dSplit();
   const tg = $('#dlTog'); if (tg) tg.onclick = () => { DR.pin = $('#v-dredge .dlay').classList.contains('rail') ? 'full' : 'rail'; dFit(true); };
   const sel = $('#drSel');
   sel.onchange = async () => { if (sel.value === '__other') { $('#drOtherBox').hidden = false; $('#drOther').focus(); return; } await dSwitch(() => { DR.key = sel.value; }); };
@@ -4427,22 +4440,44 @@ function dHero() {
 }
 const DR_WIDE = 1170;   // width of the content area (px) from which the form sits beside the side column
 let dStickRO = null, dWatchRO = null;
-// Wide screens: the side column folds into a strip of icons when the open form does not fit beside it (the 1240 px landscape forms on a laptop);
-// the button at the top of the forms card switches between the two, and that choice is kept until it is pressed again.
+// Wide screens: the side column has an automatic width, or the width the user dragged the divider to (kept per device in efleet.drSide).
+// With the automatic width it folds into a strip of icons when the open form does not fit beside it (the 1240 px landscape forms on a laptop).
+// The button at the top of the forms card switches between panel and strip; dragging the divider far left also folds it; double-click the divider for automatic again.
+const DR_RAIL = 72, DR_GAP = 20, DR_MIN = 300;
+function dSideMax(W) { return Math.max(DR_MIN, Math.min(900, W - 420)); }
 function dFit(anim) {
   const lay = $('#v-dredge .dlay'); if (!lay) return;
   const W = lay.clientWidth; if (!W) return;
+  if (DR.sideW === undefined) { const v = +store.get('efleet.drSide'); DR.sideW = v > 0 ? v : null; }
   const papers = $$('#drPaper .dpaper'); papers.forEach(x => x.style.zoom = '');
   const pw = papers.reduce((m, x) => Math.max(m, x.offsetWidth), 0) || 780, need = pw + 30;
-  const full = Math.max(340, Math.min(460, W - 830)), fits = W - full - 20 >= need;
-  if (anim && DR.pin && (DR.pin === 'rail') === !fits) DR.pin = null;   // pressing the button back to what fits returns to automatic
-  const rail = DR.pin ? DR.pin === 'rail' : !fits, sw = rail ? 72 : full, was = lay.classList.contains('rail');
-  lay.classList.toggle('rail', rail); lay.style.gridTemplateColumns = sw + 'px minmax(0,1fr)';
-  const room = W - sw - 20 - 30, z = room / pw;   // a slight shrink keeps a landscape form whole; below 85% it scrolls sideways instead
+  const user = DR.sideW ? Math.max(DR_MIN, Math.min(DR.sideW, dSideMax(W))) : 0;
+  const full = user || Math.max(340, Math.min(460, W - 830)), fits = W - full - DR_GAP >= need;
+  if (anim && DR.pin && (DR.pin === 'rail') === (!user && !fits)) DR.pin = null;   // pressing the button back to the automatic choice returns to automatic
+  const rail = DR.pin ? DR.pin === 'rail' : (!user && !fits), sw = rail ? DR_RAIL : full, was = lay.classList.contains('rail');
+  lay.classList.toggle('rail', rail); lay.style.gridTemplateColumns = `${sw}px ${DR_GAP}px minmax(0,1fr)`;
+  const room = W - sw - DR_GAP - 30, z = room / pw;   // a slight shrink keeps a landscape form whole; below 85% it scrolls sideways instead
   papers.forEach(x => x.style.zoom = z < 1 && z >= .85 ? z.toFixed(3) : '');
   const tg = $('#dlTog'); if (tg) { tg.title = rail ? 'Show the side panel' : 'Fold the side panel to icons'; tg.setAttribute('aria-label', tg.title); tg.innerHTML = `<i class="ti ti-layout-sidebar-left-${rail ? 'expand' : 'collapse'}"></i>`; }
-  if (was !== rail && (anim || DR.fitOnce)) { const sd = $('#dlSide'); if (sd) { sd.classList.remove('dlin'); void sd.offsetWidth; sd.classList.add('dlin'); } }
+  const sp = $('#dlSplit'); if (sp) { sp.setAttribute('aria-valuenow', sw); sp.setAttribute('aria-valuemin', DR_RAIL); sp.setAttribute('aria-valuemax', dSideMax(W)); }
+  if (was !== rail && (anim || DR.fitOnce) && !lay.classList.contains('dragging')) { const sd = $('#dlSide'); if (sd) { sd.classList.remove('dlin'); void sd.offsetWidth; sd.classList.add('dlin'); } }
   DR.fitOnce = true; dStick();
+}
+// the divider between the two columns: drag (mouse, pen or touch), arrow keys, Enter to fold or unfold, double-click for the automatic width
+function dSplit() {
+  const h = $('#dlSplit'), lay = $('#v-dredge .dlay'); if (!h || !lay) return;
+  let x0 = null, w0 = 0, moved = false;
+  const setW = w => { if (w < 190) DR.pin = 'rail';
+    else { DR.pin = null; DR.sideW = Math.round(Math.max(DR_MIN, Math.min(w, dSideMax(lay.clientWidth)))); } dFit(false); };
+  const save = () => store.set('efleet.drSide', DR.sideW ? String(DR.sideW) : null);
+  h.onpointerdown = e => { if (e.button !== 0) return; e.preventDefault(); try { h.setPointerCapture(e.pointerId); } catch (x) {}
+    x0 = e.clientX; w0 = $('#dlSide').getBoundingClientRect().width; moved = false; lay.classList.add('dragging'); };
+  h.onpointermove = e => { if (x0 === null) return; const d = e.clientX - x0; if (!moved && Math.abs(d) < 3) return; moved = true; setW(w0 + d); };
+  h.onpointerup = h.onpointercancel = () => { if (x0 === null) return; x0 = null; lay.classList.remove('dragging'); if (moved) save(); };
+  h.ondblclick = () => { DR.sideW = null; DR.pin = null; save(); dFit(true); toast('Side panel back to its automatic width'); };
+  h.onkeydown = e => { const cur = $('#dlSide').getBoundingClientRect().width;
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); setW(cur < 190 && e.key === 'ArrowRight' ? Math.max(DR_MIN, DR.sideW || 340) : cur + (e.key === 'ArrowRight' ? 1 : -1) * (e.shiftKey ? 80 : 24)); save(); }
+    else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); const t = $('#dlTog'); if (t) t.click(); } };
 }
 function dWatch() {
   const el = $('#v-dredge'); if (dWatchRO || !el || !window.ResizeObserver) return;
