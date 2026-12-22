@@ -1433,6 +1433,12 @@ html.classic .fuunit{padding:8px 10px}
 .nop{font-weight:400;color:#0B3D91;margin-left:8px}
 /* Dredging screen on wide screens: a side column (dredge and month, forms, buttons) beside the form. Phones and tablets keep the stacked layout. */
 .dlay{display:grid;grid-template-columns:clamp(340px,calc(100% - 830px),460px) minmax(0,1fr);gap:20px;align-items:stretch}
+main:has(#v-dredge.on .dlay) #chero{display:none}
+html.clean .dlay{margin-top:clamp(34px,6.5vh,76px)}
+html.clean .dlay .dlhero{padding:0 4px 10px}
+#dlSide>.dlhero .hk{font-size:14.5px;margin-bottom:14px}
+#dlSide>.dlhero h2{font-size:min(60px,12.4cqw);max-width:none}
+.dlay.rail .dlhero{display:none}
 .dlside{display:flex;flex-direction:column;gap:16px;position:sticky;top:16px;align-self:start;min-width:0;container:dside/inline-size}
 #dlSide>.ph{margin:0}
 .dlmain{display:flex;flex-direction:column;min-width:0}
@@ -2928,6 +2934,7 @@ function heroSet(t, s) {
   const h = HERO[VIEW], el = $('#chero'); if (!el) return;
   const k = VIEW === 'home' && CTX ? CTX.office + (CTX.fleet ? ' (' + CTX.fleet + ')' : '') + (PERIOD ? ' · ' + fmtP(PERIOD) : '') : (s || t);
   const html = `<p class="hk">${esc(k)}</p><h2>${h ? esc(h[0]) + ' <em>' + esc(h[1]) + '</em>' : esc(t)}</h2>`;
+  if (VIEW === 'dredge') { const dh = $('#v-dredge .dlhero'); if (dh && dh.innerHTML !== html) dh.innerHTML = html; }   // the copy in the dredging side column
   if (el.dataset.v === VIEW && el.innerHTML === html) return;
   const fresh = el.dataset.v !== VIEW; el.dataset.v = VIEW; el.innerHTML = html;
   if (fresh && isClean()) { el.classList.remove('in'); void el.offsetWidth; el.classList.add('in'); }
@@ -4378,7 +4385,7 @@ function dDraw() {
       <span class="drdirty" id="drDirty" title="Unsaved changes" ${DR.dirty ? '' : 'hidden'}><i class="ti ti-point-filled"></i><span class="dlbl">Unsaved changes</span></span></div>` : '';
   const about = R ? `<div class="drhead"><div><b>${esc(F[0] === 'mdar' ? 'Monthly Dredging Accomplishment Report (MDAR)' : F[1])}</b><small>${esc(F[2])}${F[0] === 'mdar' ? ' · official title: Monthly Dredging Output and Operational Status Report' : ''}</small></div>${DR.ro ? '<span class="pill">View only</span>' : '<span class="drhint"><i class="ti ti-sparkles"></i>Grey figures are worked out for you; type over them to change</span>'}</div>` : '';
   el.innerHTML = wide
-    ? `<div class="dlay"><div class="dlside" id="dlSide">
+    ? `<div class="dlay"><div class="dlside" id="dlSide"><div class="chero dlhero">${dHero()}</div>
         <div class="ph drtop">${head}<div class="drsec">This month</div><div class="drfig" id="drFig"></div></div>
         <div class="ph dlforms"><div class="dlfh"><div class="drsec">Forms</div><button class="dltog" id="dlTog"><i class="ti ti-layout-sidebar-left-collapse"></i></button></div>${forms}<div class="dlabout">${about}${dHelp()}</div></div>
         <div class="ph dlact">${btns}</div></div>
@@ -4411,6 +4418,12 @@ function dDraw() {
   if ($('#drRet')) $('#drRet').onclick = () => { const r = prompt('What needs fixing? (the office sees this)'); if (r && r.trim()) save('return', r.trim()); };
   $('#drPrint').onclick = () => dPrint([DR.form]);
   $('#drPrintAll').onclick = () => dPrint(DFORMS.map(f => f[0]));
+}
+// Clean look: the big page title moves into the side column, so the form starts level with it (the page's own title is hidden while the two columns show)
+function dHero() {
+  const c = $('#chero'); if (c && c.dataset.v === 'dredge' && c.innerHTML) return c.innerHTML;
+  const h = (typeof HERO !== 'undefined' && HERO.dredge) || ['Every dredging day,', 'on record.'];
+  return `<p class="hk">Monthly forms of each dredge, due to the BOE Floating Equipment Division by the 15th of the following month</p><h2>${esc(h[0])} <em>${esc(h[1])}</em></h2>`;
 }
 const DR_WIDE = 1170;   // width of the content area (px) from which the form sits beside the side column
 let dStickRO = null, dWatchRO = null;
