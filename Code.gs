@@ -921,6 +921,126 @@ function getDredgers(token) {
   return { today, openEnd: OPEN_END, statuses: DR_STATUS.map(x => ({ code: x[0], meaning: x[1] })), list, count, orphan: w.national ? orphan.slice(0, 50) : [], sheetUrl: w.boe ? 'https://docs.google.com/spreadsheets/d/' + DB_ID + '/edit' : '' };
 }
 
+/* ------------------------------------------------------------------ dredging reports: the monthly forms a dredge submits to the BOE
+   DO 7 s2016 Encl. 3 (Monthly Dredging Output and Operational Status Report, Daily Dredging Operations Log, Daily Safety and
+   Maintenance Check, Dredge Fuel Delivery and Consumption, Fuel and Other Supplies Delivery Log), DO 27 s2022 Annex I (Monthly
+   Maintenance Accomplishment Report) and DO 31 s2023 Annex G (CM Monthly Accomplishment Report). One row per dredge and month;
+   the figures the BOE totals are columns, every form's entries are in the Data (JSON) column. */
+const DREP_TAB = 'DredgeReports';
+const DREP_HEAD = ['Report ID', 'Dredger ID', 'Dredge Name', 'Office / Unit', 'Period', 'Project', 'Status', 'Dredging Days', 'Dredging Hours', 'Volume Dredged (cu.m)', 'Advance (m)', 'Fuel Used (L)',
+  'Prepared By', 'Updated At', 'Submitted By', 'Submitted At', 'Received By', 'Received At', 'Remarks', 'Data (JSON)'];
+const DREP_KEEP = 50000;   // a sheet cell holds 50,000 characters
+function drepTab_() {
+  let s = db_().getSheetByName(DREP_TAB);
+  if (s) return s;
+  s = db_().insertSheet(DREP_TAB);
+  s.getRange(1, 1, 1, DREP_HEAD.length).setValues([DREP_HEAD]).setFontWeight('bold');
+  s.setFrozenRows(1); s.getRange('A:Z').setNumberFormat('@'); s.setColumnWidth(DREP_HEAD.length, 160);
+  try {
+    const rd = sh_('README'), v = rd.getDataRange().getValues(), col0 = v.map(r => String(r[0]));
+    if (col0.indexOf(DREP_TAB) < 0) {
+      const after = Math.max(col0.indexOf('DredgerStatusChanges'), 1) + 1;
+      rd.insertRowsAfter(after, 1);
+      rd.getRange(after, 1, 1, 5).copyFormatToRange(rd, 1, 5, after + 1, after + 1);
+      rd.getRange(after + 1, 1, 1, 5).setValues([[DREP_TAB, 'One dredge\'s monthly dredging reports (DO 7 s2016 forms, DO 27 s2022 Annex I, DO 31 s2023 Annex G): key figures in columns, every entry in Data (JSON)', 'Report ID (Period + Dredger ID)', 'Dredger ID → Dredgers; Office / Unit → PGD', '=COUNTA(' + DREP_TAB + '!A2:A)']]);
+    }
+  } catch (e) { Logger.log('README not updated: ' + e.message); }
+  return s;
+}
+function drepRows_() {
+  const s = db_().getSheetByName(DREP_TAB);
+  if (!s || s.getLastRow() < 2) return [];
+  const v = s.getRange(1, 1, s.getLastRow(), s.getLastColumn()).getDisplayValues(), h = v[0];
+  return v.slice(1).map((r, i) => Object.assign(obj_(h, r), { _row: i + 2 })).filter(r => r['Report ID']);
+}
+const drepKey_ = p => String(p.dredgerId || '').trim() || ('NAME:' + String(p.name || '').trim());
+const drepId_ = (key, period) => period + ' ' + key;
+function drepCaps_(w, office) {
+  const c = caps_(w, office);
+  return { view: c.view || w.boe, edit: w.boe || c.prepare || c.approve || c.manage, receive: w.boe };
+}
+function drepBrief_(r) {
+  return { id: r['Report ID'], key: r['Dredger ID'] || ('NAME:' + r['Dredge Name']), name: r['Dredge Name'], office: r['Office / Unit'], period: r['Period'], project: r['Project'], status: r['Status'],
+    days: n0_(r['Dredging Days']), hours: n0_(r['Dredging Hours']), volume: n0_(r['Volume Dredged (cu.m)']), advance: n0_(r['Advance (m)']), fuel: n0_(r['Fuel Used (L)']),
+    preparedBy: r['Prepared By'], updatedAt: r['Updated At'], submittedBy: r['Submitted By'], submittedAt: r['Submitted At'], receivedBy: r['Received By'], receivedAt: r['Received At'], remarks: r['Remarks'] };
+}
+function getDredgeReports(token, office) {   // the list: one office's dredging reports (national users: every office when office is '')
+  const w = who_(token), mine = {};
+  w.m.forEach(x => { mine[x.office] = 1; });
+  return drepRows_().filter(r => office ? r['Office / Unit'] === office : (w.national || mine[r['Office / Unit']]))
+    .filter(r => w.national || mine[r['Office / Unit']] || caps_(w, r['Office / Unit']).view)
+    .map(drepBrief_).sort((a, b) => a.period < b.period ? 1 : a.period > b.period ? -1 : (a.name < b.name ? -1 : 1));
+}
+function getDredgeReport(token, key, period, office) {
+  const w = who_(token);
+  if (!/^\d{4}-\d{2}$/.test(String(period || ''))) throw new Error('Choose a month');
+  const all = drepRows_(), mine = all.filter(r => (r['Dredger ID'] || ('NAME:' + r['Dredge Name'])) === key);
+  const row = mine.find(r => r['Period'] === period) || null;
+  const off = row ? row['Office / Unit'] : office;
+  const cp = drepCaps_(w, off);
+  if (!cp.view) throw new Error('You cannot open the reports of ' + off);
+  let data = null;
+  if (row) { try { data = JSON.parse(row['Data (JSON)'] || '{}'); } catch (e) { data = {}; } }
+  const proj = String(row ? row['Project'] : '').trim().toLowerCase();
+  const earlier = mine.filter(r => r['Period'] < period).sort((a, b) => a['Period'] < b['Period'] ? -1 : 1);
+  const last = earlier[earlier.length - 1] || null;
+  let lastData = null; if (last) { try { lastData = JSON.parse(last['Data (JSON)'] || '{}'); } catch (e) { lastData = {}; } }
+  const pj = proj || String(last ? last['Project'] : '').trim().toLowerCase();
+  const prev = { days: 0, hours: 0, volume: 0, advance: 0, months: 0 };
+  earlier.filter(r => pj && String(r['Project']).trim().toLowerCase() === pj).forEach(r => { prev.days += n0_(r['Dredging Days']); prev.hours += n0_(r['Dredging Hours']); prev.volume += n0_(r['Volume Dredged (cu.m)']); prev.advance += n0_(r['Advance (m)']); prev.months++; });
+  const o = offices_()[off] || {};
+  return { rep: row ? drepBrief_(row) : null, data, prev, prevProject: pj, last: last ? { period: last['Period'], project: last['Project'], data: lastData } : null,
+    office: { office: off, region: o.region || '', cat: o.cat || '', loc: o.loc || '', head: o.head || '', headPos: o.headPos || '' },
+    canEdit: cp.edit && (!row || ['Draft', 'Returned', 'Submitted'].indexOf(row['Status']) >= 0 && (row['Status'] !== 'Submitted' || w.boe)), canReceive: cp.receive, me: signer_(w) };
+}
+function saveDredgeReport(token, p, action, remarks) {   // action: save | submit | receive | return
+  const w = who_(token);
+  action = action || 'save';
+  const key = drepKey_(p), period = String(p.period || '');
+  if (!/^\d{4}-\d{2}$/.test(period)) throw new Error('Choose a month');
+  if (key === 'NAME:') throw new Error('Choose a dredge or type its name');
+  const lock = LockService.getScriptLock(); lock.waitLock(20000);
+  try {
+    const s = drepTab_(), all = drepRows_(), row = all.find(r => r['Report ID'] === drepId_(key, period));
+    const office = row ? row['Office / Unit'] : String(p.office || '');
+    if (!office) throw new Error('Choose the office of this dredge');
+    const cp = drepCaps_(w, office), st = row ? row['Status'] : 'Draft', at = now_(), by = signer_(w);
+    let status = st;
+    if (action === 'receive' || action === 'return') {
+      if (!cp.receive) throw new Error('Only the Bureau of Equipment receives dredging reports');
+      if (!row || st !== 'Submitted') throw new Error('Only a submitted report can be ' + (action === 'receive' ? 'received' : 'returned'));
+      if (action === 'return' && !String(remarks || '').trim()) throw new Error('Say what needs fixing');
+      status = action === 'receive' ? 'Received' : 'Returned';
+      const v = s.getRange(row._row, 1, 1, DREP_HEAD.length).getValues()[0];
+      v[DREP_HEAD.indexOf('Status')] = status; v[DREP_HEAD.indexOf('Received By')] = action === 'receive' ? by : ''; v[DREP_HEAD.indexOf('Received At')] = action === 'receive' ? at : '';
+      v[DREP_HEAD.indexOf('Remarks')] = action === 'return' ? String(remarks).trim() : v[DREP_HEAD.indexOf('Remarks')];
+      s.getRange(row._row, 1, 1, DREP_HEAD.length).setValues([v]);
+      audit_(w.email, drepId_(key, period), action === 'receive' ? 'Dredging report received' : 'Dredging report returned', remarks || '');
+      return { status };
+    }
+    if (!cp.edit) throw new Error('You cannot edit the dredging reports of ' + office);
+    if (row && st === 'Received') throw new Error('This report was received by the BOE; it can no longer be changed');
+    if (row && st === 'Submitted' && !w.boe) throw new Error('This report was submitted; ask the BOE to return it if it needs changes');
+    const json = JSON.stringify(p.data || {});
+    if (json.length > DREP_KEEP) throw new Error('This report is too long to save (' + json.length + ' characters); shorten the activities and remarks');
+    const f = p.figures || {}, r2 = x => Math.round(n0_(x) * 100) / 100;
+    if (action === 'submit') status = 'Submitted'; else if (!row) status = 'Draft'; else if (st === 'Returned') status = 'Returned';
+    const old = row ? obj_(DREP_HEAD, s.getRange(row._row, 1, 1, DREP_HEAD.length).getValues()[0]) : {};
+    const v = [drepId_(key, period), String(p.dredgerId || ''), String(p.name || '').trim(), office, period, String(p.project || '').trim(), status,
+      r2(f.days), r2(f.hours), r2(f.volume), r2(f.advance), r2(f.fuel), by, at,
+      action === 'submit' ? by : (old['Submitted By'] || ''), action === 'submit' ? at : (old['Submitted At'] || ''), old['Received By'] || '', old['Received At'] || '', action === 'submit' ? '' : (old['Remarks'] || ''), json];
+    if (row) s.getRange(row._row, 1, 1, v.length).setValues([v]); else append_(DREP_TAB, [v]);
+    audit_(w.email, v[0], action === 'submit' ? 'Dredging report submitted' : 'Dredging report saved', '');
+    if (action === 'submit') {
+      try { const to = (settings_()['Admin Emails'] || '').split(/[,;\s]+/).filter(String);
+        if (to.length) mail_(to.join(','), 'eFleet: dredging report submitted, ' + v[2] + ' (' + pName_(period) + ')', '<p>' + esc_(office) + ' submitted the monthly dredging reports of <b>' + esc_(v[2]) + '</b> for ' + pName_(period) + '.</p><p>Open eFleet, Reports, Dredging reports, to receive or return them.</p>');
+      } catch (e) { Logger.log('mail: ' + e.message); }
+    }
+    return { status, updatedAt: at, id: v[0] };
+  } finally { lock.releaseLock(); }
+}
+function esc_(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]); }
+
 /* ------------------------------------------------------------------ inspectors: field sub-users with a username and PIN, and their field updates */
 const IN_TABS = {
   Inspectors: { key: ['Inspector ID'], link: ['Office / Unit'], time: ['PIN Set At', 'Added At', 'Last Sign-in'], head: ['Inspector ID', 'Username', 'Full Name', 'Position', 'Mobile', 'Office / Unit', 'PIN Hash', 'PIN Set At', 'Must Change PIN', 'Active', 'Added By', 'Added At', 'Last Sign-in'] },

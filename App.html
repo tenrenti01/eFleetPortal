@@ -303,6 +303,16 @@ transition:transform .55s var(--ease),opacity .45s}
 /* cards */
 .tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:start}
 .tri+*,.duo+*{margin-top:28px}
+.addrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(130px,190px) auto;gap:10px;align-items:stretch;margin-top:16px}
+.addrow .btn{justify-content:center}
+.ostats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:18px;width:100%}
+.ostats>div{padding:10px 8px;border-radius:14px;background:rgba(255,255,255,.05);text-align:center;min-width:0}
+.ostats span{display:block;font-size:11px;color:var(--mu)}
+.ostats b{display:block;font-size:17px;font-weight:800;margin:2px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ostats small{display:block;font-size:11px;color:var(--mu)}
+html.classic .ostats>div{border-radius:0;background:#fff;border:1px solid #D0D0D0}
+html.classic .ostats b{font:bold 13px Tahoma,Arial,sans-serif}
+@media(max-width:560px){.addrow{grid-template-columns:minmax(0,1fr) minmax(110px,150px)}.addrow .btn{grid-column:1/-1}}
 /* dashboard: figures, charts and recommended actions */
 .dsc{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:0 0 18px}
 .dsc .chip{cursor:pointer;display:inline-flex;gap:7px;align-items:center;transition:background .35s,box-shadow .35s}
@@ -412,6 +422,7 @@ transition:transform .55s var(--ease),opacity .45s}
 .ph.org{background:linear-gradient(180deg,#FF7A26,#E2560A);color:#fff;padding-top:30px}
 .ph.org::before{content:"";position:absolute;top:-1px;left:50%;width:140px;height:20px;transform:translateX(-50%);background:var(--bg);-webkit-mask:var(--notch) center/100% 100% no-repeat;mask:var(--notch) center/100% 100% no-repeat}
 .ph+.ph{margin-top:22px}
+:is(.tri,.duo,.dgrid)>.ph+.ph{margin-top:0}
 .hd{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap}
 .hd h3{margin:0;font-size:20px;font-weight:600;line-height:1.2;flex:1 1 200px;display:flex;align-items:center;gap:12px}
 .hd h3 small{display:block;color:var(--mu);font-size:13px;font-weight:500}
@@ -834,6 +845,7 @@ html.classic .statusbar .sbt{background:#FFF4CE;color:#5C4400;font-weight:bold}
 html.classic .ph,html.classic .ph.warm,html.classic .ph.org{background:#fff;color:#000;border:1px solid #A0A0A0;border-radius:0;box-shadow:none;padding:8px}
 html.classic .ph.org::before{display:none}
 html.classic .ph+.ph{margin-top:8px}
+html.classic :is(.tri,.duo,.dgrid)>.ph+.ph{margin-top:0}
 html.classic .tri,html.classic .duo,html.classic .dgrid{gap:8px}
 html.classic .tri+*,html.classic .duo+*{margin-top:8px}
 html.classic .dgrid{margin-top:8px}
@@ -1280,6 +1292,172 @@ html.classic .fulink b{font:bold 12px Tahoma,Arial,sans-serif}
 html.classic .fupin>div{border-radius:0;background:#fff;border:1px solid #A0A0A0}
 html.classic .fupin b{font:bold 22px Consolas,"Courier New",monospace}
 html.classic .fuunit{padding:8px 10px}
+/* Dredging reports: the DO 7 s2016, DO 27 s2022 and DO 31 s2023 forms on paper, typed into in place */
+.drtop .hd{margin-bottom:14px}
+.drctl{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) auto;gap:14px;align-items:end}
+.drctl .field{margin:0}
+.drctl .field>span{display:block;font-size:12px;color:var(--mu);margin:0 0 6px 2px}
+.drmon{display:flex;align-items:center;gap:8px;height:44px}
+.drmon b{min-width:130px;text-align:center;font-size:15px}
+.drnote{display:flex;gap:10px;align-items:flex-start;margin-top:14px;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.05);font-size:13px;color:var(--mu)}
+.drnote i{font-size:18px;color:var(--or)}
+.drnote b{display:block;color:var(--tx)}
+.drnote.bad i{color:#FF8C84}
+.drforms{margin-top:16px}
+.drforms .chip .ti{font-size:15px;margin-right:6px;vertical-align:-2px}
+.drfig{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:16px}
+.drfig>div{padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.05);min-width:0}
+.drfig>div span{display:block;font-size:12px;color:var(--mu)}
+.drfig>div b{display:block;font-size:22px;font-weight:800;letter-spacing:-.02em;margin:2px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.drfig>div small{display:block;font-size:11px;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.drfig>div.or{background:linear-gradient(160deg,#FF7A26,#E2560A);color:#fff}
+.drfig>div.or span,.drfig>div.or small{color:rgba(255,255,255,.88)}
+.drbtns{margin-top:16px}
+.drdirty{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;color:var(--or)}
+.drhead{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin:26px 4px 0;flex-wrap:wrap}
+.drhead b{display:block;font-size:18px}
+.drhead small{display:block;font-size:12.5px;color:var(--mu);margin-top:2px}
+.drhint{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--mu)}
+.drhint i{color:var(--or)}
+.drwrap{margin-top:12px}
+.drtools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 auto 14px;max-width:1240px;color:#fff;font-size:13px}
+.drtools .inp{height:38px;width:auto;padding:0 10px}
+@media(max-width:900px){.drctl{grid-template-columns:minmax(0,1fr)}.drfig{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:520px){.drfig{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.dpaper{font:11px/1.35 Calibri,Carlito,"Segoe UI",Arial,sans-serif;color:#000;padding:30px 34px 34px}
+.dpaper.port{width:780px;min-width:0}
+.dpaper.land{width:1240px;min-width:0}
+.dph{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:14px;margin-bottom:6px}
+.dph img{width:66px;height:66px;object-fit:contain;justify-self:end}
+.dpt{text-align:center;font-size:13px;line-height:1.35}
+.dcode{justify-self:end;align-self:start;font-size:10.5px;text-align:right}
+.dtt{text-align:center;font-weight:700;font-size:14px;margin:8px 0 12px;letter-spacing:.01em}
+.dtt.sm{font-size:12px;margin:14px 0 6px}
+.dfn{text-align:right;font-size:11px;margin:-6px 0 6px}
+.dpaper .c.sm,.dpaper .sm.c{text-align:center;font-size:11px;margin:2px 0}
+.dpaper .pi{font:inherit;color:#0B3D91;background:transparent;border:0;border-bottom:1px solid #000;border-radius:0;padding:1px 3px;width:100%;min-width:0;height:auto;outline:0;box-shadow:none;-webkit-appearance:none;appearance:none}
+.dpaper select.pi{padding-right:2px;cursor:pointer}
+.dpaper .pi::placeholder{color:#8A8F98;font-style:italic;opacity:1}
+.dpaper .pi.au::placeholder{color:#5B6B82;font-style:normal}
+.dpaper .pi:focus{background:#FFF4EA;box-shadow:inset 0 0 0 1.5px #F2600E}
+.dpaper .pi[readonly]{cursor:default}
+.dpaper td .pi{border:0;text-align:center;padding:2px 2px}
+.dpaper td .pi.l,.dpaper td.l .pi{text-align:left}
+.dpaper .pv{display:inline-block;min-height:1em}
+.dpaper .pc{color:#0B3D91}
+.dpaper .w5{width:52px}.dpaper .w6{width:72px}.dpaper .w10{width:140px}.dpaper .w20{width:260px}
+.dhf{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:4px 34px;margin-bottom:12px}
+.dhf .dfl{display:flex;align-items:flex-end;gap:6px;min-width:0;font-size:12px}
+.dhf .dfl>span:first-child{white-space:nowrap;flex:none}
+.dhf .dfl .pi{flex:1;width:auto}
+.dhf .dfl.w2{grid-column:1/-1}
+.dhf .dul{flex:1;border-bottom:1px solid #000;min-height:16px;padding:0 3px;color:#0B3D91;min-width:0}
+.dhf.cm{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}
+.dhf.cm>div{display:flex;flex-direction:column;gap:4px}
+.dul2{display:inline-block;min-width:160px;border-bottom:1px solid #000;color:#0B3D91;padding:0 4px}
+.dsub{font-size:12px;margin:10px 0 6px}
+.dsub.u{text-decoration:underline}
+.dsub.b{font-weight:700}.dsub.c{text-align:center}
+.dmat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px 18px;font-size:12px;margin-bottom:12px}
+.dmat .dmt{display:flex;align-items:flex-end;gap:6px}
+.dmat .dmt>span:first-child{width:70px}
+.dtwo{display:grid;grid-template-columns:1fr 1fr;border-top:0}
+.dtwo>div{padding-right:18px}
+.dtwo>.drt{border-left:1px solid #000;padding:0 0 0 14px}
+.dtwo h4{font-size:13px;margin:12px 0 4px}
+.dtwo h4.c{text-align:center}
+.dtwo .dln{display:grid;grid-template-columns:1fr 78px 32px;align-items:flex-end;gap:6px;font-size:11.5px;margin:2px 0}
+.dtwo .dln b{font-weight:400;border-bottom:1px solid #000;text-align:center;min-height:15px}
+.dtwo .dln b .pi{border:0;text-align:center}
+.dtwo .drt .dln{grid-template-columns:1fr 78px 28px}
+.dtwo .dsth{text-align:right;font-size:12px;margin:2px 4px 0}
+.dtwo .dst{display:grid;grid-template-columns:20px 16px 1fr 72px;gap:6px;align-items:center;font-size:11.5px;margin:4px 0}
+.dtwo .dst em{font-style:normal;border-bottom:1px solid #000}
+.dtwo .dst em .pi{border:0;text-align:center}
+.drad{width:15px;height:15px;border-radius:50%;border:1.3px solid #000;background:#fff;padding:0;cursor:pointer}
+.drad.on{background:radial-gradient(circle,#000 0 4px,#fff 4.5px)}
+.drad:disabled{cursor:default}
+.dsigs{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:26px}
+.dsigs.three{grid-template-columns:1fr 1fr 1fr}
+.dsg{font-size:12px}
+.dsg .dsc{font-weight:700;margin-bottom:26px}
+.dsg .dsn{border-bottom:1px solid #000;width:240px;max-width:100%;min-height:18px;text-align:center;font-weight:700}
+.dsg .dsn .pi{border:0;text-align:center;font-weight:700}
+.dsg .dsp{width:240px;max-width:100%;text-align:center;font-size:11px;min-height:14px}
+.dsg .dsp .pi{border:0;text-align:center}
+.dnote{font-style:italic;font-size:11px;margin:4px 0 6px}
+.dcert{font-size:11px;margin-top:4px}
+.dtab{border-collapse:collapse;width:100%;table-layout:auto}
+.dtab th,.dtab td.c{border:1px solid #000;padding:2px 3px;text-align:center;vertical-align:middle;font-size:10.5px}
+.dtab th{font-weight:400;background:#fff}
+.dtab th.l,.dtab td.l{text-align:left}
+.dtab td.v{color:#0B3D91;white-space:nowrap}
+.dtab td.b{font-weight:700}.dtab td.i{font-style:italic}
+.dtab td.nw{white-space:nowrap}
+.dtab td.n{width:20px;text-align:right}
+.dtab tr.tot td.c{font-weight:700}
+.dtab.log td.c{height:20px}
+.dtab.sf th.dd,.dtab.cmt th.dd{width:22px;padding:2px 0;font-weight:700}
+.dtab.sf td.dg{width:22px;padding:0;height:16px}
+.dtab.sf td.x{background:repeating-linear-gradient(45deg,#fff 0 3px,#ddd 3px 4px)}
+.dpaper .pi.dg{text-align:center;padding:1px 0;width:21px}
+.dtab.dlgt{margin-top:2px}
+.dtab.dlgt td.c{font-size:10.5px;padding:2px 5px}
+.dlg{margin-top:6px}
+.dtab.spec td.c,.dtab.spec th{font-size:10.5px}
+.dtab.spec{margin:6px 0 12px}
+.dtab.fu th{font-size:9.5px;padding:2px 1px}
+.dtab.fu td.c{height:20px;font-size:10px;padding:0 1px}
+.dtab.fu td .pi{padding:1px 0;min-width:40px}
+.dtab.fu td.v{min-width:44px}
+.dfx{display:grid;grid-template-columns:1.3fr 1fr;gap:30px;margin-top:12px;font-size:10.5px}
+.dfx .fx td{padding:0 6px 0 0;font-size:10.5px}
+.dfx .fx td:first-child{text-align:right;white-space:nowrap}
+.dfx .dsg{margin-top:12px}
+.dtab.dl{margin-bottom:6px}
+.dtab.dl td.c{height:21px}
+.dtab.mh{margin-bottom:6px}
+.dtab.mh th{font-weight:700}
+.dtab.mm th{font-size:9.5px;padding:2px 1px}
+.dtab.mm td.c{height:22px;font-size:10px;padding:0 1px}
+.dtab.cmt td.dg{padding:0;width:22px;height:22px}
+.dtab.cmt td.dg.mk{background:#000;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.dtab.cmt td .pi{min-width:56px}
+.dmk{display:block;width:100%;height:20px;border:0;background:transparent;cursor:pointer;padding:0}
+.dmk.on{background:#1B1B1F}
+.dmk:not(:disabled):hover{background:#FFE2CC}
+.dmk.on:hover{background:#3A3A3E}
+.dpaper .dck{display:inline-flex;align-items:center;gap:3px;margin-right:12px;cursor:pointer}
+.dpaper .dck input{width:auto;margin:0}
+.nop{font-weight:400;color:#0B3D91;margin-left:8px}
+@media print{
+ @page dport{size:8.5in 13in;margin:.4in}
+ #printRoot .dpaper{padding:0;width:auto}
+ #printRoot .dpaper.port{page:dport}
+ #printRoot .dpaper .pc,#printRoot .dpaper .pv,#printRoot .dhf .dul,#printRoot .dul2,#printRoot .dtab td.v{color:#000}
+ #printRoot .nop{display:none}
+ #printRoot .dtab.cmt td.dg.mk{background:#000}
+}
+html.clean .drnote{background:#F5F5F7}
+html.clean .drnote.bad{background:#FDECEA}
+html.clean .drnote.bad i{color:#B42318}
+html.clean .drfig>div{background:#F5F5F7}
+html.clean .drfig>div b{font-family:var(--disp);color:var(--ink)}
+html.clean .drfig>div.or{background:linear-gradient(155deg,#FF8133,#F2600E 55%,#E2560A)}
+html.clean .drfig>div.or b{color:#fff}
+html.clean .drhead b{font-family:var(--disp);font-weight:700;letter-spacing:-.02em;color:var(--ink)}
+html.clean .drtools{color:var(--ink)}
+html.clean .st-Submitted{background:#EAF2FE;color:#1D5FBF}
+html.classic .drnote{border-radius:0;background:#FFFFE1;border:1px solid #A0A0A0;color:#000}
+html.classic .drfig>div{border-radius:0;background:#fff;border:1px solid #A0A0A0}
+html.classic .drfig>div b{font:bold 16px Tahoma,Arial,sans-serif}
+html.classic .drfig>div.or{background:#fff;color:#000}
+html.classic .drfig>div.or span,html.classic .drfig>div.or small{color:#444}
+html.classic .drhead b{font:bold 13px Tahoma,Arial,sans-serif}
+html.classic .drtools{color:#000}
+.st-Submitted{background:rgba(90,169,255,.16);color:#8FC3FF}
+html.classic .st-Submitted{background:#E5F1FB;color:#0078D7}
 /* CLEAN LOOK START */
 /* =====================================================================
    CLEAN VIEW: white cards on a dotted page, menus across the top, big titles
@@ -1348,6 +1526,7 @@ html.clean .drmsg>div{background:rgba(255,255,255,0.94);box-shadow:0 24px 60px r
 }
 html.clean #flL .urow{background:#F7F7F9}
 html.clean #flL .urow:hover{background:#F4F4F6}
+html.clean .ostats>div{background:rgba(22,22,26,0.035)}
 html.clean .kpis .lbl{color:#4C4C50}
 html.clean .kpis .v{color:#16161A}
 html.clean .delta{background:#F3F3F5;color:#16161A}
@@ -1414,11 +1593,6 @@ html.clean .sheet::before{background:#ECECEE}
 html.clean .sheet .x{background:#F3F3F5}
 html.clean .toast{box-shadow:0 18px 40px rgba(22,22,26,0.104)}
 html.clean .fwrap{background:#F3F3F5;box-shadow:inset 0 0 0 1px rgba(22,22,26,0.066)}
-html.clean .paper{box-shadow:0 18px 40px rgba(22,22,26,0.117)}
-html.clean .paper th,html.clean .paper td.c{border:1px solid #F5F5F7}
-html.clean .paper .sig b{border-top:1px solid #F5F5F7}
-html.clean .paper .lgd{border-top:1px solid #F5F5F7}
-html.clean .paper .pfoot{color:#B6B6BA}
 html.clean .ltabs{background:#FFFFFF}
 html.clean .rgb{background:linear-gradient(180deg,#F6F6F8,#FFFFFF);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 6px 14px rgba(22,22,26,0.091)}
 html.clean .rgb:hover{background:linear-gradient(180deg,#F2F2F4,#F7F7F9)}
@@ -1480,6 +1654,11 @@ html.clean .fuphs img{background:#FFFFFF}
 html.clean .fuundo{background:#F6F6F8;border:1px solid #F9EEEE}
 html.clean .fulink{background:#F6F6F8}
 html.clean .fupin>div{background:#F6F6F8}
+html.clean .drnote{background:rgba(22,22,26,0.035)}
+html.clean .drnote.bad i{color:#BD1B0F}
+html.clean .drfig>div{background:rgba(22,22,26,0.035)}
+html.clean .drtools{color:#16161A}
+html.clean .st-Submitted{color:#0F60BD}
 /* ---- Clean look: the page, the header, the hero ---- */
 .chd,.chero,.lkm{display:none}
 html.clean{color-scheme:light;--bg:#F4F4F6;--s1:#FFFFFF;--s2:#F5F5F7;--s3:#ECECEF;--ln:rgba(22,22,26,.08);--tx:#16161A;--mu:#6B6B73;--di:#A0A0A8;
@@ -1527,7 +1706,6 @@ html.clean .cr .gs:focus-within{background:#fff;box-shadow:inset 0 0 0 1.5px var
 html.clean .cr .gs>i{color:#8A8A92}
 html.clean .gs input{font-size:14.5px}
 html.clean .gs input:focus-visible{outline:none}
-html.clean .gs kbd{border-color:rgba(22,22,26,.14);color:#8A8A92;font-family:Inter,sans-serif}
 html.clean .gsr{top:56px;right:auto;left:0;width:max(100%,480px);border-radius:24px;background:#fff;box-shadow:var(--cs2);padding:12px}
 html.clean .gsr .gh{font-family:var(--disp);letter-spacing:.1em}
 html.clean .gsr .gh i{color:var(--or)}
@@ -1546,10 +1724,15 @@ html.clean .cr .ctx>span:last-child>*{white-space:nowrap;overflow:hidden;text-ov
 .cav.tr{box-shadow:inset 0 0 0 2px var(--or)}
 .cav.tr::after{content:"Trial";position:absolute;bottom:-7px;left:50%;transform:translateX(-50%);background:var(--or);color:#fff;font:700 9px/1 var(--disp);letter-spacing:.06em;text-transform:uppercase;padding:2px 5px;border-radius:6px}
 .cav{position:relative}
-.cpr{display:inline-flex;align-items:center;gap:9px;height:46px;padding:0 24px;border:0;border-radius:999px;cursor:pointer;white-space:nowrap;
+.cpr{flex:none;display:inline-flex;align-items:center;gap:9px;height:46px;padding:0 24px;border:0;border-radius:999px;cursor:pointer;white-space:nowrap;
 background:var(--ink);color:#fff;font:700 13px/1 var(--disp);letter-spacing:.08em;text-transform:uppercase;box-shadow:0 12px 24px -12px rgba(22,22,26,.7);transition:transform .3s var(--ease),box-shadow .3s}
 .cpr .ti{font-size:17px}
 .cpr:hover{transform:translateY(-1px);box-shadow:0 16px 30px -12px rgba(22,22,26,.75)}
+.cm.wide{width:420px;max-height:calc(100vh - 120px);overflow:auto}
+.cm .cs{font:700 10.5px/1 var(--disp);letter-spacing:.12em;text-transform:uppercase;color:var(--mu);margin:12px 12px 6px}
+.cm .cs:first-of-type{margin-top:6px}
+.clook{width:46px;height:46px;border-radius:50%;border:0;cursor:pointer;display:grid;place-items:center;background:#F3F3F5;color:var(--ink);font-size:20px;flex:none;transition:background .25s,box-shadow .25s}
+.clook:hover{background:#fff;box-shadow:inset 0 0 0 1.5px var(--ink)}
 .cac{position:relative;flex:none}
 .cav{width:46px;height:46px;border-radius:50%;border:0;cursor:pointer;display:grid;place-items:center;background:#F3F3F5;color:var(--ink);font:700 14px/1 var(--disp);letter-spacing:.02em;transition:background .25s,box-shadow .25s}
 .cav:hover,.cav[aria-expanded=true]{background:#fff;box-shadow:inset 0 0 0 1.5px var(--ink)}
@@ -1619,6 +1802,21 @@ html.clean .ph,html.clean .ph.warm{background:#fff;border-radius:30px;padding:cl
 html.clean .ph.org{background:linear-gradient(155deg,#FF8133 0%,#F2600E 55%,#E2560A 100%);color:#fff;padding-top:clamp(22px,2vw,32px);box-shadow:0 26px 50px -22px rgba(226,86,10,.65),0 0 0 1px rgba(226,86,10,.2)}
 html.clean .ph.org::before,html.clean .lcard::before{display:none}
 html.clean .ph+.ph{margin-top:28px}
+html.clean :is(.tri,.duo,.dgrid)>.ph+.ph{margin-top:0}
+/* cards in a row: same top, same height, nothing left hanging */
+html.clean .tri,html.clean .duo{align-items:stretch}
+html.clean .tri>.ph,html.clean .duo>.ph{display:flex;flex-direction:column;min-width:0}
+html.clean .tri>.ph>.pf,html.clean .duo>.ph>.pf{margin-top:auto!important;padding-top:20px}
+html.clean .tri>.ph:has(>.emb){align-items:center;text-align:center}
+html.clean .tri>.ph>.btn.pf,html.clean .duo>.ph>.btn.pf{align-self:flex-start}
+html.clean .ostats>div{background:#F5F5F7}
+html.clean .ostats b{font-family:var(--disp);letter-spacing:-.03em;color:var(--ink);font-size:19px}
+html.clean .tri>.ph:has(>.emb) .list{width:100%}
+html.clean .duo>.ph>.list{flex:1}
+html.clean .duo .empty{padding:14px 10px;min-height:0;display:flex;align-items:center;justify-content:center;gap:10px;flex-direction:row}
+html.clean .duo .empty i{font-size:22px;margin:0}
+html.clean .addrow{grid-template-columns:minmax(0,1fr) minmax(130px,200px) auto;gap:12px}
+html.clean .addrow .inp,html.clean .addrow .btn{height:52px;margin:0}
 html.clean .tri,html.clean .duo,html.clean .dgrid{gap:28px}
 html.clean .tri+*,html.clean .duo+*{margin-top:28px}
 html.clean .dgrid{margin-top:28px}
@@ -1721,6 +1919,8 @@ html.clean .rban{box-shadow:0 18px 34px -16px rgba(226,86,10,.6)}
 html.clean .rban button{background:rgba(0,0,0,.16);color:#fff}
 html.clean .llinks .lk{font-family:var(--disp)}
 /* the header gives way on smaller screens: menu button, then icons only */
+@media(max-width:1500px){html.clean .cr .ctx{max-width:230px}html.clean .cr .gs{min-width:160px}}
+@media(max-width:1360px){.cpr span{display:none}.cpr{width:46px;padding:0;justify-content:center}}
 @media(max-width:1240px){
  html.clean .cr .gs{flex-basis:230px;min-width:170px}
  .cg>button{padding:10px 11px;font-size:15px}
@@ -1734,6 +1934,7 @@ html.clean .llinks .lk{font-family:var(--disp)}
  .chd.mopen .cnv{opacity:1;transform:none;pointer-events:auto}
  .cg>button{display:none}
  .cm{position:static;width:auto;opacity:1;transform:none;pointer-events:auto;box-shadow:none;padding:0;transition:none}
+ .cm.wide{width:auto;max-height:none;overflow:visible}
  .cm .gt{display:block;font:700 11px/1 var(--disp);letter-spacing:.14em;text-transform:uppercase;color:var(--mu);margin:10px 12px 6px}
  .cr{flex:1;justify-content:flex-end}
  html.clean .cr .gs{flex:1 1 auto;max-width:360px}
@@ -1748,7 +1949,7 @@ html.clean .llinks .lk{font-family:var(--disp)}
  html.clean .cr .ctx{margin-left:auto;width:44px;height:44px;padding:0;justify-content:center}
  html.clean .cr .ctx>span:last-child{display:none}
  html.clean .cr .ctx .av{width:44px;height:44px;background:#fff}
- .cpr,.cav,.cmb{width:44px;height:44px}
+ .cpr,.cav,.cmb,.clook{width:44px;height:44px}
  .cnv{grid-template-columns:minmax(0,1fr);left:8px;right:8px;max-height:calc(100vh - 140px)}
  .cam{position:fixed;top:auto;left:8px;right:8px;width:auto;bottom:calc(10px + env(safe-area-inset-bottom))}
  html.clean main{padding:0 16px 110px}
@@ -1795,6 +1996,7 @@ window.addEventListener('error', function (e) {   // a script error shows a mess
   <button class="db" data-go="report" aria-label="Monthly report"><i class="ti ti-clipboard-check"></i><span class="tip">Monthly report</span></button>
   <button class="db" data-go="inbox" aria-label="To do"><i class="ti ti-inbox"></i><span class="tip">To do</span><span class="bd" id="bdIn" hidden></span></button>
   <button class="db" data-go="forms" aria-label="DO 134 forms"><i class="ti ti-file-spreadsheet"></i><span class="tip">DO 134 forms</span></button>
+  <button class="db" data-go="dredge" aria-label="Dredging reports"><i class="ti ti-report-analytics"></i><span class="tip">Dredging reports</span></button>
   <button class="db" data-go="board" aria-label="All offices" id="dkBoard"><i class="ti ti-map-2"></i><span class="tip">All offices</span></button>
   <button class="db" data-go="registry" aria-label="Equipment"><i class="ti ti-bulldozer"></i><span class="tip">Equipment</span></button>
   <button class="db" data-go="dredgers" aria-label="Dredgers"><i class="ti ti-ship"></i><span class="tip">Dredgers</span></button>
@@ -1810,6 +2012,7 @@ window.addEventListener('error', function (e) {   // a script error shows a mess
   <nav class="cnv" id="cnv" aria-label="eFleet sections"></nav>
   <div class="cr" id="cr">
    <button class="cpr" id="cpr" title="Open this month’s report"><i class="ti ti-clipboard-text"></i><span>Monthly report</span></button>
+   <button class="clook" id="clook" aria-label="Look: Clean, Modern or Simple" title="Look"><i class="ti ti-palette"></i></button>
    <div class="cac"><button class="cav" id="cav" aria-label="Account, look and sign out" aria-haspopup="true" aria-expanded="false">E</button><div class="cam" id="cam" role="menu"></div></div>
    <button class="cmb" id="cmb" aria-label="Menu" aria-expanded="false"><i class="ti ti-menu-2"></i></button>
   </div>
@@ -1817,7 +2020,7 @@ window.addEventListener('error', function (e) {   // a script error shows a mess
  <main id="main">
   <div class="top">
    <h1 id="ttl">eFleet<small id="sttl"></small></h1>
-   <div class="gs" id="gs" role="search"><i class="ti ti-search"></i><input id="gsQ" type="search" placeholder="Search a DPCN, dredger, dredging site, type, place or office" autocomplete="off" aria-label="Search eFleet" aria-controls="gsR"><kbd>/</kbd>
+   <div class="gs" id="gs" role="search"><i class="ti ti-search"></i><input id="gsQ" type="search" placeholder="Search a DPCN, dredger, dredging site, type, place or office" autocomplete="off" aria-label="Search eFleet" aria-controls="gsR">
     <div class="gsr" id="gsR" hidden></div></div>
    <button class="vbtn" id="replayBtn" title="Play the eFleet opening again"><i class="ti ti-player-play"></i><span>Replay opening</span></button>
    <button class="vbtn" id="themeBtn" title="Switch between the Simple and Modern look"></button>
@@ -1836,6 +2039,7 @@ window.addEventListener('error', function (e) {   // a script error shows a mess
    <section class="view" id="v-registry"></section>
    <section class="view" id="v-team"></section>
    <section class="view" id="v-forms"></section>
+   <section class="view" id="v-dredge"></section>
    <section class="view" id="v-regs"></section>
   </div>
  </main>
@@ -2516,7 +2720,7 @@ function lookPop(anchor) {   // the three looks in a small card beside the butto
   m.style.left = x + 'px'; m.style.top = y + 'px';
   m.querySelectorAll('[data-look]').forEach(b => b.onclick = () => { m.classList.remove('on'); requestAnimationFrame(() => setLook(b.dataset.look)); });
 }
-document.addEventListener('pointerdown', e => { const m = $('#lkm'); if (m && m.classList.contains('on') && !m.contains(e.target) && !e.target.closest('#themeBtn,#lTheme')) m.classList.remove('on'); });
+document.addEventListener('pointerdown', e => { const m = $('#lkm'); if (m && m.classList.contains('on') && !m.contains(e.target) && !e.target.closest('#themeBtn,#lTheme,#clook')) m.classList.remove('on'); });
 let VT_BUSY = false, VT_T = null, VT_CSS = [];
 function vtNames_(late) {   // what morphs and when: 1 background, 2 menu and toolbar, 3 panels top to bottom, 4 the rows inside each panel
   const out = [], vh = innerHeight, cap = innerWidth < 760 ? 90 : 160; if (!late) VT_CSS = [];
@@ -2540,7 +2744,7 @@ function vtNames_(late) {   // what morphs and when: 1 background, 2 menu and to
     $$('.dock .db').forEach((b, i) => { add(b.querySelector('i'), 'vt-dbi' + i, .6 + i * .035, .8); add(b.querySelector('.tip'), 'vt-dbt' + i, .64 + i * .035, .8); });
     add($('#chd'), 'vt-chd', .4, .9); add($('#cbHome'), 'vt-cb', .55);
     $$('.cg>button').forEach((b, i) => add(b, 'vt-cg' + i, .6 + i * .05, .8));
-    [['.top h1', 'vt-title'], ['#gs', 'vt-gs'], ['#replayBtn', 'vt-replay'], ['#themeBtn', 'vt-theme'], ['#reload', 'vt-reload'], ['#ctxBtn', 'vt-ctx'], ['#cpr', 'vt-cpr'], ['#cav', 'vt-cav'], ['#sbar', 'vt-sbar']].forEach(([q, n], i) => add($(q), n, .72 + i * .06));
+    [['.top h1', 'vt-title'], ['#gs', 'vt-gs'], ['#replayBtn', 'vt-replay'], ['#themeBtn', 'vt-theme'], ['#clook', 'vt-clook'], ['#reload', 'vt-reload'], ['#ctxBtn', 'vt-ctx'], ['#cpr', 'vt-cpr'], ['#cav', 'vt-cav'], ['#sbar', 'vt-sbar']].forEach(([q, n], i) => add($(q), n, .72 + i * .06));
     add($('.chero .hk'), 'vt-hk', .85); add($('.chero h2'), 'vt-hh', .92);
     if (!late) {
       const P = order($$('.view.on .ph, .view.on .stat').filter(e => !e.parentElement.closest('.ph, .stat')));
@@ -2578,23 +2782,24 @@ $('#replayBtn').onclick = replayOpening;
 $('#lReplay').onclick = replayOpening;
 
 /* ---------------- Clean look: the header (menus across the top, grouped) and the big title ---------------- */
-const CNAV = [
-  ['Overview', [['home', 'Home', 'Your office at a glance', 'home'], ['dash', 'Dashboard', 'Use, repairs and what to do next', 'chart-area-line']]],
-  ['Reports', [['report', 'Monthly report', 'ESPMUR and EDAUR for the month', 'clipboard-check'], ['inbox', 'To do', 'Reports waiting for you', 'inbox'], ['forms', 'DO 134 forms', 'Ready to print or download', 'file-spreadsheet']]],
+const CNAV = () => [   // Home is the eFleet logo (built when drawn: the dredging forms are defined further down)
+  ['Dashboard', [['dash', 'Dashboard', 'Use, repairs and what to do next', 'chart-area-line'], ['inbox', 'To do', 'Reports waiting for you', 'inbox']]],
+  ['Reports', [['§', 'Land-based equipment · DO 134 s2016'], ['report', 'Monthly report', 'ESPMUR and EDAUR for the month', 'clipboard-check'], ['forms', 'DO 134 forms', 'Ready to print or download', 'file-spreadsheet'],
+    ['§', 'Dredging · DO 7 s2016, DO 27 s2022, DO 31 s2023']].concat(DFORMS.map(f => ['dredge', f[0] === 'mdar' ? 'Monthly Dredging Accomplishment Report' : f[1], f[2], f[3], f[0]]))],
   ['Fleet', [['registry', 'Equipment', 'Every unit on the register', 'bulldozer'], ['dredgers', 'Dredgers', 'Where each dredger is and its state', 'ship'], ['field', 'Field updates', 'What inspectors recorded on site', 'map-pin-check']]],
   ['Offices', [['board', 'All offices', 'Who has filed this month', 'map-2'], ['team', 'Team and access', 'Who prepares, reviews, approves', 'users'], ['regs', 'Registrations', 'Offices asking for an account', 'building-plus']]]];
 const HERO = { home: ['Your fleet,', 'at a glance.'], dash: ['How the fleet is', 'performing.'], report: ['One report.', 'Every unit.'], inbox: ['What is', 'waiting for you.'],
   board: ['Who has filed', 'this month.'], dredgers: ['Every dredger,', 'on the map.'], registry: ['Every unit', 'on the register.'], field: ['Straight', 'from the field.'],
-  team: ['Who does', 'what.'], forms: ['Forms,', 'ready to print.'], regs: ['Offices', 'asking to join.'] };
+  team: ['Who does', 'what.'], forms: ['Forms,', 'ready to print.'], regs: ['Offices', 'asking to join.'], dredge: ['Every dredging day,', 'on record.'] };
 const dockBtn = v => $('.dock [data-go="' + v + '"]');
-const navOk = v => { const b = dockBtn(v); return b && !b.hidden; };
+const navOk = v => v === '§' || (dockBtn(v) && !dockBtn(v).hidden);
 const navBadge = v => { const b = dockBtn(v), d = b && b.querySelector('.bd'); return d && !d.hidden && d.textContent ? d.textContent : ''; };
 function cnavDraw() {
-  $('#cnv').innerHTML = CNAV.map(([g, items], gi) => {
-    const vis = items.filter(it => navOk(it[0])); if (!vis.length) return '';
-    const dot = vis.some(it => navBadge(it[0]));
+  $('#cnv').innerHTML = CNAV().map(([g, items], gi) => {
+    const vis = items.filter(it => navOk(it[0])); if (!vis.some(it => it[0] !== '§')) return '';
+    const dot = vis.some(it => it[0] !== '§' && navBadge(it[0])), wide = vis.length > 6;
     return `<div class="cg" data-g="${gi}"><button aria-haspopup="true" aria-expanded="false">${esc(g)}${dot ? '<span class="dot"></span>' : ''}<i class="ti ti-chevron-down"></i></button>
-      <div class="cm" role="menu"><div class="gt">${esc(g)}</div>${vis.map(it => `<button role="menuitem" data-cgo="${it[0]}" class="${VIEW === it[0] ? 'on' : ''}"><span class="ci"><i class="ti ti-${it[3]}"></i></span><span class="grow"><b>${esc(it[1])}</b><small>${esc(it[2])}</small></span>${navBadge(it[0]) ? `<span class="n">${esc(navBadge(it[0]))}</span>` : ''}</button>`).join('')}</div></div>`;
+      <div class="cm${wide ? ' wide' : ''}" role="menu"><div class="gt">${esc(g)}</div>${vis.map(it => it[0] === '§' ? `<div class="cs">${esc(it[1])}</div>` : `<button role="menuitem" data-cgo="${it[0]}"${it[4] ? ` data-sub="${it[4]}"` : ''}><span class="ci"><i class="ti ti-${it[3]}"></i></span><span class="grow"><b>${esc(it[1])}</b><small>${esc(it[2])}</small></span>${navBadge(it[0]) ? `<span class="n">${esc(navBadge(it[0]))}</span>` : ''}</button>`).join('')}</div></div>`;
   }).join('');
   $$('#cnv .cg').forEach(g => {
     const b = g.querySelector(':scope>button'); let t = null;
@@ -2604,25 +2809,26 @@ function cnavDraw() {
       g.onmouseleave = () => { clearTimeout(t); if (innerWidth > 1080) t = setTimeout(() => { if (g.classList.contains('open')) cnavOpen(null); }, 220); };
     }
   });
-  $$('#cnv [data-cgo]').forEach(b => b.onclick = () => { cnavOpen(null); $('#chd').classList.remove('mopen'); $('#cmb').setAttribute('aria-expanded', 'false'); go(b.dataset.cgo); });
+  $$('#cnv [data-cgo]').forEach(b => b.onclick = () => { cnavOpen(null); $('#chd').classList.remove('mopen'); $('#cmb').setAttribute('aria-expanded', 'false'); $('#cmb').innerHTML = '<i class="ti ti-menu-2"></i>';
+    if (b.dataset.sub) DR.form = b.dataset.sub;
+    if (b.dataset.cgo === 'dredge' && VIEW === 'dredge' && DR.R) { show('dredge'); const c = $('#v-dredge [data-df="' + DR.form + '"]'); if (c) c.click(); return; }
+    go(b.dataset.cgo); });
   cnavSync();
 }
 function cnavOpen(g) { $$('#cnv .cg').forEach(x => { const on = x === g; x.classList.toggle('open', on); x.querySelector(':scope>button').setAttribute('aria-expanded', on); }); if (g) camOpen(false); }
 function cnavSync() {
   if (!$('#cnv')) return;
   $$('#cnv .cg').forEach(g => g.classList.toggle('on', !!g.querySelector('[data-cgo="' + VIEW + '"]')));
-  $$('#cnv [data-cgo]').forEach(b => b.classList.toggle('on', b.dataset.cgo === VIEW));
+  $$('#cnv [data-cgo]').forEach(b => b.classList.toggle('on', b.dataset.cgo === VIEW && (!b.dataset.sub || b.dataset.sub === DR.form)));
 }
 function camOpen(on) {
   const c = $('.cac'); if (on == null) on = !c.classList.contains('open');
   if (on) {
     const me = (H && H.me) || {}, nm = me.name || me.email || 'eFleet', ini = nm.split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase() || 'E';
     $('#cam').innerHTML = `<div class="cah"><span class="cav">${esc(ini)}</span><span style="min-width:0"><b>${esc(nm)}</b><small>${esc(me.email || '')}</small></span></div>
-      <div class="cal">Look</div><div class="clk">${LOOKS.map(l => `<button data-look="${l[0]}" class="${l[0] === lookNow() ? 'on' : ''}" aria-pressed="${l[0] === lookNow()}"><i class="ti ti-${l[2]}"></i>${l[1]}</button>`).join('')}</div>
       <button class="ci2" data-a="reload"><i class="ti ti-refresh"></i>Load fresh figures</button>
       ${document.documentElement.classList.contains('efhost') ? '<button class="ci2" data-a="replay"><i class="ti ti-player-play"></i>Replay the opening</button>' : ''}
       <button class="ci2 out" data-a="out"><i class="ti ti-logout"></i>Sign out</button>`;
-    $$('#cam [data-look]').forEach(b => b.onclick = () => { camOpen(false); setTimeout(() => setLook(b.dataset.look), 60); });
     $$('#cam [data-a]').forEach(b => b.onclick = () => { camOpen(false); ({ reload: () => $('#reload').click(), replay: replayOpening, out: () => $('#logout').click() })[b.dataset.a](); });
     cnavOpen(null);
   }
@@ -2638,6 +2844,7 @@ function placeChrome() {   // Clean look: the search bar and the office button s
 }
 $('#cbHome').onclick = () => go('home');
 $('#cpr').onclick = () => go('report');
+$('#clook').onclick = () => { camOpen(false); cnavOpen(null); lookPop($('#clook')); };
 $('#cav').onclick = () => camOpen();
 $('#cmb').onclick = () => { const on = !$('#chd').classList.contains('mopen'); $('#chd').classList.toggle('mopen', on); $('#cmb').setAttribute('aria-expanded', on); $('#cmb').innerHTML = on ? '<i class="ti ti-x"></i>' : '<i class="ti ti-menu-2"></i>'; if (on) camOpen(false); };
 document.addEventListener('pointerdown', e => {
@@ -2668,7 +2875,7 @@ function sbar() {   // status bar of the Simple view
 }
 function show(v, quiet) { VIEW = v; const ve = $('#v-' + v); if (ve) delete ve.dataset.quiet;   /* opened by the user: its motions play as normal */ $$('.view').forEach(x => x.classList.toggle('on', x.id === 'v-' + v)); $$('.dock [data-go]').forEach(b => b.classList.toggle('on', b.dataset.go === v)); if (!quiet) $('#main').scrollTop = 0; sbar(); cnavSync(); }
 function title(t, s) { $('#ttl').innerHTML = esc(t) + '<small>' + esc(s || '') + '</small>'; heroSet(t, s); }
-function go(v) { show(v); ({ home: vHome, dash: vDash, dredgers: vDredgers, field: vField, registry: () => { FL.q = ''; FL.region = ''; FL.office = H.me.national ? '' : CTX.office; vRegistry(); }, report: () => vReport(CTX.office, CTX.fleet, PERIOD), inbox: vInbox, board: vBoard, registry: vRegistry, team: vTeam, forms: () => vForms(false), regs: vRegs })[v](); }
+function go(v) { show(v); ({ home: vHome, dash: vDash, dredgers: vDredgers, field: vField, registry: () => { FL.q = ''; FL.region = ''; FL.office = H.me.national ? '' : CTX.office; vRegistry(); }, report: () => vReport(CTX.office, CTX.fleet, PERIOD), inbox: vInbox, board: vBoard, registry: vRegistry, team: vTeam, forms: () => vForms(false), dredge: () => vDredge(true), regs: vRegs })[v](); }
 async function refreshBadge() { try { const l = await cget('getInbox'); const b = $('#bdIn'); b.hidden = !l.length; b.textContent = l.length; } catch (e) {} }
 
 /* ---------------- dashboard: figures, charts and recommended actions ---------------- */
@@ -2870,11 +3077,12 @@ async function vHome() {
    <div class="ph"><div class="emb"><i class="ti ti-building-skyscraper"></i></div><h2 class="nm">${esc(CTX.office)}${CTX.fleet ? ' (' + esc(CTX.fleet) + ')' : ''}</h2>
      <div class="sub">${O.office.region ? 'Region ' + esc(O.office.region) + ' · ' : ''}${esc(O.office.cat || '')}</div>
      <div class="chips c">${rolesHere().map(r => `<span class="chip on">${esc(r)}</span>`).join('') || '<span class="chip">Viewer</span>'}</div>
-     <div class="list" style="margin-top:18px">${O.officials.slice(0, 4).map(p => `<div class="li"><span class="ic dk"><i class="ti ti-user"></i></span><span class="grow"><b>${esc(p.name)}</b><small>${esc(p.pos)}</small></span></div>`).join('')}</div></div>
+     <div class="list" style="margin-top:18px">${O.officials.slice(0, 4).map(p => `<div class="li"><span class="ic dk"><i class="ti ti-user"></i></span><span class="grow"><b>${esc(p.name)}</b><small>${esc(p.pos)}</small></span></div>`).join('')}</div>
+     <div class="ostats pf">${[['On the register', N(O.onRegister), 'units'], ['Reports on file', N(O.reports.length), O.reports.length === 1 ? 'month' : 'months'], ['Last report', L ? MON[+L.period.slice(5, 7) - 1].slice(0, 3) + ' ' + L.period.slice(0, 4) : 'None', L ? esc(L.status) : 'yet']].map(x => `<div><span>${x[0]}</span><b>${x[1]}</b><small>${x[2]}</small></div>`).join('')}</div></div>
    <div class="ph org"><div class="hd"><h3><span class="ic"><i class="ti ti-calendar-month"></i></span>Reporting period</h3>${pill(st)}</div>
      <div class="big">${esc(fmtP(PERIOD))}</div><div class="cap">${cur && cur.prepared ? 'Prepared ' + esc(cur.prepared) : 'ESPMUR Forms 1 to 3 and EDAUR Forms 1 to 3, filed once a month'}</div>
      <div class="due">${due}</div>
-     <div style="display:flex;gap:10px;margin-top:20px;flex-wrap:wrap"><button class="btn wht" id="hOpen"><i class="ti ti-clipboard-text"></i>${st === 'Not started' && O.caps.prepare ? 'Start this month’s report' : 'Open this month’s report'}</button>
+     <div class="pf" style="display:flex;gap:10px;margin-top:20px;flex-wrap:wrap"><button class="btn wht" id="hOpen"><i class="ti ti-clipboard-text"></i>${st === 'Not started' && O.caps.prepare ? 'Start this month’s report' : 'Open this month’s report'}</button>
        <span style="display:flex;gap:10px"><button class="btn" id="hPrev" aria-label="Previous month"><i class="ti ti-chevron-left"></i></button><button class="btn" id="hNext" aria-label="Next month"><i class="ti ti-chevron-right"></i></button></span></div></div>
    ${H.me.national ? `<div class="ph" id="hNat"><div class="hd"><h3><span class="ic"><i class="ti ti-world"></i></span>Fleet nationwide<small>Every unit on the register</small></h3></div><div class="spin" style="min-height:120px"><div><i class="ti ti-loader-2"></i><div>Counting every unit</div></div></div></div>` : `<div class="ph"><div class="hd"><h3><span class="ic"><i class="ti ti-bulldozer"></i></span>Fleet<small>Units on the register for this office</small></h3></div>
      <div class="big">${CTX.fleet ? (L ? N(L.units) : '0') : N(O.onRegister)}</div><div class="cap">${L ? 'Last report: ' + esc(fmtP(L.period)) + ' · ' + N(L.units) + ' units · ' + esc(L.status) : 'No report on file yet'}</div>${bar}</div>`}
@@ -2890,7 +3098,7 @@ async function vHome() {
     box.innerHTML = `<div class="hd"><h3><span class="ic"><i class="ti ti-world"></i></span>Fleet nationwide<small>Every unit on the register</small></h3></div>
       <div class="big">${N(F.total, 0)}</div><div class="cap">units in ${N(F.offices, 0)} offices${here ? ' · ' + N(here.units, 0) + ' at ' + esc(hc.office) : ''}</div>
       <div class="dlist" style="margin-top:14px">${F.regions.slice(0, 5).map(r => `<div><i style="background:${DCOL.B}"></i>${esc(r.code === 'Other' ? 'Not a reporting office' : rgName(r.code))}<b>${N(r.units, 0)}</b><small>${N(pc(r.units, F.total), 0)}%</small></div>`).join('')}</div>
-      <button class="btn sm" id="hAll" style="margin-top:14px"><i class="ti ti-bulldozer"></i>Browse all equipment</button>`;
+      <button class="btn sm pf" id="hAll" style="margin-top:14px"><i class="ti ti-bulldozer"></i>Browse all equipment</button>`;
     $('#hAll').onclick = () => go('registry'); }).catch(e => { const box = $('#hNat'); if (box) box.innerHTML = `<div class="empty">${esc(e.message)}</div>`; });
   getDash(hs).then(D => { const box = $('#hActs'); if (!box || VIEW !== 'home' || CTX.office !== hc.office || CTX.fleet !== hc.fleet) return;
     const A = (D.actions || []).slice(0, 3);
@@ -3747,12 +3955,437 @@ async function vTeam() {
      <div class="list">${T.officials.map(p => `<div class="li"><span class="ic dk"><i class="ti ti-user-star"></i></span><span class="grow"><b>${esc(p.name)}</b><small>${esc(p.pos)} · ${esc(p.email || 'no e-mail in the PGD')}</small></span><span class="pill">${esc(p.role)}</span></div>`).join('') || '<div class="empty">None listed</div>'}</div></div>
    <div class="ph"><div class="hd"><h3><span class="ic"><i class="ti ti-users-plus"></i></span>eFleet users of this office<small>Preparers, reviewers and validators not named in the PGD</small></h3></div>
      <div class="list">${T.users.map(u => `<div class="li"><span class="ic dk"><i class="ti ti-user"></i></span><span class="grow"><b>${esc(u.email)}</b><small>${esc(u.role)} · added ${esc(u.addedOn)} by ${esc(u.addedBy)}</small></span>${T.manage ? `<button class="btn sm ${u.active ? '' : 'pri'}" data-t="${esc(u.email)}|${esc(u.role)}|${u.active ? 0 : 1}">${u.active ? 'Disable' : 'Enable'}</button>` : `<span class="pill">${u.active ? 'Active' : 'Disabled'}</span>`}</div>`).join('') || '<div class="empty"><i class="ti ti-user-off"></i>No one added yet</div>'}</div>
-     ${T.manage ? `<div class="duo" style="margin-top:16px"><input class="inp" id="tE" placeholder="name@dpwh.gov.ph"><select class="inp" id="tR">${roles.map(r => `<option>${r}</option>`).join('')}</select></div><div class="err" id="tErr"></div><button class="btn pri" id="tAdd"><i class="ti ti-user-plus"></i>Add to ${esc(CTX.office)}</button>` : ''}</div></div>`;
+     ${T.manage ? `<div class="pf"><div class="addrow"><input class="inp" id="tE" placeholder="name@dpwh.gov.ph" aria-label="E-mail of the person to add"><select class="inp" id="tR" aria-label="Role">${roles.map(r => `<option>${r}</option>`).join('')}</select><button class="btn pri" id="tAdd" title="Add to ${esc(CTX.office)}"><i class="ti ti-user-plus"></i>Add</button></div><div class="err" id="tErr"></div></div>` : ''}</div></div>`;
   el.insertAdjacentHTML('beforeend', '<div id="inspBox" style="margin-top:22px"><div class="ph"><div class="spin"><div><i class="ti ti-loader-2"></i><div>Reading the inspectors</div></div></div></div></div>');
   vInspectors($('#inspBox'));
   const put = async u => { try { await call('saveUser', TOKEN, u); afterWrite(); toast('Saved'); vTeam(); } catch (e) { toast(e.message, true); } };
   const add = $('#tAdd'); if (add) add.onclick = () => put({ email: $('#tE').value, role: $('#tR').value, office: CTX.office, active: true });
   $$('#v-team [data-t]').forEach(b => b.onclick = () => { const [e, r, a] = b.dataset.t.split('|'); put({ email: e, role: r, office: CTX.office, active: a === '1' }); });
+}
+
+/* ---------------- Dredging reports: DO 7 s2016 Encl. 3 forms, DO 27 s2022 Annex I, DO 31 s2023 Annex G ---------------- */
+const DFORMS = [
+  ['mdar', 'Monthly Dredging Accomplishment Report', 'MDAR: output and operational status · DO 7 s2016', 'chart-bar', 'port', 'MONTHLY DREDGING OUTPUT AND OPERATIONAL STATUS REPORT', 'BOE-15420-01-Rev00'],
+  ['log', 'Daily Dredging Operations Log', 'Hours, cut, volume and fuel per day · DO 7 s2016', 'list-details', 'land', 'DAILY DREDGING OPERATIONS LOG', 'BOE-15426-01-Rev00'],
+  ['safety', 'Daily Safety and Maintenance Check', '26 checkpoints rated each day · DO 7 s2016, DO 74 s2015', 'shield-check', 'land', 'DAILY SAFETY AND MAINTENANCE CHECK', 'BOE-14417-01-Rev01'],
+  ['fuel', 'Dredge Fuel Delivery and Consumption', 'Tank levels before and after each day · DO 7 s2016', 'gas-station', 'land', 'DREDGE FUEL DELIVERY AND CONSUMPTION', ''],
+  ['deliv', 'Fuel and Supplies Delivery Log', 'Diesel, gasoline, oil and other supplies · DO 7 s2016', 'truck-delivery', 'port', 'DELIVERY LOG', ''],
+  ['mmar', 'Monthly Maintenance Accomplishment Report', 'PM and CM done, hours and cost · DO 27 s2022 Annex I', 'tool', 'land', 'Monthly Maintenance Accomplishment Report', 'Annex "I"'],
+  ['cmar', 'CM Monthly Accomplishment Report', 'Corrective maintenance progress · DO 31 s2023 Annex G', 'settings-cog', 'land', 'CORRECTIVE MAINTENANCE MONTHLY ACCOMPLISHMENT REPORT FOR DPWH WBE', 'Annex "G"<br>DPWH-QMSP-41-08-Rev00']];
+const DCHECKS = ['Electrical system', 'Hull', 'Cutter head', 'Suction pipe', 'Dredge pump', 'Discharge pipeline', 'Spuds', 'Winches', 'Cables', 'Swing line', 'Anchors', 'Dredging attachments', 'Fuel line', 'Fuel meter',
+  'Pressure gauges', 'Hour meter', 'Ammeter', 'Voltmeter', 'General deck condition', 'General engine room condition', 'Personal Protective Equipment', 'First-aid kit', 'Fire fighting equipment', 'Visual distress signals', 'Warning devices', 'Safety signage'];
+const DLEGEND = [['OK – in good condition', 'Component has no signs of wear and satisfactorily serves its intended purpose.'], ['Operational. with signs of wear', 'Component is functional but with minor signs of wear or deterioration.'],
+  ['Needs cleaning', 'Too much dirt, grease/ oil build up on the component that may affect the normal functioning of the component and hasten its deterioration.'], ['Needs adjustment', 'The component is functional but because of prolonged use adjustment is necessary to bring back to its best state'],
+  ['Critical – Must be repaired', 'The component may still be serviceable but the probability of failure is high due to deterioration, thus repair is necessary to prevent delay in the operation. The component may be unserviceable but can be repaired/ restored and the cost of repair is less than the cost of replacing the component. The component is critical in the operation of the dredge.'],
+  ['Critical – Must be replaced', 'The component is unserviceable and critical to the operation and replacing is more economical and practical than repair.']];
+const DMAT = [['hardpan', 'Hard Pan'], ['clay', 'Clay'], ['sand', 'Sand'], ['stone', 'Stone'], ['shell', 'Shell'], ['silt', 'Silt'], ['rock', 'Rock'], ['others', 'Others'], ['mud', 'Mud'], ['gravel', 'Gravel']];
+const DTANKS = [['DPE', 'Dredge Pump Engine'], ['MGE', 'Main Generator Engine'], ['AE', 'Auxillary Engine']];
+const DST = [['A', 'Operational. No assignment'], ['B', 'Operational. With dredging operation'], ['C', 'Under repair'], ['D', 'Awaiting repair']];
+let DR = { key: '', name: '', other: '', period: '', form: 'mdar', R: null, D: null, dirty: false, list: null, office: '', dredger: null, ro: false };
+let DC = {};   // figures worked out from the entries, refreshed on every change
+const dnum = v => { if (v === '' || v == null) return ''; const n = Number(String(v).replace(/,/g, '')); return isNaN(n) ? '' : n; };
+const dn0 = v => { const n = dnum(v); return n === '' ? 0 : n; };
+const dHrs = v => { const s = String(v == null ? '' : v).trim(); if (!s) return 0; const m = s.match(/^(\d+)\s*[:h]\s*(\d{1,2})\s*m?$/i); if (m) return +m[1] + Math.min(+m[2], 59) / 60; const n = Number(s.replace(',', '.')); return isNaN(n) || n < 0 ? 0 : Math.min(n, 24); };
+const dHM = h => { if (!h) return ''; const m = Math.round(h * 60); return Math.floor(m / 60) + ':' + String(m % 60).padStart(2, '0'); };
+const dF = (v, d) => v === '' || v == null || isNaN(v) ? '' : Number(v).toLocaleString('en-PH', { maximumFractionDigits: d == null ? 2 : d });
+const dDim = p => new Date(+p.slice(0, 4), +p.slice(5, 7), 0).getDate();
+const dMon = p => MON[+p.slice(5, 7) - 1];
+function dget(path) { return path.split('.').reduce((o, k) => (o == null ? undefined : o[k]), DR.D); }
+function dset(path, v) { const ks = path.split('.'); let o = DR.D; ks.slice(0, -1).forEach(k => { if (o[k] == null || typeof o[k] !== 'object') o[k] = /^\d+$/.test(k) ? {} : {}; o = o[k]; }); o[ks[ks.length - 1]] = v; }
+function dBlank() { return { h: {}, log: {}, safety: {}, fuel: { tanks: {}, days: {} }, dl: { diesel: [], gas: [], sup: [] }, m: { mat: {}, fuel: {}, st: {} }, mm: { rows: [] }, cm: { rows: [] } }; }
+function dCarry(last, dredger) {   // a new month starts from the last month's project, tanks, equipment rows and open CM items
+  const D = dBlank(), L = (last && last.data) || {};
+  D.h = Object.assign({}, L.h || {});
+  if (L.m && L.m.mat) D.m.mat = Object.assign({}, L.m.mat);
+  if (L.m && L.m.depthA) D.m.depthB = L.m.depthA;
+  if (L.fuel) { D.fuel.tanks = JSON.parse(JSON.stringify(L.fuel.tanks || {})); D.fuel.powered = L.fuel.powered || ''; D.fuel.area = L.fuel.area || ''; }
+  D.mm.rows = ((L.mm && L.mm.rows) || []).filter(r => r.no).map(r => ({ no: r.no, prev: r.cur || r.prev || '' }));
+  if (!D.mm.rows.length && dredger && dredger.dpcn) D.mm.rows = [{ no: dredger.dpcn }];
+  if (L.cm) { D.cm = Object.assign({}, L.cm, { rows: (L.cm.rows || []).filter(r => r.scope && dn0(r.pct) < 100).map(r => ({ scope: r.scope, dur: r.dur, cost: '' })) }); }
+  return D;
+}
+function dKeyOf(x) { return x.id ? x.id : 'NAME:' + x.name; }
+function dLocalKey() { return 'efleet.dr:' + DR.key + ':' + DR.period; }
+let DSAVE_T = null;
+function dTouched() { DR.dirty = true; clearTimeout(DSAVE_T); DSAVE_T = setTimeout(() => { store.set(dLocalKey(), JSON.stringify({ at: Date.now(), D: DR.D })); }, 400); const b = $('#drDirty'); if (b) b.hidden = false; }
+
+function dCalc() {   // every figure the forms work out
+  const D = DR.D, n = dDim(DR.period), c = { day: {} };
+  let days = 0, hours = 0, vol = 0, adv = 0, fd = 0, fw = 0;
+  for (let d = 1; d <= n; d++) {
+    const r = (D.log || {})[d] || {}, h = dHrs(r.hrs), a = dnum(r.adv), w = dnum(r.width), dp = dnum(r.depth);
+    const vAuto = a !== '' && w !== '' && dp !== '' ? Math.round(a * w * dp * 100) / 100 : '';
+    const v = dnum(r.vol) !== '' ? dnum(r.vol) : vAuto;
+    const b = dnum(r.fb), af = dnum(r.fa), fdAuto = b !== '' && af !== '' ? Math.round((b - af) * 100) / 100 : '';
+    const fdv = dnum(r.fd) !== '' ? dnum(r.fd) : fdAuto;
+    c.day[d] = { h, vAuto, v, fdAuto, fd: fdv };
+    if (h > 0) days++;
+    hours += h; vol += v === '' ? 0 : v; adv += a === '' ? 0 : a; fd += fdv === '' ? 0 : fdv; fw += dn0(r.fw);
+  }
+  const P = (DR.R && DR.R.prev) || { days: 0, hours: 0, volume: 0, advance: 0 };
+  c.cur = { days, hours, vol, adv, fd, fw };
+  c.prev = P;
+  c.td = { days: days + P.days, hours: hours + P.hours, vol: vol + P.volume, adv: adv + P.advance };
+  const tgt = dnum((D.h || {}).target);
+  c.acc = tgt ? Math.round(c.td.vol / tgt * 10000) / 100 : '';
+  c.mat = DMAT.reduce((s, m) => s + dn0(((D.m || {}).mat || {})[m[0]]), 0);
+  // fuel: tank volumes from the levels (litres = length m x width m x level mm)
+  const T = (D.fuel || {}).tanks || {}, dims = k => T[k] || {};
+  c.cap = {}; DTANKS.forEach(([k]) => { const t = dims(k); c.cap[k] = dnum(t.l) !== '' && dnum(t.w) !== '' && dnum(t.h) !== '' ? Math.round(t.l * t.w * t.h * 1000 * 100) / 100 : ''; });
+  const dl = ((D.dl || {}).diesel || []).map(x => x || {});
+  c.fuel = {}; let fDel = 0, fCons = 0, fHrs = 0;
+  for (let d = 1; d <= n; d++) {
+    const r = ((D.fuel || {}).days || {})[d] || {}, o = { b: {}, a: {} };
+    ['b', 'a'].forEach(s => { let tot = '', any = false; DTANKS.forEach(([k]) => { const t = dims(k), lv = dnum((r[s] || {})[k]); const v = lv !== '' && dnum(t.l) !== '' && dnum(t.w) !== '' ? Math.round(t.l * t.w * lv * 100) / 100 : ''; o[s][k] = v; if (v !== '') { any = true; tot = (tot || 0) + v; } }); o[s].tot = any ? Math.round(tot * 100) / 100 : ''; });
+    o.cons = o.b.tot !== '' && o.a.tot !== '' ? Math.round((o.b.tot - o.a.tot) * 100) / 100 : '';
+    const dels = dl.filter(x => +x.day === d && dnum(x.amt) !== '');
+    o.delAuto = dels.length ? dels.reduce((s, x) => s + dn0(x.amt), 0) : '';
+    o.rcvAuto = dels.map(x => x.rb).filter(Boolean).join(', ');
+    o.hrsAuto = c.day[d].h ? Math.round(c.day[d].h * 100) / 100 : '';
+    o.del = dnum(r.del) !== '' ? dnum(r.del) : o.delAuto; o.hrs = dnum(r.hrs) !== '' ? dnum(r.hrs) : o.hrsAuto;
+    fDel += o.del === '' ? 0 : o.del; fCons += o.cons === '' ? 0 : o.cons; fHrs += o.hrs === '' ? 0 : o.hrs;
+    c.fuel[d] = o;
+  }
+  c.fuelTot = { del: fDel, cons: fCons, hrs: fHrs };
+  // delivery logs: stock = balance + amount
+  c.dl = {}; ['diesel', 'gas'].forEach(k => { c.dl[k] = ((D.dl || {})[k] || []).map(x => x || {}).map(x => dnum(x.amt) !== '' || dnum(x.bal) !== '' ? Math.round((dn0(x.bal) + dn0(x.amt)) * 100) / 100 : ''); });
+  // maintenance report rows
+  c.mm = ((D.mm || {}).rows || []).map(r => r || {}).map((r, i) => {
+    const pm = r.pm || {}; let pf = 0, ph = 0, anyP = false;
+    for (let k = 1; k <= 7; k++) { const x = pm[k] || {}; if (dnum(x.f) !== '' || dnum(x.hr) !== '') anyP = true; pf += dn0(x.f); ph += dn0(x.hr); }
+    const util = dnum(r.cur) !== '' && dnum(r.prev) !== '' ? Math.round((r.cur - r.prev) * 100) / 100 : '';
+    const Bauto = i === 0 && c.cur.hours ? Math.round(c.cur.hours * 100) / 100 : '';
+    const B = dnum(r.B) !== '' ? dnum(r.B) : Bauto;
+    const ab = dnum(r.A) !== '' || B !== '' ? Math.round((dn0(r.A) + dn0(B)) * 100) / 100 : '';
+    const cost = dnum(r.pmc) !== '' || dnum(r.cmc) !== '' || dnum(r.lab) !== '' ? dn0(r.pmc) + dn0(r.cmc) + dn0(r.lab) : '';
+    return { util, Bauto, ab, C: dnum(r.C), pf: anyP ? pf : '', ph: anyP ? Math.round(ph * 100) / 100 : '', cost };
+  });
+  c.cmCost = ((D.cm || {}).rows || []).reduce((s, r) => s + dn0((r || {}).cost), 0);
+  DC = c; return c;
+}
+function dAutoVal(k) {   // text shown for a worked-out figure
+  const c = DC, m = k.match(/^(\w+)(?:\.(\w+))?(?:\.(\w+))?$/) || [];
+  switch (m[1]) {
+    case 'today': { const t = new Date(); return MON[t.getMonth()] + ' ' + t.getDate() + ', ' + t.getFullYear(); }
+    case 'master': return (DR.D.h || {}).master || '';
+    case 'mname': return dMon(DR.period);
+    case 'covered': return dMon(DR.period) + ' 1–' + dDim(DR.period) + ', ' + DR.period.slice(0, 4);
+    case 'month': return dMon(DR.period) + ' ' + DR.period.slice(0, 4);
+    case 'dname': return DR.name || '';
+    case 'office': return DR.office || '';
+    case 'project': return [(DR.D.h || {}).project, (DR.D.h || {}).location].filter(Boolean).join(', ');
+    case 'curDays': return dF(c.cur.days, 0);
+    case 'tdDays': return dF(c.td.days, 0);
+    case 'curH': return dF(c.cur.hours);
+    case 'prevH': return dF(c.prev.hours);
+    case 'tdH': return dF(c.td.hours);
+    case 'curV': return dF(c.cur.vol);
+    case 'prevV': return dF(c.prev.volume);
+    case 'tdV': return dF(c.td.vol);
+    case 'curA': return dF(c.cur.adv);
+    case 'prevA': return dF(c.prev.advance);
+    case 'tdA': return dF(c.td.adv);
+    case 'acc': return c.acc === '' ? '' : dF(c.acc);
+    case 'mat': return c.mat ? dF(c.mat) + '%' : '';
+    case 'fuelD': return c.cur.fd ? dF(c.cur.fd) : '';
+    case 'fuelW': return c.cur.fw ? dF(c.cur.fw) : '';
+    case 'stB': return c.cur.days ? String(c.cur.days) : '';
+    case 'vol': return dF(c.day[m[2]].vAuto);
+    case 'fdc': return dF(c.day[m[2]].fdAuto);
+    case 'cap': return dF(c.cap[m[2]]);
+    case 'fdel': return dF(c.fuel[m[2]].delAuto);
+    case 'frcv': return c.fuel[m[2]].rcvAuto;
+    case 'fhrs': return dF(c.fuel[m[2]].hrsAuto);
+    case 'fcons': return dF(c.fuel[m[2]].cons);
+    case 'fTdel': return dF(c.fuelTot.del);
+    case 'fTcons': return dF(c.fuelTot.cons);
+    case 'fThrs': return dF(c.fuelTot.hrs);
+    case 'dlst': return dF((c.dl[m[2]] || [])[+m[3]]);
+    case 'mm': { const r = c.mm[+m[2]] || {}; return dF(r[m[3]]); }
+    case 'cmCost': return c.cmCost ? dF(c.cmCost) : '';
+  }
+  return '';
+}
+function dFv(k) {   // tank volume key fv.<day>.<b|a>.<tank|tot>
+  const p = k.split('.'), o = DC.fuel[p[1]]; return o ? dF(o[p[2]][p[3]]) : '';
+}
+
+/* ---- paper building blocks (print: plain text in place of the boxes) ---- */
+let DPR = false;
+function di(path, o) {   // a box on the paper
+  o = o || {}; const v = dget(path), val = v == null ? '' : String(v);
+  if (DPR) { const t = val !== '' ? (o.num ? dF(dnum(val)) || val : val) : (o.auto ? (o.auto.indexOf('fv.') === 0 ? dFv(o.auto) : dAutoVal(o.auto)) : ''); return `<span class="pv ${o.cls || ''}">${esc(t)}</span>`; }
+  const ph = o.auto ? (o.auto.indexOf('fv.') === 0 ? dFv(o.auto) : dAutoVal(o.auto)) : (o.ph || '');
+  return `<input class="pi ${o.cls || ''}${o.auto ? ' au' : ''}" data-k="${path}"${o.auto ? ` data-auto="${o.auto}"` : ''} value="${esc(val)}" placeholder="${esc(ph)}"${o.num ? ' inputmode="decimal"' : ''}${o.max ? ` maxlength="${o.max}"` : ''}${DR.ro ? ' readonly' : ''}${o.aria ? ` aria-label="${esc(o.aria)}"` : ''}>`;
+}
+const dcv = k => `<span class="pc" data-c="${k}">${esc(k.indexOf('fv.') === 0 ? dFv(k) : dAutoVal(k))}</span>`;   // a worked-out figure
+function dDay(path) {   // the day of the month, for delivery logs
+  const v = dget(path), n = dDim(DR.period);
+  if (DPR) return `<span class="pv">${v ? esc(dMon(DR.period).slice(0, 3) + ' ' + v) : ''}</span>`;
+  return `<select class="pi" data-k="${path}"${DR.ro ? ' disabled' : ''} aria-label="Day"><option value=""></option>${Array.from({ length: n }, (_, i) => `<option value="${i + 1}" ${+v === i + 1 ? 'selected' : ''}>${dMon(DR.period).slice(0, 3)} ${i + 1}</option>`).join('')}</select>`;
+}
+function dRegionLine() {
+  const r = (DR.R && DR.R.office && DR.R.office.region) || '';
+  if (!r || r === 'CO') return 'Central Office';
+  if (/^[IVX]+(-[AB])?$/.test(r)) return 'Regional Office No. ' + r;
+  return ({ NCR: 'National Capital Region', CAR: 'Cordillera Administrative Region', MIMAROPA: 'MIMAROPA Region', NIR: 'Negros Island Region' })[r] || 'Region ' + r;
+}
+function dHead(f, kind) {   // kind: emd (Regional Office, EMD) | boe | office
+  const F = DFORMS.find(x => x[0] === f), o = (DR.R && DR.R.office) || {};
+  const lines = kind === 'boe' ? ['Republic of the Philippines', 'Department of Public Works and Highways', '<b>Bureau of Equipment</b>']
+    : kind === 'office' ? ['Republic of the Philippines', 'DEPARTMENT OF PUBLIC WORKS AND HIGHWAYS', '<b>' + esc((o.office || DR.office || '').toUpperCase()) + '</b>', esc(o.loc || '')]
+    : ['Republic of the Philippines', 'Department of Public Works and Highways', esc(dRegionLine()), 'EQUIPMENT MANAGEMENT DIVISION'];
+  return `<div class="dph"><img src="${MEMO_BASE}memo-dpwh.jpg" alt="DPWH"><div class="dpt">${lines.filter(Boolean).map(l => `<div>${l}</div>`).join('')}</div><div class="dcode">${F[6] || ''}</div></div>`;
+}
+const dSig = (cap, name, pos, extra) => `<div class="dsg"><div class="dsc">${cap}</div><div class="dsn">${name}</div><div class="dsp">${pos}</div>${extra ? `<div class="dsp">${extra}</div>` : ''}</div>`;
+
+/* ---- the seven forms ---- */
+function fMdar() {
+  const m = 'm', mat = DMAT.map(([k, l]) => `<div class="dmt"><span>${l}</span>${di('m.mat.' + k, { num: 1, cls: 'w5', aria: l + ' percent' })}<span>%</span></div>`).join('');
+  const line = (l, v, u) => `<div class="dln"><span>${l}</span><b>${v}</b><i>${u || ''}</i></div>`;
+  const fuel = (k, l, u) => `<div class="dln"><span>${l}</span><b>${di('m.fuel.' + k, { num: 1, cls: 'w6', auto: k === 'dDiesel' ? 'fuelD' : k === 'sDiesel' ? 'fuelW' : '' })}</b><i>${u}</i></div>`;
+  const st = DST.map(([k, l]) => { const on = (DR.D.m || {}).end === k;
+    return `<div class="dst"><button class="drad ${on ? 'on' : ''}" data-rad="m.end" data-v="${k}" ${DR.ro || DPR ? 'disabled' : ''} aria-label="${l}"></button><b>${k}</b><span>${l}</span><em>${di('m.st.' + k, { num: 1, cls: 'w5', auto: k === 'B' ? 'stB' : '', aria: l + ' days' })}</em></div>`; }).join('');
+  return `<div class="paper dpaper port" data-f="mdar">${dHead('mdar', 'emd')}<div class="dtt">MONTHLY DREDGING OUTPUT AND OPERATIONAL STATUS REPORT</div>
+    <div class="dhf"><div class="dfl"><span>Project:</span>${di('h.project')}</div><div class="dfl"><span>Date Started:</span>${di('h.started', { ph: 'e.g. Oct 5, 2026' })}</div>
+      <div class="dfl w2"><span>Location:</span>${di('h.location')}</div><div class="dfl w2"><span>Character of Work:</span>${di('h.character', { ph: 'e.g. Maintenance dredging' })}</div>
+      <div class="dfl"><span>Target Volume to be Dredged:</span>${di('h.target', { num: 1, ph: 'cu.m' })}</div><div class="dfl"><span>Period Covered:</span><span class="dul">${dcv('covered')}</span></div>
+      <div class="dfl"><span>Name of Dredge:</span><span class="dul">${dcv('dname')}</span></div><div class="dfl"><span>Date:</span>${di('m.date', { auto: 'today' })}</div>
+      <div class="dfl"><span>Dredge Master:</span>${di('h.master')}</div></div>
+    <div class="dsub u">MATERIALS CHARACTERISTIC &amp; PERCENTAGE <small class="nop">${dcv('mat')}</small></div><div class="dmat">${mat}</div>
+    <div class="dtwo"><div>
+      <h4>Dredging Days</h4>${line('Total dredging days (current period)', dcv('curDays'))}${line('Total dredging days (up to date)', dcv('tdDays'))}
+      <h4>Dredging Hours</h4>${line('Total dredging hours (current period)', dcv('curH'), 'hrs')}${line('Total dredging hours (previous period)', dcv('prevH'), 'hrs')}${line('Total dredging hours (up to date)', dcv('tdH'), 'hrs')}
+      <h4>Volume Dredged</h4>${line('Total volume dredged (current period)', dcv('curV'), 'cu.m')}${line('Total volume dredged (previous period)', dcv('prevV'), 'cu.m')}${line('Total volume dredged (up to date)', dcv('tdV'), 'cu.m')}
+      <h4>Advance</h4>${line('Total advance (current period)', dcv('curA'), 'm')}${line('Total advance (previous period)', dcv('prevA'), 'm')}${line('Total advance (up to date)', dcv('tdA'), 'm')}
+      <h4>Average Depth</h4>${line('Before Dredging', di('m.depthB', { num: 1, cls: 'w6' }), 'm')}${line('After Dredging', di('m.depthA', { num: 1, cls: 'w6' }), 'm')}
+      <h4>Accomplishment</h4>${line('Actual percentage of accomplishment', di('m.acc', { num: 1, cls: 'w6', auto: 'acc' }), '%')}
+    </div><div class="drt">
+      <h4 class="c">Fuel and Supplies</h4><div class="c sm">Dredge</div>${fuel('dDiesel', 'Diesel', 'L')}${fuel('dGas', 'Gasoline', 'L')}${fuel('dL30', 'Lube Oil No. 30', 'L')}${fuel('dL40', 'Lube Oil No. 40', 'L')}${fuel('dGrease', 'Grease', 'lbs')}${fuel('dGear', 'Gear Oil', 'L')}
+      <div class="c sm">Support Vessel</div>${fuel('sDiesel', 'Diesel', 'L')}${fuel('sGrease', 'Grease', 'lbs')}${fuel('sGear', 'Gear Oil', 'L')}
+      <h4 class="c">Equipment Status at the End of the Reporting Month</h4><div class="dsth">Days</div>${st}
+    </div></div>
+    <div class="dsigs">${dSig('PREPARED BY:', di('h.master', { cls: 'c' }), 'Dredge Master')}${dSig('SUBMITTED BY:', di('h.subBy', { cls: 'c' }), di('h.subPos', { cls: 'c', ph: 'Position' }))}</div></div>`;
+}
+function fLog() {
+  const n = dDim(DR.period), rows = Array.from({ length: n }, (_, i) => { const d = i + 1, p = 'log.' + d + '.';
+    return `<tr><td class="c">${d}</td><td class="c">${di(p + 'hrs', { ph: 'hh:mm', aria: 'Day ' + d + ' dredging hours' })}</td><td class="c">${di(p + 'depth', { num: 1 })}</td><td class="c">${di(p + 'adv', { num: 1 })}</td><td class="c">${di(p + 'width', { num: 1 })}</td>
+      <td class="c">${di(p + 'vol', { num: 1, auto: 'vol.' + d })}</td><td class="c">${di(p + 'fb', { num: 1 })}</td><td class="c">${di(p + 'fa', { num: 1 })}</td><td class="c">${di(p + 'fd', { num: 1, auto: 'fdc.' + d })}</td><td class="c">${di(p + 'fw', { num: 1 })}</td>
+      <td class="c">${di(p + 'rpm', { num: 1 })}</td><td class="c">${di(p + 'pm')}</td><td class="c">${di(p + 'crew', { num: 1 })}</td><td class="c l">${di(p + 'act', { cls: 'l' })}</td></tr>`; }).join('');
+  return `<div class="paper dpaper land" data-f="log">${dHead('log', 'emd')}<div class="dtt">DAILY DREDGING OPERATIONS LOG</div>
+    <div class="dhf"><div class="dfl w2"><span>Name of Dredge:</span><span class="dul">${dcv('dname')}</span><span style="margin-left:24px">Month of</span><span class="dul" style="flex:0 0 220px">${dcv('month')}</span></div>
+      <div class="dfl w2"><span>Name and Location of Project:</span><span class="dul">${dcv('project')}</span></div></div>
+    <div class="dnote">Note: 1. For the Multi-Purpose Dredges indicate the attachment used<br>2. For the non-effective working time, oil and lube consumption and fuel delivery summary, please accomplish back page</div>
+    <table class="dtab log"><colgroup><col style="width:34px"><col style="width:74px"><col span="3" style="width:56px"><col style="width:70px"><col span="2" style="width:56px"><col span="2" style="width:78px"><col style="width:58px"><col style="width:64px"><col style="width:58px"><col></colgroup>
+      <thead><tr><th rowspan="2">Date</th><th rowspan="2">Dredging hours<br>(hh:mm)</th><th colspan="3">Cut (m)</th><th rowspan="2">Volume<br>Dredged<br>(cu.m)</th><th colspan="2">Fuel in Tank (L)</th><th rowspan="2">Fuel Consumed<br>Dredge (L)</th><th rowspan="2">Fuel Consumed<br>Workboat (L)</th><th rowspan="2">Engine<br>RPM (ave)</th><th rowspan="2">PM Group<br>Performed</th><th rowspan="2">No. of Crew<br>Present</th><th rowspan="2">Activities Performed</th></tr>
+      <tr><th>Depth</th><th>Advance</th><th>Width</th><th>Before</th><th>After</th></tr></thead><tbody>${rows}</tbody></table>
+    <div class="dcert">I hereby certify on my honor that the information herein are valid and verified correct.</div>
+    <div class="dsigs">${dSig('Prepared By:', di('h.logBy', { cls: 'c' }), '')}${dSig('Submitted by:', di('h.master', { cls: 'c' }), 'Dredge Master')}</div></div>`;
+}
+function fSafety() {
+  const n = dDim(DR.period), hd = Array.from({ length: 31 }, (_, i) => `<th class="dd">${i + 1}</th>`).join('');
+  const rows = DCHECKS.map((cp, i) => `<tr><td class="c n">${i + 1}</td><td class="c l nw">${cp}</td>${Array.from({ length: 31 }, (_, d) => d < n ? `<td class="c dg">${di('safety.' + (i + 1) + '.' + (d + 1), { max: 1, cls: 'dg', aria: cp + ', day ' + (d + 1) })}</td>` : '<td class="c x"></td>').join('')}</tr>`).join('');
+  return `<div class="paper dpaper land" data-f="safety">${dHead('safety', 'emd')}<div class="dtt">DAILY SAFETY AND MAINTENANCE CHECK</div>
+    <table class="dtab sf"><thead><tr><th colspan="2" class="l">Month of <span class="dul2">${dcv('month')}</span></th>${hd}</tr><tr><th colspan="2">Checkpoints</th><th colspan="31">Rating</th></tr></thead><tbody>${rows}</tbody></table>
+    <div class="dlg"><i>Legend</i><table class="dtab dlgt">${DLEGEND.map((l, i) => `<tr><td class="c b">${i + 1}</td><td class="c l b nw">${l[0]}</td><td class="c l i">${l[1]}</td></tr>`).join('')}</table></div>
+    <div class="dsigs">${dSig('Prepared by:', di('h.safeBy', { cls: 'c' }), '')}${dSig('Submitted by:', di('h.master', { cls: 'c' }), 'Dredge Master')}</div></div>`;
+}
+function fFuel() {
+  const n = dDim(DR.period), F = DR.D.fuel || {};
+  const spec = k => ['l', 'w', 'h'].map((x, j) => `<td class="c l">${['Length (m)', 'Width (m)', 'Height (m)'][j]} : ${di('fuel.tanks.' + k + '.' + x, { num: 1, cls: 'w5' })}</td>`);
+  const sp = DTANKS.map(([k]) => spec(k));
+  const pw = v => DPR ? `<span class="pv">${F.powered === v ? '☑' : '☐'} ${v}</span>` : `<label class="dck"><input type="radio" name="drPow" data-k="fuel.powered" value="${v}" ${F.powered === v ? 'checked' : ''} ${DR.ro ? 'disabled' : ''}> ${v}</label>`;
+  const rows = Array.from({ length: n }, (_, i) => { const d = i + 1, p = 'fuel.days.' + d + '.';
+    const lv = s => DTANKS.map(([k]) => `<td class="c">${di(p + s + '.' + k, { num: 1, aria: 'Day ' + d + ' ' + k + ' level mm' })}</td>`).join('');
+    const vv = s => DTANKS.map(([k]) => `<td class="c v">${dcv('fv.' + d + '.' + s + '.' + k)}</td>`).join('') + `<td class="c v">${dcv('fv.' + d + '.' + s + '.tot')}</td>`;
+    return `<tr><td class="c">${d}</td><td class="c">${di(p + 'del', { num: 1, auto: 'fdel.' + d })}</td><td class="c l">${di(p + 'rcv', { cls: 'l', auto: 'frcv.' + d })}</td>${lv('b')}${vv('b')}${lv('a')}${vv('a')}<td class="c v">${dcv('fcons.' + d)}</td><td class="c">${di(p + 'hrs', { num: 1, auto: 'fhrs.' + d })}</td></tr>`; }).join('');
+  return `<div class="paper dpaper land" data-f="fuel">${dHead('fuel', 'boe')}<div class="dtt">DREDGE FUEL DELIVERY AND CONSUMPTION</div><div class="c sm">for the month of: <span class="dul2">${dcv('month')}</span></div>
+    <table class="dtab spec"><tr><th rowspan="2" style="width:46%">DREDGE INFORMATION</th><th colspan="3">FUEL TANK SPECIFICATIONS</th></tr><tr>${DTANKS.map(([k, l]) => `<th>for ${l} (${k})</th>`).join('')}</tr>
+      <tr><td class="c l">Dredge Name : ${dcv('dname')}</td>${sp.map(s => s[0]).join('')}</tr>
+      <tr><td class="c l">Dredge Master : ${dcv('master')}</td>${sp.map(s => s[1]).join('')}</tr>
+      <tr><td class="c l">Area of Operation : ${di('fuel.area', { cls: 'w20', auto: 'project' })}</td>${sp.map(s => s[2]).join('')}</tr>
+      <tr><td class="c l">Powered by : ${pw('Gas')} ${pw('Diesel')}</td>${DTANKS.map(([k]) => `<td class="c l">Capacity (liters) : ${dcv('cap.' + k)}</td>`).join('')}</tr></table>
+    <table class="dtab fu"><thead><tr><th rowspan="3">Days</th><th rowspan="3">Fuel Delivery<br>(Liters)</th><th rowspan="3">Received by:<br>Name &amp; Signature</th><th colspan="7">Before Operation</th><th colspan="7">After Operation</th><th rowspan="3">Daily Fuel<br>Consumption<br>(Liters)</th><th rowspan="3">Actual Dredging<br>Operation Time<br>(hours)</th></tr>
+      <tr><th colspan="3">Level of Fuel (mm) for:</th><th colspan="4">Fuel Volume (liters)</th><th colspan="3">Level of Fuel (mm) for:</th><th colspan="4">Fuel Volume (Liters)</th></tr>
+      <tr>${['DPE', 'MGE', 'AE', 'DPE', 'MGE', 'AE', 'Total', 'DPE', 'MGE', 'AE', 'DPE', 'MGE', 'AE', 'Total'].map(x => `<th>${x}</th>`).join('')}</tr></thead>
+      <tbody>${rows}<tr class="tot"><td class="c">TOTAL</td><td class="c">${dcv('fTdel')}</td><td class="c" colspan="15"></td><td class="c">${dcv('fTcons')}</td><td class="c">${dcv('fThrs')}</td></tr></tbody></table>
+    <div class="dfx"><div><b>FORMULAS:</b><table class="fx"><tr><td>FUEL TANK CAPACITY</td><td>=</td><td>(length of tank) x (width of tank) x (height of tank)</td></tr><tr><td>FUEL VOLUME</td><td>=</td><td>(length of tank) x (width of tank) x (level of fuel inside the tank)</td></tr>
+      <tr><td>TOTAL FUEL VOLUME</td><td>=</td><td>(volume at DPE fuel tank) + (volume at MGE fuel tank) + (volume at AE fuel tank)</td></tr><tr><td>DAILY FUEL CONSUMPTION</td><td>=</td><td>(total fuel volume before operation) - (total fuel volume after operation)</td></tr></table></div>
+      <div><b>CONVERSIONS:</b><div>1 meter (m) = 100 centimeters = 1,000 millimeters (mm)</div><div>1 meter³ (m³) = 1,000 Liter (L)</div>${dSig('Prepared by :', di('h.fuelBy', { cls: 'c' }), 'Signature over Printed Name', di('h.fuelPos', { cls: 'c', ph: 'Designation' }))}</div></div></div>`;
+}
+function dRows(path, min, extra) {   // rows of a log that grows: the saved rows plus one empty row to type in
+  const a = dget(path) || []; const k = DPR ? Math.max(min, a.length) : a.length + 1; return Array.from({ length: Math.max(k, extra || 0) }, (_, i) => i);
+}
+function fDeliv() {
+  const log = (key, title) => `<div class="dsub c b">${title}</div><table class="dtab dl"><thead><tr><th>Date</th><th>Time</th><th>Amount<br>Delivered (L)</th><th>Balance from<br>previous<br>delivery</th><th>Total Stock<br>available (L)</th><th>Received By:<br>(signature over printed name)</th><th>Received From:<br>(signature over printed name)</th></tr></thead>
+    <tbody>${dRows('dl.' + key, 10).map(i => { const p = 'dl.' + key + '.' + i + '.'; return `<tr><td class="c">${dDay(p + 'day')}</td><td class="c">${di(p + 'time', { ph: DPR ? '' : '00:00' })}</td><td class="c">${di(p + 'amt', { num: 1 })}</td><td class="c">${di(p + 'bal', { num: 1 })}</td><td class="c v">${dcv('dlst.' + key + '.' + i)}</td><td class="c l">${di(p + 'rb', { cls: 'l' })}</td><td class="c l">${di(p + 'rf', { cls: 'l' })}</td></tr>`; }).join('')}</tbody></table>`;
+  const sup = `<div class="dsub c b">OIL and OTHER SUPPLIES DELIVERY LOG</div><table class="dtab dl"><thead><tr><th>Date</th><th>Supplies</th><th>Amount<br>Delivered</th><th>Total Stock<br>available</th><th>Received By:<br>(signature over printed name)</th><th>Received From:<br>(signature over printed name)</th></tr></thead>
+    <tbody>${dRows('dl.sup', 10).map(i => { const p = 'dl.sup.' + i + '.'; return `<tr><td class="c">${dDay(p + 'day')}</td><td class="c l">${di(p + 'item', { cls: 'l' })}</td><td class="c">${di(p + 'amt')}</td><td class="c">${di(p + 'stock')}</td><td class="c l">${di(p + 'rb', { cls: 'l' })}</td><td class="c l">${di(p + 'rf', { cls: 'l' })}</td></tr>`; }).join('')}</tbody></table>`;
+  return `<div class="paper dpaper port" data-f="deliv">${dHead('deliv', 'emd')}${log('diesel', 'DIESEL DELIVERY LOG')}${log('gas', 'GASOLINE DELIVERY LOG')}${sup}
+    <div class="dsigs">${dSig('Prepared by:', di('h.delBy', { cls: 'c' }), '')}${dSig('Submitted by:', di('h.master', { cls: 'c' }), 'Dredge Master')}</div></div>`;
+}
+function fMmar() {
+  const pmh = Array.from({ length: 7 }, (_, i) => `<th colspan="2">PM${i + 1}</th>`).join(''), fh = Array.from({ length: 9 }, () => '<th><i>f</i></th><th>hr</th>').join('');
+  const rows = dRows('mm.rows', 6).map(i => { const p = 'mm.rows.' + i + '.';
+    return `<tr><td class="c">${di(p + 'no', { aria: 'DPWH No.' })}</td><td class="c">${di(p + 'prev', { num: 1 })}</td><td class="c">${di(p + 'cur', { num: 1 })}</td><td class="c v">${dcv('mm.' + i + '.util')}</td>
+      <td class="c">${di(p + 'A', { num: 1 })}</td><td class="c">${di(p + 'B', { num: 1, auto: i === 0 ? 'mm.0.Bauto' : '' })}</td><td class="c">${di(p + 'C', { num: 1 })}</td><td class="c v">${dcv('mm.' + i + '.ab')}</td><td class="c v">${dcv('mm.' + i + '.C')}</td>
+      ${Array.from({ length: 7 }, (_, k) => `<td class="c">${di(p + 'pm.' + (k + 1) + '.f', { num: 1 })}</td><td class="c">${di(p + 'pm.' + (k + 1) + '.hr', { num: 1 })}</td>`).join('')}
+      <td class="c v">${dcv('mm.' + i + '.pf')}</td><td class="c v">${dcv('mm.' + i + '.ph')}</td><td class="c">${di(p + 'cm.f', { num: 1 })}</td><td class="c">${di(p + 'cm.hr', { num: 1 })}</td>
+      <td class="c">${di(p + 'pmc', { num: 1 })}</td><td class="c">${di(p + 'cmc', { num: 1 })}</td><td class="c">${di(p + 'lab', { num: 1 })}</td><td class="c v">${dcv('mm.' + i + '.cost')}</td><td class="c l">${di(p + 'rem', { cls: 'l' })}</td></tr>`; }).join('');
+  return `<div class="paper dpaper land" data-f="mmar">${dHead('mmar', 'office')}<div class="dtt" style="text-transform:none">Monthly Maintenance Accomplishment Report</div><div class="dfn">Form No: ${di('mm.formNo', { cls: 'w10' })}</div>
+    <table class="dtab mh"><tr><th class="l" style="width:150px">Dredging Project:</th><td class="c l">${di('h.project', { cls: 'l' })}</td><th class="l" style="width:150px" rowspan="2">Reporting Period:</th><td class="c" rowspan="2" style="width:200px">${dcv('month')}</td></tr><tr><th class="l">Accountable Office:</th><td class="c l">${dcv('office')}</td></tr></table>
+    <table class="dtab mm"><thead><tr><th rowspan="3">DPWH<br>No.</th><th colspan="3">UTILIZATION (hours)</th><th colspan="5">STATUS (hours)</th><th colspan="18">ACCOMPLISHED MAINTENANCE</th><th colspan="4">MAINTENANCE COST</th><th rowspan="3">Remarks</th></tr>
+      <tr><th rowspan="2">Previous<br>Reading</th><th rowspan="2">Current<br>Reading</th><th rowspan="2">Monthly<br>Utilization</th><th rowspan="2">A</th><th rowspan="2">B</th><th rowspan="2">C</th><th rowspan="2">Total<br>[A+B]</th><th rowspan="2">Total<br>[C]</th>${pmh}<th colspan="2">Total PM</th><th colspan="2">Total CM</th><th rowspan="2">Total PM<br>Cost</th><th rowspan="2">Total CM<br>Cost</th><th rowspan="2">Total Labor<br>Cost</th><th rowspan="2">Total Maint.<br>Cost</th></tr>
+      <tr>${fh}</tr></thead><tbody>${rows}</tbody></table>
+    <div class="dsigs">${dSig('PREPARED', di('h.mmBy', { cls: 'c', ph: 'NAME' }), di('h.mmPos', { cls: 'c', ph: '[Position Title]' }), dcv('office'))}${dSig('REVIEWED &amp; SUBMITTED', di('h.mmRev', { cls: 'c', ph: 'NAME' }), di('h.mmRevPos', { cls: 'c', ph: '[Position Title]' }), dcv('office'))}</div></div>`;
+}
+function fCmar() {
+  const C = DR.D.cm || {}; C.rows = C.rows || []; const yr = DR.period.slice(0, 4);
+  const dh = Array.from({ length: 31 }, (_, i) => `<th class="dd">${i + 1}</th>`).join('');
+  const rows = dRows('cm.rows', 6).map(i => { const p = 'cm.rows.' + i + '.', r = ((C.rows || [])[i]) || {}, mk = String(r.days || '');
+    const days = Array.from({ length: 31 }, (_, d) => { const on = mk[d] === '1';
+      return DPR ? `<td class="c dg ${on ? 'mk' : ''}"></td>` : `<td class="c dg"><button class="dmk ${on ? 'on' : ''}" data-mk="${p}days" data-d="${d}" ${DR.ro ? 'disabled' : ''} aria-label="Day ${d + 1}"></button></td>`; }).join('');
+    return `<tr><td class="c l">${di(p + 'scope', { cls: 'l' })}</td><td class="c">${di(p + 'dur', { ph: DPR ? '' : 'CD' })}</td><td class="c">${di(p + 'month', { auto: 'mname' })}</td>${days}<td class="c">${di(p + 'cost', { num: 1 })}</td><td class="c">${di(p + 'pct', { num: 1 })}</td><td class="c">${di(p + 'status')}</td><td class="c l">${di(p + 'rem', { cls: 'l' })}</td></tr>`; }).join('');
+  const hf = (l, k, o) => `<div class="dfl"><span>${l}</span>${di('cm.' + k, o)}</div>`;
+  return `<div class="paper dpaper land" data-f="cmar">${dHead('cmar', 'office')}
+    <div class="dhf cm"><div>${hf('Project Title:', 'title')}${hf('Equipment Type, Make &amp; Model.:', 'equip')}${hf('DPWH NO.:', 'dpwhNo')}${hf('Location:', 'loc', { auto: 'project' })}</div><div>${hf('Work Order No.:', 'wo')}${hf('SAA No./Date:', 'saa')}${hf('Approved Amount:', 'amount', { num: 1 })}</div></div>
+    <div class="dtt sm">CORRECTIVE MAINTENANCE MONTHLY ACCOMPLISHMENT REPORT FOR DPWH WBE</div>
+    <table class="dtab cmt"><thead><tr><th rowspan="2" style="min-width:200px">SCOPE OF WORK</th><th>Approved</th><th>CY ${yr}</th><th colspan="31">Days</th><th rowspan="2">Cost</th><th rowspan="2">%<br>Accomplish<br>ment</th><th rowspan="2">Status</th><th rowspan="2">Remarks</th></tr><tr><th>Duration</th><th>Month</th>${dh}</tr></thead>
+      <tbody>${rows}<tr class="tot"><td class="c" colspan="34" style="text-align:right">Total</td><td class="c">${dcv('cmCost')}</td><td class="c"></td><td class="c"></td><td class="c"></td></tr></tbody></table>
+    <div class="dnote">(Please use extra sheet if there are still more items.)</div>
+    <div class="dsigs three">${dSig('PREPARED BY:', di('h.cmBy', { cls: 'c', ph: 'Name & Signature' }), '[Dredgemaster III]', dcv('office'))}${dSig('REVIEWED &amp; SUBMITTED BY', di('h.cmRev', { cls: 'c', ph: 'Name & Signature' }), '[Area Engineer/Chief, EMD]', dcv('office'))}${dSig('N O T E D:', di('h.cmNoted', { cls: 'c', ph: 'Name & Signature' }), '[DE/RD]', dcv('office'))}</div></div>`;
+}
+const DRENDER = { mdar: fMdar, log: fLog, safety: fSafety, fuel: fFuel, deliv: fDeliv, mmar: fMmar, cmar: fCmar };
+
+/* ---- the screen ---- */
+async function vDredge(keep) {
+  title('Dredging reports', 'Monthly forms of each dredge, due to the BOE Floating Equipment Division by the 15th of the following month');
+  const el = $('#v-dredge');
+  if (!DR.period) DR.period = PERIOD;
+  if (DR.listFor !== CTX.office) { keep = false; DR.key = ''; DR.R = null; DR.D = null; }
+  if (!keep || !DR.list) {
+    spin(el, 'Reading the dredges');
+    try { const L = await cget('getDredgers'); DR.list = (L.list || []).filter(x => H.me.national || x.asg.some(a => a.office === CTX.office)); DR.listFor = CTX.office; } catch (e) { el.innerHTML = `<div class="empty">${esc(e.message)}</div>`; return; }
+  }
+  if (!DR.key) { const sv = store.get('efleet.drKey'); const own = DR.list.find(x => x.office === CTX.office) || DR.list[0]; DR.key = sv && (DR.list.some(x => dKeyOf(x) === sv) || sv.indexOf('NAME:') === 0) ? sv : own ? dKeyOf(own) : ''; }
+  if (keep && DR.R && DR.D && DR.loadedFor === DR.key + '|' + DR.period) { dDraw(); return; }
+  await dLoad(); dDraw();
+}
+async function dLoad() {
+  const el = $('#v-dredge'); DR.dredger = DR.list.find(x => dKeyOf(x) === DR.key) || null;
+  DR.name = DR.dredger ? (DR.dredger.name || DR.dredger.id) : DR.key.indexOf('NAME:') === 0 ? DR.key.slice(5) : '';
+  if (!DR.key || (DR.key.indexOf('NAME:') === 0 && !DR.name)) { DR.R = null; DR.D = null; DR.loadedFor = ''; return; }
+  const box = $('#drPaper'); if (box) spin(box, 'Opening the forms'); else spin(el, 'Opening the forms');
+  const office = (DR.dredger && DR.dredger.office) || CTX.office;
+  try { DR.R = await call('getDredgeReport', TOKEN, DR.key, DR.period, office); } catch (e) { DR.R = null; DR.D = null; el.innerHTML = `<div class="empty">${esc(e.message)}</div>`; throw e; }
+  DR.office = (DR.R.rep && DR.R.rep.office) || office;
+  DR.D = DR.R.data && Object.keys(DR.R.data).length ? DR.R.data : dCarry(DR.R.last, DR.dredger);
+  ['h', 'log', 'safety', 'fuel', 'dl', 'm', 'mm', 'cm'].forEach(k => { if (DR.D[k] == null) DR.D[k] = dBlank()[k]; });
+  if (!DR.D.h.subBy && DR.R.office && DR.R.office.head && !DR.R.data) { DR.D.h.subBy = ''; }
+  DR.dirty = false; DR.ro = !DR.R.canEdit; DR.loadedFor = DR.key + '|' + DR.period;
+  try { const loc = JSON.parse(store.get(dLocalKey()) || 'null'); const srvAt = DR.R.rep ? Date.parse(String(DR.R.rep.updatedAt).replace(' ', 'T') + ':00+08:00') : 0;
+    if (loc && loc.D && !DR.ro && loc.at > srvAt + 1000) { DR.D = loc.D; DR.dirty = true; setTimeout(() => toast('Your unsaved entries on this device were put back'), 300); } } catch (e) {}
+}
+function dFig() { const c = dCalc(); return { days: c.cur.days, hours: Math.round(c.cur.hours * 100) / 100, volume: Math.round(c.cur.vol * 100) / 100, advance: Math.round(c.cur.adv * 100) / 100, fuel: Math.round((c.cur.fd + c.cur.fw) * 100) / 100 }; }
+function dDraw() {
+  const el = $('#v-dredge'), R = DR.R, st = R && R.rep ? R.rep.status : 'Not started';
+  const opts = DR.list.map(x => `<option value="${esc(dKeyOf(x))}" ${dKeyOf(x) === DR.key ? 'selected' : ''}>${esc((x.name || x.id) + (x.dpcn ? ' · ' + x.dpcn : '') + (H.me.national && x.office ? ' · ' + x.office : ''))}</option>`).join('');
+  const isOther = DR.key.indexOf('NAME:') === 0 || !DR.list.length;
+  const F = DFORMS.find(f => f[0] === DR.form) || DFORMS[0];
+  el.innerHTML = `<div class="ph drtop"><div class="hd"><h3><span class="ic"><i class="ti ti-ship"></i></span>${esc(DR.name || 'Choose a dredge')}<small>${esc(DR.office || CTX.office)} · ${esc(fmtP(DR.period))}${R && R.rep && R.rep.updatedAt ? ' · saved ' + esc(R.rep.updatedAt) : ''}</small></h3>${pill(st)}</div>
+    <div class="drctl"><label class="field"><span>Dredge</span><select class="inp" id="drSel">${opts}<option value="__other" ${isOther ? 'selected' : ''}>Another dredge (not on the register yet)…</option></select></label>
+      <label class="field" id="drOtherBox" ${isOther ? '' : 'hidden'}><span>Name of the dredge</span><input class="inp" id="drOther" value="${esc(isOther ? DR.name : '')}" placeholder="e.g. DPWH Dredger Pansipit"></label>
+      <div class="field"><span>Month</span><div class="drmon"><button class="btn sm" id="drPrev" aria-label="Previous month"><i class="ti ti-chevron-left"></i></button><b>${esc(fmtP(DR.period))}</b><button class="btn sm" id="drNext" aria-label="Next month"><i class="ti ti-chevron-right"></i></button></div></div></div>
+    ${R && R.rep && R.rep.remarks && st === 'Returned' ? `<div class="drnote bad"><i class="ti ti-arrow-back-up"></i><span><b>Returned by the BOE</b>${esc(R.rep.remarks)}</span></div>` : ''}
+    ${!DR.list.length ? `<div class="drnote"><i class="ti ti-info-circle"></i><span>No dredge on the register is assigned to ${esc(CTX.office)} yet. Type the dredge's name above to start its reports; they are kept under that name until the dredge is added to the Dredgers tab.</span></div>` : ''}
+    <div class="fbar drforms">${DFORMS.map(f => `<button class="chip ${DR.form === f[0] ? 'on' : ''}" data-df="${f[0]}"><i class="ti ti-${f[3]}"></i>${esc(f[0] === 'mdar' ? 'MDAR' : f[1])}</button>`).join('')}</div>
+    ${R ? `<div class="drfig" id="drFig"></div>
+    <div class="fbar drbtns">${R.canEdit ? `<button class="btn pri" id="drSave"><i class="ti ti-device-floppy"></i>Save draft</button><button class="btn" id="drSubmit"><i class="ti ti-send"></i>Submit to the BOE</button>` : ''}
+      ${R.canReceive && st === 'Submitted' ? `<button class="btn pri" id="drRecv"><i class="ti ti-circle-check"></i>Mark as received</button><button class="btn" id="drRet"><i class="ti ti-arrow-back-up"></i>Return with remarks</button>` : ''}
+      <button class="btn" id="drPrint"><i class="ti ti-printer"></i>Print this form</button><button class="btn" id="drPrintAll"><i class="ti ti-files"></i>Print all seven</button>
+      <span class="drdirty" id="drDirty" ${DR.dirty ? '' : 'hidden'}><i class="ti ti-point-filled"></i>Unsaved changes</span></div>` : ''}</div>
+    ${R ? `<div class="drhead"><div><b>${esc(F[0] === 'mdar' ? 'Monthly Dredging Accomplishment Report (MDAR)' : F[1])}</b><small>${esc(F[2])}${F[0] === 'mdar' ? ' · official title: Monthly Dredging Output and Operational Status Report' : ''}</small></div>${DR.ro ? '<span class="pill">View only</span>' : '<span class="drhint"><i class="ti ti-sparkles"></i>Grey figures are worked out for you; type over them to change</span>'}</div>
+    <div class="fwrap drwrap" id="drPaper"></div>${dHelp()}` : ''}`;
+  const sel = $('#drSel');
+  sel.onchange = async () => { if (sel.value === '__other') { $('#drOtherBox').hidden = false; $('#drOther').focus(); return; } await dSwitch(() => { DR.key = sel.value; }); };
+  const oth = $('#drOther'); if (oth) oth.onchange = async () => { const v = oth.value.trim(); if (!v) return; await dSwitch(() => { DR.key = 'NAME:' + v; }); };
+  $('#drPrev').onclick = () => dSwitch(() => { DR.period = addM(DR.period, -1); });
+  $('#drNext').onclick = () => dSwitch(() => { DR.period = addM(DR.period, 1); });
+  $$('#v-dredge [data-df]').forEach(b => b.onclick = () => { DR.form = b.dataset.df; $$('#v-dredge [data-df]').forEach(x => x.classList.toggle('on', x === b)); dPaper(); cnavSync();
+    const F2 = DFORMS.find(f => f[0] === DR.form); const hb = $('.drhead b'), hs = $('.drhead small'); if (hb) hb.textContent = DR.form === 'mdar' ? 'Monthly Dredging Accomplishment Report (MDAR)' : F2[1]; if (hs) hs.textContent = F2[2] + (DR.form === 'mdar' ? ' · official title: Monthly Dredging Output and Operational Status Report' : ''); });
+  if (!R) return;
+  dPaper();
+  const save = async (action, remarks) => {
+    const btns = $$('.drbtns .btn'); btns.forEach(b => b.disabled = true);
+    try { const r = await call('saveDredgeReport', TOKEN, { dredgerId: DR.dredger ? DR.dredger.id : '', name: DR.name, office: DR.office, period: DR.period, project: (DR.D.h || {}).project || '', data: DR.D, figures: dFig() }, action, remarks || '');
+      store.set(dLocalKey(), null); DR.dirty = false; afterWrite();
+      toast(action === 'submit' ? 'Submitted to the BOE' : action === 'receive' ? 'Marked as received' : action === 'return' ? 'Returned to the office' : 'Saved');
+      await dLoad(); dDraw();
+    } catch (e) { toast(e.message, true); btns.forEach(b => b.disabled = false); }
+  };
+  if ($('#drSave')) $('#drSave').onclick = () => save('save');
+  if ($('#drSubmit')) $('#drSubmit').onclick = () => { const f = dFig(); if (!f.days && !confirm('No dredging hours are logged for ' + fmtP(DR.period) + '. Submit anyway?')) return; save('submit'); };
+  if ($('#drRecv')) $('#drRecv').onclick = () => save('receive');
+  if ($('#drRet')) $('#drRet').onclick = () => { const r = prompt('What needs fixing? (the office sees this)'); if (r && r.trim()) save('return', r.trim()); };
+  $('#drPrint').onclick = () => dPrint([DR.form]);
+  $('#drPrintAll').onclick = () => dPrint(DFORMS.map(f => f[0]));
+}
+async function dSwitch(fn) {
+  if (DR.dirty && DR.D) store.set(dLocalKey(), JSON.stringify({ at: Date.now(), D: DR.D }));   // kept on this device; put back when the month or dredge is opened again
+  fn(); store.set('efleet.drKey', DR.key);
+  try { await dLoad(); } catch (e) { return; }
+  dDraw();
+}
+function dHelp() {
+  const t = { mdar: 'Days, hours, volume and advance come from the Daily Dredging Operations Log; the previous period adds up the earlier months of the same project. Accomplishment = volume up to date ÷ target volume.',
+    log: 'Volume = advance × width × depth of cut unless you type the measured volume. Fuel consumed by the dredge = fuel in tank before − after unless typed. Hours as hh:mm (7:30) or decimal (7.5).',
+    safety: 'Type the rating 1 to 6 for each checkpoint each day (legend below). The buttons above fill a whole day at once.',
+    fuel: 'Litres = tank length (m) × width (m) × fuel level (mm). Fuel delivered and received by come from the Diesel Delivery Log; dredging hours from the daily log. Daily consumption is before minus after (DO 7 prints it the other way round).',
+    deliv: 'A new row appears as you fill the last one. Total stock = balance from the previous delivery + amount delivered.',
+    mmar: 'One row per DPWH No. (the dredge and its support vessels). Status B of the first row comes from the logged dredging hours. A = operational, no work; B = working; C = down for repair (hours).',
+    cmar: 'Tap the day boxes to mark the days each repair item was worked on. Items not yet 100% carry over to next month.' }[DR.form];
+  return `<p class="fnote" id="drHelp">${esc(t || '')}</p>`;
+}
+function dPaper() {
+  const box = $('#drPaper'); if (!box) return;
+  dCalc(); DPR = false;
+  const tools = DR.form === 'safety' && !DR.ro ? `<div class="drtools"><span>Fill a day:</span><select class="inp" id="sfDay">${Array.from({ length: dDim(DR.period) }, (_, i) => `<option>${i + 1}</option>`).join('')}</select><select class="inp" id="sfVal">${[1, 2, 3, 4, 5, 6].map(x => `<option value="${x}">${x} · ${DLEGEND[x - 1][0]}</option>`).join('')}</select><button class="btn sm" id="sfFill"><i class="ti ti-check"></i>Rate every blank checkpoint</button><button class="btn sm" id="sfLog"><i class="ti ti-calendar-check"></i>Rate 1 (OK) on every day with dredging</button></div>` : '';
+  box.innerHTML = tools + DRENDER[DR.form]();
+  const h = $('#drHelp'); if (h) h.outerHTML = dHelp();
+  dFigDraw();
+  box.oninput = e => { const t = e.target; if (!t.dataset.k) return;
+    let v = t.type === 'radio' ? t.value : t.value; if (t.classList.contains('dg')) { v = v.replace(/[^1-6]/g, ''); t.value = v; if (v) { const nx = t.closest('td').nextElementSibling; const ni = nx && nx.querySelector('input'); if (ni) ni.focus(); } }
+    dset(t.dataset.k, v); dTouched(); dRecalc(t); };
+  box.onchange = e => { const t = e.target; if (t.tagName === 'SELECT' && t.dataset.k) { dset(t.dataset.k, t.value); dTouched(); dRecalc(t); } };
+  box.onclick = e => {
+    const r = e.target.closest('[data-rad]'); if (r && !r.disabled) { const cur = dget(r.dataset.rad); dset(r.dataset.rad, cur === r.dataset.v ? '' : r.dataset.v); $$('#drPaper [data-rad="' + r.dataset.rad + '"]').forEach(b => b.classList.toggle('on', dget(r.dataset.rad) === b.dataset.v)); dTouched(); return; }
+    const m = e.target.closest('[data-mk]'); if (m && !m.disabled) { const path = m.dataset.mk, d = +m.dataset.d; let s = String(dget(path) || '').padEnd(31, '0').split(''); s[d] = s[d] === '1' ? '0' : '1'; dset(path, s.join('')); m.classList.toggle('on', s[d] === '1'); dTouched(); return; }
+  };
+  if ($('#sfFill')) { $('#sfFill').onclick = () => { const d = $('#sfDay').value, v = $('#sfVal').value; DCHECKS.forEach((_, i) => { const p = 'safety.' + (i + 1) + '.' + d; if (!dget(p)) dset(p, v); }); dTouched(); dPaper(); };
+    $('#sfLog').onclick = () => { const c = dCalc(); let k = 0; for (let d = 1; d <= dDim(DR.period); d++) if (c.day[d].h > 0) DCHECKS.forEach((_, i) => { const p = 'safety.' + (i + 1) + '.' + d; if (!dget(p)) { dset(p, '1'); k++; } }); dTouched(); dPaper(); toast(k ? k + ' ratings filled' : 'No blank checkpoint on a day with dredging'); }; }
+}
+function dRecalc(t) {
+  dCalc();
+  $$('#drPaper [data-c]').forEach(s => { const v = s.dataset.c.indexOf('fv.') === 0 ? dFv(s.dataset.c) : dAutoVal(s.dataset.c); if (s.textContent !== v) s.textContent = v; });
+  $$('#drPaper [data-auto]').forEach(i => { const v = i.dataset.auto.indexOf('fv.') === 0 ? dFv(i.dataset.auto) : dAutoVal(i.dataset.auto); if (i.placeholder !== v) i.placeholder = v; });
+  if (t && /^(dl\.|mm\.rows|cm\.rows)/.test(t.dataset.k || '')) {   // a growing log: add a row once the last one is used
+    const base = t.dataset.k.split('.').slice(0, t.dataset.k.indexOf('rows') >= 0 ? 2 : 2).join('.'), arr = dget(base) || [];
+    const rowsShown = t.closest('tbody').querySelectorAll('tr:not(.tot)').length;
+    if (Array.isArray(arr) && arr.length >= rowsShown) { const k = t.dataset.k, pos = t.selectionStart; dPaper(); const ni = $('#drPaper [data-k="' + k + '"]'); if (ni) { ni.focus(); try { ni.setSelectionRange(pos, pos); } catch (e) {} } }
+  }
+  dFigDraw();
+}
+function dFigDraw() {
+  const b = $('#drFig'); if (!b) return; const c = DC, P = c.prev || {};
+  b.innerHTML = [['Dredging days', dF(c.cur.days, 0), dF(c.td.days, 0) + ' up to date'], ['Dredging hours', dHM(c.cur.hours) || '0:00', dHM(c.td.hours) + ' up to date'],
+    ['Volume dredged', dF(c.cur.vol), 'cu.m · ' + dF(c.td.vol) + ' up to date'], ['Advance', dF(c.cur.adv), 'm this month'], ['Fuel used', dF(c.cur.fd + c.cur.fw), 'L, dredge and workboat'],
+    ['Accomplishment', c.acc === '' ? '–' : dF(c.acc) + '%', (DR.D.h || {}).target ? 'of ' + dF(dnum(DR.D.h.target)) + ' cu.m target' : 'type the target volume in the MDAR']]
+    .map((x, i) => `<div class="${i === 2 ? 'or' : ''}"><span>${x[0]}</span><b>${esc(x[1])}</b><small>${esc(x[2])}</small></div>`).join('');
+}
+function dPrint(keys) {
+  dCalc(); DPR = true;
+  try { $('#printRoot').innerHTML = keys.map(k => DRENDER[k]()).join(''); } finally { DPR = false; }
+  setTimeout(() => window.print(), 80);
 }
 
 /* ---------------- DO 134 forms (ESPMUR Forms 1 to 3, EDAUR Forms 1 to 3) ---------------- */
