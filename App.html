@@ -1313,7 +1313,7 @@ html:not(.classic) #v-home .hd h3>.ic{grid-row:span 2}
 .kpis.gxk .v,.kpis.gxk .stat.or .v{font-size:clamp(26px,2.2vw,34px);margin:10px 0 4px;white-space:nowrap}
 .kpis.gxk .v small{font-size:.44em;font-weight:600;letter-spacing:0;color:var(--mu);margin-left:3px}
 .kpis.gxk .cap{line-height:1.35;margin-bottom:9px}
-.kpis.gxk .delta{margin-top:auto;font-size:11.5px;padding:3px 9px;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.kpis.gxk .delta{margin-top:auto;font-size:11.5px;padding:3px 9px;white-space:nowrap;max-width:100%;overflow:hidden}
 .kpis.gxk .stat:nth-child(6){animation-delay:.25s}
 .kpis.gxk .gxw{display:inline-block;width:1.7em;height:.42em;border-radius:99px;background:rgba(255,255,255,.14);animation:gxpulse 1.2s ease-in-out infinite;vertical-align:middle}
 @keyframes gxpulse{50%{opacity:.35}}
@@ -1334,7 +1334,9 @@ html:not(.classic) #v-home .hd h3>.ic{grid-row:span 2}
 .gxmw{position:relative;flex:1;min-height:clamp(400px,calc(100vh - 400px),560px);border-radius:22px;overflow:hidden;background:#1A1A1C;isolation:isolate}
 #hMap{position:absolute;inset:0;z-index:0;height:auto;border-radius:0;box-shadow:none}
 #hMap .leaflet-interactive{outline:0}
-.gxmv{position:absolute;z-index:500;bottom:10px;right:10px;border:0;border-radius:12px;padding:8px 12px;font:inherit;font-size:12px;font-weight:600;background:#fff;color:#16161A;box-shadow:0 8px 20px rgba(0,0,0,.3);display:inline-flex;gap:6px;align-items:center;cursor:pointer}
+.gxmv{position:absolute;z-index:500;top:84px;left:10px;width:34px;height:34px;justify-content:center;border:0;border-radius:10px;padding:0;font:inherit;font-size:12px;font-weight:600;background:#fff;color:#16161A;box-shadow:0 8px 20px rgba(0,0,0,.3);display:inline-flex;gap:6px;align-items:center;cursor:pointer}   /* touch screens: under the zoom buttons, over open sea in the first view */
+.gxmv i{font-size:17px}
+.gxmv span{display:none}
 .gxmv[hidden]{display:none}
 .gxmv.on{background:#16161A;color:#fff}
 .leaflet-tooltip.gxtt{font:inherit;font-size:12px;font-weight:700;border:0;border-radius:10px;padding:5px 9px;color:#16161A;background:#fff;box-shadow:0 6px 16px rgba(0,0,0,.3)}
@@ -1459,7 +1461,31 @@ html:not(.classic) #v-home .hd h3>.ic{grid-row:span 2}
 .gxcell.cur{box-shadow:0 0 0 2px #fff}
 .gxcell.cur.ho{box-shadow:inset 0 0 0 2px var(--hc,#D28E05),0 0 0 2px #fff}
 .gxcell:disabled{cursor:default}
-@container hv (max-width:1100px){   /* narrower: the six figures go above the map, three across; the map takes the full width */
+#hMap img.leaflet-tile{mix-blend-mode:normal;width:257px!important;height:257px!important}   /* this map also rests between two whole zoom levels, and screens set to 125% or 150% put tile edges between pixels: plain blending and one pixel of overlap keep thin lines from showing between the tiles (measured on flat test tiles at four screen densities) */
+#hMap.drmap .leaflet-control-attribution{max-width:min(200px,44%);white-space:normal;line-height:1.3;font-size:10.5px}   /* a small block in the south-west corner, where no office sits */
+@media (max-height:880px) and (min-width:1100px){   /* a short screen: the first row is tightened so the map and the six figures still share one screen */
+ html:not(.classic) .gxside{gap:8px}
+ html:not(.classic) .kpis.gxk{gap:10px}
+ html:not(.classic) .kpis.gxk .stat{padding:12px 14px}
+ html:not(.classic) .kpis.gxk .lbl{min-height:26px;gap:8px;font-size:12.5px}
+ html:not(.classic) .kpis.gxk .lbl .ic{width:26px;height:26px;border-radius:9px;font-size:14px}
+ html:not(.classic) .kpis.gxk .v,html:not(.classic) .kpis.gxk .stat.or .v{font-size:clamp(22px,3.8vh,30px);margin:6px 0 2px}
+ html:not(.classic) .kpis.gxk .cap{font-size:11.5px;line-height:1.3;margin-bottom:6px}
+ html:not(.classic) .kpis.gxk .delta{font-size:11px;padding:2px 8px}
+ html:not(.classic) .gxmw{min-height:clamp(300px,calc(100vh - 325px),560px)}
+ html:not(.classic) .gxrg{gap:0}
+ html:not(.classic) .gxrr{padding-top:1.5px;padding-bottom:1.5px}
+ html:not(.classic) .gxrr .gxn,html:not(.classic) .gxrr b{font-size:12px;line-height:1.25}
+ html:not(.classic) .gxmp h4{margin-bottom:4px}
+ html:not(.classic) .gxhint{display:none}
+ .gxlgm{font-size:10.5px;gap:2px;padding:7px 10px}   /* the legend on the smaller map keeps to its colours, so it covers no office */
+ .gxlgm .sz,.gxlgm>span:has(.ti){display:none}
+ .gxlgm .dot{width:9px;height:9px}
+}
+.gxvs{display:none}
+@container hv (min-width:1000px) and (max-width:1200px){.kpis.gxk .delta .dv{display:none}.gxvs{display:inline}}   /* narrow tiles beside the map: the chip keeps the change; the line under the tiles names the month */
+@container hv (max-width:420px){.kpis.gxk .delta .dv{display:none}.gxvs{display:inline}}
+@container hv (max-width:1000px){   /* narrower: the six figures go above the map, three across; the map takes the full width */
  .gxtop{display:flex;flex-direction:column}
  .gxside{display:contents}
  .kpis.gxk{order:-2;grid-template-columns:repeat(3,minmax(0,1fr));flex:none;grid-auto-rows:auto}
@@ -1478,6 +1504,9 @@ html:not(.classic) #v-home .hd h3>.ic{grid-row:span 2}
  .gxrp .big{white-space:normal}
  .gxmb{grid-template-columns:minmax(0,1fr)}
  .gxmw{min-height:min(112vw,460px)}
+ .gxmv{top:10px;left:auto;right:10px;width:auto;height:auto;padding:8px 12px;border-radius:12px}
+ .gxmv i{font-size:inherit}
+ .gxmv span{display:inline}
  .gxlgm{position:static;flex-direction:row;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-top:12px;pointer-events:auto;box-shadow:none}
  .gxlgm b{flex-basis:100%}
  .gxlgm .sz{border:0;padding:0;margin:0;align-self:auto}
@@ -2399,6 +2428,11 @@ html.clean .rcdt .mb{background:#ECECF0}
 html.clean .rcdw{box-shadow:inset 0 0 0 1px rgba(22,22,26,.07)}
 html.clean .ph.org.gxrp .gxfl span{background:rgba(255,255,255,.3)}
 html.clean .ph.org.gxrp .gxfl span.on{background:#fff}
+@media (max-height:880px) and (min-width:1100px){
+ html.clean main:has(#v-home.on) #chero{padding:14px 0 12px}
+ html.clean main:has(#v-home.on) #chero h2{font-size:clamp(36px,min(5.2vw,7.2vh),78px)}
+ html.clean main:has(#v-home.on) #chero .hk{margin-bottom:6px;font-size:14px}
+}
 /* CLEAN LOOK END */
 </style>
 <script>
@@ -3584,7 +3618,7 @@ function hShell(sc) {
   const seg = (id, key, cur, items, lab) => `<div class="gxby"><span>${esc(lab)}</span><div class="gxseg" id="${id}" role="group" aria-label="${esc(lab)}">${items.map(b => `<button data-${key}="${b[0]}" class="${cur === b[0] ? 'on' : ''}" aria-pressed="${cur === b[0]}">${esc(b[1])}</button>`).join('')}</div></div>`;
   return `${H.me.national ? `<div class="dsc gxsc">${chip('nation', 'world', 'Nationwide')}${chip('office', 'building', here)}</div>` : ''}
     <div class="gxtop">
-      <div class="ph gxmapc"><div class="hd"><h3><span class="ic"><i class="ti ti-map-2"></i></span>Where your equipment is<small id="hMapS">${nat ? 'One circle per office. A bigger circle holds more units on its register.' : 'Your district and the units on your register.'}</small></h3>
+      <div class="ph gxmapc"><div class="hd"><h3><span class="ic"><i class="ti ti-map-2"></i></span>Where your equipment is<small id="hMapS">${nat ? 'One circle per office, sized by the units on its register.' : 'Your district and the units on your register.'}</small></h3>
           ${nat ? seg('hBy', 'by', HM.by, [['util', 'Utilization'], ['rep', 'In repair'], ['rec', 'Reports']], 'Colour by') : ''}</div>
         <div class="gxmb"><div class="gxml"><div class="gxmw"><div id="hMap" class="drmap"></div><button class="gxmv" id="hMv" hidden></button></div><div class="gxlg gxlgm" id="hLg"></div></div>
           <div class="gxpc"><div class="gxmp" id="hMp"></div><div class="gxpf"><details class="gxabout"><summary><i class="ti ti-info-circle"></i>How to read this map</summary><p id="hNote"></p></details>${nat ? '<button class="tbtn" id="hTb"><i class="ti ti-table"></i>Show as table</button>' : ''}</div></div></div>
@@ -3606,8 +3640,9 @@ function hTiles() {
   const dlt = (now, before, unit, upGood, dec) => {
     if (!P || before == null || now == null) return '';
     const f = Math.pow(10, dec == null ? 1 : dec), d = Math.round((now - before) * f) / f;
-    if (!d) return `<span class="delta"><i class="ti ti-equal"></i>Same as ${esc(shortP(P.period))}</span>`;
-    return `<span class="delta ${(d > 0) === upGood ? 'gd' : 'bd'}"><i class="ti ti-arrow-${d > 0 ? 'up' : 'down'}-right"></i>${d > 0 ? '+' : '−'}${N(Math.abs(d), dec == null ? 1 : dec)}${unit} vs ${esc(shortP(P.period))}</span>`;
+    const tt = ` title="Against ${esc(fmtP(P.period))}"`, mo = esc(shortP(P.period));   // the month is dropped from the chip where the tile is narrow; the line under the tiles names it
+    if (!d) return `<span class="delta"${tt}><i class="ti ti-equal"></i><span>Same<span class="dv"> as ${mo}</span></span></span>`;
+    return `<span class="delta ${(d > 0) === upGood ? 'gd' : 'bd'}"${tt}><i class="ti ti-arrow-${d > 0 ? 'up' : 'down'}-right"></i><span>${d > 0 ? '+' : '−'}${N(Math.abs(d), dec == null ? 1 : dec)}${unit}<span class="dv"> vs ${mo}</span></span></span>`;
   };
   const v = x => D ? (K ? x() : '—') : wait, cap = s => D && !K ? 'no monthly figures on file yet' : s, hold = D ? '' : '<span class="delta" style="visibility:hidden">0</span>';
   const prevN = D && !D.none && D.trend.length > 1 ? D.trend[D.trend.length - 2].n : null;
@@ -3619,7 +3654,7 @@ function hTiles() {
     + tile('', 'tool', 'Waiting for repair', v(() => N(K.down, 0)), cap('units down ' + (D && D.downDays ? D.downDays : 15) + ' days or more'), K ? dlt(K.down, P && P.down, '', false, 0) : hold)
     + (nat ? tile('', 'file-check', 'Reports in', v(() => N(K.reports, 0) + '<small> of ' + N(D.expected, 0) + '</small>'), cap(K ? 'offices filed for ' + esc(sp) : 'offices that have filed'), K ? dlt(K.reports, prevN, '', true, 0) : hold)
       : tile('', 'player-pause', 'Idle all month', v(() => N(K.idle, 0)), cap('working units with no day of use'), K ? dlt(K.idle, P && P.idle, '', false, 0) : hold));
-  const as = $('#hAsOf'); if (as) as.textContent = K ? (nat ? 'Figures stand on ' + per + ', the latest month most offices have filed.' : 'Figures are from the latest report on file, ' + per + '.') : '';
+  const as = $('#hAsOf'); if (as) as.innerHTML = K ? esc(nat ? 'Figures stand on ' + per + ', the latest month most offices have filed.' : 'Figures are from the latest report on file, ' + per + '.') + (P ? ` <span class="gxvs">Changes are against ${esc(fmtP(P.period))}.</span>` : '') : '';
 }
 function hRep() {   // the month being reported, with the due dates that are this office's own
   const box = $('#hRp'), O = HM.O; if (!box || !O) return;
@@ -3691,7 +3726,8 @@ function hMapWatch() {
 function hMvSync() {   // on a touch screen one finger scrolls the page; the button lets the same finger move the map instead
   const b = $('#hMv'), m = HM.map; if (!b || !m) return;
   b.hidden = !matchMedia('(pointer: coarse)').matches; const on = m.dragging.enabled();
-  b.classList.toggle('on', on); b.innerHTML = on ? '<i class="ti ti-lock"></i>Lock the map' : '<i class="ti ti-hand-move"></i>Move the map';
+  b.classList.toggle('on', on); b.innerHTML = on ? '<i class="ti ti-lock"></i><span>Lock the map</span>' : '<i class="ti ti-hand-move"></i><span>Move the map</span>';
+  b.title = on ? 'Lock the map, so one finger scrolls the page again' : 'Move the map with one finger'; b.setAttribute('aria-label', on ? 'Lock the map' : 'Move the map');
   b.onclick = () => { if (m.dragging.enabled()) m.dragging.disable(); else m.dragging.enable(); hMvSync(); };
 }
 function hMapPaint(fit) {
@@ -3699,7 +3735,7 @@ function hMapPaint(fit) {
   const C = hCol(), nat = G.kind === 'nation';
   HM.lay.clearLayers(); HM.mk = {}; HM.halo = null;
   const offs = G.offices.filter(o => o.ll).sort((a, b) => b.n - a.n), nMax = Math.max(1, ...offs.map(o => o.n));   // largest first, so a small circle is never hidden under a big one
-  const k = Math.max(.62, Math.min(1, m.getSize().x / 460));   // a small map gets smaller circles
+  const k = Math.max(.62, Math.min(1, m.getSize().x / 460, m.getSize().y / 520));   // a small map gets smaller circles
   HM.rad = n => k * (3.5 + 15 * Math.sqrt(n / nMax));
   if (G.border && G.border.length > 2) LF.polygon(G.border, { color: C.ink, weight: 1.5, opacity: .75, dashArray: '5 4', fillColor: DCOL.B, fillOpacity: .1, interactive: false }).addTo(HM.lay);
   offs.forEach(o => {
