@@ -3461,8 +3461,8 @@ function drawDash(D) {
   });
 }
 function drawCharts(D, anim) { const t = $('#dTrend'), c = $('#dCols'); if (t) lineChart(t, D.trend, anim); if (c) colChart(c, D.trend.slice(-12), anim, D.downDays); }
-function lineChart(el, T, anim) {
-  const W = Math.max(300, el.clientWidth), Hh = W < 520 ? 210 : 250, pl = 42, pr = 48, pt = 14, pb = 30, iw = W - pl - pr, ih = Hh - pt - pb;
+function lineChart(el, T, anim, more) {
+  const W = Math.max(300, el.clientWidth), Hh = (W < 520 ? 210 : 250) + (more || 0), pl = 42, pr = 48, pt = 14, pb = 30, iw = W - pl - pr, ih = Hh - pt - pb;
   const x = i => pl + (T.length < 2 ? iw / 2 : i * iw / (T.length - 1)), y = v => pt + ih - v / 100 * ih;
   const path = k => T.map((d, i) => (i ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(d[k]).toFixed(1)).join('');
   const grid = [0, 25, 50, 75, 100].map(v => `<line class="gl" x1="${pl}" x2="${W - pr}" y1="${y(v)}" y2="${y(v)}"/><text class="ax" x="${pl - 8}" y="${y(v) + 4}" text-anchor="end">${v}%</text>`).join('');
@@ -3605,10 +3605,10 @@ async function vHome() {
   $$('#hSy [data-sy]').forEach(b => b.onclick = () => { HM.sy = b.dataset.sy; $$('#hSy [data-sy]').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); }); hScat(false); });
   $('#hDash').onclick = () => { DASH.kind = HM.kind; go('dash'); };
   const tb = $('#hTb'); if (tb) tb.onclick = () => { const t = $('#hTw'); t.hidden = !t.hidden; tb.innerHTML = t.hidden ? '<i class="ti ti-table"></i>Show as table' : '<i class="ti ti-map-2"></i>Hide the table'; hMapTable(true); };
-  hRep(); hTiles(); hActs(); hTrend(false); hBc(false); hAge(false); hScat(false); hRecs(); hPanel(); hLegend(); hNote(); hMapStart(key);
-  getDash(sc).then(D => { if (!hLive(key)) return; HM.D = D; hTiles(); hActs(); hTrend(first); hBc(first); },
+  hRep(); hTiles(); hActs(); hTrend(false); hBc(false); hAge(false); hScat(false); hRecs(); hEven(false); hPanel(); hLegend(); hNote(); hMapStart(key);
+  getDash(sc).then(D => { if (!hLive(key)) return; HM.D = D; hTiles(); hActs(); hTrend(first); hBc(first); hEven(false, first); },
     e => { if (!hLive(key)) return; ['hActs', 'hT1', 'hT2'].forEach(i => { const b = $('#' + i); if (b) b.innerHTML = `<div class="empty">${esc(e.message)}</div>`; }); });
-  cget('getGlance', sc).then(G => { if (!hLive(key)) return; HM.G = G; hTiles(); hAge(first); hScat(first); hRecs(); hPanel(); hLegend(); hNote(); hMapPaint(!same); hMapExtras(); },
+  cget('getGlance', sc).then(G => { if (!hLive(key)) return; HM.G = G; hTiles(); hAge(first); hScat(first); hRecs(); hEven(first, false); hPanel(); hLegend(); hNote(); hMapPaint(!same); hMapExtras(); },
     e => { if (!hLive(key)) return; HM.gErr = e.message; hTiles(); ['hMp', 'hT3', 'hSc'].forEach(i => { const b = $('#' + i); if (b) b.innerHTML = `<div class="empty">${esc(e.message)}</div>`; }); if (nat) { const b = $('#hRec'); if (b) b.innerHTML = `<div class="empty">${esc(e.message)}</div>`; } });
 }
 function hShell(sc) {
@@ -3889,17 +3889,17 @@ function hNice(mx, n) {   // a round top for an axis: n steps, or one or two mor
   (n === 4 ? [4] : [n, n + 1, n + 2]).forEach(k => { const s = S.find(x => x * k >= mx) || Math.ceil(mx / k); if (!best || s * k < best.top - 1e-9) best = { step: s, top: s * k, n: k }; });
   return best;
 }
-function hTrend(anim) {
-  const b = $('#hT1'), D = HM.D; if (!b) return;
+function hTrend(anim, keep) {
+  const b = $('#hT1'), D = HM.D; if (!b) return; if (!keep) HM.trX = 0;
   if (!D) return hWait(b); if (D.none) return hNone(b);
   const K = D.kpi, P = K.prev, d = P ? Math.round((K.util - P.util) * 10) / 10 : null, pm = P ? MON[+P.period.slice(5, 7) - 1] : '';
   b.innerHTML = `<p class="gxins"><b>${N(K.util, 1)}%</b> of unit-days were worked in ${esc(fmtP(K.period))}${d == null ? '' : d ? ', ' + (d > 0 ? 'up ' : 'down ') + N(Math.abs(d), 1) + ' points from ' + pm : ', the same as ' + pm}. Units were ready on <b>${N(K.avail, 1)}%</b> of days.</p>
     <div class="klg"><span><i style="background:${DCOL.B}"></i>Utilization: days worked</span><span><i style="background:${DCOL.av}"></i>Availability: worked or on standby</span></div>
     <div class="chart" id="hT1c"></div><button class="tbtn" id="hT1b"><i class="ti ti-table"></i>Show as table</button><div id="hT1t" hidden></div>`;
-  lineChart($('#hT1c'), D.trend, anim);
+  lineChart($('#hT1c'), D.trend, anim, HM.trX || 0);
   hTable($('#hT1b'), $('#hT1t'), ['Month', 'Utilization', 'Availability', 'Units'], () => D.trend.slice().reverse().map(t => [esc(fmtP(t.p)), N(t.util, 1) + '%', N(t.avail, 1) + '%', N(t.units, 0)]));
 }
-function hBc(anim) {
+function hBc(anim, keep) {
   const b = $('#hT2'), D = HM.D; if (!b) return;
   if (!D) return hWait(b); if (D.none) return hNone(b);
   const K = D.kpi, C = hCol(), T = D.trend.map(t => ({ p: t.p, v: t.bc, t }));
@@ -3907,12 +3907,12 @@ function hBc(anim) {
   b.innerHTML = `<p class="gxins">${K.bc == null ? 'Too few unit lines carry a rental rate to work out the ratio for ' + esc(fmtP(K.period)) + '.' : 'Every ₱1 of cost returned <b>' + hPeso(K.bc) + '</b> in ' + esc(fmtP(K.period)) + ', ' + (K.bc > 2 ? 'above' : 'below') + ' the DO 134 ideal of more than ₱2.00.'}</p>
     <div class="klg"><span><i style="background:${C.bc}"></i>Benefits ÷ (disbenefit + cost)</span><span><i class="dash"></i>DO 134 ideal: above 2</span></div>
     <div class="chart" id="hT2c"></div><button class="tbtn" id="hT2b"><i class="ti ti-table"></i>Show as table</button><div id="hT2t" hidden></div>`;
-  hLine($('#hT2c'), T, { color: C.bc, ref: 2, refLabel: 'Ideal: above ₱2', fmt: hPeso, axis: v => '₱' + N(v, 2), anim, name: 'Benefit per ₱1 of cost', label: 'Benefit for every peso of cost by month',
+  hLine($('#hT2c'), T, { color: C.bc, ref: 2, refLabel: 'Ideal: above ₱2', fmt: hPeso, axis: v => '₱' + N(v, 2), anim, more: HM.trX || 0, name: 'Benefit per ₱1 of cost', label: 'Benefit for every peso of cost by month',
     tip: x => trow('', 'Benefits', hMoney(x.t.I)) + trow('', 'Disbenefit', hMoney(x.t.J)) + trow('', 'Cost', hMoney(x.t.L)) });
   hTable($('#hT2b'), $('#hT2t'), ['Month', 'Benefit per ₱1', 'Benefits', 'Disbenefit', 'Cost'], () => D.trend.slice().reverse().map(t => [esc(fmtP(t.p)), hPeso(t.bc), hMoney(t.I), hMoney(t.J), hMoney(t.L)]));
 }
 function hLine(el, T, o) {   // one measure by month, read against a dashed mark; months with no value leave a gap
-  const W = Math.max(280, el.clientWidth), Hh = W < 520 ? 210 : 250, pl = 46, pr = 58, pt = 14, pb = 30, iw = W - pl - pr, ih = Hh - pt - pb, li = T.length - 1;
+  const W = Math.max(280, el.clientWidth), Hh = (W < 520 ? 210 : 250) + (o.more || 0), pl = 46, pr = 58, pt = 14, pb = 30, iw = W - pl - pr, ih = Hh - pt - pb, li = T.length - 1;
   const vals = T.map(d => d.v).filter(v => v != null), med = hMed(vals), mxv = Math.max(o.ref || 0, ...vals);
   const capv = med > 0 && mxv > med * 5 ? Math.max(med * 3, (o.ref || 0) * 1.5) : mxv, top = hNice(capv * 1.08, 4).top;   // one freak month must not flatten all the others
   const x = i => pl + (T.length < 2 ? iw / 2 : i * iw / li), y = v => pt + ih - Math.min(v, top) / top * ih;
@@ -3936,8 +3936,8 @@ function hLine(el, T, o) {   // one measure by month, read against a dashed mark
     vtip(e, `<b>${esc(fmtP(p.p))}</b>${p.v == null ? trow('', o.name, 'not enough rated lines') : trow(o.color, o.name, o.fmt(p.v)) + (o.tip ? o.tip(p) : '')}`); };
   hit.onpointermove = mv; hit.onpointerdown = mv; hit.onpointerleave = () => { xh.style.opacity = 0; vtip(); };
 }
-function hAge(anim) {
-  const b = $('#hT3'), G = HM.G; if (!b) return;
+function hAge(anim, keep) {
+  const b = $('#hT3'), G = HM.G; if (!b) return; if (!keep) HM.ageH = 220;
   if (!G) return hWait(b); if (!G.age) return hNone(b);
   const C = hCol(), B = G.age.bands, live = B.filter(x => x.lines > 0), s = $('#hT3S');
   if (s) s.textContent = 'By age of unit, ' + shortP(G.from) + ' to ' + shortP(G.period);
@@ -3950,12 +3950,19 @@ function hAge(anim) {
     <button class="tbtn" id="hT3n"><i class="ti ti-table"></i>Show as table</button><div id="hT3t" hidden></div>`;
   const tipOf = x => `<b>Aged ${esc(H_AGE[B.indexOf(x)])}</b>${trow('', 'Units in ' + shortP(G.period), N(x.units, 0))}${trow(DCOL.D, 'Days in repair', N(x.repair, 1) + '%')}${trow(DCOL.B, 'Utilization', N(x.util, 1) + '%')}${trow(C.bc, 'Benefit per ₱1 of cost', hPeso(x.bc))}`;
   const lab = ['≤5', '6–10', '11–15', '16–19', '20+'];
-  hBars($('#hT3a'), B.map((x, i) => ({ label: lab[i], v: x.lines ? x.repair : null, tip: tipOf(x) })), { color: DCOL.D, fmt: v => N(v, 1) + '%', axis: v => N(v, 0) + '%', anim, label: 'Share of days in repair by age of unit' });
-  hBars($('#hT3b'), B.map((x, i) => ({ label: lab[i], v: x.lines ? x.bc : null, tip: tipOf(x) })), { color: C.bc, fmt: v => N(v, 2), axis: v => '₱' + N(v, 0), ref: 2, refLabel: 'Ideal: above ₱2', anim, label: 'Benefit for every peso of cost by age of unit' });
+  hBars($('#hT3a'), B.map((x, i) => ({ label: lab[i], v: x.lines ? x.repair : null, tip: tipOf(x) })), { color: DCOL.D, fmt: v => N(v, 1) + '%', axis: v => N(v, 0) + '%', anim, h: HM.ageH, label: 'Share of days in repair by age of unit' });
+  hBars($('#hT3b'), B.map((x, i) => ({ label: lab[i], v: x.lines ? x.bc : null, tip: tipOf(x) })), { color: C.bc, fmt: v => N(v, 2), axis: v => '₱' + N(v, 0), ref: 2, refLabel: 'Ideal: above ₱2', anim, h: HM.ageH, label: 'Benefit for every peso of cost by age of unit' });
   hTable($('#hT3n'), $('#hT3t'), ['Age of unit', 'Units', 'Days in repair', 'Utilization', 'Benefit per ₱1'], () => B.map((x, i) => [esc(H_AGE[i]), N(x.units, 0), x.lines ? N(x.repair, 1) + '%' : '—', x.lines ? N(x.util, 1) + '%' : '—', x.lines ? hPeso(x.bc) : '—']));
 }
+function hEven(anim, animT) {   // beside a taller card a chart grows into the room its own card has, so no blank band is left between the sentence and the chart
+  const band = (id, sel) => { const b = $('#' + id), t = $('#' + id + 't'); if (!b || (t && !t.hidden)) return null; const p = b.querySelector('.gxins'), n = b.querySelector(sel); return p && n ? n.getBoundingClientRect().top - p.getBoundingClientRect().bottom - 16 : null; };
+  const a = band('hT3', '.gxsm');   // the bars by age, beside the comparison of offices or units
+  if (a != null) { const h = Math.max(220, Math.min(360, Math.round((HM.ageH || 220) + a))); if (h - (HM.ageH || 220) > 10) { HM.ageH = h; hAge(anim, true); } }
+  const t1 = band('hT1', '.klg'), t2 = band('hT2', '.klg');   // the two trends, beside the records; both keep one height, so their months stay level
+  if (t1 != null && t2 != null) { const x = Math.max(0, Math.min(110, Math.round((HM.trX || 0) + Math.min(t1, t2)))); if (x - (HM.trX || 0) > 10) { HM.trX = x; hTrend(!!animT, true); hBc(!!animT, true); } }
+}
 function hBars(el, items, o) {   // a few bars side by side, each with its value on top
-  const W = Math.max(150, el.clientWidth), Hh = 220, pl = 36, pr = 4, pt = 22, pb = 24, iw = W - pl - pr, ih = Hh - pt - pb;
+  const W = Math.max(150, el.clientWidth), Hh = o.h || 220, pl = 36, pr = 4, pt = 22, pb = 24, iw = W - pl - pr, ih = Hh - pt - pb;
   const ax = hNice(Math.max(o.ref || 0, ...items.map(d => d.v || 0)) * 1.08 || 1, 2), top = ax.top, y = v => pt + ih - Math.min(v, top) / top * ih;
   const band = iw / items.length, bw = Math.min(38, band * .62);
   const rt = (x0, y0, w, h, r) => { r = Math.min(r, h, w / 2); return `M${x0} ${y0 + h}V${y0 + r}Q${x0} ${y0} ${x0 + r} ${y0}H${x0 + w - r}Q${x0 + w} ${y0} ${x0 + w} ${y0 + r}V${y0 + h}Z`; };
@@ -4060,7 +4067,7 @@ function hRecs() {   // the records at a glance: one square per month, a row per
     c.onpointerleave = () => vtip();
     c.onclick = () => { vtip(); PERIOD = p; if (nat) go('board'); else { show('report'); vReport(CTX.office, CTX.fleet, PERIOD); } }; });
 }
-addEventListener('resize', () => { clearTimeout(HM.rt); HM.rt = setTimeout(() => { if (VIEW !== 'home' || !$('#hK')) return; hTrend(false); hBc(false); hAge(false); hScat(false); if (HM.map) HM.map.invalidateSize(false); }, 220); });
+addEventListener('resize', () => { clearTimeout(HM.rt); HM.rt = setTimeout(() => { if (VIEW !== 'home' || !$('#hK')) return; hTrend(false); hBc(false); hAge(false); hScat(false); hEven(false); if (HM.map) HM.map.invalidateSize(false); }, 220); });
 
 /* ---------------- report records: every month on file, as a ledger ---------------- */
 const RC = { tab: '', year: '', sort: 'p', dir: -1 };
