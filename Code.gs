@@ -307,7 +307,7 @@ function getOffice(token, office, fleet) {
   const onRegister = t.getRange(2, col, t.getLastRow() - 1, 1).createTextFinder(office).matchEntireCell(true).findAll().length;
   return { office: o, caps: cp, officials, onRegister, last,
     reports: (() => { let st = {}; try { st = stats_(); } catch (e) {}
-      return reps.slice(0, 48).map(r => ({ rid: r['Report ID'], period: r['Period'], status: r['Status'], prepared: r['Prepared At'], received: r['Received At'], src: r['Source Files'], s: st[r['Report ID']] || null })); })() };
+      return reps.slice(0, 240).map(r => ({ rid: r['Report ID'], period: r['Period'], status: r['Status'], prepared: r['Prepared At'], by: r['Prepared By'], approved: r['Approved At'], received: r['Received At'], src: r['Source Files'], s: st[r['Report ID']] || null })); })() };
 }
 
 /* ------------------------------------------------------------------ report editor */
@@ -430,7 +430,7 @@ function saveReport(token, p, submit) {
     });
     ['UnitMonth', 'UnitOps', 'TypeMonth', 'Disposal'].forEach(n => deleteFor_(n, rid));
     append_('UnitMonth', um); append_('UnitOps', ops); append_('TypeMonth', tmRows); append_('Disposal', disp);
-    try { statUpsert_(rid, um); } catch (e) {}
+    try { statUpsert_(rid, um, Object.keys(E).reduce((a, k) => { a[k] = E[k].year; return a; }, {})); } catch (e) {}
     const status = submit ? 'Prepared' : 'Draft', ix = rt.ix;
     const row = ri >= 0 ? rt.rows[ri].slice() : rt.h.map(() => '');
     row[ix['Report ID']] = rid; row[ix['Office / Unit']] = p.office; row[ix['Fleet']] = fleet; row[ix['Period']] = p.period;
@@ -507,59 +507,87 @@ function getBoard(token, period) {
 /* ------------------------------------------------------------------ dashboards and recommended actions
    ReportStats: one line per monthly report, totalled from UnitMonth. buildStats() fills it in one go (about 30 s);
    every saved report updates its own line, so charts follow new submissions. */
-const STAT_HEAD = ['Report ID', 'Units', 'Days A', 'Days B', 'Days C', 'Days D', 'Idle Units', 'Down Units', 'Lines To Fix', 'Updated At'];
+const STAT_HEAD = ['Report ID', 'Units', 'Days A', 'Days B', 'Days C', 'Days D', 'Idle Units', 'Down Units', 'Lines To Fix', 'Updated At', 'Benefits (PhP)', 'Disbenefit (PhP)', 'Net Cost (PhP)', 'Rated Units', 'By Age (JSON)'];
 const OK_DAYS = '(C <= 31 or C is null) and (D <= 31 or D is null) and (E <= 31 or E is null) and (F <= 31 or F is null)';   // a month has at most 31 days
 const DOWN_DAYS = 15;   // waiting for repair 15 days or more = down for that month
-function statRow_(rid, lines) {   // lines: [Report ID, DPCN, A, B, C, D, ...] as in UnitMonth
-  const r = [rid, 0, 0, 0, 0, 0, 0, 0, 0, now_()];
-  lines.forEach(v => {
-    const A = n0_(v[2]), B = n0_(v[3]), C = n0_(v[4]), D = n0_(v[5]);
-    if (Math.max(A, B, C, D) > 31) { r[8]++; return; }   // impossible day count: left out of the totals, counted as a line to fix
-    r[1]++; r[2] += A; r[3] += B; r[4] += C; r[5] += D;
-    if (!B && D < DOWN_DAYS && A > 0) r[6]++;
-    if (D >= DOWN_DAYS) r[7]++;
-  });
+const AGE_BANDS = [[5, '5 and below'], [10, '6 to 10'], [15, '11 to 15'], [19, '16 to 19'], [999, '20 and above']];   // years old; DO 134 s2016 (EDAUR Forms 1 and 2) counts units 10 years old and below, and 20 and above
+function ageBand_(age) { if (age === '' || age == null || isNaN(age) || age < 0 || age > 80) return '?'; for (let i = 0; i < AGE_BANDS.length; i++) if (age <= AGE_BANDS[i][0]) return String(AGE_BANDS[i][0]); return '?'; }
+function equipYears_() {   // DPCN -> model year, or the year the unit was acquired when the model year is blank
+  const s = sh_('Equipment'), n = s.getLastRow() - 1, out = {}; if (n < 1) return out;
+  const h = s.getRange(1, 1, 1, s.getLastColumn()).getValues()[0].map(String);
+  const col = k => { const i = h.indexOf(k); return i < 0 ? null : s.getRange(2, i + 1, n, 1).getValues(); };
+  const id = col('DPCN') || [], my = col('Model Year'), da = col('Date Acquired');
+  for (let i = 0; i < id.length; i++) { const y = year_(my ? my[i][0] : '') || year_(da ? da[i][0] : ''); if (y) out[String(id[i][0])] = +y; }
+  return out;
+}
+function statNew_(rid) { return { r: [rid, 0, 0, 0, 0, 0, 0, 0, 0, '', 0, 0, 0, 0, ''], ag: {}, py: +String(rid).slice(0, 4) }; }
+function statAdd_(S, v, years) {   // v: one UnitMonth line [Report ID, DPCN, A, B, C, D, rental rate F, admin labor H, O&M cost K]
+  const r = S.r, A = n0_(v[2]), B = n0_(v[3]), C = n0_(v[4]), D = n0_(v[5]);
+  if (Math.max(A, B, C, D) > 31) { r[8]++; return; }   // impossible day count: left out of the totals, counted as a line to fix
+  r[1]++; r[2] += A; r[3] += B; r[4] += C; r[5] += D;
+  if (!B && D < DOWN_DAYS && A > 0) r[6]++;
+  if (D >= DOWN_DAYS) r[7]++;
+  // DO 134 s2016, EDAUR Form 3: benefits = rental rate x (A+B)/30 + admin. labor · disbenefit = rental rate x (C+D)/30 · cost = O&M - admin. labor. Only lines that carry a rental rate can be valued.
+  const F = n0_(v[6]), H = n0_(v[7]), K = n0_(v[8]); let I = 0, J = 0, L = 0, rated = 0;
+  if (F > 0) { rated = 1; I = F * (A + B) / 30 + H; J = F * (C + D) / 30; L = K - H; r[10] += I; r[11] += J; r[12] += L; r[13]++; }
+  const y = years ? years[String(v[1])] : '', b = ageBand_(y ? S.py - y : ''), g = S.ag[b] || (S.ag[b] = [0, 0, 0, 0, 0, 0, 0, 0, 0]);
+  g[0]++; g[1] += A; g[2] += B; g[3] += C; g[4] += D; g[5] += I; g[6] += J; g[7] += L; g[8] += rated;
+}
+function statDone_(S, at) {
+  const r = S.r; r[9] = at; [10, 11, 12].forEach(i => { r[i] = Math.round(r[i]); });
+  Object.keys(S.ag).forEach(k => { const g = S.ag[k]; [1, 2, 3, 4].forEach(i => { g[i] = Math.round(g[i] * 10) / 10; }); [5, 6, 7].forEach(i => { g[i] = Math.round(g[i]); }); });
+  r[14] = JSON.stringify(S.ag);
   return r;
 }
-function buildStats() {
-  const q = (cols, where) => gviz_('UnitMonth', 'select A, ' + cols + (where ? ' where ' + where : '') + ' group by A');
-  const all = q('count(B), sum(C), sum(D), sum(E), sum(F)', OK_DAYS), idle = {}, down = {}, bad = {};
-  q('count(B)', OK_DAYS + ' and (D = 0 or D is null) and (F < ' + DOWN_DAYS + ' or F is null) and C > 0').forEach(r => { idle[r[0]] = r[1]; });
-  q('count(B)', OK_DAYS + ' and F >= ' + DOWN_DAYS).forEach(r => { down[r[0]] = r[1]; });
-  q('count(B)', 'C > 31 or D > 31 or E > 31 or F > 31').forEach(r => { bad[r[0]] = r[1]; });
-  const at = now_(), seen = {}, rows = all.filter(r => r[0]).map(r => { seen[r[0]] = 1; return [String(r[0]), r[1] || 0, r[2] || 0, r[3] || 0, r[4] || 0, r[5] || 0, idle[r[0]] || 0, down[r[0]] || 0, bad[r[0]] || 0, at]; });
-  Object.keys(bad).forEach(k => { if (k && !seen[k]) rows.push([k, 0, 0, 0, 0, 0, 0, 0, bad[k], at]); });
+function statRow_(rid, lines, years) {   // lines as in UnitMonth; years: DPCN -> model year
+  const S = statNew_(rid); lines.forEach(v => statAdd_(S, v, years)); return statDone_(S, now_());
+}
+function buildStats() {   // totals every monthly report into ReportStats: units, days, the DO 134 benefits and cost, and the same split by age of unit. Reads every UnitMonth line once; run it from the editor (about a minute).
+  const um = sh_('UnitMonth'), n = um.getLastRow() - 1, years = equipYears_(), by = {}, order = [];
+  for (let r0 = 0; r0 < n; r0 += 50000) {
+    um.getRange(r0 + 2, 1, Math.min(50000, n - r0), 9).getValues().forEach(v => { const k = String(v[0]); if (!k) return; statAdd_(by[k] || (order.push(k), by[k] = statNew_(k)), v, years); });
+  }
+  const at = now_(), rows = order.map(k => statDone_(by[k], at));
   const s = db_().getSheetByName('ReportStats') || db_().insertSheet('ReportStats');
   s.clear();   // formats too: an older layout had a date column where the counts now go
+  if (s.getMaxColumns() < STAT_HEAD.length) s.insertColumnsAfter(s.getMaxColumns(), STAT_HEAD.length - s.getMaxColumns());
   if (s.getMaxRows() < rows.length + 1) s.insertRowsAfter(s.getMaxRows(), rows.length + 1 - s.getMaxRows());
   s.getRange(1, 1, 1, STAT_HEAD.length).setValues([STAT_HEAD]).setFontWeight('bold'); s.setFrozenRows(1);
-  s.getRange(2, 2, rows.length, 8).setNumberFormat('#,##0'); s.getRange(2, 10, rows.length, 1).setNumberFormat('@');   // counts stay counts, the time stays text
-  for (let i = 0; i < rows.length; i += 5000) s.getRange(i + 2, 1, Math.min(5000, rows.length - i), STAT_HEAD.length).setValues(rows.slice(i, i + 5000));
+  if (rows.length) {
+    s.getRange(2, 2, rows.length, 8).setNumberFormat('#,##0'); s.getRange(2, 11, rows.length, 4).setNumberFormat('#,##0');
+    s.getRange(2, 10, rows.length, 1).setNumberFormat('@'); s.getRange(2, 15, rows.length, 1).setNumberFormat('@');   // counts stay counts; the time and the age split stay text
+    for (let i = 0; i < rows.length; i += 4000) s.getRange(i + 2, 1, Math.min(4000, rows.length - i), STAT_HEAD.length).setValues(rows.slice(i, i + 4000));
+  }
   statsReset_();
-  Logger.log(rows.length + ' monthly reports totalled into ReportStats');
+  Logger.log(rows.length + ' monthly reports totalled into ReportStats from ' + n + ' unit lines');
   return rows.length;
 }
-function stats_() {   // Report ID -> [units, A, B, C, D, idle units, down units, lines to fix]
+function stats_() {   // Report ID -> [units, A, B, C, D, idle units, down units, lines to fix, benefits, disbenefit, net cost, rated units]
   const c = CacheService.getScriptCache(), n = +(c.get('stats:n') || 0);
   if (n) {
     const keys = Array.from({ length: n }, (_, i) => 'stats:' + i), got = c.getAll(keys);
     if (keys.every(k => got[k] != null)) return JSON.parse(keys.map(k => got[k]).join(''));
   }
   let s = db_().getSheetByName('ReportStats');
-  if (!s || s.getLastRow() < 2) { buildStats(); s = db_().getSheetByName('ReportStats'); }
-  const m = {};
-  if (s.getRange(1, 9).getValue() !== 'Lines To Fix') { buildStats(); s = db_().getSheetByName('ReportStats'); }   // older layout
-  s.getRange(2, 1, s.getLastRow() - 1, 9).getValues().forEach(r => { if (r[0]) m[r[0]] = r.slice(1, 9).map(x => x instanceof Date ? Math.round((x.getTime() - new Date(1899, 11, 30).getTime()) / 864e5) : Number(x) || 0); });
+  if (!s || s.getLastRow() < 2 || s.getRange(1, STAT_HEAD.length).getValue() !== STAT_HEAD[STAT_HEAD.length - 1]) { buildStats(); s = db_().getSheetByName('ReportStats'); }   // missing, or an older layout
+  const m = {}, num = x => x instanceof Date ? Math.round((x.getTime() - new Date(1899, 11, 30).getTime()) / 864e5) : Number(x) || 0;
+  if (s.getLastRow() > 1) s.getRange(2, 1, s.getLastRow() - 1, 14).getValues().forEach(r => { if (r[0]) m[r[0]] = r.slice(1, 9).concat(r.slice(10, 14)).map(num); });
   const js = JSON.stringify(m), parts = {}; let k = 0;
   for (let i = 0; i < js.length; i += 90000) parts['stats:' + k++] = js.slice(i, i + 90000);
   parts['stats:n'] = String(k);
   try { c.putAll(parts, 1800); } catch (e) {}
   return m;
 }
+function ageStats_(want) {   // the By Age column of the wanted reports: { Report ID: { band: [units, A, B, C, D, benefits, disbenefit, net cost, rated units] } }
+  const s = db_().getSheetByName('ReportStats'), out = {}; if (!s || s.getLastRow() < 2) return out;
+  const n = s.getLastRow() - 1, ids = s.getRange(2, 1, n, 1).getValues(), js = s.getRange(2, STAT_HEAD.length, n, 1).getValues();
+  for (let i = 0; i < n; i++) if (want[ids[i][0]]) { try { out[ids[i][0]] = JSON.parse(js[i][0] || '{}'); } catch (e) {} }
+  return out;
+}
 function statsReset_() { const c = CacheService.getScriptCache(); c.remove('stats:n'); c.put('dashv', String(Date.now()), 21600); }
-function statUpsert_(rid, lines) {
+function statUpsert_(rid, lines, years) {
   const s = db_().getSheetByName('ReportStats'); if (!s) return;
-  const r = statRow_(rid, lines), hit = rowsFor_('ReportStats', 1, rid)[0];
+  const r = statRow_(rid, lines, years || equipYears_()), hit = rowsFor_('ReportStats', 1, rid)[0];
   if (hit) s.getRange(hit.row, 1, 1, r.length).setValues([r]); else append_('ReportStats', [r]);
   statsReset_();
 }
@@ -567,9 +595,10 @@ const MONTHS_ = ['January', 'February', 'March', 'April', 'May', 'June', 'July',
 function pName_(p) { p = String(p || ''); return /^\d{4}-\d{2}/.test(p) ? MONTHS_[+p.slice(5, 7) - 1] + ' ' + p.slice(0, 4) : p; }
 function dName_(d) { d = String(d || ''); return /^\d{4}-\d{2}-\d{2}/.test(d) ? MONTHS_[+d.slice(5, 7) - 1].slice(0, 3) + ' ' + (+d.slice(8, 10)) + ', ' + d.slice(0, 4) : d; }
 function pct_(a, b) { return b ? Math.round(a / b * 1000) / 10 : 0; }
-function sum_(o, s) { o.units += s[0]; o.A += s[1]; o.B += s[2]; o.C += s[3]; o.D += s[4]; o.idle += s[5]; o.down += s[6]; o.n++; return o; }
-function blank_(extra) { return Object.assign({ units: 0, A: 0, B: 0, C: 0, D: 0, idle: 0, down: 0, n: 0 }, extra || {}); }
-function rates_(o) { const t = o.A + o.B + o.C + o.D; o.days = t; o.util = pct_(o.B, t); o.avail = pct_(o.A + o.B, t); return o; }
+function sum_(o, s) { o.units += s[0]; o.A += s[1]; o.B += s[2]; o.C += s[3]; o.D += s[4]; o.idle += s[5]; o.down += s[6]; o.I += s[8] || 0; o.J += s[9] || 0; o.L += s[10] || 0; o.rated += s[11] || 0; o.n++; return o; }
+function blank_(extra) { return Object.assign({ units: 0, A: 0, B: 0, C: 0, D: 0, idle: 0, down: 0, I: 0, J: 0, L: 0, rated: 0, n: 0 }, extra || {}); }
+function bc_(I, J, L, rated, units) { return rated > 0 && rated >= units * 0.5 && J + L > 0 ? Math.round(I / (J + L) * 100) / 100 : null; }   // DO 134 benefit/cost ratio = benefits / (disbenefit + cost); given only when at least half of the unit lines carry a rental rate
+function rates_(o) { const t = o.A + o.B + o.C + o.D; o.days = t; o.util = pct_(o.B, t); o.avail = pct_(o.A + o.B, t); o.bc = bc_(o.I, o.J, o.L, o.rated, o.units); return o; }
 function md5_(s) { return Utilities.computeDigest(Utilities.DigestAlgorithm.MD5, String(s)).map(b => ('0' + (b & 255).toString(16)).slice(-2)).join(''); }
 
 function getDashboard(token, scope) {
@@ -597,15 +626,11 @@ function getDashboard(token, scope) {
   });
   const periods = Object.keys(byP).sort();
   if (!periods.length) { const empty = { kind, scope, none: true }; return empty; }
-  let lp = periods[periods.length - 1];
-  if (kind !== 'office') {   // latest month most offices have filed (a month still coming in would look like a drop)
-    const recent = periods.slice(-12), top = Math.max.apply(null, recent.map(p => byP[p].n));
-    lp = recent.filter(p => byP[p].n >= top * 0.6).pop() || lp;
-  }
+  const lp = latestP_(byP, kind);
   const li = periods.indexOf(lp), L = rates_(byP[lp]), P = li > 0 ? rates_(byP[periods[li - 1]]) : null;
   const trend = periods.slice(Math.max(0, li - 23), li + 1).map(p => rates_(byP[p]));
-  const kpi = { period: lp, units: L.units, reports: L.n, util: L.util, avail: L.avail, down: L.down, idle: L.idle, days: { A: L.A, B: L.B, C: L.C, D: L.D },
-    prev: P ? { period: P.p, util: P.util, avail: P.avail, down: P.down, idle: P.idle, units: P.units } : null };
+  const kpi = { period: lp, units: L.units, reports: L.n, util: L.util, avail: L.avail, down: L.down, idle: L.idle, days: { A: L.A, B: L.B, C: L.C, D: L.D }, bc: L.bc, ben: L.I, dis: L.J, cost: L.L, rated: L.rated,
+    prev: P ? { period: P.p, util: P.util, avail: P.avail, down: P.down, idle: P.idle, units: P.units, bc: P.bc } : null };
 
   // who is expected to report, and who did for the latest month
   const units = [];
@@ -717,6 +742,260 @@ function areaActions_(kind, scope, latest, missing, lp, prev) {   // office by o
   return acts;
 }
 
+
+/* ------------------------------------------------------------------ where each office is, for the Home map (PGD only) */
+// Every reporting office gets one point on the map, all of it worked out from the PGD:
+//   1. 'DPWH DEOs' tab, DEO Latitude and DEO Longitude, when they are filled in (the exact spot; it wins)
+//   2. the centre of the district's own border in the 'DPWH DEOs Borders' tab (largest piece of land, outer ring)
+//   3. an office with no border (regional offices, the Bureau of Equipment): beside the district or districts named in its PGD address
+const GEO = { deos: 'DPWH DEOs', borders: 'DPWH DEOs Borders', places: 'Philippine Geographic Database PGD', name: 'District Engineering Office (DEO)' };
+const GEO_SKIP = { north: 1, south: 1, east: 1, west: 1, northern: 1, southern: 1, eastern: 1, western: 1, metro: 1, city: 1, norte: 1, oriental: 1, occidental: 1, island: 1, province: 1 };
+function okLL_(a, o) { return a === +a && o === +o && a >= 4 && a <= 22 && o >= 116 && o <= 128; }
+function inRing_(lat, lng, R) {   // is the point inside the border ring? R: [[lat, lng], ...]
+  let inside = false;
+  for (let i = 0, j = R.length - 1; i < R.length; j = i++) {
+    const a = R[i], b = R[j];
+    if ((a[0] > lat) !== (b[0] > lat) && lng < (b[1] - a[1]) * (lat - a[0]) / (b[0] - a[0]) + a[1]) inside = !inside;
+  }
+  return inside;
+}
+function ringCentre_(R) {   // a point inside the ring: its centre of area, or the middle of its widest stretch at that latitude when the centre of area falls outside (hooked districts)
+  const y0 = R[0][0], x0 = R[0][1]; let a = 0, cx = 0, cy = 0, sy = 0, sx = 0;
+  for (let i = 0, n = R.length; i < n; i++) {
+    const p = R[i], q = R[(i + 1) % n], px = p[1] - x0, py = p[0] - y0, qx = q[1] - x0, qy = q[0] - y0, f = px * qy - qx * py;
+    a += f; cx += (px + qx) * f; cy += (py + qy) * f; sy += p[0]; sx += p[1];
+  }
+  let lat = a ? y0 + cy / (3 * a) : sy / R.length, lng = a ? x0 + cx / (3 * a) : sx / R.length;
+  if (!inRing_(lat, lng, R)) {
+    const xs = [];
+    for (let i = 0, j = R.length - 1; i < R.length; j = i++) { const p = R[i], q = R[j]; if ((p[0] > lat) !== (q[0] > lat)) xs.push((q[1] - p[1]) * (lat - p[0]) / (q[0] - p[0]) + p[1]); }
+    xs.sort((m, n) => m - n); let best = 0;
+    for (let i = 0; i + 1 < xs.length; i += 2) if (xs[i + 1] - xs[i] > best) { best = xs[i + 1] - xs[i]; lng = (xs[i] + xs[i + 1]) / 2; }
+  }
+  return [Math.round(lat * 1e5) / 1e5, Math.round(lng * 1e5) / 1e5];
+}
+function plain_(s) { return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(); }
+function deoBase_(name) { return String(name || '').replace(/\s*(Sub-)?District Engineering Office\s*$/i, '').replace(/\s+\d+(st|nd|rd|th)$/i, '').trim(); }
+function nearby_(address, region, deos) {   // the districts an address points to; deos: [{ name, region, base }]
+  const S = ' ' + plain_(address) + ' ';
+  const score = d => {
+    const b = plain_(d.base); if (!b) return 0;
+    if (S.indexOf(' ' + b + ' ') >= 0) return 100 + b.length;   // the whole name is in the address: "Iloilo City", "La Union"
+    let best = 0;
+    b.split(' ').forEach(t => { if (t.length >= 4 && !GEO_SKIP[t] && S.indexOf(' ' + t + ' ') >= 0) best = Math.max(best, t.length); });   // one word of it: "Manila" for North Manila
+    return best;
+  };
+  const pick = list => { let top = 0, out = []; list.forEach(d => { const s = score(d); if (!s) return; if (s > top) { top = s; out = [d]; } else if (s === top) out.push(d); }); return { top, out }; };
+  const own = pick(deos.filter(d => d.region === region)), all = pick(deos);
+  return (all.top > 100 && all.top > own.top) || !own.top ? all.out : own.out;   // an office that sits in another region's city (MIMAROPA in Quezon City) follows its address
+}
+function borderCentres_() {   // { district: [lat, lng] } from the PGD border points; kept in the script's properties and read again only when the Borders tab changes
+  const P = PropertiesService.getScriptProperties(), all = P.getProperties();
+  const pgd = SpreadsheetApp.openById(settings_()['PGD Spreadsheet ID']), bs = pgd.getSheetByName(GEO.borders);
+  const sig = bs ? String(bs.getLastRow()) : '0';
+  if (all['geo:sig'] === sig && +all['geo:n']) {
+    let js = ''; for (let i = 0; i < +all['geo:n']; i++) js += all['geo:' + i] || '';
+    try { return JSON.parse(js); } catch (e) {}
+  }
+  const centre = {};
+  if (bs && bs.getLastRow() > 1) {
+    const n = bs.getLastRow() - 1, h = bs.getRange(1, 1, 1, bs.getLastColumn()).getDisplayValues()[0].map(x => String(x).trim()), I = k => h.indexOf(k);
+    const cN = I(GEO.name), cP = I('Piece'), cR = I('Ring'), cA = I('Latitude'), cO = I('Longitude'), rings = {};
+    if (cN < 0 || cA < 0 || cO < 0) throw new Error('The PGD tab "' + GEO.borders + '" needs the columns ' + GEO.name + ', Piece, Ring, Latitude and Longitude.');
+    for (let r0 = 0; r0 < n; r0 += 40000) {
+      bs.getRange(r0 + 2, 1, Math.min(40000, n - r0), h.length).getValues().forEach(r => {
+        if ((cP >= 0 && +r[cP] !== 1) || (cR >= 0 && +r[cR] !== 1)) return;   // the largest piece of land, outer border only
+        const a = +r[cA], o = +r[cO]; if (!okLL_(a, o)) return;
+        const k = String(r[cN]).trim(); (rings[k] = rings[k] || []).push([a, o]);
+      });
+    }
+    Object.keys(rings).forEach(k => { if (rings[k].length > 2) centre[k] = ringCentre_(rings[k]); });
+  }
+  const js = JSON.stringify(centre), put = { 'geo:sig': sig, 'geo:at': now_() }; let k = 0;
+  for (let i = 0; i < js.length; i += 8000) put['geo:' + k++] = js.slice(i, i + 8000);
+  put['geo:n'] = String(k);
+  try { P.setProperties(put); } catch (e) {}
+  return centre;
+}
+function buildOfficePoints() {   // run from the editor to read the PGD borders again right away
+  PropertiesService.getScriptProperties().deleteProperty('geo:sig'); CacheService.getScriptCache().remove('geo:pts');
+  const p = officePoints_(), n = Object.keys(p).length; Logger.log(n + ' offices placed on the map from the PGD'); return n;
+}
+function officePoints_() {   // { office: [lat, lng, how] }; how: pgd = the PGD's own latitude and longitude · area = centre of its district · near = beside the district in its address · region = middle of its region
+  const c = CacheService.getScriptCache(), hit = c.get('geo:pts'); if (hit) return JSON.parse(hit);
+  const out = {}, offs = offices_(), centre = borderCentres_();
+  const pgd = SpreadsheetApp.openById(settings_()['PGD Spreadsheet ID']), ds = pgd.getSheetByName(GEO.deos), deos = [], addr = {};
+  if (ds) {
+    const v = ds.getDataRange().getDisplayValues(), hi = v.findIndex(r => r.indexOf(GEO.name) >= 0), h = v[hi] || [], I = k => h.indexOf(k);
+    v.slice(hi + 1).forEach(r => {
+      const name = String(r[I(GEO.name)] || '').trim(); if (!name) return;
+      const a = parseFloat(r[I('DEO Latitude')]), o = parseFloat(r[I('DEO Longitude')]);
+      addr[name] = r[I('DEO Address')] || '';
+      if (okLL_(a, o)) out[name] = [a, o, 'pgd'];
+      if (/District Engineering Office\s*$/i.test(name)) deos.push({ name, region: r[I('Region Abbreviation')], base: deoBase_(name) });
+    });
+  }
+  deos.forEach(d => { if (!out[d.name] && centre[d.name]) out[d.name] = [centre[d.name][0], centre[d.name][1], 'area']; });
+  const placed = deos.filter(d => out[d.name]), mean = (list, how) => { let a = 0, o = 0; list.forEach(d => { a += out[d.name][0]; o += out[d.name][1]; }); return [Math.round(a / list.length * 1e5) / 1e5, Math.round(o / list.length * 1e5) / 1e5, how]; };
+  let places = null;
+  Object.keys(offs).forEach(k => {
+    if (out[k]) return;
+    const o = offs[k], rg = o.region === 'CO' ? 'NCR' : o.region, where = (addr[k] || '') + ' ' + (o.loc || '');
+    let near = nearby_(where, rg, placed);
+    if (!near.length) {   // no district is named in the address: find its city in the PGD place list and use the districts of that province
+      if (!places) { places = []; try { const ps = pgd.getSheetByName(GEO.places), pv = ps.getRange(1, 1, ps.getLastRow(), 8).getDisplayValues(), ph = pv.shift(), J = x => ph.indexOf(x), seen = {};
+        pv.forEach(r => { const key = r[J('Region Abbreviation')] + '|' + r[J('Province')] + '|' + r[J('City/Municipality')]; if (!seen[key]) { seen[key] = 1; places.push({ region: r[J('Region Abbreviation')] === 'IV-B' ? 'MIMAROPA' : r[J('Region Abbreviation')], province: r[J('Province')], city: plain_(r[J('City/Municipality')]) }); } }); } catch (e) {} }
+      const S = ' ' + plain_(where) + ' ', hitP = places.filter(p => p.region === rg && p.city.length >= 4 && S.indexOf(' ' + p.city + ' ') >= 0).sort((a, b) => b.city.length - a.city.length)[0];
+      if (hitP) near = nearby_(hitP.province, rg, placed);
+    }
+    if (near.length) { out[k] = mean(near, 'near'); return; }
+    const mine = placed.filter(d => d.region === rg);
+    if (mine.length) out[k] = mean(mine, 'region');
+  });
+  try { c.put('geo:pts', JSON.stringify(out), 21600); } catch (e) {}
+  return out;
+}
+function officeBorder_(office) {   // the outline of one district (largest piece), thinned to about 240 points, for the map of a single office
+  const c = CacheService.getScriptCache(), key = 'geo:b:' + md5_(office), hit = c.get(key); if (hit) return JSON.parse(hit);
+  let pts = [];
+  try {
+    const rows = gviz_(GEO.borders, "select C, D, F, G where B = '" + String(office).replace(/\\/g, '').replace(/'/g, "\\'") + "'", settings_()['PGD Spreadsheet ID'])
+      .filter(r => +r[0] === 1 && +r[1] === 1 && okLL_(+r[2], +r[3]));   // the largest piece of land, outer border
+    const step = Math.max(1, Math.ceil(rows.length / 240));
+    pts = rows.filter((r, i) => i % step === 0).map(r => [Math.round(+r[2] * 1e4) / 1e4, Math.round(+r[3] * 1e4) / 1e4]);
+  } catch (e) {}
+  try { c.put(key, JSON.stringify(pts), 21600); } catch (e) {}
+  return pts;
+}
+
+/* ------------------------------------------------------------------ Home: the fleet at a glance (map, age of units, offices) */
+function addM_(p, n) { const d = new Date(+p.slice(0, 4), +p.slice(5, 7) - 1 + n, 1); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2); }
+function latestP_(byP, kind) {   // the month the figures stand on: for one office its newest report; for an area the newest month most offices have filed (a month still coming in would look like a drop)
+  const periods = Object.keys(byP).sort(); if (!periods.length) return '';
+  let lp = periods[periods.length - 1];
+  if (kind !== 'office') { const recent = periods.slice(-12), top = Math.max.apply(null, recent.map(p => byP[p].n)); lp = recent.filter(p => byP[p].n >= top * 0.6).pop() || lp; }
+  return lp;
+}
+function corr_(xs, ys) {   // Pearson's r, two decimals; null under 8 pairs
+  const n = xs.length; if (n < 8) return null;
+  let sx = 0, sy = 0; for (let i = 0; i < n; i++) { sx += xs[i]; sy += ys[i]; }
+  const mx = sx / n, my = sy / n; let a = 0, b = 0, c = 0;
+  for (let i = 0; i < n; i++) { const dx = xs[i] - mx, dy = ys[i] - my; a += dx * dy; b += dx * dx; c += dy * dy; }
+  return b && c ? Math.round(a / Math.sqrt(b * c) * 100) / 100 : null;
+}
+function typesOf_(reg) {   // the units on one office's register by equipment type, largest first
+  const names = {}; try { sh_('EquipTypes').getDataRange().getValues().slice(1).forEach(r => { names[String(r[0]).toUpperCase()] = r[1]; }); } catch (e) {}
+  const by = {}; Object.keys(reg).forEach(d => { const u = reg[d], k = String(u.type || '').trim().toUpperCase() || '(no type)'; const g = by[k] || (by[k] = { code: k, name: names[k] || u.desc || '', n: 0 }); g.n++; });
+  return Object.keys(by).map(k => by[k]).sort((a, b) => b.n - a.n);
+}
+function getGlance(token, scope) {
+  const w = who_(token), offs = offices_();
+  scope = scope || {}; const kind = scope.kind || 'office';
+  if (kind === 'office' && !caps_(w, scope.office, offs).view) throw new Error('You cannot open this office.');
+  const myRegions = w.m.filter(x => ['Approver', 'Validator'].indexOf(x.role) >= 0).map(x => (offs[x.office] || {}).region);
+  if (kind === 'region' && !w.national && myRegions.indexOf(scope.region) < 0) throw new Error('You cannot open this region.');
+  if (kind === 'nation' && !w.national) throw new Error('Only the Bureau of Equipment and national users can see every office.');
+  const c = CacheService.getScriptCache(), key = 'glance:' + md5_([c.get('dashv') || '0', kind, scope.region || '', scope.office || '', scope.fleet || ''].join('|'));
+  const hit = c.get(key); if (hit) return JSON.parse(hit);
+
+  const inScope = o => kind === 'office' ? o === scope.office : kind === 'region' ? (offs[o] || {}).region === scope.region : true;
+  let st = {}; try { st = stats_(); } catch (e) {}
+  const rows = [], byP = {}, filed = {};
+  reportList_(r => inScope(r['Office / Unit'])).forEach(r => {
+    const s = st[r['Report ID']]; if (!s || !s[0]) return;
+    const x = { rid: r['Report ID'], office: r['Office / Unit'], period: r['Period'], s }; rows.push(x);
+    sum_(byP[x.period] || (byP[x.period] = blank_({ p: x.period })), s);
+    (filed[x.period] || (filed[x.period] = {}))[x.office] = 1;
+  });
+  const lp = latestP_(byP, kind), from = lp ? addM_(lp, -11) : '';
+
+  // the map: every office in view, where it is (PGD), the units on its register and its newest figures of the last 12 months
+  let pts = {}; try { pts = officePoints_(); } catch (e) {}
+  const fs = fleetSum_(), newest = {}, ever = {}, win = {}, perOff = {}, SUMF = ['units', 'A', 'B', 'C', 'D', 'idle', 'down', 'I', 'J', 'L', 'rated'];
+  rows.forEach(x => {
+    if (!ever[x.office] || x.period > ever[x.office]) ever[x.office] = x.period;
+    if (!lp || x.period < from) return;
+    const po = perOff[x.office] || (perOff[x.office] = {});
+    sum_(po[x.period] || (po[x.period] = blank_({ p: x.period })), x.s);   // the Bureau's old CO and UPMO reports of one month count together
+  });
+  Object.keys(perOff).forEach(o => {   // each office stands on its own last 12 monthly reports (an office that filed later months than the others is not left blank)
+    const ps = Object.keys(perOff[o]).sort().slice(-12), W = blank_({ months: ps.length, from: ps[0], to: ps[ps.length - 1] });
+    ps.forEach(p => { SUMF.forEach(f => { W[f] += perOff[o][p][f]; }); });
+    win[o] = W; newest[o] = perOff[o][ps[ps.length - 1]];
+  });
+  const mine = Object.keys(offs).map(k => offs[k]).filter(o => inScope(o.office)); let placed = 0, onMap = 0;
+  const offices = mine.map(o => {
+    const pt = pts[o.office], L = newest[o.office] ? rates_(newest[o.office]) : null, W = win[o.office] ? rates_(win[o.office]) : null, n = fs.byOffice[o.office] || 0;
+    placed += n; if (pt) onMap++;
+    return { o: o.office, r: o.region, c: o.cat, ll: pt ? [pt[0], pt[1]] : null, how: pt ? pt[2] : '', n, last: ever[o.office] || '', cur: lp && ever[o.office] >= lp ? 1 : 0,
+      f: L ? { p: L.p, units: L.units, util: L.util, avail: L.avail, down: L.down, idle: L.idle, bc: L.bc } : null,
+      w: W ? { months: W.months, from: W.from, to: W.to, units: Math.round(W.units / W.months), util: W.util, avail: W.avail, bc: W.bc } : null };
+  });
+  const fleet = { total: kind === 'nation' ? fs.total : placed, placed, offices: mine.length, onMap, withUnits: offices.filter(x => x.n > 0).length };
+  const regions = [];   // region by region from the same office figures: days are added up first, then the rates are taken
+  if (kind !== 'office') {
+    const rg = {};
+    mine.forEach(o => { const k = o.region || '?', g = rg[k] || (rg[k] = blank_({ k, reg: 0, offices: 0, filed: 0, any: 0 }));
+      g.reg += fs.byOffice[o.office] || 0; g.offices++; if (lp && ever[o.office] >= lp) g.filed++;
+      const W = win[o.office]; if (W) { g.any++; SUMF.forEach(f => { g[f] += W[f]; }); } });
+    Object.keys(rg).forEach(k => { const g = rates_(rg[k]); regions.push({ k, n: g.reg, offices: g.offices, filed: g.filed, any: g.any, util: g.any ? g.util : null, avail: g.any ? g.avail : null, bc: g.any ? g.bc : null }); });
+  }
+
+  // field positions logged by inspectors (newest per unit or dredger)
+  const field = [];
+  try {
+    const seen = {};
+    inspRows_(r => !r['Undone At'] && r['Latitude'] !== '' && r['Longitude'] !== '' && inScope(r['Office / Unit'])).sort((a, b) => a['Inspected At'] < b['Inspected At'] ? 1 : -1).forEach(r => {
+      const k = r['Equipment Kind'] + '|' + r['Equipment ID']; if (seen[k] || field.length >= 400 || !okLL_(+r['Latitude'], +r['Longitude'])) return; seen[k] = 1;
+      field.push({ id: r['Inspection ID'], k: r['Equipment Kind'], eq: r['Equipment ID'], ll: [+r['Latitude'], +r['Longitude']], site: r['Site / Location'], st: r['Status'], at: r['Inspected At'], o: r['Office / Unit'] });
+    });
+  } catch (e) {}
+
+  // months on record: how many offices filed each month, and their units
+  const months = Object.keys(byP).sort().map(p => { const g = rates_(byP[p]); return { p, n: Object.keys(filed[p]).length, units: g.units, util: g.util, avail: g.avail, bc: g.bc, down: g.down, idle: g.idle }; });
+  const out = { kind, scope, period: lp, from, asOf: now_(), fleet, offices, regions, field, months, expected: mine.length, downDays: DOWN_DAYS };
+  if (kind === 'office') { const o = offs[scope.office]; if (o && o.cat === 'District Engineering Office') { try { out.border = officeBorder_(scope.office); } catch (e) {} } }
+  if (!lp) {
+    if (kind === 'office') { try { out.types = typesOf_(equipMap_({ dpcn: {}, office: scope.office }).reg); } catch (e) {} }
+    try { c.put(key, JSON.stringify(out), 600); } catch (e) {} return out;
+  }
+
+  // age of unit against repair time and return, over the same 12 months (DO 134 bands)
+  const inWin = rows.filter(x => x.period >= from && x.period <= lp), want = {}, wantNow = {};
+  inWin.forEach(x => { want[x.rid] = 1; if (x.period === lp) wantNow[x.rid] = 1; });
+  const ag = ageStats_(want), sums = {}, now = {};
+  Object.keys(ag).forEach(rid => { Object.keys(ag[rid]).forEach(b => {
+    const g = sums[b] || (sums[b] = [0, 0, 0, 0, 0, 0, 0, 0, 0]); ag[rid][b].forEach((v, i) => { g[i] += +v || 0; });
+    if (wantNow[rid]) now[b] = (now[b] || 0) + (+ag[rid][b][0] || 0);
+  }); });
+  const bands = AGE_BANDS.map(b => { const g = sums[String(b[0])] || [0, 0, 0, 0, 0, 0, 0, 0, 0], t = g[1] + g[2] + g[3] + g[4];
+    return { k: String(b[0]), label: b[1], units: now[String(b[0])] || 0, lines: g[0], util: pct_(g[2], t), avail: pct_(g[1] + g[2], t), repair: pct_(g[3] + g[4], t), bc: bc_(g[5], g[6], g[7], g[8], g[0]) }; });
+  out.age = { bands, unknown: now['?'] || 0, known: bands.reduce((t, b) => t + b.units, 0), r: null };
+
+  // unit by unit: does repair time go with age? (one grouped query; for one office the units themselves come back for its chart)
+  try {
+    const q = s => String(s).replace(/\\/g, '').replace(/'/g, "\\'");
+    const where = kind === 'office' ? '(' + inWin.map(x => "A = '" + q(x.rid) + "'").join(' or ') + ')'
+      : "A >= '" + from + "' and A < '" + addM_(lp, 1) + "'" + (kind === 'region' ? ' and (' + mine.map(o => "A contains ' " + q(o.office) + "'").join(' or ') + ')' : '');
+    const us = inWin.length ? gviz_('UnitMonth', 'select B, sum(C), sum(D), sum(E), sum(F), count(A) where ' + where + ' and ' + OK_DAYS + ' group by B') : [];
+    const years = equipYears_(), py = +lp.slice(0, 4), xa = [], yr = [], yu = [], pick = [];
+    us.forEach(v => { const A = +v[1] || 0, B = +v[2] || 0, C = +v[3] || 0, D = +v[4] || 0, t = A + B + C + D, y = years[String(v[0])], age = y ? py - y : null;
+      if (!t) return;
+      const u = { id: String(v[0]), age: age != null && age >= 0 && age <= 80 ? age : null, util: pct_(B, t), repair: pct_(C + D, t), months: +v[5] || 0 };
+      if (u.age != null) { xa.push(u.age); yr.push(u.repair); yu.push(u.util); }
+      pick.push(u); });
+    out.age.r = { n: xa.length, repair: corr_(xa, yr), util: corr_(xa, yu) };
+    if (kind === 'office') {
+      const want2 = { dpcn: {}, office: scope.office }; pick.forEach(u => { want2.dpcn[u.id] = 1; }); const em = equipMap_(want2), eq = em.m;
+      out.types = typesOf_(em.reg);
+      out.units = pick.slice(0, 600).map(u => { const e = eq[u.id] || {}; return Object.assign(u, { type: e.type || '', desc: e.desc || '', year: e.year || '' }); });
+    }
+  } catch (e) { out.note = 'Unit by unit figures could not be read just now.'; }
+  if (kind === 'office' && !out.types) { try { out.types = typesOf_(equipMap_({ dpcn: {}, office: scope.office }).reg); } catch (e) {} }
+
+  try { c.put(key, JSON.stringify(out), 600); } catch (e) {}
+  return out;
+}
 
 /* ------------------------------------------------------------------ fleet: every unit on the register, nationwide or by office */
 function fleetSum_() {   // counts by office, type and status from the Equipment tab (cached 1 h)
@@ -1473,8 +1752,8 @@ function searchAll(token, q) {   // the search bar at the top: units, dredgers a
     .map(o => ({ office: o.office, region: o.region, cat: o.cat, loc: o.loc || '' }));
   return out;
 }
-function gviz_(tab, tq) {
-  const url = 'https://docs.google.com/spreadsheets/d/' + DB_ID + '/gviz/tq?tqx=out:json&sheet=' + encodeURIComponent(tab) + '&tq=' + encodeURIComponent(tq);
+function gviz_(tab, tq, ssId) {
+  const url = 'https://docs.google.com/spreadsheets/d/' + (ssId || DB_ID) + '/gviz/tq?tqx=out:json&sheet=' + encodeURIComponent(tab) + '&tq=' + encodeURIComponent(tq);
   const res = UrlFetchApp.fetch(url, { headers: { Authorization: 'Bearer ' + ScriptApp.getOAuthToken() }, muteHttpExceptions: true });
   const txt = res.getContentText(), j = JSON.parse(txt.slice(txt.indexOf('{'), txt.lastIndexOf('}') + 1));
   if (j.status === 'error') throw new Error(JSON.stringify(j.errors));

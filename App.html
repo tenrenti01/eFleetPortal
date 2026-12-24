@@ -1292,6 +1292,301 @@ html.classic .fulink b{font:bold 12px Tahoma,Arial,sans-serif}
 html.classic .fupin>div{border-radius:0;background:#fff;border:1px solid #A0A0A0}
 html.classic .fupin b{font:bold 22px Consolas,"Courier New",monospace}
 html.classic .fuunit{padding:8px 10px}
+/* HOME GLANCE START */
+/* Home, the fleet at a glance: six figures, the map of every office, trends, what goes with age, offices compared, records by month */
+#v-home{container-type:inline-size;container-name:hv;position:relative}
+.gxsc{margin:0 0 16px}
+html:not(.classic) #v-home .hd h3{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:12px;row-gap:2px;align-items:center}
+html:not(.classic) #v-home .hd h3>.ic{grid-row:span 2}
+.ph.org.gxrp .hd h3 small{color:rgba(255,255,255,.88)}
+.gxrp>.hd{flex-wrap:nowrap;align-items:flex-start}
+.gxrp>.hd .pill{flex:none;margin-top:4px}
+#v-home :is(.gxtop,.gxrow2,.gxc3,.gxc2)>.ph+.ph{margin-top:0}
+.gxtop{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(320px,1fr);gap:22px;align-items:stretch}
+.gxside{display:flex;flex-direction:column;gap:12px;min-width:0}
+.gxrow2{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(320px,1fr);gap:22px;margin-top:22px;align-items:stretch}
+.kpis.gxk{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;flex:1;grid-auto-rows:1fr}
+.kpis.gxk .stat{padding:16px;border-radius:24px;min-height:0}
+.kpis.gxk .stat.or{grid-row:auto;grid-column:auto}
+.kpis.gxk .lbl{gap:9px;min-height:30px;line-height:1.2}
+.kpis.gxk .lbl .ic{width:30px;height:30px;border-radius:10px;font-size:16px}
+.kpis.gxk .v,.kpis.gxk .stat.or .v{font-size:clamp(26px,2.2vw,34px);margin:10px 0 4px;white-space:nowrap}
+.kpis.gxk .v small{font-size:.44em;font-weight:600;letter-spacing:0;color:var(--mu);margin-left:3px}
+.kpis.gxk .cap{line-height:1.35;margin-bottom:9px}
+.kpis.gxk .delta{margin-top:auto;font-size:11.5px;padding:3px 9px;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.kpis.gxk .stat:nth-child(6){animation-delay:.25s}
+.kpis.gxk .gxw{display:inline-block;width:1.7em;height:.42em;border-radius:99px;background:rgba(255,255,255,.14);animation:gxpulse 1.2s ease-in-out infinite;vertical-align:middle}
+@keyframes gxpulse{50%{opacity:.35}}
+.gxas{font-size:11.5px;color:var(--mu);margin:0 2px;line-height:1.4}
+.gxas:empty{display:none}
+.gxrow2>.gxrp{display:flex;flex-direction:column;justify-content:space-between;gap:14px}
+.gxrow2>.gxrp>.hd{margin-bottom:0}
+.gxmapc{display:flex;flex-direction:column;min-width:0}
+.gxmapc>.hd{align-items:flex-start;gap:10px 16px}
+.gxby{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:600;color:var(--mu);flex:none}
+.gxseg{display:inline-flex;background:#0F0F10;border-radius:14px;padding:3px;gap:2px;flex:none}
+.gxseg button{border:0;background:none;color:var(--mu);font:inherit;font-size:12.5px;font-weight:600;padding:7px 12px;border-radius:11px;cursor:pointer;white-space:nowrap;transition:background .3s,color .3s}
+.gxseg button:hover{color:#fff}
+.gxseg button.on{background:#2A2A2E;color:#fff}
+.gxseg button:focus-visible{outline:2px solid var(--or);outline-offset:1px}
+.gxmb{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(230px,1fr);gap:18px;flex:1;min-height:0}
+.gxml{display:flex;flex-direction:column;min-width:0;position:relative}
+.gxmw{position:relative;flex:1;min-height:clamp(400px,calc(100vh - 400px),560px);border-radius:22px;overflow:hidden;background:#1A1A1C;isolation:isolate}
+#hMap{position:absolute;inset:0;z-index:0;height:auto;border-radius:0;box-shadow:none}
+#hMap .leaflet-interactive{outline:0}
+.gxmv{position:absolute;z-index:500;bottom:10px;right:10px;border:0;border-radius:12px;padding:8px 12px;font:inherit;font-size:12px;font-weight:600;background:#fff;color:#16161A;box-shadow:0 8px 20px rgba(0,0,0,.3);display:inline-flex;gap:6px;align-items:center;cursor:pointer}
+.gxmv[hidden]{display:none}
+.gxmv.on{background:#16161A;color:#fff}
+.leaflet-tooltip.gxtt{font:inherit;font-size:12px;font-weight:700;border:0;border-radius:10px;padding:5px 9px;color:#16161A;background:#fff;box-shadow:0 6px 16px rgba(0,0,0,.3)}
+.gxdr{background:none;border:0}
+.gxdr span{position:absolute;inset:0;border-radius:50%;display:grid;place-items:center;background:#16161A;color:#fff;font-size:14px;box-shadow:0 0 0 2px #fff,0 4px 10px rgba(0,0,0,.4)}
+.gxlg{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-top:12px;font-size:12px;color:#C9C9CE;line-height:1.3}
+.gxlg>span{display:inline-flex;align-items:center;gap:7px}
+.gxlg .sw{gap:2px;align-items:flex-start}
+.gxlg .sw>span{display:block}
+.gxlg .sw i{width:36px;height:10px;border-radius:3px;display:block}
+.gxlg .sw em{font-style:normal;font-size:10.5px;color:var(--mu);display:block;text-align:center;margin-top:3px;font-variant-numeric:tabular-nums}
+.gxlg .dot{width:12px;height:12px;border-radius:50%;display:inline-block;flex:none}
+.gxlg .dot.ho{background:none;border:2px solid currentColor}
+.gxlg .dot.sq{border-radius:4px;width:13px;height:13px}
+.gxlg .dot.nil{background:#1E1E21}
+.gxlg .dot.cur{box-shadow:0 0 0 2px #fff}
+.gxlg .ln{width:18px;height:0;border-top:2px dashed;display:inline-block}
+.gxlg .sz{color:var(--mu);gap:5px}
+.gxlg .sz i{display:inline-block;border-radius:50%;border:1.5px solid currentColor;flex:none}
+.gxlg .ti{font-size:15px}
+.gxlg[hidden]{display:none}
+.gxlgm{position:absolute;top:10px;right:10px;z-index:2;margin:0;flex-direction:column;align-items:flex-start;flex-wrap:nowrap;gap:5px;padding:10px 12px;border-radius:14px;background:rgba(18,18,19,.88);box-shadow:0 8px 22px rgba(0,0,0,.4);font-size:11.5px;pointer-events:none}
+.gxlgm b{font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--mu);font-weight:700;margin-bottom:1px}
+.gxlgm .dot{width:11px;height:11px}
+.gxlgm .sz{margin-top:3px;padding-top:7px;border-top:1px solid var(--ln);align-self:stretch}
+.gxpc{display:flex;flex-direction:column;min-width:0;min-height:0}
+.gxpf{display:flex;justify-content:space-between;align-items:flex-start;gap:6px 12px;flex-wrap:wrap;margin-top:8px}
+.gxabout{font-size:11.5px;color:var(--mu);flex:1 1 170px;min-width:0}
+.gxabout summary{cursor:pointer;font-weight:600;font-size:12px;color:var(--or2);display:inline-flex;align-items:center;gap:6px;list-style:none}
+.gxabout summary::-webkit-details-marker{display:none}
+.gxabout summary i{font-size:15px}
+.gxabout p{margin:6px 0 0;line-height:1.45}
+.gxmp{display:flex;flex-direction:column;min-width:0;min-height:0;flex:1}
+.gxmp h4{margin:0 0 8px;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mu);display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:22px}
+.gxmp h4 button{border:0;background:none;color:var(--or2);font:inherit;font-size:12px;font-weight:600;letter-spacing:0;text-transform:none;cursor:pointer;padding:2px 0;white-space:nowrap}
+.gxrg{display:flex;flex-direction:column;gap:1px;overflow:auto;flex:1;min-height:0;margin:0 -6px;padding:0 6px 2px}
+.gxrr{display:grid;grid-template-columns:96px minmax(0,1fr) 54px;gap:8px;align-items:center;border:0;background:none;color:inherit;font:inherit;padding:clamp(2px,calc((100vh - 860px) / 36),6px) 6px;border-radius:8px;cursor:pointer;text-align:left;width:100%;flex:none;transition:background .2s}
+.gxrr.of{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 46px}
+.gxrr.st{grid-template-columns:minmax(0,1fr) auto}
+.gxrr:hover,.gxrr:focus-visible{background:#1A1A1D;outline:0}
+.gxrr .gxn{font-size:12.5px;line-height:1.55;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gxrr .tr{height:12px;position:relative;display:block}
+.gxrr .tr i{position:absolute;left:0;top:0;bottom:0;border-radius:0 4px 4px 0;min-width:2px;transition:width .8s var(--ease),background .4s}
+.gxrr .tr i.ho{background:none;box-shadow:inset 0 0 0 1.5px var(--di);border-radius:3px}
+.gxrr b{font-size:12px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;display:inline-flex;align-items:center;justify-content:flex-end;gap:6px}
+.gxrr b .dot{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none}
+.gxrr b .dot.ho{background:none;border:2px solid currentColor}
+.gxoc .gxn{display:block;font-size:17px;line-height:1.25;font-weight:700}
+.gxoc small{display:block;color:var(--mu);font-size:12.5px;margin-top:3px}
+.gxkv{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px 12px;font-size:13px;margin:14px 0 0;padding:12px 0;border-top:1px solid var(--ln);border-bottom:1px solid var(--ln)}
+.gxkv span{color:var(--mu)}
+.gxkv strong{font-variant-numeric:tabular-nums;text-align:right;font-weight:700}
+.gxbt{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.gxnt{font-size:11.5px;color:var(--mu);margin:12px 0 0;line-height:1.45}
+.gxhint{margin-top:8px}
+.gxfoot{display:flex;justify-content:space-between;gap:6px 14px;align-items:flex-start;flex-wrap:wrap;margin-top:12px}
+.gxfoot .tbtn{flex:none}
+.gxnote{font-size:11.5px;color:var(--mu);line-height:1.45;flex:1 1 260px}
+.gxtw{overflow:auto;max-height:320px;margin-top:8px}
+.gxtw .tview{margin-top:0}
+.gxtw .tview th{position:sticky;top:0;background:#101011;z-index:1}
+.gxtw .tview tr.on td{background:rgba(255,107,20,.14)}
+.gxtw .tview td .tbtn{padding:0;font-size:12px;text-align:left}
+.gxrp .big{font-size:clamp(22px,2.2cqw,34px);white-space:nowrap}
+.gxrp .cap{margin-top:4px}
+.gxrpm{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.gxrpm>span{display:flex;gap:8px;flex:none}
+.gxrpm .btn{padding:9px 12px}
+.gxdue{display:flex;flex-direction:column;gap:6px;font-size:12.5px}
+.gxdue>div{display:grid;grid-template-columns:50px minmax(0,1fr) auto;gap:10px;align-items:center}
+.gxdue b{font-weight:700}
+.ph.org .gxdue span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:rgba(255,255,255,.92)}
+.ph.org .gxdue em{font-style:normal;font-size:11.5px;background:rgba(0,0,0,.22);border-radius:999px;padding:2px 9px;white-space:nowrap}
+.gxrpb{display:flex;gap:10px;flex-wrap:wrap}
+.gxfl{display:flex;gap:4px}
+.gxfl span{flex:1;height:6px;border-radius:3px}
+.ph.org.gxrp .gxfl span{background:rgba(255,255,255,.3)}
+.ph.org.gxrp .gxfl span.on{background:#FFFFFF}
+.gxflc{font-size:12.5px;line-height:1.4;margin-top:8px;font-weight:500}
+.ph.org.gxrp .gxflc{color:rgba(255,255,255,.94)}
+.gxrpb>span{display:flex;gap:10px}
+.acts.gxacts{gap:10px}
+.gxatt .act{animation-name:none;padding:12px 16px}
+.gxatt .act .grow b{font-size:15px}
+.gxatt .act .num{font-size:28px}
+.gxc3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:22px;align-items:stretch}
+.gxc2{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:22px;margin-top:22px;align-items:stretch}
+.gxcard{display:flex;flex-direction:column;min-width:0}
+.gxcard>.hd{align-items:flex-start}
+.gxcard>.hd h3{font-size:18px}
+.gxbody{display:flex;flex-direction:column;flex:1;min-width:0}
+.gxbody>.klg,.gxbody>.gxins+.chart,.gxbody>.gxsm{margin-top:auto}
+.gxbody>.klg{padding-top:6px}
+.gxbody>.tbtn{align-self:flex-start;margin-top:6px}
+.gxins{font-size:13.5px;line-height:1.5;color:#D7D7DB;margin:0 0 12px}
+.gxins b{color:#fff;font-weight:700}
+.gxsm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 16px}
+.gxsm h4{margin:0 0 2px;font-size:12px;font-weight:600;color:#C9C9CE;line-height:1.3}
+.gxsm .axt{font-size:11px;color:var(--mu);text-align:center;grid-column:1/-1}
+.gxsm .gxk1{margin:2px 0 0;justify-content:center}
+.chart .gring{stroke:#121213;stroke-width:2}
+.chart .rf{stroke:#9A9AA2;stroke-width:1.5;stroke-dasharray:6 4;fill:none}
+.chart .rfl{fill:#B4B4BC;font-size:11px;font-weight:600}
+.chart .axt{fill:#B4B4BC;font-size:11px;font-weight:600}
+.chart .qd{fill:#6F6F77;font-size:11px}
+.chart .tl{stroke:#F5F5F6;stroke-width:1.5;opacity:.75}
+.chart .pt{fill-opacity:.9}
+.chart .hl{fill:none;stroke-width:2.5;opacity:0;pointer-events:none;transition:opacity .15s}
+.chart .gb{transition:opacity .2s}
+.chart .dim .gb{opacity:.45}
+.chart .dim .gb.on{opacity:1}
+.chart .pick{cursor:pointer}
+.klg i.sq.rnd{border-radius:50%}
+.chart .hal,.chart .nmk{paint-order:stroke;stroke:#121213;stroke-width:3.5px;stroke-linejoin:round}
+.chart .nmk{font-size:11px;font-weight:600}
+.gxgrid{display:grid;grid-template-columns:auto repeat(12,minmax(0,1fr));gap:5px;align-items:center;margin:2px 0 4px}
+.gxgrid .yl{font-size:12.5px;font-weight:700;color:#C9C9CE;padding-right:8px;font-variant-numeric:tabular-nums}
+.gxgrid .ml{font-size:10.5px;color:var(--mu);text-align:center;font-weight:600}
+.gxcell{height:26px;border-radius:7px;border:0;padding:0;background:#1E1E21;cursor:pointer;display:block;width:100%;transition:transform .2s,box-shadow .2s}
+.gxcell:not(:disabled):hover,.gxcell:focus-visible{transform:scale(1.12);box-shadow:0 0 0 2px var(--or);outline:0}
+.gxcell.ho{background:none;box-shadow:inset 0 0 0 2px var(--hc,#D28E05)}
+.gxcell.cur{box-shadow:0 0 0 2px #fff}
+.gxcell.cur.ho{box-shadow:inset 0 0 0 2px var(--hc,#D28E05),0 0 0 2px #fff}
+.gxcell:disabled{cursor:default}
+@container hv (max-width:1100px){   /* narrower: the six figures go above the map, three across; the map takes the full width */
+ .gxtop{display:flex;flex-direction:column}
+ .gxside{display:contents}
+ .kpis.gxk{order:-2;grid-template-columns:repeat(3,minmax(0,1fr));flex:none;grid-auto-rows:auto}
+ .gxas{order:-1;margin:-10px 2px 0}
+ .gxrow2{grid-template-columns:minmax(0,1fr)}
+ .gxrow2>.gxrp{order:-1}
+ .gxrp .big{font-size:clamp(26px,3.4cqw,34px)}
+ .gxc3{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .gxc3>.ph:last-child{grid-column:1/-1}
+ .gxc2{grid-template-columns:minmax(0,1fr)}
+}
+@container hv (max-width:720px){
+ .kpis.gxk{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .gxc3{grid-template-columns:minmax(0,1fr)}
+ .gxc3>.ph:last-child{grid-column:auto}
+ .gxrp .big{white-space:normal}
+ .gxmb{grid-template-columns:minmax(0,1fr)}
+ .gxmw{min-height:min(112vw,460px)}
+ .gxlgm{position:static;flex-direction:row;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-top:12px;pointer-events:auto;box-shadow:none}
+ .gxlgm b{flex-basis:100%}
+ .gxlgm .sz{border:0;padding:0;margin:0;align-self:auto}
+ .gxrg{flex-direction:row;overflow-x:auto;overflow-y:hidden;gap:6px;padding-bottom:6px;flex:none}
+ .gxrr,.gxrr.of,.gxrr.st{display:inline-flex;width:auto;max-width:260px;gap:8px;background:#19191B;padding:8px 12px;border-radius:999px}
+ .gxrr .tr{display:none}
+ .gxsm{grid-template-columns:minmax(0,1fr)}
+ .gxgrid{gap:3px}
+ .gxcell{height:22px;border-radius:5px}
+ .gxgrid .ml{font-size:9px}
+}
+/* report records: the ledger of every month on file */
+.rcdbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.rcdbar .chip{cursor:pointer;display:inline-flex;gap:7px;align-items:center}
+.rcdbar .sp{flex:1}
+.rcdsum{font-size:14px;color:var(--mu);margin:0 0 14px;line-height:1.5}
+.rcdsum b{color:var(--tx)}
+.rcdw{overflow:auto;border-radius:18px;max-height:calc(100vh - 250px);min-height:240px}
+.rcdt{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+.rcdt th{position:sticky;top:0;z-index:1;background:#17171A;color:var(--mu);font-weight:700;font-size:11px;letter-spacing:.05em;text-transform:uppercase;text-align:right;padding:11px 12px;white-space:nowrap;cursor:pointer;user-select:none}
+.rcdt th i{font-size:13px;vertical-align:-2px}
+.rcdt th.ns{cursor:default}
+.rcdt th:focus-visible{outline:2px solid var(--or);outline-offset:-2px}
+.rcdt td{padding:9px 12px;text-align:right;border-top:1px solid #1F1F22;white-space:nowrap}
+.rcdt th.l,.rcdt td.l{text-align:left}
+.rcdt td:first-child{font-weight:700}
+.rcdt td.src{max-width:220px;overflow:hidden;text-overflow:ellipsis;color:var(--mu)}
+.rcdt tbody tr{cursor:pointer;transition:background .2s}
+.rcdt tbody tr:hover,.rcdt tbody tr:focus-visible{background:#19191C;outline:0}
+.rcdt tr.yr td{background:#0F0F10;font-weight:700;color:#C9C9CE;cursor:default;font-size:12px;letter-spacing:.04em;padding:7px 12px;text-align:left}
+.rcdt .mb{display:inline-flex;gap:2px;width:96px;height:8px;vertical-align:middle;background:#222225;border-radius:3px;overflow:hidden}
+.rcdt .mb i{display:block;height:100%}
+.rcdt .lo{color:var(--mu);font-weight:400}
+/* Simple look */
+html.classic .kpis.gxk .v small{color:#444}
+html.classic .kpis.gxk .gxw{background:#C8C8C8}
+html.classic .gxtop,html.classic .gxrow2,html.classic .gxc3,html.classic .gxc2{gap:10px}
+html.classic .gxrow2,html.classic .gxc3,html.classic .gxc2{margin-top:10px}
+html.classic .gxside,html.classic .kpis.gxk{gap:8px}
+html.classic .gxlgm{background:#fff;border:1px solid #A0A0A0;border-radius:0;box-shadow:none;padding:6px 8px;gap:3px}
+html.classic .gxlgm b{font:bold 11px Tahoma,Arial,sans-serif;color:#333;letter-spacing:0;text-transform:none}
+html.classic .gxlgm .sz{border-color:#C8C8C8}
+html.classic .gxabout,html.classic .gxabout summary{font:11px Tahoma,Arial,sans-serif;color:#444}
+html.classic .gxabout summary{color:#0066CC;text-decoration:underline}
+html.classic .kpis.gxk .stat{padding:6px 10px 8px;border-radius:0}
+html.classic .gxby{font:11px Tahoma,Arial,sans-serif;color:#000}
+html.classic .gxseg{background:none;border-radius:0;padding:0;gap:0}
+html.classic .gxseg button{border:1px solid #ADADAD;border-radius:0;background:linear-gradient(#FDFDFD,#E1E1E1);color:#000;font:12px Tahoma,Arial,sans-serif;padding:3px 10px;margin-left:-1px}
+html.classic .gxseg button.on{background:#CCE8FF;border-color:#3C7FB1;position:relative;font-weight:bold;color:#000}
+html.classic .gxmw{border-radius:0;border:1px solid #A0A0A0;min-height:440px;background:#DCDCDC}
+html.classic .gxmv{border-radius:0;border:1px solid #707070;box-shadow:none;font:12px Tahoma,Arial,sans-serif;background:#F0F0F0;color:#000}
+html.classic .gxmv.on{background:#CCE8FF;color:#000}
+html.classic .gxlg,html.classic .gxnote,html.classic .gxins,html.classic .gxnt{font:12px Tahoma,Arial,sans-serif;color:#000}
+html.classic .gxins{margin-bottom:8px}
+html.classic .gxins b{color:#000}
+html.classic .gxnote,html.classic .gxnt{color:#444;font-size:11px}
+html.classic .gxlg .sw i,html.classic .gxlg .dot.sq{border-radius:0}
+html.classic .gxlg .sw em,html.classic .gxlg .sz{color:#444}
+html.classic .gxlg .dot.nil{background:#E4E4E4}
+html.classic .gxlg .dot.cur{box-shadow:0 0 0 2px #000}
+html.classic .gxmp h4{font:bold 11px Tahoma,Arial,sans-serif;color:#333;letter-spacing:0;text-transform:none}
+html.classic .gxmp h4 button{color:#0066CC;font:11px Tahoma,Arial,sans-serif}
+html.classic .gxrr{border-radius:0;padding:3px 6px}
+html.classic .gxrr:hover,html.classic .gxrr:focus-visible{background:#E5F3FB}
+html.classic .gxrr .gxn,html.classic .gxrr b{font:12px Tahoma,Arial,sans-serif;color:#000}
+html.classic .gxrr .tr i{border-radius:0}
+html.classic .gxoc .gxn{font:bold 13px Tahoma,Arial,sans-serif}
+html.classic .gxoc small,html.classic .gxkv{font:12px Tahoma,Arial,sans-serif}
+html.classic .gxkv{border-color:#C8C8C8;margin:8px 0 0;padding:8px 0;gap:4px 12px}
+html.classic .gxkv span,html.classic .gxoc small{color:#444}
+html.classic .gxtw .tview th{background:#F0F0F0}
+html.classic .gxtw .tview tr.on td{background:#CCE8FF}
+html.classic .gxrp .big{font:bold 20px Tahoma,Arial,sans-serif}
+html.classic .ph.org.gxrp .hd h3 small{color:#444}
+html.classic .gxdue{font:12px Tahoma,Arial,sans-serif;gap:2px}
+html.classic .gxrow2>.gxrp{gap:8px}
+html.classic .ph.org.gxrp .gxfl span{border-radius:0;background:#D9D9D9}
+html.classic .ph.org.gxrp .gxfl span.on{background:#0066CC}
+html.classic .ph.org.gxrp .gxflc{font:12px Tahoma,Arial,sans-serif;color:#000;margin-top:4px}
+html.classic .ph.org .gxdue span{color:#000}
+html.classic .ph.org .gxdue em{background:#F3F3F3;border:1px solid #A0A0A0;border-radius:0;color:#000;font-size:11px;padding:0 5px}
+html.classic .gxas{font:11px Tahoma,Arial,sans-serif;color:#444}
+html.classic .acts.gxacts{gap:0}
+html.classic .gxcard>.hd h3{font-size:12px}
+html.classic .gxsm h4{font:bold 11px Tahoma,Arial,sans-serif;color:#333}
+html.classic .gxsm .axt{color:#444}
+html.classic .chart .gring,html.classic .chart .hal,html.classic .chart .nmk{stroke:#fff}
+html.classic .chart .rf{stroke:#555}
+html.classic .chart .rfl,html.classic .chart .axt{fill:#333}
+html.classic .chart .qd{fill:#767676}
+html.classic .chart .tl{stroke:#000}
+html.classic .gxgrid{gap:2px}
+html.classic .gxgrid .yl,html.classic .gxgrid .ml{font:11px Tahoma,Arial,sans-serif;color:#333}
+html.classic .gxcell{border-radius:0;background:#E4E4E4;height:20px}
+html.classic .gxcell.cur{box-shadow:0 0 0 2px #000}
+html.classic .gxcell.cur.ho{box-shadow:inset 0 0 0 2px var(--hc,#D28E05),0 0 0 2px #000}
+html.classic .gxdr span{box-shadow:0 0 0 2px #fff}
+html.classic .rcdsum{font:12px Tahoma,Arial,sans-serif;color:#333;margin-bottom:8px}
+html.classic .rcdsum b{color:#000}
+html.classic .rcdbar{margin-bottom:8px;gap:4px}
+html.classic .rcdw{border-radius:0;border:1px solid #A0A0A0;background:#fff}
+html.classic .rcdt{font:12px Tahoma,Arial,sans-serif;color:#000}
+html.classic .rcdt th{background:linear-gradient(#FFF,#E9E9E9);color:#000;font:bold 11px Tahoma,Arial,sans-serif;letter-spacing:0;text-transform:none;border-bottom:1px solid #A0A0A0;border-right:1px solid #D0D0D0;padding:4px 8px}
+html.classic .rcdt td{border-top:1px solid #E3E3E3;padding:3px 8px}
+html.classic .rcdt tbody tr:hover,html.classic .rcdt tbody tr:focus-visible{background:#E5F3FB}
+html.classic .rcdt tr.yr td{background:#F0F0F0;color:#000;font:bold 11px Tahoma,Arial,sans-serif;letter-spacing:0;padding:3px 8px}
+html.classic .rcdt td.src,html.classic .rcdt .lo{color:#555}
+html.classic .rcdt .mb{background:#E4E4E4;border-radius:0}
+/* HOME GLANCE END */
 /* Dredging reports: the DO 7 s2016, DO 27 s2022 and DO 31 s2023 forms on paper, typed into in place */
 .drtop .hd{margin-bottom:14px}
 .drctl{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) auto;gap:14px;align-items:end}
@@ -1737,6 +2032,42 @@ html.clean .fuphs img{background:#FFFFFF}
 html.clean .fuundo{background:#F6F6F8;border:1px solid #F9EEEE}
 html.clean .fulink{background:#F6F6F8}
 html.clean .fupin>div{background:#F6F6F8}
+html.clean .kpis.gxk .gxw{background:rgba(22,22,26,0.06)}
+html.clean .gxseg{background:#FFFFFF}
+html.clean .gxseg button:hover{color:#16161A}
+html.clean .gxseg button.on{background:#F2F2F4}
+html.clean .gxmw{background:#F7F7F9}
+html.clean .gxmv{box-shadow:0 8px 20px rgba(22,22,26,0.078)}
+html.clean .gxmv.on{background:#FFFFFF}
+html.clean .leaflet-tooltip.gxtt{box-shadow:0 6px 16px rgba(22,22,26,0.078)}
+html.clean .gxdr span{background:#FFFFFF;color:#16161A;box-shadow:0 0 0 2px #fff,0 4px 10px rgba(22,22,26,0.104)}
+html.clean .gxlg{color:#57575B}
+html.clean .gxlg .dot.nil{background:#F6F6F8}
+html.clean .gxlgm{background:rgba(255,255,255,0.9);box-shadow:0 8px 22px rgba(22,22,26,0.104)}
+html.clean .gxrr:hover,html.clean .gxrr:focus-visible{background:#F7F7F9}
+html.clean .gxtw .tview th{background:#FFFFFF}
+html.clean .ph.org .gxdue em{background:rgba(22,22,26,0.121)}
+html.clean .ph.org.gxrp .gxfl span{background:rgba(22,22,26,0.06)}
+html.clean .gxins{color:#4C4C50}
+html.clean .gxins b{color:#16161A}
+html.clean .gxsm h4{color:#57575B}
+html.clean .chart .gring{stroke:#FFFFFF}
+html.clean .chart .rf{stroke:#7B7B7F}
+html.clean .chart .rfl{fill:#67676B}
+html.clean .chart .axt{fill:#67676B}
+html.clean .chart .qd{fill:#9E9EA2}
+html.clean .chart .tl{stroke:#16161A}
+html.clean .chart .hal,html.clean .chart .nmk{stroke:#FFFFFF}
+html.clean .gxgrid .yl{color:#57575B}
+html.clean .gxcell{background:#F6F6F8}
+@container hv (max-width:720px){
+ html.clean .gxrr,html.clean .gxrr.of,html.clean .gxrr.st{background:#F7F7F9}
+}
+html.clean .rcdt th{background:#F7F7F9}
+html.clean .rcdt td{border-top:1px solid #F5F5F7}
+html.clean .rcdt tbody tr:hover,html.clean .rcdt tbody tr:focus-visible{background:#F7F7F9}
+html.clean .rcdt tr.yr td{background:#FFFFFF;color:#57575B}
+html.clean .rcdt .mb{background:#F5F5F7}
 html.clean .drnote{background:rgba(22,22,26,0.035)}
 html.clean .drnote.bad i{color:#BD1B0F}
 html.clean .drfig>div{background:rgba(22,22,26,0.035)}
@@ -2046,6 +2377,28 @@ html.clean .llinks .lk{font-family:var(--disp)}
  .chero .hk{font-size:14px}
  html.clean .ph,html.clean .ph.warm{border-radius:26px;padding:20px}
 }
+/* Home at a glance and the report records (Clean look) */
+html.clean main:has(#v-home.on) #chero{padding:clamp(24px,4.2vh,48px) 0 clamp(18px,3vh,30px)}
+@container hv (min-width:1000px){html.clean #v-home .gxsc{position:absolute;right:0;top:-72px;margin:0}}
+html.clean .kpis.gxk .stat{border-radius:24px}
+html.clean .gxseg{background:#EFEFF3}
+html.clean .gxseg button.on{background:#fff;color:#16161A;box-shadow:0 1px 2px rgba(22,22,26,.08),0 4px 12px -4px rgba(22,22,26,.18)}
+html.clean .gxmv.on{background:#16161A;color:#fff}
+html.clean .gxdr span{background:#16161A;color:#fff;box-shadow:0 0 0 2px #fff,0 4px 10px rgba(22,22,26,.25)}
+html.clean .gxmw{background:#EEF0F2;box-shadow:inset 0 0 0 1px rgba(22,22,26,.06)}
+html.clean .gxcell,html.clean .gxlg .dot.nil{background:#ECECF0}
+html.clean .gxcell.cur,html.clean .gxlg .dot.cur{box-shadow:0 0 0 2px #16161A}
+html.clean .gxcell.cur.ho{box-shadow:inset 0 0 0 2px var(--hc,#E8930C),0 0 0 2px #16161A}
+html.clean .gxcell:not(:disabled):hover,html.clean .gxcell:focus-visible{box-shadow:0 0 0 2px var(--or)}
+html.clean .gxkv{border-color:rgba(22,22,26,.1)}
+html.clean .gxcard>.hd h3{font-size:19px}
+html.clean .rcdt th{background:#F5F5F8}
+html.clean .rcdt td{border-top:1px solid #EFEFF2}
+html.clean .rcdt tr.yr td{background:#FAFAFB;color:#3C3C42}
+html.clean .rcdt .mb{background:#ECECF0}
+html.clean .rcdw{box-shadow:inset 0 0 0 1px rgba(22,22,26,.07)}
+html.clean .ph.org.gxrp .gxfl span{background:rgba(255,255,255,.3)}
+html.clean .ph.org.gxrp .gxfl span.on{background:#fff}
 /* CLEAN LOOK END */
 </style>
 <script>
@@ -2084,6 +2437,7 @@ window.addEventListener('error', function (e) {   // a script error shows a mess
   <button class="db" data-go="report" aria-label="Monthly report"><i class="ti ti-clipboard-check"></i><span class="tip">Monthly report</span></button>
   <button class="db" data-go="inbox" aria-label="To do"><i class="ti ti-inbox"></i><span class="tip">To do</span><span class="bd" id="bdIn" hidden></span></button>
   <button class="db" data-go="forms" aria-label="DO 134 forms"><i class="ti ti-file-spreadsheet"></i><span class="tip">DO 134 forms</span></button>
+  <button class="db" data-go="records" aria-label="Report records"><i class="ti ti-archive"></i><span class="tip">Report records</span></button>
   <button class="db" data-go="dredge" aria-label="Dredging reports"><i class="ti ti-report-analytics"></i><span class="tip">Dredging reports</span></button>
   <button class="db" data-go="board" aria-label="All offices" id="dkBoard"><i class="ti ti-map-2"></i><span class="tip">All offices</span></button>
   <button class="db" data-go="registry" aria-label="Equipment"><i class="ti ti-bulldozer"></i><span class="tip">Equipment</span></button>
@@ -2127,6 +2481,7 @@ window.addEventListener('error', function (e) {   // a script error shows a mess
    <section class="view" id="v-registry"></section>
    <section class="view" id="v-team"></section>
    <section class="view" id="v-forms"></section>
+   <section class="view" id="v-records"></section>
    <section class="view" id="v-dredge"></section>
    <section class="view" id="v-regs"></section>
   </div>
@@ -2181,7 +2536,8 @@ function quietRedraw(v, f) {   // fresh figures came in the background: update t
 function cchanged(fn) {
   clearTimeout(cchanged.t); cchanged.t = setTimeout(() => {
     if (!TOKEN || $('#sheet').classList.contains('on')) return;
-    if (VIEW === 'home' && (fn === 'getOffice' || fn === 'getDashboard')) quietRedraw('home', vHome);
+    if (VIEW === 'home' && (fn === 'getOffice' || fn === 'getDashboard' || fn === 'getGlance')) quietRedraw('home', vHome);
+    else if (VIEW === 'records' && (fn === 'getOffice' || fn === 'getGlance')) quietRedraw('records', vRecords);
     else if (VIEW === 'dash' && fn === 'getDashboard') quietRedraw('dash', vDash);
     else if (VIEW === 'registry' && fn === 'getFleet') quietRedraw('registry', drawFleet);
   }, 900);
@@ -2212,6 +2568,8 @@ async function warm() {   // after Home: the dashboard, then every other screen,
   const run = ++WARM, c = { ...CTX }, per = PERIOD;
   const jobs = [
     () => cwarm('getOffice', c.office, c.fleet),
+    () => cwarm('getDashboard', homeScope()),
+    () => cwarm('getGlance', homeScope()),
     () => cwarm('getDashboard', { kind: 'office', office: c.office, fleet: c.fleet || '' }),
     () => cwarm('getDashboard', dashScope()),
     () => cwarm('getInbox'),
@@ -2223,6 +2581,7 @@ async function warm() {   // after Home: the dashboard, then every other screen,
     () => cwarm('getDredgers'),
     () => cwarm('getFieldUpdates', fuQ()),
     () => cwarm('getInspectors', c.office),
+    () => H.me.national ? cwarm('getGlance', { kind: 'office', office: c.office, fleet: c.fleet || '' }) : null,
     () => { const d = dashCan(); return d.region && d.reg ? cwarm('getDashboard', { kind: 'region', region: d.reg }) : null; },
     () => H.me.national ? cwarm('getDashboard', { kind: 'office', office: c.office, fleet: c.fleet || '' }) : null
   ];
@@ -2852,7 +3211,7 @@ function setLook(l) {
   const was = lookNow(); if (l === was) return;
   const root = document.documentElement; let named = [];
   const apply = () => { root.classList.toggle('classic', l === 'simple'); root.classList.toggle('clean', l === 'clean'); root.classList.toggle('modern', l === 'modern'); store.set('efleet.look3', l); placeChrome(); themeLbl(); sbar(); cnavSync(); if (VT_BUSY) named = named.concat(vtNames_(true)); };
-  const after = () => { if (VIEW === 'dredgers' && !$('#app').hidden && $('#drMap')) vDredgers(); if (VIEW === 'field' && !$('#app').hidden && $('#fuMap')) vField(); };   // the map changes to its light or dark base
+  const after = () => { if (VIEW === 'dredgers' && !$('#app').hidden && $('#drMap')) vDredgers(); if (VIEW === 'field' && !$('#app').hidden && $('#fuMap')) vField(); if (VIEW === 'home' && !$('#app').hidden && $('#hMap')) quietRedraw('home', vHome); if (VIEW === 'records' && !$('#app').hidden) quietRedraw('records', vRecords); };   // maps change to their light or dark base, charts to the colours of the look
   if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) { apply(); after(); return; }
   VT_BUSY = true;
   named = vtNames_();
@@ -2872,13 +3231,13 @@ $('#lReplay').onclick = replayOpening;
 /* ---------------- Clean look: the header (menus across the top, grouped) and the big title ---------------- */
 const CNAV = () => [   // Home is the eFleet logo (built when drawn: the dredging forms are defined further down)
   ['Dashboard', [['dash', 'Dashboard', 'Use, repairs and what to do next', 'chart-area-line'], ['inbox', 'To do', 'Reports waiting for you', 'inbox']]],
-  ['Reports', [['§', 'Land-based equipment · DO 134 s2016'], ['report', 'Monthly report', 'ESPMUR and EDAUR for the month', 'clipboard-check'], ['forms', 'DO 134 forms', 'Ready to print or download', 'file-spreadsheet'],
+  ['Reports', [['§', 'Land-based equipment · DO 134 s2016'], ['report', 'Monthly report', 'ESPMUR and EDAUR for the month', 'clipboard-check'], ['forms', 'DO 134 forms', 'Ready to print or download', 'file-spreadsheet'], ['records', 'Report records', 'Every month on file, with its figures', 'archive'],
     ['§', 'Dredging · DO 7 s2016, DO 27 s2022, DO 31 s2023']].concat(DFORMS.map(f => ['dredge', f[0] === 'mdar' ? 'Monthly Dredging Accomplishment Report' : f[1], f[2], f[3], f[0]]))],
   ['Fleet', [['registry', 'Equipment', 'Every unit on the register', 'bulldozer'], ['dredgers', 'Dredgers', 'Where each dredger is and its state', 'ship'], ['field', 'Field updates', 'What inspectors recorded on site', 'map-pin-check']]],
   ['Offices', [['board', 'All offices', 'Who has filed this month', 'map-2'], ['team', 'Team and access', 'Who prepares, reviews, approves', 'users'], ['regs', 'Registrations', 'Offices asking for an account', 'building-plus']]]];
 const HERO = { home: ['Your fleet,', 'at a glance.'], dash: ['How the fleet is', 'performing.'], report: ['One report.', 'Every unit.'], inbox: ['What is', 'waiting for you.'],
   board: ['Who has filed', 'this month.'], dredgers: ['Every dredger,', 'on the map.'], registry: ['Every unit', 'on the register.'], field: ['Straight', 'from the field.'],
-  team: ['Who does', 'what.'], forms: ['Forms,', 'ready to print.'], regs: ['Offices', 'asking to join.'], dredge: ['Every dredging day,', 'on record.'] };
+  team: ['Who does', 'what.'], forms: ['Forms,', 'ready to print.'], regs: ['Offices', 'asking to join.'], dredge: ['Every dredging day,', 'on record.'], records: ['Every month,', 'on file.'] };
 const dockBtn = v => $('.dock [data-go="' + v + '"]');
 const navOk = v => v === '§' || (dockBtn(v) && !dockBtn(v).hidden);
 const navBadge = v => { const b = dockBtn(v), d = b && b.querySelector('.bd'); return d && !d.hidden && d.textContent ? d.textContent : ''; };
@@ -2964,7 +3323,7 @@ function sbar() {   // status bar of the Simple view
 }
 function show(v, quiet) { VIEW = v; const ve = $('#v-' + v); if (ve) delete ve.dataset.quiet;   /* opened by the user: its motions play as normal */ $$('.view').forEach(x => x.classList.toggle('on', x.id === 'v-' + v)); $$('.dock [data-go]').forEach(b => b.classList.toggle('on', b.dataset.go === v)); if (!quiet) $('#main').scrollTop = 0; sbar(); cnavSync(); }
 function title(t, s) { $('#ttl').innerHTML = esc(t) + '<small>' + esc(s || '') + '</small>'; heroSet(t, s); }
-function go(v) { show(v); ({ home: vHome, dash: vDash, dredgers: vDredgers, field: vField, registry: () => { FL.q = ''; FL.region = ''; FL.office = H.me.national ? '' : CTX.office; vRegistry(); }, report: () => vReport(CTX.office, CTX.fleet, PERIOD), inbox: vInbox, board: vBoard, registry: vRegistry, team: vTeam, forms: () => vForms(false), dredge: () => vDredge(true), regs: vRegs })[v](); }
+function go(v) { show(v); ({ home: vHome, dash: vDash, dredgers: vDredgers, field: vField, registry: () => { FL.q = ''; FL.region = ''; FL.office = H.me.national ? '' : CTX.office; vRegistry(); }, report: () => vReport(CTX.office, CTX.fleet, PERIOD), inbox: vInbox, board: vBoard, registry: vRegistry, team: vTeam, forms: () => vForms(false), records: vRecords, dredge: () => vDredge(true), regs: vRegs })[v](); }
 async function refreshBadge() { try { const l = await cget('getInbox'); const b = $('#bdIn'); b.hidden = !l.length; b.textContent = l.length; } catch (e) {} }
 
 /* ---------------- dashboard: figures, charts and recommended actions ---------------- */
@@ -3149,55 +3508,570 @@ function wireActs(box, D) {
 addEventListener('resize', () => { clearTimeout(drawCharts.t); drawCharts.t = setTimeout(() => { if (VIEW === 'dash' && LASTD && !LASTD.none) drawCharts(LASTD, false); }, 200); });
 
 /* ---------------- home ---------------- */
-const repFig = s => { if (!s || !s[0]) return s && s[7] ? N(s[7], 0) + ' lines to fix (day counts above 31)' : 'No unit lines on file'; const t = (s[1] + s[2] + s[3] + s[4]) || 1;
-  return N(s[0], 0) + ' units · ' + N(s[2] / t * 100, 0) + '% working · ' + N(s[1] / t * 100, 0) + '% idle · ' + N((s[3] + s[4]) / t * 100, 0) + '% in repair' + (s[6] ? ' · ' + N(s[6], 0) + ' down' : '') + (s[7] ? ' · ' + N(s[7], 0) + ' lines to fix' : ''); };
-const repBar = s => !s || !s[0] ? '' : `<span class="mbar" aria-hidden="true">${[['B', 2], ['A', 1], ['C', 3], ['D', 4]].filter(([k, j]) => s[j] > 0).map(([k, j]) => `<i style="flex:${s[j]} 1 0;background:${DCOL[k]}"></i>`).join('')}</span>`;
+/* Home, the fleet at a glance: six figures, the map of every office, trends, what goes with age, offices compared, the records month by month */
+const HM = { kind: '', key: '', sk: '', map: null, lay: null, halo: null, mk: {}, rad: () => 6, by: ['util', 'rep', 'rec'].indexOf(store.get('efleet.hmBy')) >= 0 ? store.get('efleet.hmBy') : 'util', sel: '', rg: '', sy: 'util', G: null, D: null, O: null, drs: null, rt: 0, gErr: '' };
+const HSEEN = new Set();
+const H_UT = [30, 40, 50, 60], H_RP = [1, 5, 10, 20];   // colour bands on the map: utilization, and the share of days in repair
+const H_AGE = ['5 years or less', '6 to 10 years', '11 to 15 years', '16 to 19 years', '20 years or more'];
+const hBand = (v, cuts) => { let i = 0; while (i < cuts.length && v >= cuts[i]) i++; return i; };
+const hRepS = w => Math.round((100 - w.avail) * 10) / 10;   // share of days in repair: under maintenance or waiting for it
+const hShort = o => String(o).replace(' District Engineering Office', ' DEO');
+const hPeso = v => v == null ? '—' : '₱' + Number(v).toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const hMoney = v => v == null ? '—' : '₱' + (Math.abs(v) >= 1e9 ? N(v / 1e9, 2) + 'B' : Math.abs(v) >= 1e6 ? N(v / 1e6, 1) + 'M' : Math.abs(v) >= 1e3 ? N(v / 1e3, 1) + 'K' : N(v, 0));
+const hSpan = w => w.from === w.to ? shortP(w.to) : shortP(w.from) + ' to ' + shortP(w.to);
+const hSign = r => (r > 0 ? '+' : r < 0 ? '−' : '') + Math.abs(r).toFixed(2);
+const hLink = r => { const a = Math.abs(r); return a < .1 ? 'show no clear link' : a < .3 ? 'are weakly linked' : a < .5 ? 'are moderately linked' : 'are strongly linked'; };
+const hMed = a => { const s = a.slice().sort((x, y) => x - y), n = s.length; return n ? (n % 2 ? s[(n - 1) / 2] : (s[n / 2 - 1] + s[n / 2]) / 2) : 0; };
+const hBcOf = s => s && s[11] > 0 && s[11] >= s[0] * .5 && (s[9] + s[10]) > 0 ? Math.round(s[8] / (s[9] + s[10]) * 100) / 100 : null;   // DO 134 benefit/cost of one report; same rule as the server
+function hMonths(reports) {   // one entry per month: two reports of the same month (the Bureau's old CO and UPMO motor pools) are added together, as the dashboard does
+  const m = {}, out = [];
+  (reports || []).forEach(r => { const x = m[r.period], part = (String(r.rid).match(/\(([^)]+)\)$/) || [])[1] || '';
+    if (!x) { out.push(m[r.period] = Object.assign({}, r, { s: r.s ? r.s.slice() : null, parts: part ? [part] : [] })); return; }
+    if (r.s) { if (!x.s) x.s = r.s.slice(); else r.s.forEach((v, i) => { x.s[i] = (+x.s[i] || 0) + (+v || 0); }); }
+    if (part) x.parts.push(part); if (r.src && String(x.src || '').indexOf(r.src) < 0) x.src = [x.src, r.src].filter(Boolean).join('; ');
+    ['prepared', 'by', 'approved', 'received'].forEach(k => { if (!x[k] && r[k]) x[k] = r[k]; }); });
+  return out;
+}
+function hCorr(xs, ys) { const n = xs.length; if (n < 8) return null; let sx = 0, sy = 0; for (let i = 0; i < n; i++) { sx += xs[i]; sy += ys[i]; } const mx = sx / n, my = sy / n; let a = 0, b = 0, c = 0;
+  for (let i = 0; i < n; i++) { const dx = xs[i] - mx, dy = ys[i] - my; a += dx * dy; b += dx * dx; c += dy * dy; } return b && c ? { r: a / Math.sqrt(b * c), slope: a / b, at: my - a / b * mx } : null; }
+function hCol() {   // colours of the look on show; every set was checked for colour-blind separation and for contrast against its own surface
+  const L = isLight();
+  return { lite: L, ring: L ? '#FFFFFF' : '#121213', ink: L ? '#16161A' : '#F5F5F6', mute: L ? '#8A8A92' : '#9A9AA2', bc: L ? '#6F55E0' : '#9A86FB', dot: L ? '#4A4A52' : '#C9C9CE', hot: L ? '#E2560A' : '#FF6B14',
+    rUtil: L ? ['#F5975A', '#E8742A', '#CC5A12', '#A2430A', '#6E2C05'] : ['#8F3F0A', '#C2570F', '#F27A2B', '#FFA366', '#FFCFA6'],
+    rRep: L ? ['#F29488', '#E56A5D', '#CF4539', '#A52C24', '#701A15'] : ['#953029', '#C8433A', '#F2645A', '#FF9186', '#FFC2BA'],
+    rRec: L ? ['#84B9F3', '#519CED', '#2370CD', '#0F4A96'] : ['#1F5AA8', '#2F7BD9', '#5AA3F0', '#A3CBF7'],
+    filed: L ? '#257DE0' : '#338CED', late: L ? '#E8930C' : '#D28E05' };
+}
+function homeScope() { if (!H.me.national) HM.kind = 'office'; else if (!HM.kind) HM.kind = 'nation'; return HM.kind === 'nation' ? { kind: 'nation' } : { kind: 'office', office: CTX.office, fleet: CTX.fleet || '' }; }
+const hLive = k => VIEW === 'home' && HM.key === k && !!$('#hK');
+const hWait = (b, msg) => { b.innerHTML = `<div class="spin" style="min-height:150px"><div><i class="ti ti-loader-2"></i><div>${esc(msg || 'Reading the monthly reports')}</div></div></div>`; };
+const hNone = (b, msg) => { b.innerHTML = `<div class="empty"><i class="ti ti-chart-dots"></i>${esc(msg || 'No monthly figures on file yet.')}</div>`; };
+function hTable(btn, box, head, rows) {   // every chart can also be read as a table
+  if (!btn || !box) return;
+  btn.onclick = () => { box.hidden = !box.hidden; btn.innerHTML = box.hidden ? '<i class="ti ti-table"></i>Show as table' : '<i class="ti ti-chart-line"></i>Hide the table';
+    if (!box.hidden && !box.innerHTML) box.innerHTML = `<div class="gxtw"><table class="tview"><thead><tr>${head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows().map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`; };
+}
 async function vHome() {
-  title('Home', 'Your office at a glance'); const el = $('#v-home'); if (!chas('getOffice', CTX.office, CTX.fleet)) spin(el, 'Reading your office');
-  let O; try { O = await cget('getOffice', CTX.office, CTX.fleet); } catch (e) { el.innerHTML = `<div class="empty"><i class="ti ti-alert-triangle"></i>${esc(e.message)}</div>`; return; }
-  const cur = O.reports.find(r => r.period === PERIOD), st = cur ? cur.status : 'Not started';
+  const sc = homeScope(), nat = sc.kind === 'nation', hc = { ...CTX };
+  title('Home', nat ? 'The fleet at a glance' : 'Your office at a glance');
+  const el = $('#v-home'); if (!chas('getOffice', hc.office, hc.fleet)) spin(el, 'Reading your office');
+  let O; try { O = await cget('getOffice', hc.office, hc.fleet); } catch (e) { el.innerHTML = `<div class="empty"><i class="ti ti-alert-triangle"></i>${esc(e.message)}</div>`; return; }
+  if (CTX.office !== hc.office || CTX.fleet !== hc.fleet) return;
+  const sk = JSON.stringify(sc), key = sk + '|' + lookNow();
+  const same = HM.key === key && !!HM.map && el.contains(HM.map.getContainer());   // same view and look: the map stays as the user left it
+  const keep = same ? HM.map.getContainer() : null;
+  if (!same) hMapDrop();
+  if (HM.sk !== sk) { HM.sel = ''; HM.rg = ''; HM.G = HM.D = null; }
+  const first = !HSEEN.has(sk); HSEEN.add(sk);
+  HM.key = key; HM.sk = sk; HM.O = O; HM.gErr = '';
+  el.innerHTML = hShell(sc);
+  if (keep) $('#hMap').replaceWith(keep);
+  $$('#v-home [data-hk]').forEach(b => b.onclick = () => { if (HM.kind === b.dataset.hk) return; HM.kind = b.dataset.hk; vHome(); });
+  $$('#hBy [data-by]').forEach(b => b.onclick = () => { HM.by = b.dataset.by; store.set('efleet.hmBy', HM.by); $$('#hBy [data-by]').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); }); hMapPaint(false); hPanel(); hLegend(); hMapTable(true); });
+  $$('#hSy [data-sy]').forEach(b => b.onclick = () => { HM.sy = b.dataset.sy; $$('#hSy [data-sy]').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); }); hScat(false); });
+  $('#hDash').onclick = () => { DASH.kind = HM.kind; go('dash'); };
+  const tb = $('#hTb'); if (tb) tb.onclick = () => { const t = $('#hTw'); t.hidden = !t.hidden; tb.innerHTML = t.hidden ? '<i class="ti ti-table"></i>Show as table' : '<i class="ti ti-map-2"></i>Hide the table'; hMapTable(true); };
+  hRep(); hTiles(); hActs(); hTrend(false); hBc(false); hAge(false); hScat(false); hRecs(); hPanel(); hLegend(); hNote(); hMapStart(key);
+  getDash(sc).then(D => { if (!hLive(key)) return; HM.D = D; hTiles(); hActs(); hTrend(first); hBc(first); },
+    e => { if (!hLive(key)) return; ['hActs', 'hT1', 'hT2'].forEach(i => { const b = $('#' + i); if (b) b.innerHTML = `<div class="empty">${esc(e.message)}</div>`; }); });
+  cget('getGlance', sc).then(G => { if (!hLive(key)) return; HM.G = G; hTiles(); hAge(first); hScat(first); hRecs(); hPanel(); hLegend(); hNote(); hMapPaint(!same); hMapExtras(); },
+    e => { if (!hLive(key)) return; HM.gErr = e.message; hTiles(); ['hMp', 'hT3', 'hSc'].forEach(i => { const b = $('#' + i); if (b) b.innerHTML = `<div class="empty">${esc(e.message)}</div>`; }); if (nat) { const b = $('#hRec'); if (b) b.innerHTML = `<div class="empty">${esc(e.message)}</div>`; } });
+}
+function hShell(sc) {
+  const nat = sc.kind === 'nation', here = CTX.office + (CTX.fleet ? ' (' + CTX.fleet + ')' : '');
+  const chip = (k, ic, label) => `<button class="chip${HM.kind === k ? ' on' : ''}" data-hk="${k}"><i class="ti ti-${ic}"></i>${esc(label)}</button>`;
+  const card = (id, ic, dk, t, s, extra) => `<div class="ph gxcard"><div class="hd"><h3><span class="ic${dk ? ' dk' : ''}"><i class="ti ti-${ic}"></i></span>${esc(t)}<small id="${id}S">${esc(s)}</small></h3>${extra || ''}</div><div class="gxbody" id="${id}"></div></div>`;
+  const seg = (id, key, cur, items, lab) => `<div class="gxby"><span>${esc(lab)}</span><div class="gxseg" id="${id}" role="group" aria-label="${esc(lab)}">${items.map(b => `<button data-${key}="${b[0]}" class="${cur === b[0] ? 'on' : ''}" aria-pressed="${cur === b[0]}">${esc(b[1])}</button>`).join('')}</div></div>`;
+  return `${H.me.national ? `<div class="dsc gxsc">${chip('nation', 'world', 'Nationwide')}${chip('office', 'building', here)}</div>` : ''}
+    <div class="gxtop">
+      <div class="ph gxmapc"><div class="hd"><h3><span class="ic"><i class="ti ti-map-2"></i></span>Where your equipment is<small id="hMapS">${nat ? 'One circle per office. A bigger circle holds more units on its register.' : 'Your district and the units on your register.'}</small></h3>
+          ${nat ? seg('hBy', 'by', HM.by, [['util', 'Utilization'], ['rep', 'In repair'], ['rec', 'Reports']], 'Colour by') : ''}</div>
+        <div class="gxmb"><div class="gxml"><div class="gxmw"><div id="hMap" class="drmap"></div><button class="gxmv" id="hMv" hidden></button></div><div class="gxlg gxlgm" id="hLg"></div></div>
+          <div class="gxpc"><div class="gxmp" id="hMp"></div><div class="gxpf"><details class="gxabout"><summary><i class="ti ti-info-circle"></i>How to read this map</summary><p id="hNote"></p></details>${nat ? '<button class="tbtn" id="hTb"><i class="ti ti-table"></i>Show as table</button>' : ''}</div></div></div>
+        <div id="hTw" hidden></div></div>
+      <div class="gxside"><div class="kpis gxk" id="hK"></div><p class="gxas" id="hAsOf"></p></div>
+    </div>
+    <div class="gxrow2"><div class="ph attn gxatt"><div class="hd"><h3><span class="ic"><i class="ti ti-bulb"></i></span>Needs attention<small>${nat ? 'Nationwide, office by office' : 'From the last 3 monthly reports of this office'}</small></h3><button class="btn sm" id="hDash"><i class="ti ti-chart-area-line"></i>Open the dashboard</button></div><div class="acts gxacts" id="hActs"></div></div>
+      <div class="ph org gxrp" id="hRp"></div></div>
+    <div class="gxc3">${card('hT1', 'chart-line', 0, 'Utilization and availability', 'Share of unit-days, month by month')}${card('hT2', 'coin', 1, 'Benefit for every ₱1 of cost', 'DO 134 benefit/cost ratio, month by month')}
+      ${card('hRec', 'calendar-stats', 1, 'Report records', nat ? 'A square per month; ' + (isLight() ? 'darker' : 'brighter') + ', more offices filed' : 'A square per month of this office')}</div>
+    <div class="gxc2">${card('hT3', 'hourglass', 1, 'What age does to a unit', 'By age of unit')}
+      ${card('hSc', 'chart-dots', 1, nat ? 'Offices compared' : 'Units compared', nat ? 'Each dot is an office over its last 12 reports. A bigger dot reports more units.' : 'Each dot is a unit of this office.', nat ? '' : seg('hSy', 'sy', HM.sy, [['util', 'Days worked'], ['repair', 'Days in repair']], 'Against age'))}</div>`;
+}
+function hTiles() {
+  const box = $('#hK'); if (!box) return;
+  const D = HM.D, G = HM.G, O = HM.O, nat = HM.kind === 'nation', wait = '<span class="gxw"></span>';
+  const K = D && !D.none ? D.kpi : null, P = K && K.prev, per = K ? fmtP(K.period) : '', sp = K ? shortP(K.period) : '';
+  const tile = (cls, ic, lbl, v, cap, extra) => `<div class="stat ${cls}"><div class="lbl"><span class="ic ${cls === 'or' ? '' : 'dk'}"><i class="ti ti-${ic}"></i></span>${esc(lbl)}</div><div class="v">${v}</div><div class="cap">${cap}</div>${extra || ''}</div>`;
+  const dlt = (now, before, unit, upGood, dec) => {
+    if (!P || before == null || now == null) return '';
+    const f = Math.pow(10, dec == null ? 1 : dec), d = Math.round((now - before) * f) / f;
+    if (!d) return `<span class="delta"><i class="ti ti-equal"></i>Same as ${esc(shortP(P.period))}</span>`;
+    return `<span class="delta ${(d > 0) === upGood ? 'gd' : 'bd'}"><i class="ti ti-arrow-${d > 0 ? 'up' : 'down'}-right"></i>${d > 0 ? '+' : '−'}${N(Math.abs(d), dec == null ? 1 : dec)}${unit} vs ${esc(shortP(P.period))}</span>`;
+  };
+  const v = x => D ? (K ? x() : '—') : wait, cap = s => D && !K ? 'no monthly figures on file yet' : s, hold = D ? '' : '<span class="delta" style="visibility:hidden">0</span>';
+  const prevN = D && !D.none && D.trend.length > 1 ? D.trend[D.trend.length - 2].n : null;
+  box.innerHTML = tile('or', 'bulldozer', 'Units on the register', nat ? (G ? N(G.fleet.total, 0) : HM.gErr ? '—' : wait) : N(O.onRegister, 0), nat ? (G ? 'in ' + N(G.fleet.offices, 0) + ' offices nationwide' : 'nationwide') : 'held by this office',
+      K ? `<span class="delta"><i class="ti ti-clipboard-text"></i>${N(K.units, 0)} reported</span>` : hold)
+    + tile('', 'activity', 'Utilization', v(() => N(K.util, 1) + '%'), cap('of unit-days were days\u00a0worked'), K ? dlt(K.util, P && P.util, ' pts', true) : hold)
+    + tile('', 'circle-check', 'Availability', v(() => N(K.avail, 1) + '%'), cap('of unit-days worked or on\u00a0standby'), K ? dlt(K.avail, P && P.avail, ' pts', true) : hold)
+    + tile('', 'coin', 'Benefit per ₱1', v(() => hPeso(K.bc)), cap(K && K.bc == null ? 'too few unit lines carry a rental rate' : 'of cost · DO 134 ideal: above\u00a0₱2'), K ? dlt(K.bc, P && P.bc, '', true, 2) : hold)
+    + tile('', 'tool', 'Waiting for repair', v(() => N(K.down, 0)), cap('units down ' + (D && D.downDays ? D.downDays : 15) + ' days or more'), K ? dlt(K.down, P && P.down, '', false, 0) : hold)
+    + (nat ? tile('', 'file-check', 'Reports in', v(() => N(K.reports, 0) + '<small> of ' + N(D.expected, 0) + '</small>'), cap(K ? 'offices filed for ' + esc(sp) : 'offices that have filed'), K ? dlt(K.reports, prevN, '', true, 0) : hold)
+      : tile('', 'player-pause', 'Idle all month', v(() => N(K.idle, 0)), cap('working units with no day of use'), K ? dlt(K.idle, P && P.idle, '', false, 0) : hold));
+  const as = $('#hAsOf'); if (as) as.textContent = K ? (nat ? 'Figures stand on ' + per + ', the latest month most offices have filed.' : 'Figures are from the latest report on file, ' + per + '.') : '';
+}
+function hRep() {   // the month being reported, with the due dates that are this office's own
+  const box = $('#hRp'), O = HM.O; if (!box || !O) return;
+  const cur = O.reports.find(r => r.period === PERIOD), st = cur ? cur.status : 'Not started', cat = (O.office && O.office.cat) || '';
+  const deo = /District/.test(cat), flow = deo ? ['Draft', 'Prepared', 'Reviewed', 'Approved', 'Validated', 'Received'] : ['Draft', 'Prepared', 'Reviewed', 'Approved', 'Received'];   // a district report is validated by its region before the BOE receives it
+  const done = st === 'Migrated' ? flow.length : flow.indexOf(st) + 1;
+  const where = st === 'Migrated' ? 'On file, brought in from the old workbooks' : st === 'Returned' ? 'Returned for correction. Next: fix it and submit again' : st === 'Received' ? 'Received by the BOE. Nothing more to do' : st === 'Not started' ? 'Not started. First step: fill in the forms'
+    : done ? st + '. Next: ' + ({ Draft: 'submit it as prepared', Prepared: 'review and approval', Reviewed: 'approval', Approved: deo ? 'validation by the Regional Office' : 'receipt by the BOE', Validated: 'receipt by the BOE' })[st] : st;
   const today = new Date(); today.setHours(0, 0, 0, 0);
-  const due = H.due.map(d => { const dd = new Date(d.date + 'T00:00:00'), left = Math.round((dd - today) / 864e5);
-    return `<span class="ic" style="width:34px;height:34px;border-radius:12px;font-size:17px"><i class="ti ti-calendar-due"></i></span><span><span class="d">${dd.toLocaleDateString('en-PH', { month: 'short', day: 'numeric', year: 'numeric' })}</span><span class="w" style="display:block">${esc(d.what)} · ${esc(d.day)}th working day</span></span><span class="left">${left < 0 ? Math.abs(left) + ' days ago' : left === 0 ? 'today' : left + ' days left'}</span>`; }).join('');
-  const L = O.last, t = L ? (L.days.A + L.days.B + L.days.C + L.days.D) || 1 : 1;
-  const bar = L ? `<div class="bar"><i style="width:${L.days.B / t * 100}%;background:var(--or)"></i><i style="width:${L.days.A / t * 100}%;background:#77777F"></i><i style="width:${L.days.C / t * 100}%;background:var(--pe)"></i><i style="width:${L.days.D / t * 100}%;background:var(--rd)"></i></div>
-    <div class="lg"><span style="--c:var(--or)">Utilized B ${N(L.days.B / t * 100, 0)}%</span><span style="--c:#77777F">Idle A ${N(L.days.A / t * 100, 0)}%</span><span style="--c:var(--pe)">Maintenance C ${N(L.days.C / t * 100, 0)}%</span><span style="--c:var(--rd)">Awaiting repair D ${N(L.days.D / t * 100, 0)}%</span></div>` : '';
-  el.innerHTML = `<div class="tri">
-   <div class="ph"><div class="emb"><i class="ti ti-building-skyscraper"></i></div><h2 class="nm">${esc(CTX.office)}${CTX.fleet ? ' (' + esc(CTX.fleet) + ')' : ''}</h2>
-     <div class="sub">${O.office.region ? 'Region ' + esc(O.office.region) + ' · ' : ''}${esc(O.office.cat || '')}</div>
-     <div class="chips c">${rolesHere().map(r => `<span class="chip on">${esc(r)}</span>`).join('') || '<span class="chip">Viewer</span>'}</div>
-     <div class="list" style="margin-top:18px">${O.officials.slice(0, 4).map(p => `<div class="li"><span class="ic dk"><i class="ti ti-user"></i></span><span class="grow"><b>${esc(p.name)}</b><small>${esc(p.pos)}</small></span></div>`).join('')}</div>
-     <div class="ostats pf">${[['On the register', N(O.onRegister), 'units'], ['Reports on file', N(O.reports.length), O.reports.length === 1 ? 'month' : 'months'], ['Last report', L ? MON[+L.period.slice(5, 7) - 1].slice(0, 3) + ' ' + L.period.slice(0, 4) : 'None', L ? esc(L.status) : 'yet']].map(x => `<div><span>${x[0]}</span><b>${x[1]}</b><small>${x[2]}</small></div>`).join('')}</div></div>
-   <div class="ph org"><div class="hd"><h3><span class="ic"><i class="ti ti-calendar-month"></i></span>Reporting period</h3>${pill(st)}</div>
-     <div class="big">${esc(fmtP(PERIOD))}</div><div class="cap">${cur && cur.prepared ? 'Prepared ' + esc(cur.prepared) : 'ESPMUR Forms 1 to 3 and EDAUR Forms 1 to 3, filed once a month'}</div>
-     <div class="due">${due}</div>
-     <div class="pf" style="display:flex;gap:10px;margin-top:20px;flex-wrap:wrap"><button class="btn wht" id="hOpen"><i class="ti ti-clipboard-text"></i>${st === 'Not started' && O.caps.prepare ? 'Start this month’s report' : 'Open this month’s report'}</button>
-       <span style="display:flex;gap:10px"><button class="btn" id="hPrev" aria-label="Previous month"><i class="ti ti-chevron-left"></i></button><button class="btn" id="hNext" aria-label="Next month"><i class="ti ti-chevron-right"></i></button></span></div></div>
-   ${H.me.national ? `<div class="ph" id="hNat"><div class="hd"><h3><span class="ic"><i class="ti ti-world"></i></span>Fleet nationwide<small>Every unit on the register</small></h3></div><div class="spin" style="min-height:120px"><div><i class="ti ti-loader-2"></i><div>Counting every unit</div></div></div></div>` : `<div class="ph"><div class="hd"><h3><span class="ic"><i class="ti ti-bulldozer"></i></span>Fleet<small>Units on the register for this office</small></h3></div>
-     <div class="big">${CTX.fleet ? (L ? N(L.units) : '0') : N(O.onRegister)}</div><div class="cap">${L ? 'Last report: ' + esc(fmtP(L.period)) + ' · ' + N(L.units) + ' units · ' + esc(L.status) : 'No report on file yet'}</div>${bar}</div>`}
-  </div>
-  <div class="ph attn"><div class="hd"><h3><span class="ic"><i class="ti ti-bulb"></i></span>Recommended actions<small>${H.me.national ? 'Nationwide, office by office' : 'From the last 3 monthly reports of this office'}</small></h3><button class="btn sm" id="hDash"><i class="ti ti-chart-area-line"></i>Open the dashboard</button></div>
-   <div class="acts" id="hActs"><div class="spin" style="min-height:110px"><div><i class="ti ti-loader-2"></i><div>Checking the units</div></div></div></div></div>
-  <div class="ph"><div class="hd"><h3><span class="ic dk"><i class="ti ti-history"></i></span>Reports on file<small>${O.reports.length} shown, newest first, with the figures on record</small></h3></div>
-   <div class="list">${O.reports.map(r => `<button class="li" data-p="${r.period}"><span class="ic dk"><i class="ti ti-file-text"></i></span><span class="grow"><b>${esc(fmtP(r.period))}</b><small>${repFig(r.s)}${r.received ? ' · received ' + esc(r.received) : ''}</small></span>${repBar(r.s)}${pill(r.status)}</button>`).join('') || '<div class="empty"><i class="ti ti-file-off"></i>No reports yet</div>'}</div></div>`;
-  $('#hDash').onclick = () => { DASH.kind = H.me.national ? 'nation' : 'office'; go('dash'); };
-  const hc = { ...CTX }, hs = H.me.national ? { kind: 'nation' } : { kind: 'office', office: hc.office, fleet: hc.fleet || '' };
-  if (H.me.national) cget('getFleet', {}).then(F => { const box = $('#hNat'); if (!box || VIEW !== 'home') return;
-    const here = (F.regions.find(r => r.offices.some(o => o.office === hc.office)) || { offices: [] }).offices.find(o => o.office === hc.office);
-    box.innerHTML = `<div class="hd"><h3><span class="ic"><i class="ti ti-world"></i></span>Fleet nationwide<small>Every unit on the register</small></h3></div>
-      <div class="big">${N(F.total, 0)}</div><div class="cap">units in ${N(F.offices, 0)} offices${here ? ' · ' + N(here.units, 0) + ' at ' + esc(hc.office) : ''}</div>
-      <div class="dlist" style="margin-top:14px">${F.regions.slice(0, 5).map(r => `<div><i style="background:${DCOL.B}"></i>${esc(r.code === 'Other' ? 'Not a reporting office' : rgName(r.code))}<b>${N(r.units, 0)}</b><small>${N(pc(r.units, F.total), 0)}%</small></div>`).join('')}</div>
-      <button class="btn sm pf" id="hAll" style="margin-top:14px"><i class="ti ti-bulldozer"></i>Browse all equipment</button>`;
-    $('#hAll').onclick = () => go('registry'); }).catch(e => { const box = $('#hNat'); if (box) box.innerHTML = `<div class="empty">${esc(e.message)}</div>`; });
-  getDash(hs).then(D => { const box = $('#hActs'); if (!box || VIEW !== 'home' || CTX.office !== hc.office || CTX.fleet !== hc.fleet) return;
-    const A = (D.actions || []).slice(0, 3);
-    box.innerHTML = A.length ? A.map((a, i) => actHtml(a, i, true)).join('') : '<div class="empty">No monthly figures on file yet.</div>';
-    wireActs(box, D); box.querySelectorAll('.act').forEach(x => { x.style.cursor = 'pointer'; x.onclick = e => { if (!e.target.closest('button')) { DASH.kind = H.me.national ? 'nation' : 'office'; go('dash'); } }; });
-  }).catch(e => { const box = $('#hActs'); if (box) box.innerHTML = `<div class="empty">${esc(e.message)}</div>`; });
-  $('#hOpen').onclick = () => go('report');
-  $('#hPrev').onclick = () => { PERIOD = addM(PERIOD, -1); vHome(); };
-  $('#hNext').onclick = () => { PERIOD = addM(PERIOD, 1); vHome(); };
-  $$('#v-home [data-p]').forEach(b => b.onclick = () => { PERIOD = b.dataset.p; show('report'); vReport(CTX.office, CTX.fleet, PERIOD); });
+  const mine = H.due.filter(d => /District/.test(cat) ? +d.day === 5 : /Regional/.test(cat) ? +d.day >= 10 : +d.day === 15), dues = mine.length ? mine : H.due;   // DO 134 Sec. II: district to the RD on the 5th working day; region to BOE on the 10th and 15th
+  const due = PERIOD !== H.period ? '' : dues.map(d => { const dd = new Date(d.date + 'T00:00:00'), left = Math.round((dd - today) / 864e5);
+    return `<div><b>${dd.toLocaleDateString('en-PH', { month: 'short', day: 'numeric' })}</b><span title="${esc(d.what + (d.ref ? ' · ' + d.ref : ''))}">${esc(d.what)}</span><em>${left < 0 ? Math.abs(left) + (left === -1 ? ' day ago' : ' days ago') : left === 0 ? 'today' : left + (left === 1 ? ' day left' : ' days left')}</em></div>`; }).join('');
+  box.innerHTML = `<div class="hd"><h3><span class="ic"><i class="ti ti-calendar-month"></i></span>Reporting period<small>${esc(CTX.office)}${CTX.fleet ? ' (' + esc(CTX.fleet) + ')' : ''}</small></h3>${pill(st)}</div>
+    <div><div class="gxrpm"><div class="big">${esc(fmtP(PERIOD))}</div><span><button class="btn" id="hPrev" aria-label="Previous month"><i class="ti ti-chevron-left"></i></button><button class="btn" id="hNext" aria-label="Next month"><i class="ti ti-chevron-right"></i></button></span></div>
+      <div class="cap">${cur && cur.prepared ? 'Prepared ' + esc(cur.prepared) : 'ESPMUR and EDAUR Forms 1 to 3, filed once a month'}</div></div>
+    ${due ? `<div class="gxdue">${due}</div>` : ''}
+    <div class="gxflw"><div class="gxfl" role="img" aria-label="${esc(done ? 'Step ' + Math.min(done, flow.length) + ' of ' + flow.length + ': ' + st : st)}">${flow.map((f, i) => `<span class="${i < done ? 'on' : ''}" title="${f}"></span>`).join('')}</div><div class="gxflc">${esc(where)}</div></div>
+    <div class="gxrpb"><button class="btn wht" id="hOpen"><i class="ti ti-clipboard-text"></i>${st === 'Not started' && O.caps.prepare ? 'Start this month’s report' : 'Open this month’s report'}</button></div>`;
+  const step = k => { PERIOD = addM(PERIOD, k); title('Home', HM.kind === 'nation' ? 'The fleet at a glance' : 'Your office at a glance'); sbar(); hRep(); hRecs(); };
+  $('#hOpen').onclick = () => go('report'); $('#hPrev').onclick = () => step(-1); $('#hNext').onclick = () => step(1);
+}
+function hActs() {
+  const box = $('#hActs'), D = HM.D; if (!box) return;
+  if (!D) { box.innerHTML = '<div class="spin" style="min-height:110px"><div><i class="ti ti-loader-2"></i><div>Checking the units</div></div></div>'; return; }
+  const A = (D.actions || []).slice(0, 3);
+  box.innerHTML = A.length ? A.map((a, i) => actHtml(a, i, true)).join('') : '<div class="empty">No monthly figures are on file yet, so there is nothing to flag.</div>';
+  wireActs(box, D); box.querySelectorAll('.act').forEach(x => { x.style.cursor = 'pointer'; x.onclick = e => { if (!e.target.closest('button')) { DASH.kind = HM.kind; go('dash'); } }; });
+}
+
+/* Home: the map. One circle per office, sized by the units on its register, coloured by the measure on show; positions come from the PGD only */
+function hOffCol(o, C) {   // the fill of one office's circle; null = a hollow ring (nothing to colour it by)
+  if (HM.by === 'rec') return o.cur ? C.filed : o.w ? C.late : null;
+  if (!o.w) return null;
+  return HM.by === 'rep' ? C.rRep[hBand(hRepS(o.w), H_RP)] : C.rUtil[hBand(o.w.util, H_UT)];
+}
+function hOffTip(o) {
+  const C = hCol(); let h = `<b>${esc(o.o)}</b>` + trow('', 'Units on the register', N(o.n, 0));
+  if (o.w) h += trow(DCOL.B, 'Utilization', N(o.w.util, 1) + '%') + trow(DCOL.av, 'Availability', N(o.w.avail, 1) + '%') + trow(DCOL.D, 'Days in repair', N(hRepS(o.w), 1) + '%') + (o.w.bc != null ? trow(C.bc, 'Benefit per ₱1 of cost', hPeso(o.w.bc)) : '') + trow('', 'Reports used', esc(hSpan(o.w)));
+  else h += trow('', 'Last report', o.last ? esc(fmtP(o.last)) : 'none on file');
+  return h;
+}
+function hMapDrop() {   // take the map away cleanly, also in the middle of a zoom (the library would otherwise finish that zoom on a map that is gone)
+  const m = HM.map; if (!m) return;
+  try { m.stop(); m._animatingZoom = false; m.off(); m.remove(); } catch (x) {}
+  HM.map = null; HM.lay = HM.top = HM.halo = null; HM.mk = {};
+}
+async function hMapStart(key) {
+  const box = $('#hMap'); if (!box) return;
+  if (HM.map && HM.map.getContainer() === box) { hMvSync(); hMapWatch(); hMapPaint(false); hMapExtras(); setTimeout(() => { if (HM.map) HM.map.invalidateSize(false); }, 80); return; }
+  let LF; try { LF = await drLeaflet(); } catch (e) { box.innerHTML = `<div class="empty" style="padding:40px">${esc(e.message)}</div>`; return; }
+  if (!hLive(key) || !document.body.contains(box) || box.classList.contains('leaflet-container')) return;
+  const C = hCol(), coarse = matchMedia('(pointer: coarse)').matches;
+  const m = HM.map = LF.map(box, { zoomSnap: .25, zoomDelta: .5, minZoom: 4, maxBounds: LF.latLngBounds([[-15, 88], [35, 160]]), maxBoundsViscosity: .6, scrollWheelZoom: false, dragging: !coarse });
+  LF.tileLayer(C.lite ? DR_TL_LT : DR_TL_MAP, { attribution: DR_AT_MAP, maxZoom: 19, maxNativeZoom: 16 }).addTo(m);
+  LF.tileLayer(C.lite ? DR_TL_LTL : DR_TL_MAPL, { maxZoom: 19, maxNativeZoom: 16 }).addTo(m);
+  m.attributionControl.setPosition('bottomleft');
+  HM.lay = LF.layerGroup().addTo(m); HM.top = LF.layerGroup().addTo(m); HM.mk = {}; HM.halo = null;
+  m.fitBounds(DR_PH);
+  m.on('click', e => { m.scrollWheelZoom.enable(); hMapClick(e); });   // the wheel zooms the map only after a click on it, so the page still scrolls past it
+  box.addEventListener('mouseleave', () => { if (HM.map === m) m.scrollWheelZoom.disable(); vtip(); });
+  hMvSync(); hMapWatch(); hMapPaint(true); hMapExtras();
+  setTimeout(() => { if (HM.map === m) { m.invalidateSize(false); hMapFit(); } }, 250);   // let the page finish laying out, then measure the map again
+}
+function hMapWatch() {
+  if (!window.ResizeObserver) return; if (HM.ro) HM.ro.disconnect();
+  const w = $('.gxmw'); if (!w) return;
+  HM.ro = new ResizeObserver(() => { clearTimeout(HM.rot); HM.rot = setTimeout(() => { if (HM.map && $('#hMap')) HM.map.invalidateSize(false); }, 140); }); HM.ro.observe(w);
+}
+function hMvSync() {   // on a touch screen one finger scrolls the page; the button lets the same finger move the map instead
+  const b = $('#hMv'), m = HM.map; if (!b || !m) return;
+  b.hidden = !matchMedia('(pointer: coarse)').matches; const on = m.dragging.enabled();
+  b.classList.toggle('on', on); b.innerHTML = on ? '<i class="ti ti-lock"></i>Lock the map' : '<i class="ti ti-hand-move"></i>Move the map';
+  b.onclick = () => { if (m.dragging.enabled()) m.dragging.disable(); else m.dragging.enable(); hMvSync(); };
+}
+function hMapPaint(fit) {
+  const m = HM.map, G = HM.G, LF = window.L; if (!m || !G || !LF || !HM.lay) return;
+  const C = hCol(), nat = G.kind === 'nation';
+  HM.lay.clearLayers(); HM.mk = {}; HM.halo = null;
+  const offs = G.offices.filter(o => o.ll).sort((a, b) => b.n - a.n), nMax = Math.max(1, ...offs.map(o => o.n));   // largest first, so a small circle is never hidden under a big one
+  const k = Math.max(.62, Math.min(1, m.getSize().x / 460));   // a small map gets smaller circles
+  HM.rad = n => k * (3.5 + 15 * Math.sqrt(n / nMax));
+  if (G.border && G.border.length > 2) LF.polygon(G.border, { color: C.ink, weight: 1.5, opacity: .75, dashArray: '5 4', fillColor: DCOL.B, fillOpacity: .1, interactive: false }).addTo(HM.lay);
+  offs.forEach(o => {
+    const fill = nat ? hOffCol(o, C) : DCOL.B, r = HM.rad(o.n);
+    const mk = LF.circleMarker(o.ll, fill ? { radius: r, color: C.ring, weight: 2, fillColor: fill, fillOpacity: 1 } : { radius: r, color: C.mute, weight: 2, fillColor: C.ring, fillOpacity: .55 });
+    mk.hollow = !fill;
+    mk.on('mouseover mousemove', e => vtip(e.originalEvent, hOffTip(o))).on('mouseout', () => vtip());
+    if (nat) mk.on('click', e => { LF.DomEvent.stopPropagation(e); HM.map.scrollWheelZoom.enable(); hSelect(o.o); });
+    if (!nat) mk.bindTooltip(N(o.n, 0) + ' units on the register', { permanent: true, direction: 'top', offset: [0, -r - 2], className: 'gxtt' });
+    mk.addTo(HM.lay); HM.mk[o.o] = mk;
+  });
+  hMapDim(); hMapHalo();
+  if (fit) hMapFit();
+}
+function hMapExtras() {   // real positions, where there are any: what inspectors logged on site, and the dredgers
+  const m = HM.map, G = HM.G, LF = window.L; if (!m || !G || !LF || !HM.top) return;
+  const C = hCol(), key = HM.key; HM.top.clearLayers();
+  (G.field || []).forEach(f => {
+    const mk = LF.circleMarker(f.ll, { radius: 5, color: C.ring, weight: 2, fillColor: C.ink, fillOpacity: 1 }).addTo(HM.top);
+    mk.on('mouseover mousemove', e => vtip(e.originalEvent, `<b>${esc(f.eq)}</b>${trow('', 'Seen at', esc(f.site || 'the pinned spot'))}${trow('', 'Status', esc(f.st || 'not given'))}${trow('', 'On', esc(fuWhen(f.at)))}`)).on('mouseout', () => vtip());
+    mk.on('click', e => { LF.DomEvent.stopPropagation(e); vtip(); fieldDlg(f.id); });
+  });
+  const ships = R => { if (!hLive(key) || HM.map !== m || !R || !R.list) return; HM.drs = R; let n = 0;
+    R.list.forEach(x => { const w = drNow(x, R.today); if (!drOk(w) || (G.kind === 'office' && w.office !== CTX.office)) return; n++;
+      const mk = LF.marker([+w.lat, +w.lng], { icon: LF.divIcon({ className: 'gxdr', html: '<span><i class="ti ti-ship"></i></span>', iconSize: [26, 26], iconAnchor: [13, 13] }), keyboard: true, title: x.name || x.id }).addTo(HM.top);
+      mk.on('mouseover', e => vtip(e.originalEvent, `<b>${esc(x.name || x.id)}</b>${trow('', 'At', esc(w.site || 'its last logged spot'))}${trow('', 'Status', esc(w.status || 'not given'))}${trow('', 'Office', esc(hShort(w.office || '')))}`)).on('mouseout', () => vtip());
+      mk.on('click', e => { LF.DomEvent.stopPropagation(e); vtip(); DRM.sel = x.id; go('dredgers'); }); });
+    HM.ships = n; hLegend(); };
+  cget('getDredgers').then(ships, () => {});
+}
+function hMapDim(hover) {   // a region in focus: the offices of the others step back
+  const k = hover || HM.rg, G = HM.G; if (!G) return;
+  G.offices.forEach(o => { const mk = HM.mk[o.o]; if (!mk) return; const off = !!k && o.r !== k; mk.setStyle({ opacity: off ? .22 : 1, fillOpacity: off ? .1 : mk.hollow ? .55 : 1 }); });
+}
+function hMapHalo() {   // an orange ring around the office in the side panel
+  const LF = window.L; if (!HM.map || !LF || !HM.lay) return;
+  if (HM.halo) { HM.lay.removeLayer(HM.halo); HM.halo = null; }
+  const o = HM.sel && HM.G && HM.G.offices.find(x => x.o === HM.sel); if (!o || !o.ll) return;
+  HM.halo = LF.circleMarker(o.ll, { radius: HM.rad(o.n) + 5, color: DCOL.B, weight: 3, fill: false, interactive: false }).addTo(HM.lay);
+  if (HM.mk[o.o]) HM.mk[o.o].bringToFront();
+}
+function hMapFit() {
+  const m = HM.map, G = HM.G; if (!m) return;
+  if (!G) { m.fitBounds(DR_PH); return; }
+  const pts = G.offices.filter(o => o.ll && (!HM.rg || o.r === HM.rg)).map(o => o.ll);
+  if (G.border && G.border.length > 2) m.fitBounds(G.border, { padding: [30, 30], maxZoom: 11 });
+  else if (pts.length > 1) m.fitBounds(pts, { padding: HM.rg ? [46, 46] : [16, 16], maxZoom: 10 });
+  else if (pts.length) m.setView(pts[0], 9);
+  else m.fitBounds(DR_PH);
+}
+function hMapClick(e) {   // a click on open map: on a touch screen the nearest circle within a finger's width still counts; otherwise the selection is let go
+  const m = HM.map, G = HM.G; if (!G || G.kind !== 'nation') return;
+  let near = null, nd = 1e9;
+  if (matchMedia('(pointer: coarse)').matches) G.offices.forEach(o => { if (!o.ll) return; const p = m.latLngToContainerPoint(o.ll), d = Math.hypot(p.x - e.containerPoint.x, p.y - e.containerPoint.y) - HM.rad(o.n); if (d < nd) { nd = d; near = o; } });
+  hSelect(near && nd <= 16 ? near.o : '');
+}
+function hSelect(o, show) {
+  HM.sel = o || ''; vtip(); hPanel(); hMapHalo(); hMapTable(false);
+  const mk = HM.sel && HM.mk[HM.sel]; if (!mk || !HM.map) return;
+  HM.map.panInside(mk.getLatLng(), { padding: [34, 34] });   // only as far as needed to bring the circle into view
+  if (show) { const c = $('.gxmapc'); if (c && c.scrollIntoView) c.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'nearest' }); }
+}
+function hRegion(k) { HM.rg = k || ''; HM.sel = ''; hPanel(); hMapDim(); hMapHalo(); hMapFit(); }
+function hPanel() {   // beside the map: the regions ranked, then the offices of one region, then one office
+  const b = $('#hMp'), G = HM.G; if (!b) return;
+  if (!G) return hWait(b, 'Placing every office');
+  const C = hCol(), by = HM.by;
+  if (G.kind !== 'nation') {   // one office: what it holds, by type of equipment
+    const T = G.types || [], n = T.reduce((t, x) => t + x.n, 0), top = T.slice(0, 18), rest = T.slice(18), mx = Math.max(1, ...top.map(t => t.n));
+    b.innerHTML = `<h4><span>On the register · ${N(n, 0)} units</span></h4><div class="gxrg">${top.map((t, i) => `<button class="gxrr of" data-ty="${i}" title="${esc(t.name || t.code)}"><span class="gxn">${esc(t.name || (t.code === '(no type)' ? 'No type on the register' : t.code))}</span><span class="tr"><i style="width:${t.n / mx * 100}%;background:${DCOL.B}"></i></span><b>${N(t.n, 0)}</b></button>`).join('') || '<div class="empty">No unit on the register of this office.</div>'}</div>
+      ${rest.length ? `<p class="gxnt">and ${N(rest.length, 0)} more type${rest.length > 1 ? 's' : ''} with ${N(rest.reduce((t, x) => t + x.n, 0), 0)} units</p>` : ''}
+      <div class="gxbt"><button class="btn sm pri" id="hUnits"><i class="ti ti-bulldozer"></i>Open every unit</button></div>`;
+    b.querySelectorAll('[data-ty]').forEach(x => x.onclick = () => { const t = top[+x.dataset.ty]; unitListDlg({ type: t.code, office: CTX.office }, t.name || t.code, 'Type ' + t.code + ' · ' + CTX.office); });
+    $('#hUnits').onclick = () => { FL.q = ''; FL.region = ''; FL.office = CTX.office; go('registry'); };
+    return;
+  }
+  const sel = HM.sel && G.offices.find(o => o.o === HM.sel);
+  if (sel) {
+    const how = { pgd: 'Shown at the latitude and longitude in the PGD.', area: 'Shown at the centre of its district on the PGD map.', near: 'Shown beside the district named in its PGD address.', region: 'Shown in the middle of its region.' }[sel.how] || 'This office could not be placed on the map.';
+    const w = sel.w, f = sel.f;
+    b.innerHTML = `<h4><span>${esc(rgName(sel.r))}</span><button data-back><i class="ti ti-arrow-left"></i> ${HM.rg ? esc(rgName(HM.rg)) : 'All regions'}</button></h4>
+      <div class="gxoc"><b class="gxn">${esc(sel.o)}</b><small>${esc(sel.c || '')}</small>
+        <div class="gxkv"><span>Units on the register</span><strong>${N(sel.n, 0)}</strong>
+          <span>Latest report</span><strong>${sel.last ? esc(fmtP(sel.last)) : 'None on file'}</strong>
+          ${w ? `<span>Utilization</span><strong>${N(w.util, 1)}%</strong><span>Availability</span><strong>${N(w.avail, 1)}%</strong><span>Days in repair</span><strong>${N(hRepS(w), 1)}%</strong><span>Benefit per ₱1 of cost</span><strong>${hPeso(w.bc)}</strong>` : ''}
+          ${f ? `<span>Waiting for repair, ${esc(shortP(f.p))}</span><strong>${N(f.down, 0)} of ${N(f.units, 0)} units</strong>` : ''}</div>
+        <div class="gxbt"><button class="btn sm pri" data-a="units"><i class="ti ti-bulldozer"></i>Its units</button><button class="btn sm" data-a="dash"><i class="ti ti-chart-area-line"></i>Its dashboard</button></div>
+        <p class="gxnt">${w ? 'Rates are from its ' + (w.months === 1 ? 'one report of ' + esc(shortP(w.to)) : w.months + ' reports of ' + esc(hSpan(w))) + '. ' : sel.last ? 'Its last report is older than ' + esc(fmtP(G.from)) + ', so no rate is shown. ' : ''}${how}</p></div>`;
+    b.querySelector('[data-back]').onclick = () => { HM.sel = ''; hPanel(); hMapHalo(); hMapTable(false); };
+    b.querySelector('[data-a="units"]').onclick = () => { FL.q = ''; FL.region = sel.r; FL.office = sel.o; go('registry'); };
+    b.querySelector('[data-a="dash"]').onclick = () => { setCtx({ office: sel.o, fleet: '' }); DASH.kind = 'office'; go('dash'); };
+    return;
+  }
+  const lab = by === 'util' ? 'Utilization' : by === 'rep' ? 'Days in repair' : 'Reports in';
+  if (HM.rg) {   // the offices of one region
+    const L = G.offices.filter(o => o.r === HM.rg).map(o => ({ o, v: by === 'rec' ? (o.cur ? 2 : o.w ? 1 : 0) : o.w ? (by === 'rep' ? hRepS(o.w) : o.w.util) : null }))
+      .sort((a, b2) => (b2.v == null ? -1 : b2.v) - (a.v == null ? -1 : a.v) || b2.o.n - a.o.n), mx = Math.max(1, ...L.map(x => x.v || 0));
+    b.innerHTML = `<h4><span>${esc(rgName(HM.rg))} · ${esc(lab)}</span><button data-back><i class="ti ti-arrow-left"></i> All regions</button></h4><div class="gxrg">${L.map((x, i) => {
+      const c = hOffCol(x.o, C);
+      return by === 'rec' ? `<button class="gxrr st" data-of="${i}"><span class="gxn">${esc(hShort(x.o.o))}</span><b><i class="dot${c ? '' : ' ho'}" style="${c ? 'background:' + c : 'color:' + C.mute}"></i>${x.o.last ? esc(shortP(x.o.last)) : 'none'}</b></button>`
+        : `<button class="gxrr of" data-of="${i}"><span class="gxn">${esc(hShort(x.o.o))}</span><span class="tr">${x.v == null ? '<i class="ho" style="width:10px"></i>' : `<i style="width:${x.v / mx * 100}%;background:${c}"></i>`}</span><b>${x.v == null ? '—' : N(x.v, by === 'rep' ? 1 : 0) + '%'}</b></button>`; }).join('')}</div>`;
+    b.querySelector('[data-back]').onclick = () => hRegion('');
+    b.querySelectorAll('[data-of]').forEach(x => { const o = L[+x.dataset.of].o; x.onclick = () => hSelect(o.o); x.onpointermove = e => vtip(e, hOffTip(o)); x.onpointerleave = () => vtip(); });
+    return;
+  }
+  const R = G.regions.map(r => ({ r, v: by === 'util' ? r.util : by === 'rep' ? (r.avail == null ? null : Math.round((100 - r.avail) * 10) / 10) : pc(r.filed, r.offices) }))
+    .sort((a, b2) => (b2.v == null ? -1 : b2.v) - (a.v == null ? -1 : a.v) || b2.r.n - a.r.n), mx = Math.max(1, ...R.map(x => x.v || 0));
+  b.innerHTML = `<h4><span>By region · ${esc(lab)}</span></h4><div class="gxrg">${R.map((x, i) => {
+    const c = by === 'rec' ? C.filed : x.v == null ? '' : by === 'rep' ? C.rRep[hBand(x.v, H_RP)] : C.rUtil[hBand(x.v, H_UT)];
+    return `<button class="gxrr" data-rg="${i}"><span class="gxn">${esc(rgName(x.r.k) || 'No region')}</span><span class="tr">${x.v == null ? '<i class="ho" style="width:10px"></i>' : x.v ? `<i style="width:${x.v / mx * 100}%;background:${c}"></i>` : ''}</span><b>${by === 'rec' ? x.r.filed + ' of ' + x.r.offices : x.v == null ? '—' : N(x.v, by === 'rep' ? 1 : 0) + '%'}</b></button>`; }).join('')}</div>
+    <p class="gxnt gxhint">${by === 'rec' ? 'Offices with a report for ' + esc(shortP(G.period)) + ' or later. ' : ''}Select a region or a circle to look closer.</p>`;
+  b.querySelectorAll('[data-rg]').forEach(x => { const r = R[+x.dataset.rg].r;
+    x.onclick = () => { vtip(); hRegion(r.k); };
+    x.onpointermove = e => { if (e.pointerType === 'mouse') hMapDim(r.k); vtip(e, `<b>${esc(rgName(r.k) || 'No region')}</b>${trow('', 'Units on the register', N(r.n, 0))}${trow('', 'Offices', N(r.offices, 0))}${trow(C.filed, 'Filed for ' + shortP(G.period) + ' or later', N(r.filed, 0))}${r.any ? trow(DCOL.B, 'Utilization', N(r.util, 1) + '%') + trow(DCOL.av, 'Availability', N(r.avail, 1) + '%') + (r.bc != null ? trow(C.bc, 'Benefit per ₱1 of cost', hPeso(r.bc)) : '') : trow('', 'Reports since ' + shortP(G.from), 'none')}`); };
+    x.onpointerleave = () => { hMapDim(); vtip(); }; });
+}
+function hLegend() {   // on the map, top right (open sea in the first view); below the map on a narrow screen
+  const lg = $('#hLg'), G = HM.G; if (!lg) return; if (!G) { lg.innerHTML = ''; lg.hidden = true; return; }
+  const C = hCol(), nat = G.kind === 'nation', since = G.from ? shortP(G.from) : '';
+  const row = (c, t) => `<span><i class="dot" style="background:${c}"></i>${esc(t)}</span>`;
+  const ramp = (cols, labs) => cols.map((c, i) => row(c, labs[i])).reverse().join('');
+  const hollow = `<span><i class="dot ho" style="color:${C.mute}"></i>${since ? 'No report since ' + esc(since) : 'No report on file'}</span>`;
+  const d = n => Math.round(HM.rad(n) * 2), size = `<span class="sz"><i style="width:${d(100)}px;height:${d(100)}px"></i>100<i style="width:${d(1000)}px;height:${d(1000)}px"></i>1,000 units</span>`;
+  const extra = ((G.field || []).length ? `<span><i class="dot" style="background:${C.ink};width:9px;height:9px"></i>Seen on site</span>` : '') + (HM.ships ? '<span><i class="ti ti-ship"></i>Dredger</span>' : '');
+  lg.hidden = false;
+  lg.innerHTML = !nat ? `${row(DCOL.B, 'Units on your register')}${G.border ? `<span><i class="ln" style="border-color:${C.ink}"></i>Your district (PGD)</span>` : ''}${extra}`
+    : HM.by === 'rec' ? `<b>Latest report</b>${row(C.filed, shortP(G.period) + ' or later')}${row(C.late, 'Since ' + since)}${hollow}${size}${extra}`
+    : HM.by === 'rep' ? `<b>Days in repair</b>${ramp(C.rRep, ['under 1%', '1 to 4%', '5 to 9%', '10 to 19%', '20% and over'])}${hollow}${size}${extra}`
+    : `<b>Utilization</b>${ramp(C.rUtil, ['under 30%', '30 to 39%', '40 to 49%', '50 to 59%', '60% and over'])}${hollow}${size}${extra}`;
+}
+function hNote() {
+  const el = $('#hNote'), G = HM.G; if (!el) return; if (!G) { el.textContent = ''; return; }
+  if (G.kind !== 'nation') { el.textContent = 'The DO 134 forms carry no coordinates for a unit, so units are counted at the office that holds them. A field update from an inspector adds the real spot of a unit. The outline is your district on the PGD map.'; return; }
+  const off = G.fleet.total - G.fleet.placed, lost = G.offices.filter(o => !o.ll).length, typed = G.offices.filter(o => o.how === 'pgd').length;
+  el.textContent = 'Units are counted at the office that holds them, because the DO 134 forms carry no coordinates for a unit. ' + (typed ? N(typed, 0) + ' offices sit at the latitude and longitude in the PGD; the rest sit' : 'Each circle sits') + ' at the centre of its district on the PGD map, regional offices beside the district named in their address.'
+    + ' The colour is each office over its last 12 monthly reports since ' + fmtP(G.from) + '.' + (off > 0 ? ' ' + N(off, 0) + ' units on the register carry no office of the PGD and are not drawn.' : '') + (lost ? ' ' + N(lost, 0) + ' offices could not be placed.' : '');
+}
+function hMapTable(redraw) {   // the same map, as a table
+  const t = $('#hTw'), G = HM.G; if (!t || t.hidden || !G) return;
+  if (redraw || !t.innerHTML) {
+    const L = G.offices.slice().sort((a, b) => b.n - a.n);
+    t.innerHTML = `<div class="gxtw"><table class="tview"><thead><tr><th>Office</th><th>Region</th><th>Units</th><th>Utilization</th><th>Days in repair</th><th>Benefit per ₱1</th><th>Latest report</th></tr></thead><tbody>${L.map(o => `<tr data-o="${esc(o.o)}"><td><button class="tbtn" data-to="${esc(o.o)}">${esc(hShort(o.o))}</button></td><td>${esc(rgName(o.r))}</td><td>${N(o.n, 0)}</td><td>${o.w ? N(o.w.util, 1) + '%' : '—'}</td><td>${o.w ? N(hRepS(o.w), 1) + '%' : '—'}</td><td>${o.w ? hPeso(o.w.bc) : '—'}</td><td>${o.last ? esc(shortP(o.last)) : 'none'}</td></tr>`).join('')}</tbody></table></div>`;
+    t.querySelectorAll('[data-to]').forEach(x => x.onclick = () => hSelect(x.dataset.to, true));
+  }
+  t.querySelectorAll('tr[data-o]').forEach(r => r.classList.toggle('on', r.dataset.o === HM.sel));
+}
+
+/* Home: the charts */
+function hNice(mx, n) {   // a round top for an axis: n steps, or one or two more when that hugs the largest value better
+  const S = [.05, .1, .2, .25, .5, 1, 2, 2.5, 5, 10, 20, 25, 50, 100, 200, 250, 500, 1000, 2500, 5000]; let best = null;
+  (n === 4 ? [4] : [n, n + 1, n + 2]).forEach(k => { const s = S.find(x => x * k >= mx) || Math.ceil(mx / k); if (!best || s * k < best.top - 1e-9) best = { step: s, top: s * k, n: k }; });
+  return best;
+}
+function hTrend(anim) {
+  const b = $('#hT1'), D = HM.D; if (!b) return;
+  if (!D) return hWait(b); if (D.none) return hNone(b);
+  const K = D.kpi, P = K.prev, d = P ? Math.round((K.util - P.util) * 10) / 10 : null, pm = P ? MON[+P.period.slice(5, 7) - 1] : '';
+  b.innerHTML = `<p class="gxins"><b>${N(K.util, 1)}%</b> of unit-days were worked in ${esc(fmtP(K.period))}${d == null ? '' : d ? ', ' + (d > 0 ? 'up ' : 'down ') + N(Math.abs(d), 1) + ' points from ' + pm : ', the same as ' + pm}. Units were ready on <b>${N(K.avail, 1)}%</b> of days.</p>
+    <div class="klg"><span><i style="background:${DCOL.B}"></i>Utilization: days worked</span><span><i style="background:${DCOL.av}"></i>Availability: worked or on standby</span></div>
+    <div class="chart" id="hT1c"></div><button class="tbtn" id="hT1b"><i class="ti ti-table"></i>Show as table</button><div id="hT1t" hidden></div>`;
+  lineChart($('#hT1c'), D.trend, anim);
+  hTable($('#hT1b'), $('#hT1t'), ['Month', 'Utilization', 'Availability', 'Units'], () => D.trend.slice().reverse().map(t => [esc(fmtP(t.p)), N(t.util, 1) + '%', N(t.avail, 1) + '%', N(t.units, 0)]));
+}
+function hBc(anim) {
+  const b = $('#hT2'), D = HM.D; if (!b) return;
+  if (!D) return hWait(b); if (D.none) return hNone(b);
+  const K = D.kpi, C = hCol(), T = D.trend.map(t => ({ p: t.p, v: t.bc, t }));
+  if (!T.some(x => x.v != null)) return hNone(b, 'Too few unit lines carry a rental rate to work out the ratio.');
+  b.innerHTML = `<p class="gxins">${K.bc == null ? 'Too few unit lines carry a rental rate to work out the ratio for ' + esc(fmtP(K.period)) + '.' : 'Every ₱1 of cost returned <b>' + hPeso(K.bc) + '</b> in ' + esc(fmtP(K.period)) + ', ' + (K.bc > 2 ? 'above' : 'below') + ' the DO 134 ideal of more than ₱2.00.'}</p>
+    <div class="klg"><span><i style="background:${C.bc}"></i>Benefits ÷ (disbenefit + cost)</span><span><i class="dash"></i>DO 134 ideal: above 2</span></div>
+    <div class="chart" id="hT2c"></div><button class="tbtn" id="hT2b"><i class="ti ti-table"></i>Show as table</button><div id="hT2t" hidden></div>`;
+  hLine($('#hT2c'), T, { color: C.bc, ref: 2, refLabel: 'Ideal: above ₱2', fmt: hPeso, axis: v => '₱' + N(v, 2), anim, name: 'Benefit per ₱1 of cost', label: 'Benefit for every peso of cost by month',
+    tip: x => trow('', 'Benefits', hMoney(x.t.I)) + trow('', 'Disbenefit', hMoney(x.t.J)) + trow('', 'Cost', hMoney(x.t.L)) });
+  hTable($('#hT2b'), $('#hT2t'), ['Month', 'Benefit per ₱1', 'Benefits', 'Disbenefit', 'Cost'], () => D.trend.slice().reverse().map(t => [esc(fmtP(t.p)), hPeso(t.bc), hMoney(t.I), hMoney(t.J), hMoney(t.L)]));
+}
+function hLine(el, T, o) {   // one measure by month, read against a dashed mark; months with no value leave a gap
+  const W = Math.max(280, el.clientWidth), Hh = W < 520 ? 210 : 250, pl = 46, pr = 58, pt = 14, pb = 30, iw = W - pl - pr, ih = Hh - pt - pb, li = T.length - 1;
+  const vals = T.map(d => d.v).filter(v => v != null), med = hMed(vals), mxv = Math.max(o.ref || 0, ...vals);
+  const capv = med > 0 && mxv > med * 5 ? Math.max(med * 3, (o.ref || 0) * 1.5) : mxv, top = hNice(capv * 1.08, 4).top;   // one freak month must not flatten all the others
+  const x = i => pl + (T.length < 2 ? iw / 2 : i * iw / li), y = v => pt + ih - Math.min(v, top) / top * ih;
+  let d = '', pen = false, dots = '', offs = '';
+  T.forEach((p, i) => { if (p.v == null) { pen = false; return; } d += (pen ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(p.v).toFixed(1); pen = true;
+    if ((i === 0 || T[i - 1].v == null) && (i === li || T[i + 1].v == null) && i !== li) dots += `<circle cx="${x(i)}" cy="${y(p.v)}" r="2.5" fill="${o.color}"/>`;
+    if (p.v > top) offs += `<path d="M${x(i) - 4} ${pt + 7}L${x(i)} ${pt}L${x(i) + 4} ${pt + 7}Z" fill="${o.color}"/>`; });
+  const grid = [0, 1, 2, 3, 4].map(k => { const v = top / 4 * k; return `<line class="gl" x1="${pl}" x2="${W - pr}" y1="${y(v)}" y2="${y(v)}"/><text class="ax" x="${pl - 8}" y="${y(v) + 4}" text-anchor="end">${o.axis(v)}</text>`; }).join('');
+  const step = Math.max(1, Math.ceil(T.length / (W < 520 ? 4 : 8)));
+  const xl = T.map((p, i) => (i === li || (i % step === 0 && li - i >= step * .6)) ? `<text class="ax" x="${x(i)}" y="${Hh - 8}" text-anchor="middle">${esc(shortP(p.p))}</text>` : '').join('');
+  const head = vals.slice(0, Math.max(1, Math.ceil(vals.length / 3))), below = o.ref != null && head.reduce((t, v) => t + v, 0) / head.length > o.ref;   // the label goes on the side of the mark the line is not on
+  const ref = o.ref == null ? '' : `<line class="rf" x1="${pl}" x2="${W - pr}" y1="${y(o.ref)}" y2="${y(o.ref)}"/>`, refl = o.ref == null ? '' : `<text class="rfl hal" x="${pl + 6}" y="${y(o.ref) + (below ? 14 : -6)}">${esc(o.refLabel)}</text>`;
+  const L = T[li], a = o.anim ? ' draw' : '', f = o.anim ? ' class="fade"' : '';
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${Hh}" width="${W}" height="${Hh}" role="img" aria-label="${esc(o.label)}">${grid}${xl}${ref}
+    <path class="ln${a}" d="${d}" stroke="${o.color}"/><g${f}>${dots}${offs}${L.v == null ? '' : `<circle class="gring" cx="${x(li)}" cy="${y(L.v)}" r="4.5" fill="${o.color}"/><text class="el" x="${x(li) + 10}" y="${y(L.v) + 4}">${o.fmt(L.v)}</text>`}</g>${refl}
+    <line class="xh" x1="0" x2="0" y1="${pt}" y2="${pt + ih}"/><rect class="hit" x="${pl - 12}" y="0" width="${iw + 24}" height="${Hh}"/></svg>`;
+  el.querySelectorAll('.ln').forEach(p => p.style.setProperty('--len', Math.ceil(p.getTotalLength())));
+  const svg = el.querySelector('svg'), xh = el.querySelector('.xh'), hit = el.querySelector('.hit');
+  const mv = e => { const r = svg.getBoundingClientRect(), sx = (e.clientX - r.left) * W / r.width, i = Math.max(0, Math.min(li, Math.round((sx - pl) / (T.length < 2 ? 1 : iw / li)))), p = T[i];
+    xh.setAttribute('x1', x(i)); xh.setAttribute('x2', x(i)); xh.style.opacity = 1;
+    vtip(e, `<b>${esc(fmtP(p.p))}</b>${p.v == null ? trow('', o.name, 'not enough rated lines') : trow(o.color, o.name, o.fmt(p.v)) + (o.tip ? o.tip(p) : '')}`); };
+  hit.onpointermove = mv; hit.onpointerdown = mv; hit.onpointerleave = () => { xh.style.opacity = 0; vtip(); };
+}
+function hAge(anim) {
+  const b = $('#hT3'), G = HM.G; if (!b) return;
+  if (!G) return hWait(b); if (!G.age) return hNone(b);
+  const C = hCol(), B = G.age.bands, live = B.filter(x => x.lines > 0), s = $('#hT3S');
+  if (s) s.textContent = 'By age of unit, ' + shortP(G.from) + ' to ' + shortP(G.period);
+  if (!live.length) return hNone(b, 'No unit in these reports has a year on the register.');
+  const yg = live[0], old = live[live.length - 1], r = G.age.r;
+  const two = live.length > 1 ? `Units aged ${H_AGE[B.indexOf(old)]} spent <b>${N(old.repair, 1)}%</b> of their days in repair${old.bc != null ? ' and returned <b>' + hPeso(old.bc) + '</b> per ₱1' : ''}; units aged ${H_AGE[B.indexOf(yg)]}, ${N(yg.repair, 1)}%${yg.bc != null ? ' and ' + hPeso(yg.bc) : ''}.` : `Every unit with a year on the register is aged ${H_AGE[B.indexOf(yg)]}.`;
+  b.innerHTML = `<p class="gxins">${two}${r && r.repair != null ? ' Unit by unit, age and repair time ' + hLink(r.repair) + ' (r = ' + hSign(r.repair) + ', ' + N(r.n, 0) + ' units).' : ''}</p>
+    <div class="gxsm"><div><h4>Share of days in repair</h4><div class="chart" id="hT3a"></div></div><div><h4>Benefit for every ₱1 of cost</h4><div class="chart" id="hT3b"></div></div>
+      <div class="axt">Age of unit in years${G.age.unknown ? ' · ' + N(G.age.unknown, 0) + ' units with no year on the register are left out' : ''}</div></div>
+    <button class="tbtn" id="hT3n"><i class="ti ti-table"></i>Show as table</button><div id="hT3t" hidden></div>`;
+  const tipOf = x => `<b>Aged ${esc(H_AGE[B.indexOf(x)])}</b>${trow('', 'Units in ' + shortP(G.period), N(x.units, 0))}${trow(DCOL.D, 'Days in repair', N(x.repair, 1) + '%')}${trow(DCOL.B, 'Utilization', N(x.util, 1) + '%')}${trow(C.bc, 'Benefit per ₱1 of cost', hPeso(x.bc))}`;
+  const lab = ['≤5', '6–10', '11–15', '16–19', '20+'];
+  hBars($('#hT3a'), B.map((x, i) => ({ label: lab[i], v: x.lines ? x.repair : null, tip: tipOf(x) })), { color: DCOL.D, fmt: v => N(v, 1) + '%', axis: v => N(v, 0) + '%', anim, label: 'Share of days in repair by age of unit' });
+  hBars($('#hT3b'), B.map((x, i) => ({ label: lab[i], v: x.lines ? x.bc : null, tip: tipOf(x) })), { color: C.bc, fmt: v => N(v, 2), axis: v => '₱' + N(v, 0), ref: 2, refLabel: 'Ideal: above ₱2', anim, label: 'Benefit for every peso of cost by age of unit' });
+  hTable($('#hT3n'), $('#hT3t'), ['Age of unit', 'Units', 'Days in repair', 'Utilization', 'Benefit per ₱1'], () => B.map((x, i) => [esc(H_AGE[i]), N(x.units, 0), x.lines ? N(x.repair, 1) + '%' : '—', x.lines ? N(x.util, 1) + '%' : '—', x.lines ? hPeso(x.bc) : '—']));
+}
+function hBars(el, items, o) {   // a few bars side by side, each with its value on top
+  const W = Math.max(150, el.clientWidth), Hh = 220, pl = 36, pr = 4, pt = 22, pb = 24, iw = W - pl - pr, ih = Hh - pt - pb;
+  const ax = hNice(Math.max(o.ref || 0, ...items.map(d => d.v || 0)) * 1.08 || 1, 2), top = ax.top, y = v => pt + ih - Math.min(v, top) / top * ih;
+  const band = iw / items.length, bw = Math.min(38, band * .62);
+  const rt = (x0, y0, w, h, r) => { r = Math.min(r, h, w / 2); return `M${x0} ${y0 + h}V${y0 + r}Q${x0} ${y0} ${x0 + r} ${y0}H${x0 + w - r}Q${x0 + w} ${y0} ${x0 + w} ${y0 + r}V${y0 + h}Z`; };
+  const grid = Array.from({ length: ax.n + 1 }, (z, k) => ax.step * k).map(v => `<line class="gl" x1="${pl}" x2="${W - pr}" y1="${y(v)}" y2="${y(v)}"/><text class="ax" x="${pl - 6}" y="${y(v) + 4}" text-anchor="end">${o.axis(v)}</text>`).join('');
+  const cx = i => pl + band * i + (band - bw) / 2;
+  const bars = items.map((d, i) => { if (d.v == null) return ''; const h = Math.max(1.5, y(0) - y(d.v)); return `<g class="${o.anim ? 'grow' : ''}" style="animation-delay:${i * 0.05}s"><path class="gb" data-i="${i}" d="${rt(cx(i), y(0) - h, bw, h, 4)}" fill="${o.color}"/></g>`; }).join('');
+  const labs = items.map((d, i) => `${d.v == null ? `<text class="ax" x="${cx(i) + bw / 2}" y="${y(0) - 6}" text-anchor="middle">none</text>` : `<text class="el hal${o.anim ? ' fade' : ''}" x="${cx(i) + bw / 2}" y="${y(d.v) - 6}" text-anchor="middle">${o.fmt(d.v)}</text>`}
+      <text class="ax" x="${cx(i) + bw / 2}" y="${Hh - 7}" text-anchor="middle">${esc(d.label)}</text><rect class="hit" data-i="${i}" x="${pl + band * i}" y="0" width="${band}" height="${Hh - pb}"/>`).join('');
+  const ref = o.ref == null ? '' : `<line class="rf" x1="${pl}" x2="${W - pr}" y1="${y(o.ref)}" y2="${y(o.ref)}"/>`;
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${Hh}" width="${W}" height="${Hh}" role="img" aria-label="${esc(o.label)}">${grid}${bars}${ref}${labs}</svg>${o.ref == null ? '' : `<div class="klg gxk1"><span><i class="dash"></i>${esc(o.refLabel)}</span></div>`}`;
+  const svg = el.querySelector('svg');
+  el.querySelectorAll('.hit').forEach(h => { const i = h.dataset.i, d = items[+i];
+    h.onpointermove = e => { svg.classList.add('dim'); el.querySelectorAll('.gb').forEach(p => p.classList.toggle('on', p.dataset.i === i)); vtip(e, d.tip); };
+    h.onpointerleave = () => { svg.classList.remove('dim'); vtip(); }; });
+}
+function hScat(anim) {
+  const b = $('#hSc'), G = HM.G; if (!b) return;
+  if (!G) return hWait(b);
+  const C = hCol(), nat = G.kind === 'nation';
+  if (nat) {   // offices: days ready against days worked
+    const P = G.offices.filter(o => o.w).map(o => ({ x: o.w.avail, y: o.w.util, n: o.w.units, o }));
+    if (P.length < 3) return hNone(b, 'Too few offices have filed to compare them.');
+    const mx = hMed(P.map(p => p.x)), my = hMed(P.map(p => p.y)), cr = hCorr(P.map(p => p.x), P.map(p => p.y)), lazy = P.filter(p => p.x >= mx && p.y < my).length, nMax = Math.max(1, ...P.map(p => p.n));
+    const x0 = Math.max(0, Math.floor((Math.min(...P.map(p => p.x)) - 1) / 10) * 10), y1 = Math.min(100, Math.ceil((Math.max(...P.map(p => p.y)) + 2) / 10) * 10);
+    const lo = P.reduce((a, p) => p.x < a.x ? p : a), hi = P.reduce((a, p) => p.y > a.y ? p : a), low = P.reduce((a, p) => p.y < a.y ? p : a);
+    const hot = p => p.x >= mx && p.y < my;
+    b.innerHTML = `<p class="gxins">${cr ? 'Across ' + N(P.length, 0) + ' offices, availability and utilization ' + hLink(cr.r) + ' (r = ' + hSign(cr.r) + '): ' + (Math.abs(cr.r) < .3 ? 'having units ready does not by itself get them used. ' : cr.r > 0 ? 'offices that keep units ready also work them more. ' : 'offices with more units ready work them less. ') : ''}<b>${N(lazy, 0)} offices</b> keep units ready more than the middle office yet work them less.</p>
+      <div class="klg"><span><i class="sq rnd" style="background:${C.hot}"></i>Ready more, worked less than the middle office</span><span><i class="sq rnd" style="background:${C.dot}"></i>Other offices</span><span><i class="dash"></i>Middle office (median)</span></div>
+      <div class="chart" id="hScc"></div><div class="gxfoot"><span class="gxnote">Select a dot to see that office on the map.</span><button class="tbtn" id="hScb"><i class="ti ti-table"></i>Show as table</button></div><div id="hSct" hidden></div>`;
+    hDots($('#hScc'), P.map(p => ({ x: p.x, y: p.y, r: 3.5 + 7 * Math.sqrt(p.n / nMax), id: p.o.o, c: hot(p) ? C.hot : C.dot, tip: hOffTip(p.o) })), { x0, x1: 100, y0: 0, y1, xs: 10, ys: 10, fx: v => N(v, 0) + '%', fy: v => N(v, 0) + '%',
+      xl: 'Availability: share of days ready', yl: 'Utilization: share of days worked', rx: mx, ry: my, rxl: N(mx, 1) + '%', ryl: N(my, 1) + '%', color: C.dot, anim, label: 'Availability against utilization, office by office',
+      names: [[lo.o.o, hShort(lo.o.o)], [hi.o.o, hShort(hi.o.o)], [low.o.o, hShort(low.o.o)]], pick: id => hSelect(id, true) });
+    hTable($('#hScb'), $('#hSct'), ['Office', 'Availability', 'Utilization', 'Units a month', 'Reports used'], () => P.slice().sort((a, b2) => a.y - b2.y).map(p => [esc(hShort(p.o.o)), N(p.x, 1) + '%', N(p.y, 1) + '%', N(p.n, 0), esc(hSpan(p.o.w))]));
+    return;
+  }
+  const U = (G.units || []).filter(u => u.age != null), yk = HM.sy === 'repair' ? 'repair' : 'util', yn = yk === 'repair' ? 'days in repair' : 'days worked';   // one office: its units, age against use or repair
+  if (U.length < 3) return hNone(b, G.period ? 'Too few units in these reports have a year on the register.' : 'No monthly figures on file yet.');
+  const cr = hCorr(U.map(u => u.age), U.map(u => u[yk])), x1 = Math.max(10, Math.ceil(Math.max(...U.map(u => u.age)) / 10) * 10);
+  b.innerHTML = `<p class="gxins">${cr ? 'Across ' + N(U.length, 0) + ' units, age and ' + yn + ' ' + hLink(cr.r) + ' (r = ' + hSign(cr.r) + ')' + (Math.abs(cr.r) < .1 ? '.' : ': each added year goes with ' + N(Math.abs(cr.slope), 1) + ' points ' + (cr.slope > 0 ? 'more' : 'fewer') + ' ' + yn + '.') : 'Too few units to tell whether age and ' + yn + ' go together.'}</p>
+    <div class="chart" id="hScc"></div><div class="gxfoot"><span class="gxnote">${esc(shortP(G.from))} to ${esc(shortP(G.period))}. Select a dot to open that unit.</span><button class="tbtn" id="hScb"><i class="ti ti-table"></i>Show as table</button></div><div id="hSct" hidden></div>`;
+  hDots($('#hScc'), U.map(u => ({ x: u.age, y: u[yk], r: 4.5, id: u.id, tip: `<b>${esc(u.id)}${u.desc ? ' · ' + esc(u.desc) : ''}</b>${trow('', 'Age', N(u.age, 0) + ' years' + (u.year ? ' (' + esc(u.year) + ')' : ''))}${trow(DCOL.B, 'Days worked', N(u.util, 1) + '%')}${trow(DCOL.D, 'Days in repair', N(u.repair, 1) + '%')}${trow('', 'Months reported', N(u.months, 0))}` })),
+    { x0: 0, x1, y0: 0, y1: 100, xs: x1 > 40 ? 20 : 10, ys: 25, fx: v => N(v, 0), fy: v => N(v, 0) + '%', xl: 'Age of unit in years', yl: 'Share of ' + yn, color: yk === 'repair' ? DCOL.D : C.dot, anim, trend: cr && Math.abs(cr.r) >= .1 ? cr : null,
+      label: 'Age of unit against ' + yn, pick: id => unitDlg(id) });
+  hTable($('#hScb'), $('#hSct'), ['Unit', 'Type', 'Age', 'Days worked', 'Days in repair', 'Months'], () => U.slice().sort((a, b2) => b2.age - a.age).map(u => [dpBtn(u.id), esc(u.desc || u.type || ''), N(u.age, 0), N(u.util, 1) + '%', N(u.repair, 1) + '%', N(u.months, 0)]));
+}
+function hDots(el, P, o) {   // a scatter: the nearest dot answers the pointer, so small dots are still easy to reach
+  const W = Math.max(280, el.clientWidth), Hh = Math.round(Math.max(270, Math.min(360, W * .62))), pl = 46, pr = 18, pt = 26, pb = 44, iw = W - pl - pr, ih = Hh - pt - pb;
+  const x = v => pl + (v - o.x0) / (o.x1 - o.x0) * iw, y = v => pt + ih - (Math.min(v, o.y1) - o.y0) / (o.y1 - o.y0) * ih;
+  let g = ''; for (let v = o.y0; v <= o.y1 + 1e-9; v += o.ys) g += `<line class="gl" x1="${pl}" x2="${W - pr}" y1="${y(v)}" y2="${y(v)}"/><text class="ax" x="${pl - 8}" y="${y(v) + 4}" text-anchor="end">${o.fy(v)}</text>`;
+  for (let v = o.x0; v <= o.x1 + 1e-9; v += o.xs) g += `<line class="gl" x1="${x(v)}" x2="${x(v)}" y1="${pt}" y2="${pt + ih}"/><text class="ax" x="${x(v)}" y="${pt + ih + 16}" text-anchor="middle">${o.fx(v)}</text>`;
+  const ttl = `<text class="axt" x="${pl + iw / 2}" y="${Hh - 6}" text-anchor="middle">${esc(o.xl)} →</text><text class="axt" x="${pl - 34}" y="13">↑ ${esc(o.yl)}</text>`;
+  const S = P.map((p, i) => ({ p, i, cx: x(Math.max(o.x0, Math.min(o.x1, p.x))), cy: y(Math.max(o.y0, p.y)) })).sort((a, b) => b.p.r - a.p.r);
+  const placed = [], tw = t => t.length * 6.3;   // boxes already taken by a label: [left, baseline, width]
+  const free = (bx, by, w) => bx >= pl - 2 && bx + w <= W - 2 && !placed.some(q => Math.abs(q[1] - by) < 13 && bx < q[0] + q[2] + 4 && q[0] < bx + w + 4);
+  const clear = (bx, by, w) => !S.some(z => z.cx + z.p.r > bx - 2 && z.cx - z.p.r < bx + w + 2 && z.cy + z.p.r > by - 11 && z.cy - z.p.r < by + 3);   // no dot under the words
+  const put = (cls, tx, by, anchor, text, dots) => { const w = tw(text), bx = anchor === 'end' ? tx - w : tx; if (!free(bx, by, w) || (dots && !clear(bx, by, w))) return ''; placed.push([bx, by, w]); return `<text class="${cls}" x="${tx}" y="${by}" text-anchor="${anchor}">${esc(text)}</text>`; };
+  const spot = (cls, text, cands) => { for (const c of cands) { const t = put(cls, c[0], c[1], c[2], text, true); if (t) return t; } return put(cls, cands[0][0], cands[0][1], cands[0][2], text, false); };
+  let ref = '', marks = '';
+  if (o.rx != null) { const X = x(o.rx); ref += `<line class="rf" x1="${X}" x2="${X}" y1="${pt}" y2="${pt + ih}"/>`; marks += spot('rfl hal', o.rxl, [[X - 6, pt + ih - 6, 'end'], [X - 6, pt + 12, 'end'], [X + 6, pt + ih - 6, 'start'], [X + 6, pt + 12, 'start']]); }
+  if (o.ry != null) { const Y = y(o.ry); ref += `<line class="rf" x1="${pl}" x2="${W - pr}" y1="${Y}" y2="${Y}"/>`; marks += spot('rfl hal', o.ryl, [[pl + 6, Y - 6, 'start'], [pl + 6, Y + 14, 'start'], [pl + iw * .25, Y - 6, 'start'], [pl + iw * .25, Y + 14, 'start'], [pl + iw * .5, Y - 6, 'start']]); }
+  const quad = '';
+  let tr = ''; if (o.trend) { const ya = o.trend.at + o.trend.slope * o.x0, yb = o.trend.at + o.trend.slope * o.x1, cl = v => Math.max(o.y0, Math.min(o.y1, v)); tr = `<line class="tl" x1="${x(o.x0)}" y1="${y(cl(ya))}" x2="${x(o.x1)}" y2="${y(cl(yb))}"/>`; }
+  const dots = S.map(s => `<circle class="pt gring" cx="${s.cx.toFixed(1)}" cy="${s.cy.toFixed(1)}" r="${s.p.r.toFixed(1)}" fill="${s.p.c || o.color}"/>`).join('');
+  const names = (o.names || []).filter((n, i, a) => a.findIndex(z => z[0] === n[0]) === i).map(n => { const s = S.find(z => z.p.id === n[0]); if (!s) return '';
+    return put('el nmk', s.cx + s.p.r + 6, s.cy + 4, 'start', n[1]) || put('el nmk', s.cx - s.p.r - 6, s.cy + 4, 'end', n[1]); }).join('');
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${Hh}" width="${W}" height="${Hh}" role="img" aria-label="${esc(o.label)}">${g}${ttl}${quad}${ref}${tr}<g${o.anim ? ' class="fade"' : ''}>${dots}${names}</g>${marks}
+    <circle class="hl" r="8" cx="0" cy="0" stroke="${DCOL.B}"/><rect class="hit pick" x="${pl - 10}" y="${pt - 10}" width="${iw + 20}" height="${ih + 20}"/></svg>`;
+  const svg = el.querySelector('svg'), hl = el.querySelector('.hl'), hit = el.querySelector('.hit'); let cur = null;
+  const near = e => { const r = svg.getBoundingClientRect(), sx = (e.clientX - r.left) * W / r.width, sy = (e.clientY - r.top) * Hh / r.height; let best = null, bd = 1e9;
+    S.forEach(s => { const d = Math.hypot(s.cx - sx, s.cy - sy) - s.p.r; if (d < bd) { bd = d; best = s; } }); return bd <= 26 ? best : null; };
+  const mv = e => { cur = near(e); if (!cur) { hl.style.opacity = 0; vtip(); return; } hl.setAttribute('cx', cur.cx); hl.setAttribute('cy', cur.cy); hl.setAttribute('r', cur.p.r + 4); hl.style.opacity = 1; vtip(e, cur.p.tip); };
+  hit.onpointermove = mv; hit.onpointerdown = mv; hit.onpointerleave = () => { cur = null; hl.style.opacity = 0; vtip(); };
+  hit.onclick = e => { const s = near(e); if (s && o.pick) { vtip(); o.pick(s.p.id); } };
+}
+function hRecs() {   // the records at a glance: one square per month, a row per year
+  const b = $('#hRec'), G = HM.G, O = HM.O, nat = HM.kind === 'nation'; if (!b) return;
+  if (nat && !G) return hWait(b, 'Reading the records');
+  const C = hCol(), by = {}, canBoard = !$('#dkBoard').hidden;
+  const mine = nat ? [] : hMonths(O.reports);
+  if (nat) G.months.forEach(m => { by[m.p] = m; }); else mine.forEach(r => { by[r.period] = r; });
+  const ps = Object.keys(by).sort(), now = H.period > PERIOD ? H.period : PERIOD, yEnd = +now.slice(0, 4), yStart = Math.max(ps.length ? +ps[0].slice(0, 4) : yEnd, yEnd - 5), older = ps.filter(p => +p.slice(0, 4) < yStart).length;
+  const step = m => { const s = pc(m.n, G.expected); return s > 75 ? 3 : s > 50 ? 2 : s > 25 ? 1 : 0; }, done = r => r.status === 'Received' || r.status === 'Migrated';
+  let grid = '<span></span>' + MON3.map(m => `<span class="ml">${m}</span>`).join('');
+  for (let yy = yEnd; yy >= yStart; yy--) { grid += `<span class="yl">${yy}</span>`;
+    for (let mm = 1; mm <= 12; mm++) { const p = yy + '-' + String(mm).padStart(2, '0'), d = by[p], fut = p > now;
+      const st = !d ? '' : nat ? (d.n ? 'background:' + C.rRec[step(d)] : '') : done(d) ? 'background:' + C.filed : '--hc:' + C.late, lab = fmtP(p) + ': ' + (!d ? 'no report' : nat ? d.n + ' of ' + G.expected + ' offices filed' : d.status);
+      grid += `<button class="gxcell${p === PERIOD ? ' cur' : ''}${d && !nat && !done(d) ? ' ho' : ''}" data-p="${p}" style="${st}" aria-label="${esc(lab)}"${fut || (!d && p !== PERIOD) || (nat && !canBoard) ? ' disabled' : ''}></button>`; } }
+  const sw = c => `<i class="dot sq" style="background:${c}"></i>`;
+  let ins, lg;
+  if (nat) { const cur = by[G.period], full = G.months.reduce((a, m) => m.n > a.n ? m : a, G.months[0] || { n: 0 });
+    ins = cur ? `<b>${N(cur.n, 0)} of ${N(G.expected, 0)} offices</b> have filed for ${esc(fmtP(G.period))}. ${N(G.months.length, 0)} months are on record since ${esc(fmtP(ps[0]))}; the fullest is ${esc(fmtP(full.p))} with ${N(full.n, 0)} offices.` : 'No monthly report is on file yet.';
+    lg = `<span>Offices that filed</span><span class="sw">${C.rRec.map((c, i) => `<span><i style="background:${c}"></i><em>${['1–25%', '26–50', '51–75', '76%+'][i]}</em></span>`).join('')}</span><span><i class="dot sq nil"></i>None</span>`; }
+  else { const last = mine[0], prog = mine.filter(r => !done(r)).length;
+    ins = last ? `<b>${N(mine.length, 0)} month${mine.length === 1 ? '' : 's'}</b> on file since ${esc(fmtP(ps[0]))}. The latest is ${esc(fmtP(last.period))} (${esc(last.status)})${prog ? '; ' + N(prog, 0) + ' still on the way to BOE' : ''}.` : 'This office has no monthly report on file yet.';
+    lg = `<span>${sw(C.filed)}On file with BOE</span><span><i class="dot sq ho" style="color:${C.late}"></i>Still on the way</span><span><i class="dot sq nil"></i>No report</span>`; }
+  b.innerHTML = `<p class="gxins">${ins}</p><div class="gxgrid">${grid}</div><div class="gxlg">${lg}<span><i class="dot sq nil cur"></i>${esc(shortP(PERIOD))}, being reported</span></div>
+    <div class="gxfoot"><span class="gxnote">${older ? N(older, 0) + ' earlier months, back to ' + esc(fmtP(ps[0])) + ', are in the full records.' : 'Select a month to open it.'}</span><button class="btn sm" id="hRecGo"><i class="ti ti-archive"></i>Open the records</button></div>`;
+  $('#hRecGo').onclick = () => { RC.tab = nat ? 'all' : 'office'; RC.year = ''; RC.sort = 'p'; RC.dir = -1; go('records'); };
+  b.querySelectorAll('.gxcell').forEach(c => { const p = c.dataset.p, d = by[p];
+    c.onpointermove = e => vtip(e, `<b>${esc(fmtP(p))}</b>${!d ? trow('', 'Report', p > now ? 'not due yet' : 'none on file') : nat ? trow(C.rRec[2], 'Offices that filed', N(d.n, 0) + ' of ' + N(G.expected, 0)) + trow('', 'Units reported', N(d.units, 0)) + trow(DCOL.B, 'Utilization', N(d.util, 1) + '%') + trow(DCOL.av, 'Availability', N(d.avail, 1) + '%') + (d.bc != null ? trow(C.bc, 'Benefit per ₱1 of cost', hPeso(d.bc)) : '')
+      : trow('', 'Status', esc(d.status)) + (d.s && d.s[0] ? trow('', 'Units', N(d.s[0], 0)) + trow(DCOL.B, 'Utilization', N(pc(d.s[2], d.s[1] + d.s[2] + d.s[3] + d.s[4]), 1) + '%') : '') + (d.received ? trow('', 'Received by BOE', esc(d.received)) : '')}`);
+    c.onpointerleave = () => vtip();
+    c.onclick = () => { vtip(); PERIOD = p; if (nat) go('board'); else { show('report'); vReport(CTX.office, CTX.fleet, PERIOD); } }; });
+}
+addEventListener('resize', () => { clearTimeout(HM.rt); HM.rt = setTimeout(() => { if (VIEW !== 'home' || !$('#hK')) return; hTrend(false); hBc(false); hAge(false); hScat(false); if (HM.map) HM.map.invalidateSize(false); }, 220); });
+
+/* ---------------- report records: every month on file, as a ledger ---------------- */
+const RC = { tab: '', year: '', sort: 'p', dir: -1 };
+function hCsv(name, head, rows) {
+  const q = v => { v = v == null ? '' : String(v); return /[",\r\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
+  const blob = new Blob(['\ufeff' + [head].concat(rows).map(r => r.map(q).join(',')).join('\r\n')], { type: 'text/csv;charset=utf-8' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+}
+async function vRecords() {
+  title('Report records', 'Every monthly report on file');
+  const el = $('#v-records'), nat = !!H.me.national, hc = { ...CTX }; if (!nat) RC.tab = 'office'; else if (!RC.tab) RC.tab = 'all';
+  const all = RC.tab === 'all', here = hc.office + (hc.fleet ? ' (' + hc.fleet + ')' : '');
+  if (!(all ? chas('getGlance', { kind: 'nation' }) : chas('getOffice', hc.office, hc.fleet))) spin(el, 'Reading the records');
+  let R; try { R = all ? await cget('getGlance', { kind: 'nation' }) : await cget('getOffice', hc.office, hc.fleet); } catch (e) { el.innerHTML = `<div class="ph"><div class="empty"><i class="ti ti-alert-triangle"></i>${esc(e.message)}</div></div>`; return; }
+  if (VIEW !== 'records' || (RC.tab === 'all') !== all || CTX.office !== hc.office) return;
+  const C = hCol(), pctOf = (a, t) => t ? a / t * 100 : null, canBoard = !$('#dkBoard').hidden;
+  const rows = all ? R.months.map(m => ({ p: m.p, n: m.n, share: pc(m.n, R.expected), units: m.units, util: m.util, avail: m.avail, bc: m.bc, down: m.down, idle: m.idle }))
+    : hMonths(R.reports).map(r => { const s = r.s || [], t = (s[1] || 0) + (s[2] || 0) + (s[3] || 0) + (s[4] || 0); return { p: r.period, units: s[0] || 0, util: pctOf(s[2], t), idleD: pctOf(s[1], t), rep: pctOf((s[3] || 0) + (s[4] || 0), t), bc: hBcOf(s), down: s[6] || 0, fix: s[7] || 0, status: r.status, prepared: r.prepared || '', by: r.by || '', received: r.received || '', src: r.src || '', parts: r.parts.length > 1 ? r.parts.slice().sort().join(' + ') : '', s }; });
+  const years = [...new Set(rows.map(r => r.p.slice(0, 4)))].sort().reverse(); if (RC.year && years.indexOf(RC.year) < 0) RC.year = '';
+  const cols = all ? [['p', 'Month', 'l'], ['n', 'Offices that filed'], ['share', 'Share of ' + N(R.expected, 0) + ' offices', 'ns'], ['units', 'Units'], ['util', 'Utilization'], ['avail', 'Availability'], ['bc', 'Benefit per ₱1'], ['down', 'Waiting for repair'], ['idle', 'Idle all month']]
+    : [['p', 'Month', 'l'], ['mix', 'Days worked, standby, repair', 'ns l'], ['units', 'Units'], ['util', 'Utilization'], ['idleD', 'On standby'], ['rep', 'In repair'], ['bc', 'Benefit per ₱1'], ['down', 'Waiting for repair'], ['status', 'Status', 'l'], ['prepared', 'Prepared', 'l'], ['received', 'Received by BOE', 'l'], ['src', 'Source', 'l']];
+  if (!cols.some(c => c[0] === RC.sort)) { RC.sort = 'p'; RC.dir = -1; }
+  const cmp = (a, b) => { const x = a[RC.sort], y = b[RC.sort]; return (x == null || x === '' ? 1 : y == null || y === '' ? -1 : typeof x === 'number' ? (x - y) * RC.dir : String(x).localeCompare(String(y)) * RC.dir) || (a.p < b.p ? 1 : -1); };
+  const shown = rows.filter(r => !RC.year || r.p.slice(0, 4) === RC.year).sort(cmp);
+  const pct = v => v == null ? '<span class="lo">—</span>' : N(v, 1) + '%';
+  const cell = (r, k) => k === 'p' ? esc(fmtP(r.p)) + (r.parts ? ` <span class="lo">· ${esc(r.parts)}</span>` : '') : k === 'n' ? N(r.n, 0) : k === 'share' ? `<span class="mb"><i style="width:${Math.max(r.share, r.n ? 2 : 0)}%;background:${C.filed}"></i></span> ${N(r.share, r.share < 10 ? 1 : 0)}%` : k === 'units' ? (r.units ? N(r.units, 0) : '<span class="lo">—</span>')
+    : k === 'mix' ? (r.units ? `<span class="mb">${[[2, DCOL.B], [1, DCOL.A], [3, DCOL.C], [4, DCOL.D]].filter(x => r.s[x[0]] > 0).map(x => `<i style="flex:${r.s[x[0]]} 1 0;background:${x[1]}"></i>`).join('')}</span>` : '<span class="lo">no unit lines</span>')
+    : k === 'bc' ? (r.bc == null ? '<span class="lo">—</span>' : hPeso(r.bc)) : k === 'down' || k === 'idle' ? N(r[k] || 0, 0) + (k === 'down' && r.fix ? ` <span class="lo">· ${N(r.fix, 0)} lines to fix</span>` : '')
+    : k === 'status' ? pill(r.status) : k === 'prepared' ? esc(r.prepared) + (r.by ? ` <span class="lo">· ${esc(r.by)}</span>` : '') : k === 'received' || k === 'src' ? esc(r[k]) : pct(r[k]);
+  const first = rows.length ? rows.reduce((a, r) => r.p < a ? r.p : a, rows[0].p) : '', last = rows.length ? rows.reduce((a, r) => r.p > a ? r.p : a, rows[0].p) : '';
+  const sum = !rows.length ? 'No monthly report is on file yet.' : all ? `<b>${N(rows.length, 0)} months</b> on record, ${esc(fmtP(first))} to ${esc(fmtP(last))}, from ${N(R.expected, 0)} offices. Select a month to see who filed.`
+    : `<b>${N(rows.length, 0)} month${rows.length === 1 ? '' : 's'}</b> on file for ${esc(here)}, ${esc(fmtP(first))} to ${esc(fmtP(last))}. Select a month to open its report.`;
+  let body = '', yy = '';
+  shown.forEach(r => { if (RC.sort === 'p' && r.p.slice(0, 4) !== yy) { yy = r.p.slice(0, 4); body += `<tr class="yr"><td colspan="${cols.length}">${yy} · ${N(shown.filter(z => z.p.slice(0, 4) === yy).length, 0)} month${shown.filter(z => z.p.slice(0, 4) === yy).length === 1 ? '' : 's'} on file</td></tr>`; }
+    body += `<tr data-p="${r.p}" tabindex="0">${cols.map(c => `<td class="${(c[2] || '').replace('ns', '').trim()}${c[0] === 'src' ? ' src' : ''}"${c[0] === 'src' ? ` title="${esc(r.src)}"` : ''}>${cell(r, c[0])}</td>`).join('')}</tr>`; });
+  el.innerHTML = `<div class="rcdbar">${nat ? `<button class="chip${all ? ' on' : ''}" data-rt="all"><i class="ti ti-world"></i>All offices, month by month</button><button class="chip${all ? '' : ' on'}" data-rt="office"><i class="ti ti-building"></i>${esc(here)}</button>` : ''}
+      <span class="sp"></span><button class="btn sm" id="rcCsv"${rows.length ? '' : ' disabled'}><i class="ti ti-download"></i>Download as CSV</button></div>
+    <div class="ph"><p class="rcdsum">${sum}</p>
+      <div class="rcdbar"><button class="chip${RC.year ? '' : ' on'}" data-ry="">All years</button>${years.map(y => `<button class="chip${RC.year === y ? ' on' : ''}" data-ry="${y}">${y}</button>`).join('')}</div>
+      ${shown.length ? `<div class="rcdw"><table class="rcdt"><thead><tr>${cols.map(c => `<th class="${c[2] || ''}"${(c[2] || '').indexOf('ns') >= 0 ? '' : ` data-s="${c[0]}" tabindex="0" aria-sort="${RC.sort === c[0] ? (RC.dir > 0 ? 'ascending' : 'descending') : 'none'}"`}>${esc(c[1])}${RC.sort === c[0] ? ` <i class="ti ti-arrow-${RC.dir > 0 ? 'up' : 'down'}"></i>` : ''}</th>`).join('')}</tr></thead><tbody>${body}</tbody></table></div>` : '<div class="empty"><i class="ti ti-file-off"></i>No report on file</div>'}</div>`;
+  $$('#v-records [data-rt]').forEach(b => b.onclick = () => { RC.tab = b.dataset.rt; RC.year = ''; RC.sort = 'p'; RC.dir = -1; vRecords(); });
+  $$('#v-records [data-ry]').forEach(b => b.onclick = () => { RC.year = b.dataset.ry; vRecords(); });
+  $$('#v-records th[data-s]').forEach(h => { const f = () => { if (RC.sort === h.dataset.s) RC.dir = -RC.dir; else { RC.sort = h.dataset.s; RC.dir = -1; } vRecords(); }; h.onclick = f; h.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); f(); } }; });
+  $$('#v-records tr[data-p]').forEach(t => { const open = () => { PERIOD = t.dataset.p; if (all) { if (canBoard) go('board'); } else { show('report'); vReport(CTX.office, CTX.fleet, PERIOD); } }; t.onclick = open; t.onkeydown = e => { if (e.key === 'Enter') open(); }; });
+  $('#rcCsv').onclick = () => all ? hCsv('eFleet records, all offices by month.csv', ['Month', 'Offices that filed', 'Offices expected', 'Units', 'Utilization %', 'Availability %', 'Benefit per peso of cost', 'Units waiting for repair', 'Units idle all month'], shown.map(r => [r.p, r.n, R.expected, r.units, r.util, r.avail, r.bc == null ? '' : r.bc, r.down, r.idle]))
+    : hCsv('eFleet records, ' + here.replace(/[^\w .()-]+/g, ' ') + '.csv', ['Month', 'Units', 'Days idle (A)', 'Days utilized (B)', 'Days in maintenance (C)', 'Days awaiting repair (D)', 'Utilization %', 'Benefit per peso of cost', 'Units waiting for repair', 'Status', 'Prepared', 'Prepared by', 'Received by BOE', 'Source'],
+      shown.map(r => [r.p, r.units, r.s[1] || 0, r.s[2] || 0, r.s[3] || 0, r.s[4] || 0, r.util == null ? '' : Math.round(r.util * 10) / 10, r.bc == null ? '' : r.bc, r.down, r.status, r.prepared, r.by, r.received, r.src]));
 }
 
 /* ---------------- monthly report ---------------- */
