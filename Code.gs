@@ -24,12 +24,17 @@ function doGet(e) {
     .addMetaTag('viewport', 'width=device-width, initial-scale=1')
     .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
 }
-function ownerBoot_() {   // the sheet owner opening the app while signed in to Google skips the e-mail code
+function ownerBoot_() {   // the sheet owner opening the app while signed in to Google skips the e-mail code (App.html leaves it unused on a browser where the owner has signed out: see WHO there)
   try {
     const me = (Session.getActiveUser().getEmail() || '').toLowerCase();
-    if (me && me === Session.getEffectiveUser().getEmail().toLowerCase()) return { token: newToken_(me) };
+    if (me && me === Session.getEffectiveUser().getEmail().toLowerCase()) return { token: newToken_(me), email: me };
   } catch (e) {}
   return {};
+}
+function ownerSignIn() {   // "Continue as ..." on the sign-in card: the way back in after the owner has signed out
+  const b = ownerBoot_();
+  if (!b.token) throw new Error('This browser is not signed in to the Google account that owns eFleet.');
+  return b;
 }
 
 /* ------------------------------------------------------------------ sheet helpers */
@@ -185,7 +190,7 @@ function requestCode(email) {   // BOE and Secretariat: sign in by e-mail
 function verifyCode(email, code) {
   email = norm_(email);
   checkCode_(email, code);
-  return { token: newToken_(email) };
+  return { token: newToken_(email), own: email === norm_(Session.getEffectiveUser().getEmail()) };   // own: the account that owns eFleet
 }
 function newToken_(email) { const t = Utilities.getUuid(); CacheService.getScriptCache().put('tok:' + t, email, 21600); return t; }
 /* trial phase: one shared administrator sign-in. Settings "Trial Login" = Off removes it;
@@ -209,7 +214,7 @@ function trialSignIn(user, pass) {
   }
   const t = newToken_(asAdmin ? norm_(Session.getEffectiveUser().getEmail()) : TRIAL_OFFICE_EMAIL);
   c.put('trial:' + t, '1', 21600);
-  return { token: t };
+  return { token: t, own: asAdmin };
 }
 function trialOffice_() {   // the office the "user" test account works for: Settings "Trial Office", else a District Office with recent unit lines
   const offs = offices_(), want = String(settings_()['Trial Office'] || '').trim();

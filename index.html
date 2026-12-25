@@ -551,6 +551,9 @@ function EFIntro(o){
   const tell = m => { if (win) try { win.postMessage(m, "*"); } catch (e) {} };
   const aside = () => { if (!done && eng) eng.skip(); }, hand = () => { held.splice(0).forEach(k => tell({ efleet: "type", key: k })); aside(); };
   const into = () => { try { if (document.activeElement !== frame) frame.focus(); } catch (e) {} };
+  /* the window or the tab is come back to and nothing on this page has the focus: it goes on into eFleet (and there into the search box of the sign-in page) */
+  const back = () => { if (done && loaded && !document.hidden && (!document.activeElement || document.activeElement === document.body)) { into(); tell({ efleet: "focus" }); } };
+  window.addEventListener("focus", () => setTimeout(back, 0)); document.addEventListener("visibilitychange", () => setTimeout(back, 60));
   /* how much of the page still shows above a phone's keyboard: eFleet's list of offices ends there */
   const see = () => { const v = window.visualViewport; if (v) tell({ efleet: "see", h: Math.round(v.offsetTop + v.height - frame.getBoundingClientRect().top) }); };
   if (window.visualViewport) { visualViewport.addEventListener("resize", see); visualViewport.addEventListener("scroll", see); }
@@ -609,7 +612,7 @@ function EFIntro(o){
   let appWin = null;
   window.addEventListener("message", e => {
     if (!e.data) return;
-    if (e.data.efleet === "ready") { appWin = e.source; try { e.source.postMessage({ efleet: "host" }, "*"); if (done) e.source.postMessage({ efleet: "shown" }, "*"); } catch (x) {} }
+    if (e.data.efleet === "ready") { appWin = e.source; try { e.source.postMessage({ efleet: "host" }, "*"); if (done) { e.source.postMessage({ efleet: "shown" }, "*"); if (!document.activeElement || document.activeElement === document.body) frame.focus(); e.source.postMessage({ efleet: "focus" }, "*"); } } catch (x) {} }
     else if (e.data.efleet === "top" && e.source && e.source === appWin && /^#[0-9a-f]{6}$/i.test(e.data.color)) { topCol = e.data.color; if (done) tint(topCol); }
     else if (e.data.efleet === "replay" && e.source && e.source === appWin) replay();
   });

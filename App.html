@@ -2406,6 +2406,7 @@ html:is(.clean,.modern,.classic) .login .lpanel.has-map .lcard{flex:0 0 auto;wid
 html:is(.clean,.modern,.classic) .login .lbar{display:flex;align-items:center;gap:13px;min-height:40px;padding:20px 22px 0}
 html:is(.clean,.modern,.classic) .login .lbar .ic{width:40px;height:40px;border-radius:14px;font-size:20px;flex:none}
 html:is(.clean,.modern,.classic) .login .lbar h2{margin:0;font:800 26px/1.1 var(--dsp);letter-spacing:-.025em;word-spacing:.07em;color:var(--ik)}
+html:is(.clean,.modern,.classic) .login .lbar h2{white-space:nowrap}
 html:is(.clean,.modern,.classic) .login .lbar h2 em{font-style:normal;color:var(--or)}
 html:is(.clean,.modern,.classic) .login .lbar .lbk{flex:none;width:40px;height:40px;display:grid;place-items:center;border:0;border-radius:14px;background:var(--tile);color:var(--ik);cursor:pointer;font-size:19px;box-shadow:inset 0 0 0 1px var(--tl),0 8px 16px -12px rgba(22,22,26,.5);transition:transform .35s var(--ease),box-shadow .3s}
 html:is(.clean,.modern,.classic) .login .lbar .lbk:focus-visible{outline:0;box-shadow:inset 0 0 0 2px var(--or)}
@@ -2416,7 +2417,9 @@ html:is(.clean,.modern,.classic) .login .lbar:not([data-v="in"])~#lBody{padding-
 html:is(.clean,.modern,.classic) .login .err{margin:10px 24px 0;min-height:0;animation:leIn .3s var(--ease)}
 @keyframes leIn{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:none}}
 html:is(.clean,.modern,.classic) .login .err:empty{display:none}
-html:is(.clean,.modern,.classic) .login .llinks{margin:16px 0 0;padding:14px 24px 17px;border-top:1px solid var(--cl)}
+html:is(.clean,.modern,.classic) .login .llinks{margin:16px 0 0;padding:14px 22px 17px 24px;border-top:1px solid var(--cl)}
+html:is(.clean,.modern,.classic) .login #lOwn:not([hidden])~.lk{margin-left:-4px}
+html.modern .login #lOwn:not([hidden])~.lk{margin-left:-6px;letter-spacing:-.01em}
 html:is(.clean,.modern,.classic) .login .lt{margin:0 0 14px}
 html:is(.clean,.modern,.classic) .login .lt h2{font:800 19px/1.2 var(--dsp);letter-spacing:-.015em;word-spacing:.06em;text-transform:none;color:var(--ik)}
 html.clean .login .prog .done::before{background:#F2600E}
@@ -2429,6 +2432,12 @@ html:is(.clean,.modern,.classic) .login .lfind{display:flex;align-items:center;g
 html:is(.clean,.modern,.classic) .login .lfind:focus-within{box-shadow:inset 0 0 0 2px var(--or),0 0 0 5px rgba(255,107,20,.15),var(--obs)}
 html:is(.clean,.modern,.classic) .login .lfind>.ti{color:var(--ik);font-size:20px;flex:none}
 html:is(.clean,.modern,.classic) .login .lfind input{flex:1;width:100%;min-width:0;height:100%;text-overflow:ellipsis;border:0;background:none;outline:0;padding:0;font:600 17px/1.2 var(--dsp);letter-spacing:-.01em;color:var(--ik);caret-color:var(--or)}
+html:is(.clean,.modern,.classic) .login .lfi{position:relative;flex:1;min-width:0;height:100%;display:flex}
+/* the cursor of the empty box: a little bolder than the browser's own, so it is seen that one can type at once */
+html:is(.clean,.modern) .login .lfi input:focus:placeholder-shown{caret-color:transparent}
+.login .lca{display:none}
+html:is(.clean,.modern) .login .lfi input:focus:placeholder-shown+.lca{display:block;position:absolute;left:-2px;top:50%;width:2.5px;height:25px;margin-top:-12.5px;border-radius:2px;background:var(--or);pointer-events:none;animation:lca 1.06s step-end infinite}
+@keyframes lca{0%,56%{opacity:1}57%,100%{opacity:0}}
 html:is(.clean,.modern,.classic) .login .lfind input::placeholder{color:var(--mt);opacity:1;font-weight:500}
 html:is(.clean,.modern,.classic) .login .lfx{flex:none;width:38px;height:38px;display:grid;place-items:center;border:0;border-radius:12px;background:none;color:var(--mt);font-size:17px;cursor:pointer;opacity:0;transform:scale(.7);pointer-events:none;transition:opacity .2s,transform .3s var(--ease),background .2s}
 html:is(.clean,.modern,.classic) .login .lfx.on{opacity:1;transform:none;pointer-events:auto}
@@ -2456,7 +2465,9 @@ html:is(.clean,.modern,.classic) .login .sgr.go .sgk{max-width:70px;margin-left:
 html:is(.clean,.modern,.classic) .login .sgn{padding:15px 15px 16px;font-size:14px;line-height:1.5;color:var(--mt)}
 html:is(.clean,.modern,.classic) .login .sgn b{color:var(--ik)}
 html:is(.clean,.modern,.classic) .login .sgm{padding:9px 12px 8px;font-size:12.5px;font-weight:600;color:var(--mt)}
-/* his sentence over the region buttons; where there is no map beside the card it does not speak of one */
+/* his sentence, to the right of the title (in the form of Account verification over the region buttons); where there is no map beside the card it does not speak of one */
+html:is(.clean,.modern,.classic) .login .lbar .ask{margin-left:auto;padding-left:22px;text-align:right;text-wrap:balance;font:600 14px/1.35 var(--dsp);letter-spacing:-.005em;color:var(--ik);transition:opacity .28s var(--ease),transform .4s var(--ease),visibility 0s}
+html:is(.clean,.modern,.classic) .login .lbar .ask.off{opacity:0;visibility:hidden;transform:translateX(8px);transition:opacity .16s,transform .16s,visibility 0s .16s}
 html:is(.clean,.modern,.classic) .login .lbl{color:var(--ik);font:700 14px/1.3 var(--dsp);margin:16px 0 9px}
 html:is(.clean,.modern,.classic) .login .lbl.ask{margin:0 0 10px}
 .login .ask .am{display:none}
@@ -2489,6 +2500,12 @@ html:is(.clean,.modern,.classic) .login .ulist .li b{font:600 14.5px/1.3 var(--d
 html:is(.clean,.modern,.classic) .login .ulist .li.sel,html:is(.clean,.modern,.classic) .login .ulist .li.sel:hover{box-shadow:inset 0 0 0 2px var(--or)}
 html:is(.clean,.modern,.classic) .login .ulist .ic,html:is(.clean,.modern,.classic) .login .lsel .ic{width:38px;height:38px;border-radius:12px;flex:none}
 html:is(.clean,.modern,.classic) .login .shp svg{width:27px;height:27px;display:block;fill:currentColor}
+html:is(.clean,.modern,.classic) .login .ulist .shp{position:relative}
+html:is(.clean,.modern,.classic) .login .ulist .sgd{box-shadow:0 0 0 2.5px var(--c),0 2px 5px 2px rgba(0,0,0,.2)}
+html.modern .login .ulist .sgd{box-shadow:0 0 0 2.5px #242428,0 2px 5px 2px rgba(0,0,0,.35)}
+/* the mouse only rests there (see wirePicker) */
+html:is(.clean,.modern,.classic) .login .calm .rgb:hover{transform:none;box-shadow:inset 0 0 0 1px var(--tl),0 8px 16px -12px rgba(22,22,26,.45)}
+html:is(.clean,.modern,.classic) .login .calm .ulist .li:not(.sel):hover{box-shadow:inset 0 0 0 1px var(--tl)}
 /* the chosen office */
 html:is(.clean,.modern,.classic) .login .lsel{display:flex;align-items:center;gap:12px;padding:11px 12px 11px 11px;border-radius:18px;background:var(--tile);box-shadow:inset 0 0 0 1.5px var(--or),0 0 0 4px rgba(255,107,20,.12)}
 html:is(.clean,.modern,.classic) .login .lsel .grow{flex:1;min-width:0}
@@ -2581,6 +2598,7 @@ html.classic .login .lgh .lr .lk .ti{font-size:14px}
 html.classic .login .lcard{border:1px solid #707070;border-radius:0}
 html.classic .login .lbar{min-height:28px;height:28px;padding:0 6px 0 10px;gap:7px;background:#fff;border-bottom:1px solid #D0D0D0}
 html.classic .login .lbar .ic{display:none}
+html.classic .login .lbar .ask{padding-right:6px;font:12px Tahoma,Arial,sans-serif;letter-spacing:0;color:#000;transition:none}
 html.classic .login .lbar h2,html.classic .login .lbar h2 em{font:12px Tahoma,Arial,sans-serif;letter-spacing:0;color:#000}
 html.classic .login .lbar h2::before{content:"eFleet \00B7  "}
 html.classic .login .lbar .lbk{width:24px;height:20px;border-radius:2px;border:1px solid #8E8F8F;box-shadow:none;font-size:13px;transform:none;margin-left:-5px}
@@ -2630,8 +2648,11 @@ html.classic .login .rban button{height:24px;border-radius:3px;border:1px solid 
 html.classic .login .ulist{gap:0;padding:0;-webkit-mask-image:none;mask-image:none}
 html.classic .login .ulist .li{border-radius:0;padding:4px 8px;background:#fff;box-shadow:inset 0 -1px 0 #E3E3E3}
 html.classic .login .ulist .li:hover,html.classic .login .ulist .li:focus-visible{background:#E5F3FB;box-shadow:inset 0 0 0 1px #99D1FF}
+html.classic .login .calm .ulist .li:not(.sel):hover{background:#fff;box-shadow:inset 0 -1px 0 #E3E3E3}
+html.classic .login .calm .rgb:hover{background:linear-gradient(#FDFDFD,#E1E1E1);border-color:#8E8F8F;box-shadow:none}
 html.classic .login .ulist .li.sel{background:#CCE8FF;box-shadow:inset 0 0 0 1px #99D1FF}
 html.classic .login .ulist .li b{font:12px Tahoma,Arial,sans-serif}
+html.classic .login .ulist .sgd{right:-3px;bottom:-3px;width:9px;height:9px;box-shadow:0 0 0 1.5px #fff}
 html.classic .login .ulist .ic,html.classic .login .lsel .ic{width:22px;height:22px;border-radius:0;background:none;box-shadow:none;color:#444}
 html.classic .login .shp svg{width:20px;height:20px}
 html.classic .login .lsel{border-radius:0;background:#fff;box-shadow:none;border:1px solid #3C7FB1;padding:6px 8px}
@@ -2820,7 +2841,7 @@ window.addEventListener('error', function (e) {   // a script error shows a mess
    <div id="lBody"></div>
    <div class="err" id="lErr" role="alert"></div>
    <div class="lfoot" id="lVfw" hidden></div>
-   <div class="lfoot shown" id="lLkw"><div class="llinks"><span class="lks"><button class="lk" id="lBoe"><i class="ti ti-shield-check"></i>BOE · sign in by e-mail</button><button class="lk trial" id="lTrial" hidden><i class="ti ti-flask"></i>Trial · admin sign-in</button></span></div></div>
+   <div class="lfoot shown" id="lLkw"><div class="llinks"><span class="lks"><button class="lk" id="lOwn" hidden><i class="ti ti-user-check"></i><span></span></button><button class="lk" id="lBoe"><i class="ti ti-shield-check"></i>BOE · sign in by e-mail</button><button class="lk trial" id="lTrial" hidden><i class="ti ti-flask"></i>Trial · admin sign-in</button></span></div></div>
   </div>
  </div>
 </section>
@@ -2906,7 +2927,12 @@ const STEPS = ['Prepared', 'Reviewed', 'Approved', 'Validated', 'Received'];
 const ICON = {Draft:'pencil', Prepared:'send', Reviewed:'eye-check', Approved:'rosette-discount-check', Validated:'shield-check', Received:'inbox', Returned:'arrow-back-up', Migrated:'database-import', 'Not started':'circle-dashed'};
 const pill = s => `<span class="pill st-${esc(String(s).split(' ')[0])}"><i class="ti ti-${ICON[s] || 'point'}"></i>${esc(s)}</span>`;
 
-let TOKEN = BOOT.token || store.get('efleet.tok') || '';
+/* Who is in on this browser (25 Dec 2026). The Google account that owns eFleet comes in by itself when the page opens, until it signs out here.
+   'out': signed out, and the page opens on the sign-in card however often it is loaded again; 'in': signed in as someone else (an office, the trial
+   office), who stays in when the page is loaded again; nothing: the owner comes in by itself. */
+const WHO = { get v() { return store.get('efleet.who') || ''; }, set v(x) { store.set('efleet.who', x || null); } };
+let TOKEN = WHO.v === 'out' ? '' : WHO.v === 'in' ? store.get('efleet.tok') || '' : BOOT.token || store.get('efleet.tok') || '';
+function signedIn(r) { TOKEN = r.token; store.set('efleet.tok', TOKEN); WHO.v = r.own ? '' : 'in'; }   // every way to sign in ends here
 let H = null, CTX = null, PERIOD = '', VIEW = 'home', REP = null, ROWS = [], DEM = {};
 
 function call(fn, ...args) {
@@ -3028,8 +3054,8 @@ window.addEventListener('message', e => {
   if (e.source !== window.top || !e.data) return;
   const m = e.data.efleet;
   if (m === 'host') { document.documentElement.classList.add('efhost'); UP = false; }
-  else if (m === 'shown') { UP = true; loginIn(); FLOW.arrive(); lFocus(); }
-  else if (m === 'focus') lFocus();
+  else if (m === 'shown') { UP = true; loginIn(); FLOW.arrive(); lFocus(); lHold(); }
+  else if (m === 'focus') { lFocus(); lHold(); }
   else if (m === 'type') lType(String(e.data.key || ''));
   else if (m === 'see') { SEE = +e.data.h || 0; const f = lFinderNow(); if (f) f.room(); }
 });
@@ -3042,7 +3068,7 @@ function efReady() {   // tells the GitHub page that the first screen is on show
 function signedOut() {
   WARM++; CACHE.clear(); TOKEN = ''; store.set('efleet.tok', null); try { localStorage.removeItem('efleet.h'); } catch (e) {} if (!FLOW.leaving) $('#app').hidden = true; $('#login').hidden = false; GMAP.mount($('#login')); loginIn(); topColor();   // saved copies stay (per person) so the next sign-in opens at once
   if (LS.mode === 'code') LS.mode = 'office';
-  Promise.resolve(drawLogin()).then(efReady, efReady);
+  Promise.resolve(drawLogin()).then(efReady, efReady).then(lHold);
 }
 function fitLogin() {   // the sign-in card always fits the screen: when it is taller than the space, it is scaled down (not below 55%); on a large screen it grows (lBig)
   const L = $('#login'), c = L && L.querySelector('.lcard');
@@ -3078,20 +3104,24 @@ async function drawLogin(quiet, dir, o) {   // dir: 1 a step further, -1 a step 
 /* The card shows one thing: signing in, or, with a way back beside its title, the Account verification form, the BOE e-mail sign-in or the trial sign-in */
 const LT = { in: ['Sign', 'in'], reg: ['Account', 'verification'], mail: ['BOE', 'sign-in'], trial: ['Trial', 'sign-in'] };
 const lView = () => LS.mode === 'mail' || LS.mode === 'trial' ? LS.mode : LS.tab === 'reg' ? 'reg' : 'in';
-function lFoot() {   // the title, the notice and the links that belong to what is on the card
+const LASK = '<span class="am">Select your Area in the Map or Click Below</span><span class="an">Select your Area Below</span>';   // his sentence; where there is no map beside the card it does not speak of one
+function lFoot() {   // the title, with the sentence to its right while the region buttons are on the card; the notice and the links that belong to what is on the card
   const v = lView(), b = $('#lBar'), first = !b.dataset.v, w = $('#lVfw'), n = vfState(), key = n ? n.key : '';
+  const ask = v === 'in' && LS.mode === 'office' && !LS.region && !LS.unit;   // the region buttons are on the card
   if (b.dataset.v !== v) {
     b.dataset.v = v;
-    b.innerHTML = (v === 'in' ? '<span class="ic dk"><i class="ti ti-key"></i></span>' : '<button class="lbk" id="lBk" aria-label="Back to sign in" title="Back to sign in"><i class="ti ti-arrow-left"></i></button>') + `<h2>${LT[v][0]} <em>${LT[v][1]}</em></h2>`;
+    b.innerHTML = (v === 'in' ? '<span class="ic dk"><i class="ti ti-key"></i></span>' : '<button class="lbk" id="lBk" aria-label="Back to sign in" title="Back to sign in"><i class="ti ti-arrow-left"></i></button>') + `<h2>${LT[v][0]} <em>${LT[v][1]}</em></h2>` + (v === 'in' ? `<span class="ask ${ask ? '' : 'off'}">${LASK}</span>` : '');
     const k = $('#lBk'); if (k) k.onclick = lBack;
-    if (!first && !lStill && !isSimple() && b.animate) [...b.children].forEach((x, i) => x.animate([{ opacity: 0, transform: 'translateY(9px)' }, { opacity: 1, transform: 'none' }], { duration: 430, delay: 60 + i * 55, easing: 'cubic-bezier(.22,.8,.24,1)', fill: 'backwards' }));
+    if (!first && !lStill && !isSimple() && b.animate) [...b.children].filter(x => !x.matches('.off')).forEach((x, i) => x.animate([{ opacity: 0, transform: 'translateY(9px)' }, { opacity: 1, transform: 'none' }], { duration: 430, delay: 60 + i * 55, easing: 'cubic-bezier(.22,.8,.24,1)', fill: 'backwards' }));
   }
+  const s = b.querySelector('.ask'); if (s) s.classList.toggle('off', !ask);
   if (w.dataset.key !== key) {
     w.dataset.key = key; w.hidden = !n;
     w.innerHTML = !n ? '' : `<div class="vf ${n.sent ? 'sent' : n.unit ? 'need' : ''}" role="status"><span class="ic ${n.sent ? 'dk' : ''}"><i class="ti ti-${n.sent ? 'hourglass-high' : 'shield-check'}"></i>${n.sent ? '' : '<i class="vfd"></i>'}</span><span class="grow"><b>${esc(n.t)}</b><small>${esc(n.s)}</small></span>${n.go ? '<button class="btn" id="vfGo"><i class="ti ti-send"></i>Submit</button>' : ''}</div>`;
     const g = $('#vfGo'); if (g) g.onclick = () => lVerify(n.unit);
   }
   $('#lLkw').hidden = v !== 'in'; $('#lTrial').hidden = !(DIR && DIR.trial);
+  const o = $('#lOwn'); o.hidden = !BOOT.email; if (BOOT.email) { o.lastChild.textContent = 'Continue as ' + BOOT.email.split('@')[0]; o.title = BOOT.email; }   // (only the browser of the account that owns eFleet has it)
 }
 /* The notice (25 Dec 2026). Every office submits its signed letter once: who may use eFleet for it, with which official e-mail. No office chosen: what
    it is, for anyone. An office chosen: about that office, and only while its letter is still to be sent (Submit) or being checked. A verified office sees none. */
@@ -3113,6 +3143,9 @@ function lBack() {   // from the form, the BOE e-mail or the trial sign-in: back
   drawLogin(false, -1);
 }
 function lMode(m) { LS.mode = m; LS.sent = false; lErr(); drawLogin(false, 1); }
+$('#lOwn').onclick = async () => { const b = $('#lOwn'); lErr(); b.disabled = true; entryStart(b);   // the owner goes back in with the Google account of this browser
+  try { signedIn(Object.assign({ own: true }, await call('ownerSignIn'))); LS.mode = 'office'; entryStep(1, 'Opening your office'); start(); }
+  catch (x) { entryEnd(false); lErr(x.message); } finally { b.disabled = false; } };
 $('#lBoe').onclick = () => lMode('mail');
 $('#lTrial').onclick = () => lMode('trial');
 
@@ -3372,7 +3405,8 @@ const GMAP = (() => {
       /* its Regional Office chosen, or pointed at in the list: its provinces, in place of its DEOs */
       const asProvs = r.provs.length > 0 && sel.mode !== 'central' && ((sel.mode === 'ro' && mine) || hv.ro === r.abbr);
       x.prv.to = asProvs ? 1 : 0;
-      x.col.to = !asProvs && (lit || (sel.mode === 'ro' && mine)) ? 1 : 0;
+      /* a region is picked (25 Dec 2026): all of its offices keep their colours; when one of them, or another region, is pointed at, they step back */
+      x.col.to = asProvs ? 0 : lit || (sel.mode === 'ro' && mine) ? 1 : sel.mode === 'region' && mine ? (hv.shape || hv.abbr ? 0.3 : 1) : 0;
       x.inn.to = mine ? 1 : lit ? 0.95 : wide ? T.inner : 0.3;
       /* the lines between cities and municipalities: a hint over the whole country, clear in the region that is
          picked (or pointed at); the regions that have stepped back show none */
@@ -3875,14 +3909,18 @@ const GMAP = (() => {
       if (e.pointerType === 'touch') return;
       queued = e;
       if (live.mv) return;
-      live.mv = requestAnimationFrame(() => { if (!live) return; live.mv = 0; const t = target(under(queued)); point(t ? Object.assign({ map: true }, t) : null, queued); });
+      live.mv = requestAnimationFrame(() => {
+        if (!live) return; live.mv = 0; const s = under(queued), t = target(s);
+        if (live.rest) { if (live.fly || s === under(live.rest)) { point(null); cv.style.cursor = t ? 'pointer' : ''; return; } live.rest = null; }
+        point(t ? Object.assign({ map: true }, t) : null, queued);
+      });
     });
-    cv.addEventListener('pointerleave', () => { if (live) point(null); });
+    cv.addEventListener('pointerleave', () => { if (live) { live.rest = null; point(null); } });
     cv.addEventListener('click', e => {
       if (!live || !live.pick) return;
       const t = target(under(e));
       if (!t) return;
-      point(null);
+      point(null); live.rest = e.pointerType === 'touch' ? null : { clientX: e.clientX, clientY: e.clientY };        // (the mouse still rests there: see pointermove)
       if (t.shape) live.pick.office(t.shape.id); else live.pick.region(t.abbr);
     });
   }
@@ -4016,7 +4054,7 @@ const GMAP = (() => {
     get ids() { return data ? Object.keys(data.byId) : []; },
     at(x, y) { const s = live && live.w ? under({ clientX: x, clientY: y }) : null; return s ? s.id : ''; },
     get state() { return live ? { mode: live.sel.mode, abbr: live.sel.abbr, shape: live.sel.shape ? live.sel.shape.id : '', cam: [live.cam.cx, live.cam.cy, live.cam.z], w: live.w, h: live.h, busy: !!live.raf, hov: live.hov ? (live.hov.abbr || live.hov.ro || (live.hov.shape && live.hov.shape.id) || '') : '', words: [live.capK.textContent, live.capB.textContent], names: live.named.length, named: live.named.map(n => n.name), missed: live.nameMissed || 0, pin: live.pin.classList.contains('on'),
-      find: live.find ? { ids: [...live.find.S].map(q => q.id), near: live.find.near, cent: live.find.cent } : null, tint: [...live.S].filter(x => x[1].tint.v > .5 && x[1].hot.v < .5).map(x => x[0].id), hot: [...live.S].filter(x => x[1].hot.v > .5).map(x => x[0].id), provs: Object.keys(live.R).filter(k => live.R[k].prv.v > .5), alpha: Object.keys(live.R).reduce((m, k) => { m[k] = +live.R[k].a.v.toFixed(2); return m; }, {}) } : null; },
+      find: live.find ? { ids: [...live.find.S].map(q => q.id), near: live.find.near, cent: live.find.cent } : null, tint: [...live.S].filter(x => x[1].tint.v > .5 && x[1].hot.v < .5).map(x => x[0].id), hot: [...live.S].filter(x => x[1].hot.v > .5).map(x => x[0].id), provs: Object.keys(live.R).filter(k => live.R[k].prv.v > .5), cols: Object.keys(live.R).filter(k => live.R[k].col.v > .5), alpha: Object.keys(live.R).reduce((m, k) => { m[k] = +live.R[k].a.v.toFixed(2); return m; }, {}) } : null; },
     mid(id) { const s = data && data.byId[id]; if (!s || !live) return null; const c = live.cam, b = live.canvas.getBoundingClientRect(); return [((s.frame[0] + s.frame[2]) / 2 - c.cx) * c.z + live.w / 2 + b.left, ((s.frame[1] + s.frame[3]) / 2 - c.cy) * c.z + live.h / 2 + b.top]; } };
 })();
 
@@ -4193,7 +4231,7 @@ function lFinder(fw) {
     const b = document.createElement('button'); b.type = 'button'; b.className = 'sgr'; b.dataset.k = uKey(u); b.tabIndex = -1; b.setAttribute('role', 'option');
     b.onclick = () => { const x = findU(b.dataset.k); if (x) F.pick(x, b); };
     b.onmousemove = e => {   // a mouse that only rests where the list opens, or under rows that glide by, points at nothing: it counts once it moves
-      if (parked && Math.abs(e.clientX - parked[0]) < 3 && Math.abs(e.clientY - parked[1]) < 3) return; parked = null;
+      if (parked && lUnder(b, parked)) return; parked = null;
       const i = found.findIndex(x => uKey(x) === b.dataset.k); if (i !== act) light(i, true);
     };
     b.onmouseleave = () => { if (!parked) light(-1); }; b.onmousedown = e => e.preventDefault();   // (the cursor stays in the box)
@@ -4269,6 +4307,16 @@ function lFocus() {   // the cursor goes into the search box: when the page open
   if (!document.hasFocus()) { try { window.focus(); } catch (e) {} if (a === q) q.blur(); }          // (inside the GitHub page: this frame first, then the box)
   q.focus({ preventScroll: true });
 }
+/* The cursor belongs in the search box for as long as the card waits for an office. It is put there again in the first seconds after the page has come
+   in (something may take it away while the page settles), when the window or the tab is come back to, and a click beside the buttons (the map, an empty
+   spot) does not take it out. Someone who has gone to another box or button is left alone. */
+function lHold() {
+  clearInterval(lHold.t); if (lTouch()) return; const end = Date.now() + 6000;
+  lHold.t = setInterval(() => { if (Date.now() > end || $('#login').hidden) { clearInterval(lHold.t); return; } lStay(); }, 200);
+}
+function lStay() { const a = document.activeElement; if (UP && $('#pQ') && (!a || a === document.body || (a.id === 'pQ' && !document.hasFocus()))) lFocus(); }
+window.addEventListener('focus', () => setTimeout(lStay, 0)); document.addEventListener('visibilitychange', () => { if (!document.hidden) lHold(); });
+document.addEventListener('mousedown', e => { if (!$('#login').hidden && $('#pQ') && !lTouch() && $('#login').contains(e.target) && !e.target.closest("button, input, select, textarea, a, label") && !(e.offsetX >= e.target.clientWidth && e.target.clientWidth)) { e.preventDefault(); lFocus(); } });   // (not on a scroll bar)
 document.addEventListener('keydown', e => {   // typing with the cursor nowhere (after a click on the map, say) goes into the search box as well: the key itself lands there
   if ($('#login').hidden) return;
   if (e.key === 'Escape' && !UP) { toTop({ efleet: 'skip' }); return; }
@@ -4279,9 +4327,9 @@ document.addEventListener('keydown', e => {   // typing with the cursor nowhere 
 function officePicker(S) {
   const u = S.unit;
   if (u) return `<div class="lsel">${uTile(u)}<span class="grow"><b>${esc(u.name)}</b><small>${esc(regShort(u.region))}</small></span><button class="btn sm" id="pChg" aria-label="Change the office"><i class="ti ti-arrow-left"></i>Change</button></div>`;
-  const find = `<div class="lfw" data-k="${S === RG ? 'reg' : 'in'}"><label class="lfind"><i class="ti ti-search"></i><input id="pQ" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="pS" aria-label="Type your office" placeholder="Type your office" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go"><button type="button" class="lfx" aria-label="Clear" tabindex="-1"><i class="ti ti-x"></i></button></label><div class="sg"><div class="sgl" id="pS" role="listbox" aria-label="Offices that match"></div></div></div>`;
-  const row = x => `<button class="li" data-u="${esc(uKey(x))}">${uTile(x)}<span class="grow"><b>${esc(x.name)}</b></span>${uPill(x.status)}</button>`;
-  if (!S.region) return find + `<div class="lbl ask"><span class="am">Select your Area in the Map or Click Below</span><span class="an">Or Select your Area Below</span></div><div class="rgrid">${DIR.regions.map(r => {
+  const find = `<div class="lfw" data-k="${S === RG ? 'reg' : 'in'}"><label class="lfind"><i class="ti ti-search"></i><span class="lfi"><input id="pQ" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="pS" aria-label="Type your office" placeholder="Type your office" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go"><i class="lca"></i></span><button type="button" class="lfx" aria-label="Clear" tabindex="-1"><i class="ti ti-x"></i></button></label><div class="sg"><div class="sgl" id="pS" role="listbox" aria-label="Offices that match"></div></div></div>`;
+  const row = x => `<button class="li" data-u="${esc(uKey(x))}">${uTile(x, GMAP.colourOf(x))}<span class="grow"><b>${esc(x.name)}</b></span>${uPill(x.status)}</button>`;
+  if (!S.region) return find + (S === LS ? '' : `<div class="lbl ask">${LASK}</div>`) + `<div class="rgrid">${DIR.regions.map(r => {
     const us = DIR.units.filter(x => x.region === r.code), n = us.filter(x => x.status === 'Registered').length, t = r.name + ' \u00b7 ' + n + ' of ' + us.length + ' verified';
     return `<button class="rgb ${r.code === 'CO' ? 'co' : ''}" data-r="${r.code}" title="${esc(t)}" aria-label="${esc(r.name)}"><b class="${r.code.length > 5 ? 'sm' : ''}">${esc(r.code)}</b></button>`; }).join('')}</div>`;
   const us = lSort(DIR.units.filter(x => x.region === S.region)), n = us.filter(x => x.status === 'Registered').length;
@@ -4295,6 +4343,7 @@ function lFill(el, html) {   // a new view on the card. The search box, with the
   [...el.childNodes].forEach(c => { if (c !== was) c.remove(); });
   let before = true; [...t.childNodes].forEach(c => { if (c === n) before = false; else if (before) el.insertBefore(c, was); else el.appendChild(c); });
 }
+const lUnder = (b, p) => { const r = b.getBoundingClientRect(); return p[0] >= r.left && p[0] <= r.right && p[1] >= r.top - 4 && p[1] <= r.bottom + 4; };   // is that point on it (or in the gap beside it)
 function wirePicker(S, redraw, onPick) {   // the search box, the card and the map pick through the same three functions
   const only = c => { const us = DIR.units.filter(x => x.region === c); return us.length === 1 ? us[0] : null; };
   const rowIn = u => $$('#lBody .ulist [data-u]').find(b => b.dataset.u === uKey(u)) || null;
@@ -4315,10 +4364,12 @@ function wirePicker(S, redraw, onPick) {   // the search box, the card and the m
     lSwap(redraw, -1, { from: sel, unit: u, to: () => S.region ? lTurn(rowIn(u)) : $('#lBody .lfind') });
   };
   if (F) { F.pick = office; if (F.open) setTimeout(() => { if (F.open) F.seek(); }, 0); }
-  let rest = LM.slice();
+  /* The mouse still rests where the button was that brought this view in. What has come in under it is not pointed at: not on the map, and it does not
+     look so in the card either (.calm). Pointing starts once the mouse is over another button or row, or has been away. */
+  let rest = LM.slice(); const el = $('#lBody'), calm = on => { if (!on) rest = null; el.classList.toggle('calm', on && !!el.querySelector('[data-r], [data-u]')); }; calm(true);
   const point = (b, what) => {   // pointing at a button, or reaching it with the keyboard, shows it on the map (a finger only picks); a click leaves the cursor in the search box
-    let on = false; const see = e => { if (on || e.pointerType !== 'mouse' || (rest && Math.abs(e.clientX - rest[0]) < 3 && Math.abs(e.clientY - rest[1]) < 3)) return; rest = null; on = true; GMAP.hover(what); };   // (a mouse that only rests where the new view comes in points at nothing: it counts once it moves)
-    b.onpointerenter = b.onpointermove = see; b.onpointerleave = e => { if (on && e.pointerType === 'mouse') { on = false; GMAP.hover(null); } };
+    let on = false; const see = e => { if (on || e.pointerType !== 'mouse' || (rest && lUnder(b, rest))) return; if (rest) calm(false); on = true; GMAP.hover(what); };
+    b.onpointerenter = b.onpointermove = see; b.onpointerleave = e => { if (e.pointerType !== 'mouse') return; if (on) { on = false; GMAP.hover(null); } else if (rest && !lSwap.on && !lUnder(b, [e.clientX, e.clientY])) calm(false); };
     b.onfocus = () => { if (b.matches(':focus-visible')) GMAP.hover(what); }; b.onblur = () => GMAP.hover(null); b.onmousedown = e => { if (F) e.preventDefault(); };
   };
   $$('#lBody [data-r]').forEach(b => { b.onclick = () => region(b.dataset.r); point(b, b.dataset.r); });
@@ -4347,7 +4398,7 @@ function drawIn(el) {
       lErr(); $('#iGo').disabled = true;
       entryStart($('#iGo'));
       try { const r = await call('verifyOfficeCode', LS.unit.office, LS.unit.fleet, LS.acc, $('#iCode').value.trim());
-        TOKEN = r.token; store.set('efleet.tok', TOKEN); store.set('efleet.ctx', JSON.stringify({ office: LS.unit.office, fleet: LS.unit.fleet })); LS.mode = 'office'; entryStep(1, 'Opening your office'); start(); }
+        signedIn(r); store.set('efleet.ctx', JSON.stringify({ office: LS.unit.office, fleet: LS.unit.fleet })); LS.mode = 'office'; entryStep(1, 'Opening your office'); start(); }
       catch (x) { entryEnd(false); lErr(x.message); } finally { const b = $('#iGo'); if (b) b.disabled = false; }
     };
     return;
@@ -4395,7 +4446,7 @@ function drawMail(el) {
   $('#mX').onclick = () => { LS.sent = false; lErr(); drawLogin(false, -1); };
   $('#mG').onclick = async () => { lErr(); $('#mG').disabled = true;
     entryStart($('#mG'));
-    try { const r = await call('verifyCode', LS.email, $('#mC').value.trim()); TOKEN = r.token; store.set('efleet.tok', TOKEN); LS.sent = false; entryStep(1, 'Opening your office'); start(); }
+    try { const r = await call('verifyCode', LS.email, $('#mC').value.trim()); signedIn(r); LS.sent = false; entryStep(1, 'Opening your office'); start(); }
     catch (x) { entryEnd(false); lErr(x.message); } finally { const b = $('#mG'); if (b) b.disabled = false; } };
 }
 
@@ -4411,7 +4462,7 @@ function drawTrial(el) {
   $('#tP').onkeydown = e => { if (e.key === 'Enter') $('#tG').click(); };
   $('#tG').onclick = async () => { lErr(); $('#tG').disabled = true;
     entryStart($('#tG'));
-    try { const r = await call('trialSignIn', $('#tU').value, $('#tP').value); TOKEN = r.token; store.set('efleet.tok', TOKEN); LS.mode = 'office'; entryStep(1, 'Opening your office'); start(); }
+    try { const r = await call('trialSignIn', $('#tU').value, $('#tP').value); signedIn(r); LS.mode = 'office'; entryStep(1, 'Opening your office'); start(); }
     catch (x) { entryEnd(false); lErr(x.message); const p = $('#tP'); if (p) { p.value = ''; p.focus(); } } finally { const b = $('#tG'); if (b) b.disabled = false; } };
 }
 
@@ -4562,7 +4613,7 @@ $('#reload').onclick = async () => {   // drop the saved copies and load this sc
   try { if (VIEW === 'report' && REP && REP.office) await vReport(REP.office.office || CTX.office, REP.fleet, REP.period); else await ({ home: vHome, dash: vDash, dredgers: vDredgers, inbox: vInbox, board: vBoard, team: vTeam, regs: vRegs, forms: () => vForms(false), registry: vRegistry })[VIEW](); }
   finally { b.classList.remove('on'); } refreshBadge(); warm();
 };
-$('#logout').onclick = async () => { const t = TOKEN; await FLOW.leave(signedOut); try { await call('signOut', t); } catch (e) {} };
+$('#logout').onclick = async () => { const t = TOKEN; WHO.v = 'out'; await FLOW.leave(signedOut); try { await call('signOut', t); } catch (e) {} };
 
 /* ---------------- start and context ---------------- */
 /* ---------------- signing in and out, as one movement (25 Dec 2026) ----------------
@@ -4926,7 +4977,7 @@ const FLOW = (() => {
       if (over) run(f, Q.bar, [{ opacity: 0 }, { opacity: 1 }], { delay: 150, duration: 300, easing: 'ease-in-out' });
       Q.items.forEach((e, i) => run(f, e, [{ opacity: 0, transform: 'translateY(-6px)' }, { opacity: 1, transform: 'none' }], { delay: 330 + i * 70, duration: 460 }));
       try { run(f, Q.bar, [{ transform: 'scaleX(0)' }, { transform: 'none' }], { delay: 560, duration: 800, pseudoElement: '::after' }); } catch (e) { /* the line under the logo is just there */ }
-      const pcs = [...$$('#lBar > *'), ...[...$('#lBody').children].flatMap(x => x.matches('.rgrid, .ulist') ? [...x.children] : [x]), ...$$('.login .vf, .login .lks > *')].filter(seen);
+      const pcs = [...$$('#lBar > *:not(.off)'), ...[...$('#lBody').children].flatMap(x => x.matches('.rgrid, .ulist') ? [...x.children] : [x]), ...$$('.login .vf, .login .lks > *')].filter(seen);
       pcs.forEach((e, i) => run(f, e, [{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { delay: (over ? 720 : 620) + i * Math.min(20, 460 / pcs.length), duration: 460 }));
       run(f, Q.map, [{ opacity: 0, transform: 'scale(.965) translateY(10px)' }, { opacity: 1, transform: 'none' }], { delay: 420, duration: 1000 });
       /* the logo */
