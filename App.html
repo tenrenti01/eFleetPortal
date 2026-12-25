@@ -2439,9 +2439,9 @@ html:is(.clean,.modern,.classic) .login .rban b{font:700 15px/1.25 var(--dsp)}
 html:is(.clean,.modern,.classic) .login .rban button{height:36px;padding:0 14px;background:rgba(0,0,0,.24);color:#fff;transition:background .3s}
 html.clean .login .rban button{background:rgba(255,255,255,.14)}
 html.clean .login .rban button:hover{background:rgba(255,255,255,.24)}
-html:is(.clean,.modern,.classic) .login .ulist{gap:8px;padding:2px 2px 4px;max-height:max(176px,calc(100vh - 344px));max-height:max(176px,calc(100dvh - 344px));scrollbar-width:thin;
+html:is(.clean,.modern,.classic) .login .ulist{gap:8px;padding:2px 2px 4px;max-height:max(176px,calc((100vh - 110px)/var(--k,1) - 234px));max-height:max(176px,calc((100dvh - 110px)/var(--k,1) - 234px));scrollbar-width:thin;
 -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 var(--ft,0px),#000 calc(100% - var(--fb,0px)),transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 var(--ft,0px),#000 calc(100% - var(--fb,0px)),transparent 100%)}
-html:is(.clean,.modern,.classic) .login .ulist.who{max-height:max(150px,calc(100vh - 460px));max-height:max(150px,calc(100dvh - 460px))}
+html:is(.clean,.modern,.classic) .login .ulist.who{max-height:max(150px,calc((100vh - 110px)/var(--k,1) - 350px));max-height:max(150px,calc((100dvh - 110px)/var(--k,1) - 350px))}
 html:is(.clean,.modern,.classic) .login .ulist .li{padding:8px 12px 8px 9px;border-radius:16px;gap:12px;background:var(--tile);box-shadow:inset 0 0 0 1px var(--tl);flex:none;transition:transform .3s var(--ease),box-shadow .3s}
 html:is(.clean,.modern,.classic) .login .ulist .li:hover{transform:none;background:var(--tile);box-shadow:inset 0 0 0 1px var(--tl)}
 html:is(.clean,.modern,.classic) .login .ulist .li:focus-visible{outline:0;box-shadow:inset 0 0 0 2px var(--or)}
@@ -2484,11 +2484,11 @@ html:is(.clean,.modern,.classic) .login #lBody.gl-r .lp{animation:lpBk .48s calc
 .gm-cap{position:absolute;left:7.5%;top:4.6%;right:7.5%;pointer-events:none;opacity:0;transform:translateY(8px);transition:opacity .5s cubic-bezier(.22,.8,.24,1),transform .6s cubic-bezier(.22,.8,.24,1)}
 .gm-cap.on{opacity:1;transform:none}
 .gm-cap.swap{opacity:0;transform:translateY(-7px);transition-duration:.18s,.18s}
-.gm-k{display:block;font:700 11.5px/1.2 var(--dsp);letter-spacing:.17em;text-transform:uppercase;color:var(--or);text-shadow:0 0 6px rgb(var(--pg)),0 0 14px rgb(var(--pg)),0 0 2px rgb(var(--pg))}
-.gm-t{display:block;margin-top:5px;font:800 36px/1.02 var(--dsp);letter-spacing:-.035em;color:var(--ik);text-shadow:0 0 8px rgb(var(--pg)),0 0 18px rgb(var(--pg)),0 0 3px rgb(var(--pg));overflow-wrap:anywhere}
+.gm-k{display:block;font:700 calc(11.5px*var(--k,1))/1.2 var(--dsp);letter-spacing:.17em;text-transform:uppercase;color:var(--or);text-shadow:0 0 6px rgb(var(--pg)),0 0 14px rgb(var(--pg)),0 0 2px rgb(var(--pg))}
+.gm-t{display:block;margin-top:5px;font:800 calc(36px*var(--k,1))/1.02 var(--dsp);letter-spacing:-.035em;color:var(--ik);text-shadow:0 0 8px rgb(var(--pg)),0 0 18px rgb(var(--pg)),0 0 3px rgb(var(--pg));overflow-wrap:anywhere}
 @media(max-height:760px){.gm-t{font-size:29px}}
 @media(max-height:600px){.gm-k{font-size:10.5px;letter-spacing:.08em}.gm-t{font-size:26px}}
-.gm-tip{position:absolute;left:0;top:0;z-index:3;max-width:260px;padding:7px 12px;border-radius:11px;background:#16161A;color:#fff;font:600 12.5px/1.3 var(--dsp);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:0 12px 26px -10px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.1);pointer-events:none;opacity:0;transition:opacity .22s cubic-bezier(.4,0,.2,1)}
+.gm-tip{position:absolute;left:0;top:0;z-index:3;max-width:calc(260px*var(--k,1));padding:7px 12px;border-radius:11px;background:#16161A;color:#fff;font:600 calc(12.5px*var(--k,1))/1.3 var(--dsp);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:0 12px 26px -10px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.1);pointer-events:none;opacity:0;transition:opacity .22s cubic-bezier(.4,0,.2,1)}
 .gm-tip.on{opacity:1}
 .gm-pin{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none;opacity:0;transition:opacity .5s cubic-bezier(.4,0,.2,1)}
 .gm-pin.on{opacity:1;transition-delay:.35s}
@@ -2545,7 +2545,7 @@ html.classic .login .err{margin:8px 14px 0}
 .login .gmap{--ik:#F5F5F6}
 html.clean .login .gmap{--ik:#16161A}
 html.classic .login .gmap{--ik:#000}
-html.classic .gm-t{font-weight:700;font-size:26px;letter-spacing:0}
+html.classic .gm-t{font-weight:700;font-size:calc(26px*var(--k,1));letter-spacing:0}
 html.classic .gm-k{letter-spacing:.06em;color:#0066CC}
 html.classic .gm-tip{border-radius:0;background:#FFFFE1;color:#000;font-weight:400;box-shadow:0 0 0 1px #767676,2px 2px 4px rgba(0,0,0,.25);padding:3px 7px}
 /* phones */
@@ -2851,20 +2851,20 @@ function signedOut() {
   if (LS.mode === 'code') LS.mode = 'office';
   Promise.resolve(drawLogin()).then(efReady, efReady);
 }
-function fitLogin() {   // the sign-in card always fits the screen: when it is taller than the space, it is scaled down (not below 55%)
+function fitLogin() {   // the sign-in card always fits the screen: when it is taller than the space, it is scaled down (not below 55%); on a large screen it grows (lBig)
   const L = $('#login'), c = L && L.querySelector('.lcard'), B = $('#lBody');
   if (!c || L.hidden || (B.classList.contains('gl') && B.style.height !== 'auto')) return;   // (while the card glides to a new height, its size is already worked out: see lSwap)
-  lFade();
+  const k = lBig(); L.style.setProperty('--k', k.toFixed(3)); lFade();
   const P = $('#lPanel'), cs = getComputedStyle(P), avail = P.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
   const ae = document.activeElement;
   if (ae && c.contains(ae) && /^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName) && fitLogin.avail && avail < fitLogin.avail) return;   // phone keyboard open: keep the size
   const was = c.style.getPropertyValue('--z');
   c.style.removeProperty('--z');
   const h = c.offsetHeight;   // layout height, not affected by the card's rise animation
-  if (h === fitLogin.h && avail === fitLogin.avail) { if (was) c.style.setProperty('--z', was); return; }
-  fitLogin.h = h; fitLogin.avail = avail;
-  const z = Math.max(.55, Math.min(1, (avail - 2) / h));
-  if (z < .995) c.style.setProperty('--z', z.toFixed(3));
+  if (h === fitLogin.h && avail === fitLogin.avail && k === fitLogin.k) { if (was) c.style.setProperty('--z', was); return; }
+  fitLogin.h = h; fitLogin.avail = avail; fitLogin.k = k;
+  const z = Math.max(.55, Math.min(k, (avail - 2) / h));
+  if (z < .995 || z > 1.005) c.style.setProperty('--z', z.toFixed(3));
 }
 (function () {
   let q = 0; const later = () => { cancelAnimationFrame(q); q = requestAnimationFrame(fitLogin); };
@@ -3038,12 +3038,12 @@ const GMAP = (() => {
     return { cx: (box[0] + box[2]) / 2 - (pad.l - pad.r) / (2 * z), cy: (box[1] + box[3]) / 2 - (pad.t - pad.b) / (2 * z), z: z };
   }
   function aimOf(sel) {
-    const w = live.w, h = live.h, cap = 46;               // the words at the top left need a little room
+    const w = live.w, h = live.h, cap = 46 * live.k;               // the words at the top left need a little room
     if (sel.mode === 'deo') return frameOf(sel.shape.frame, { l: w * 0.2, r: w * 0.2, t: h * 0.19 + cap, b: h * 0.19 });
     if (sel.mode === 'ro') return frameOf(data.regions[sel.abbr].frame, { l: w * 0.11, r: w * 0.11, t: h * 0.1 + cap, b: h * 0.1 });
     if (sel.mode === 'region') return frameOf(data.regions[sel.abbr].frame, { l: w * 0.17, r: w * 0.17, t: h * 0.16 + cap, b: h * 0.16 });
-    if (sel.mode === 'central') return frameOf(data.world, { l: w * 0.035, r: w * 0.035, t: h * 0.046 + 66, b: h * 0.03 });       // the islands at the top stay clear of the words
-    if (sel.mode === 'co') return frameOf(data.world, { l: w * 0.075, r: w * 0.075, t: h * 0.046 + 66, b: h * 0.045 });
+    if (sel.mode === 'central') return frameOf(data.world, { l: w * 0.035, r: w * 0.035, t: h * 0.046 + 66 * live.k, b: h * 0.03 });       // the islands at the top stay clear of the words
+    if (sel.mode === 'co') return frameOf(data.world, { l: w * 0.075, r: w * 0.075, t: h * 0.046 + 66 * live.k, b: h * 0.045 });
     return frameOf(data.world, { l: w * 0.075, r: w * 0.075, t: h * 0.055, b: h * 0.055 });
   }
   /* The glide from one view to another: it zooms and moves at once along the path that looks smoothest to the
@@ -3319,8 +3319,8 @@ const GMAP = (() => {
        crowded for that at any size, a name left out counts most, then smaller letters for every name, then a
        name set aside with a line. */
     let best = null;
-    sizes: for (const size of NAME_SIZES) for (const guard of [false, true]) {
-      const L = lay(size, guard), score = L.missed * 100 + L.far * 3 + (NAME_SIZES[0] - size) * 2;
+    sizes: for (const base of NAME_SIZES) for (const guard of [false, true]) {
+      const L = lay(base * live.k, guard), score = L.missed * 100 + L.far * 3 + (NAME_SIZES[0] - base) * 2;
       if (!best || score < best.score) { best = L; best.score = score; }
       if (!L.missed && !L.far) break sizes;
     }
@@ -3570,8 +3570,8 @@ const GMAP = (() => {
     if (!live) return;
     const panel = live.panel, card = live.card, el = live.el;
     const cs = getComputedStyle(panel), W = panel.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight), H = panel.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
-    const gap = Math.round(clamp(innerWidth * 0.045, 28, 84)), room = W - 540 - gap - 24;        // what is left beside the card, keeping a little air at the sides
-    let h = Math.min(H, 940), w = Math.min(Math.round(h * 0.62), room);
+    const k = live.k = lBig(), gap = Math.round(clamp(innerWidth * 0.045, 28, 84 * k)), room = W - Math.round(540 * k) - gap - 24;        // what is left beside the card, keeping a little air at the sides
+    let h = Math.min(H, 940 * k), w = Math.min(Math.round(h * 0.62), room);
     if (w < h * 0.62) h = Math.min(h, Math.round(w / 0.56));          // a narrow space: the map is not left much taller than the country needs
     const fits = w >= 248 && h >= 400, had = panel.classList.contains('has-map');
     const x0 = late && fits && !had ? card.getBoundingClientRect().left : 0;
@@ -3592,7 +3592,7 @@ const GMAP = (() => {
     /* the shapes arrived after the card was already on the page: the card glides to its place beside the map */
     if (x0 && !still) {
       const dx = x0 - card.getBoundingClientRect().left;
-      if (Math.abs(dx) > 2 && card.animate) card.animate([{ transform: 'translateX(' + dx + 'px)' }, { transform: 'none' }], { duration: 760, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'backwards' });
+      if (Math.abs(dx) > 2 && card.animate) card.animate([{ transform: 'translateX(' + dx / (parseFloat(getComputedStyle(card).zoom) || 1) + 'px)' }, { transform: 'none' }], { duration: 760, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'backwards' });
     }
   }
   /* the colours of the look that is on */
@@ -3625,7 +3625,7 @@ const GMAP = (() => {
         nmc: nmc, nm: nmc, nctx: nmc.getContext('2d'), nmOn: false, named: [], om: val(T.far), font: getComputedStyle(nmc).fontFamily || 'sans-serif', hit: document.createElement('canvas').getContext('2d'),
         grey: [], warm: 3, melt: document.createElement('canvas'), meltV: -1, vig: val(0), oval: document.createElement('canvas'), ovalV: -1, spot: val(0), lift: val(0), q: 1, qFly: 1, px: 1, lag: 0,
         cap: el.querySelector('.gm-cap'), capK: el.querySelector('.gm-k'), capB: el.querySelector('.gm-t'), tip: el.querySelector('.gm-tip'), pin: el.querySelector('.gm-pin'),
-        w: 0, h: 0, dpr: 0, cam: { cx: 0, cy: 0, z: 1 }, fly: null, raf: 0, last: 0, seen: false, key: '', capKey: '', sel: { mode: 'all', abbr: '', shape: null, office: null }, hov: null,
+        w: 0, h: 0, k: 1, dpr: 0, cam: { cx: 0, cy: 0, z: 1 }, fly: null, raf: 0, last: 0, seen: false, key: '', capKey: '', sel: { mode: 'all', abbr: '', shape: null, office: null }, hov: null,
         R: {}, S: new Map(), oth: val(1), grads: new Map(), vgrads: new Map(), pick: held.pick };
       data.list.forEach(r => { live.R[r.abbr] = { a: val(1), col: val(0), inn: val(T.inner), mun: val(T.far), hot: val(0) }; });
       /* the names are written with the page's own lettering: if it arrives after they were written, they are written again */
@@ -3698,6 +3698,7 @@ function uTile(u) {   // the outline of the office's area; the Central Office ke
 }
 const regShort = c => { const n = String(regName(c)).replace(/\s*\([^)]*\)\s*$/, ''), i = n.indexOf(' - '); return i > 0 ? n.slice(0, i) + ' \u00b7 ' + n.slice(i + 3) : n; };
 const lStill = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const lBig = () => Math.min(1.3, Math.max(1, Math.min(innerWidth / 1640, innerHeight / 900)));   // a large screen: the card and the map grow with it, up to 1.3 times (--k)
 function lFade() {   // a list longer than its box fades at the edge where it goes on
   $$('#lBody .ulist').forEach(u => { const set = () => { u.style.setProperty('--ft', Math.min(28, u.scrollTop) + 'px'); u.style.setProperty('--fb', Math.max(0, Math.min(28, u.scrollHeight - u.clientHeight - u.scrollTop - 1)) + 'px'); }; u.onscroll = set; set(); });
 }
