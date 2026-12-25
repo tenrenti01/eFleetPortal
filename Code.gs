@@ -1797,7 +1797,8 @@ function saveUser(token, u) {
   return getTeam(token, u.office);
 }
 
-/* ------------------------------------------------------------------ office registration and sign-in by office (same steps as the OKB Portal) */
+/* ------------------------------------------------------------------ account verification and sign-in by office (same steps as the OKB Portal).
+   Every office submits its signed letter once; it is kept in the tab "Registrations" (its name from before 25 Dec 2026). Approved = Verified on the page */
 const REG_HEAD = ['Registration ID', 'Office / Unit', 'Fleet', 'Region', 'Official Email', 'Focal Person', 'Designation', 'Mobile', 'Memo File', 'Memo File ID',
   'Status', 'Submitted At', 'Decided By', 'Decided At', 'Remarks', 'Memo Date', 'Memo No.'];
 const REGION_LIST = [['NCR', 'National Capital Region (NCR)'], ['CAR', 'Cordillera Administrative Region (CAR)'], ['I', 'Region I - Ilocos Region'], ['II', 'Region II - Cagayan Valley'],
@@ -1840,7 +1841,7 @@ function unitOk_(office, fleet) {
   if (!o || o.fleets.indexOf(fleet || '') < 0) throw new Error('Please pick your office from the list.');
   return o;
 }
-function getDirectory() {   // public: regions and offices for the sign-in and registration screens
+function getDirectory() {   // public: regions and offices for the sign-in page and its Account verification form
   const offs = offices_(), regs = regs_(), units = [];
   Object.keys(offs).forEach(k => {
     const o = offs[k];
@@ -1870,14 +1871,14 @@ function accounts_(office) {   // who may sign in for an office: its office acco
 }
 function accountFor_(office, fleet, id) {
   unitOk_(office, fleet);
-  if (unitState_(office, fleet) !== 'Registered') throw new Error('This office is not registered in eFleet yet.');
+  if (unitState_(office, fleet) !== 'Registered') throw new Error('This office is not verified in eFleet yet. Its signed letter must be approved first.');
   const a = accounts_(office).find(x => x.id === id);
   if (!a) throw new Error('Please pick who is signing in.');
   return a;
 }
 function getAccounts(office, fleet) {
   unitOk_(office, fleet);
-  if (unitState_(office, fleet) !== 'Registered') throw new Error('This office is not registered in eFleet yet.');
+  if (unitState_(office, fleet) !== 'Registered') throw new Error('This office is not verified in eFleet yet. Its signed letter must be approved first.');
   return accounts_(office).map(a => ({ id: a.id, name: a.name, role: a.role, to: mask_(a.email) }));
 }
 function requestOfficeCode(office, fleet, id) { return { to: mailCode_(accountFor_(office, fleet, id).email) }; }
@@ -1887,7 +1888,7 @@ function verifyOfficeCode(office, fleet, id, code) {
   return { token: newToken_(a.email) };
 }
 
-/* registration: office, official e-mail (confirmed by code), focal person, signed memo addressed to the BOE Director */
+/* account verification: office, official e-mail (confirmed by code), focal person, signed memo addressed to the BOE Director */
 function requestRegCode(office, fleet, email) {
   unitOk_(office, fleet); email = norm_(email);
   if (!DPWH_MAIL.test(email)) throw new Error('Use the official DPWH e-mail. It must end with @dpwh.gov.ph; a personal Gmail cannot be used.');
@@ -1937,19 +1938,19 @@ function submitRegistration(regToken, p) {
     });
     append_('Registrations', [[id, r.office, r.fleet, o.region, r.email, name, pos, mobile, file.getUrl(), file.getId(), 'Pending', now_(), '', '', '', memoDate, memoNo]]);
     regsReset_(); c.remove('reg:' + regToken);
-    audit_(r.email, id, 'REGISTRATION SUBMITTED', (r.fleet ? BOE + ' · ' : '') + unit + ' · ' + name);
+    audit_(r.email, id, 'ACCOUNT VERIFICATION SUBMITTED', (r.fleet ? BOE + ' · ' : '') + unit + ' · ' + name);
     try {
-      mail_(r.email, 'eFleet registration received: ' + unit, 'Good day!<br><br>We have received the eFleet registration of <b>' + unit + '</b> with <b>' + name + '</b> (' + pos + ') as focal person. ' +
-        'The Bureau of Equipment will review the signed memorandum. You will get another e-mail once it is approved.<br><br>Reference: ' + id);
-      mail_(boeMails_(), 'eFleet registration waiting for approval: ' + unit, 'A new eFleet office registration is waiting for BOE approval.<br><br><b>' + unit + '</b> (' + (o.region === 'CO' ? 'Central Office' : 'Region ' + o.region) + ')<br>' +
-        'Focal person: ' + name + ', ' + pos + '<br>E-mail: ' + r.email + (mobile ? '<br>Mobile: ' + mobile : '') + '<br><br>Open eFleet > Registrations to approve or return it: ' + PORTAL);
+      mail_(r.email, 'eFleet account verification received: ' + unit, 'Good day!<br><br>We have received the eFleet account verification of <b>' + unit + '</b> with <b>' + name + '</b> (' + pos + ') as focal person. ' +
+        'The Bureau of Equipment will check the signed memorandum. You will get another e-mail once the account is verified.<br><br>Reference: ' + id);
+      mail_(boeMails_(), 'eFleet account verification to check: ' + unit, 'An office has submitted its signed letter. It is waiting for BOE approval.<br><br><b>' + unit + '</b> (' + (o.region === 'CO' ? 'Central Office' : 'Region ' + o.region) + ')<br>' +
+        'Focal person: ' + name + ', ' + pos + '<br>E-mail: ' + r.email + (mobile ? '<br>Mobile: ' + mobile : '') + '<br><br>Open eFleet > Account verification to approve or return it: ' + PORTAL);
     } catch (e) {}
     return { id, unit, to: mask_(r.email) };
   } finally { lock.releaseLock(); }
 }
 function getRegistrations(token) {
   const w = who_(token);
-  if (!w.boe) throw new Error('Only the Bureau of Equipment can review registrations.');
+  if (!w.boe) throw new Error('Only the Bureau of Equipment can check the letters of the offices.');
   regsReset_();
   const offs = offices_();
   return regs_().map(r => Object.assign({}, r, { unit: unitName_(offs[r.office] || { office: r.office, cat: '', region: r.region }, r.fleet) }))
@@ -1957,7 +1958,7 @@ function getRegistrations(token) {
 }
 function getMemo(token, id) {
   const w = who_(token);
-  if (!w.boe) throw new Error('Only the Bureau of Equipment can open registration memos.');
+  if (!w.boe) throw new Error('Only the Bureau of Equipment can open the signed letters.');
   const r = regs_().find(x => x.id === id);
   if (!r || !r.fileId) throw new Error('Memo not found.');
   const f = DriveApp.getFileById(r.fileId), b = f.getBlob();
@@ -1966,7 +1967,7 @@ function getMemo(token, id) {
 }
 function decideRegistration(token, id, decision, remarks) {
   const w = who_(token);
-  if (!w.boe) throw new Error('Only the Bureau of Equipment can approve registrations.');
+  if (!w.boe) throw new Error('Only the Bureau of Equipment can verify an account.');
   remarks = String(remarks || '').trim();
   if (decision !== 'approve' && decision !== 'return') throw new Error('Unknown decision.');
   if (decision === 'return' && !remarks) throw new Error('Please say what the office needs to fix.');
@@ -1974,8 +1975,8 @@ function decideRegistration(token, id, decision, remarks) {
   try {
     regsReset_();
     const r = regs_().find(x => x.id === id);
-    if (!r) throw new Error('Registration not found.');
-    if (r.status !== 'Pending') throw new Error('This registration is already ' + r.status.toLowerCase() + '.');
+    if (!r) throw new Error('That letter was not found.');
+    if (r.status !== 'Pending') throw new Error('This letter is already ' + r.status.toLowerCase() + '.');
     const status = decision === 'approve' ? 'Approved' : 'Returned', s = regSheet_(), offs = offices_();
     const unit = unitName_(offs[r.office] || { office: r.office, cat: '', region: r.region }, r.fleet);
     s.getRange(r.row, 11).setValue(status);
@@ -1991,13 +1992,13 @@ function decideRegistration(token, id, decision, remarks) {
       else append_('Users', [[r.email, r.office, 'Office', 'TRUE', now_(), w.email]]);
     }
     regsReset_();
-    audit_(w.email, id, 'REGISTRATION ' + status.toUpperCase(), unit + (remarks ? ' · ' + remarks : ''));
+    audit_(w.email, id, 'ACCOUNT VERIFICATION ' + status.toUpperCase(), unit + (remarks ? ' · ' + remarks : ''));
     try {
-      if (status === 'Approved') mail_(r.email, 'eFleet registration approved: ' + unit, 'Good day!<br><br>The eFleet registration of <b>' + unit + '</b> is approved. ' +
-        'You can now sign in: open ' + PORTAL + ', choose your region and office, then enter the code sent to this e-mail.<br><br>' +
+      if (status === 'Approved') mail_(r.email, 'eFleet account verified: ' + unit, 'Good day!<br><br>The eFleet account of <b>' + unit + '</b> is verified. ' +
+        'You can now sign in: open ' + PORTAL + ', type or choose your office, then enter the code sent to this e-mail.<br><br>' +
         'You may add your preparers and reviewers in eFleet under Team and access.' + (remarks ? '<br><br>Remarks: ' + remarks : ''));
-      else mail_(r.email, 'eFleet registration returned: ' + unit, 'Good day!<br><br>The eFleet registration of <b>' + unit + '</b> was returned by the Bureau of Equipment.<br><br>' +
-        'Reason: ' + remarks + '<br><br>Please register again at ' + PORTAL + ' after fixing it.');
+      else mail_(r.email, 'eFleet account verification returned: ' + unit, 'Good day!<br><br>The signed letter of <b>' + unit + '</b> for its eFleet account was returned by the Bureau of Equipment.<br><br>' +
+        'Reason: ' + remarks + '<br><br>After fixing it, please submit it again: open ' + PORTAL + ', type or choose your office, then press Submit under Account verification.');
     } catch (e) {}
     return getRegistrations(token);
   } finally { lock.releaseLock(); }

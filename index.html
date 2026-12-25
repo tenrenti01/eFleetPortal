@@ -540,11 +540,29 @@ function EFIntro(o){
   const boot = $("boot"), blogo = new Image(); blogo.src = LOGO_SRC; let BL = null;
   /* the strip above the page on phones and tablets (behind the clock) takes the colour of eFleet's own top edge; dark while the opening plays */
   let topCol = ""; const tint = c => { if (!c) return; document.querySelector('meta[name="theme-color"]').content = c; document.documentElement.style.background = document.body.style.background = c; };
-  const finish = () => { if (done) return; done = true; tint(topCol); intro.classList.add("gone"); $("ictl").classList.remove("on"); if (!loaded) { boot.classList.add("on"); BL = efLoader(boot, { logo: blogo, indeterminate: true }); BL.step(0, "Opening eFleet…"); } try { frame.focus(); } catch (e) {} };
+  const finish = () => { if (done) return; done = true; tint(topCol); intro.classList.add("gone"); $("ictl").classList.remove("on"); if (!loaded) { boot.classList.add("on"); BL = efLoader(boot, { logo: blogo, indeterminate: true }); BL.step(0, "Opening eFleet…"); } into(); tell({ efleet: "focus" }); };
   /* eFleet says when its first screen is on show; fall back to the frame's load event in case that message never comes */
   const appReady = () => { if (loaded) return; loaded = true; frame.classList.add("on"); if (BL) { const b = BL; BL = null; b.done(); } else boot.classList.remove("on"); };
   window.addEventListener("message", e => { if (e.data && e.data.efleet === "ready") appReady(); });
   frame.addEventListener("load", () => { loadAt = Date.now(); setTimeout(appReady, 6000); });
+  /* The sign-in page has the cursor in its search box. A letter pressed while the cursor is still on this page (the opening is playing) is handed on
+     to eFleet and the opening steps aside; eFleet also says so when someone types there. gate = eFleet's first page is the sign-in page (null: not known yet) */
+  let win = null, gate = null, held = [];
+  const tell = m => { if (win) try { win.postMessage(m, "*"); } catch (e) {} };
+  const aside = () => { if (!done && eng) eng.skip(); }, hand = () => { held.splice(0).forEach(k => tell({ efleet: "type", key: k })); aside(); };
+  const into = () => { try { if (document.activeElement !== frame) frame.focus(); } catch (e) {} };
+  /* how much of the page still shows above a phone's keyboard: eFleet's list of offices ends there */
+  const see = () => { const v = window.visualViewport; if (v) tell({ efleet: "see", h: Math.round(v.offsetTop + v.height - frame.getBoundingClientRect().top) }); };
+  if (window.visualViewport) { visualViewport.addEventListener("resize", see); visualViewport.addEventListener("scroll", see); }
+  window.addEventListener("message", e => {
+    const m = e.data && e.data.efleet; if (!m) return;
+    if (m === "ready") { win = e.source; gate = !!e.data.gate; see(); if (gate && held.length) hand(); held = []; }
+    else if (e.source && e.source === win) { if (m === "replay") gate = !!e.data.gate; else if (m === "typing" || m === "skip") aside(); }
+  });
+  document.addEventListener("keydown", e => {
+    if (gate === false || e.ctrlKey || e.metaKey || e.altKey || !e.key || !(e.key === "Backspace" || (e.key.length === 1 && /[\p{L}\p{N}]/u.test(e.key)) || (e.key === " " && held.length))) return;
+    held.push(e.key); if (gate) { hand(); e.preventDefault(); }
+  });
   setTimeout(() => { if (!loaded) $("bhelp").classList.add("on"); }, 25000);
   setTimeout(appReady, 40000);
 
@@ -576,7 +594,7 @@ function EFIntro(o){
       if (!intro.classList.contains("live")) intro.classList.add("live");   /* the canvas has drawn its first frame */
       if (t > 1200 && t < E.scatter) $("ictl").classList.add("on");   /* Sound and Skip only while the opening plays */
     },
-    onScatter: () => { intro.classList.add("through"); $("ictl").classList.remove("on"); tint(topCol); if (appWin) try { appWin.postMessage({ efleet: "shown" }, "*"); } catch (x) {} },   /* the dark lifts: the sign-in page comes in with it */
+    onScatter: () => { intro.classList.add("through"); $("ictl").classList.remove("on"); tint(topCol); into(); if (appWin) try { appWin.postMessage({ efleet: "shown" }, "*"); } catch (x) {} },   /* the dark lifts: the sign-in page comes in with it */
     onEnd: finish });
   const img = new Image();
   img.onload = () => {

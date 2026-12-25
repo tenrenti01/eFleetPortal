@@ -65,6 +65,8 @@ background:linear-gradient(180deg,#2B2B2E,#18181A);box-shadow:0 8px 20px rgba(0,
 .db .bd{position:absolute;top:-2px;right:-2px;min-width:20px;height:20px;border-radius:10px;background:#fff;color:#111;font-size:11px;font-weight:800;display:grid;place-items:center;padding:0 5px}
 .db .tip{position:absolute;left:68px;white-space:nowrap;background:#fff;color:#111;font-size:13px;padding:4px 10px;border-radius:10px;opacity:0;pointer-events:none;transform:translateX(-6px);transition:.25s var(--ease);z-index:5}
 .db:hover .tip{opacity:1;transform:none}
+.tip .tp2,.app.wide .tip .tp1,html.classic .dock .tip .tp1{display:none}
+.app.wide .tip .tp2,html.classic .dock .tip .tp2{display:inline}
 .dock .sp{flex:1}
 /* left menu: icons only, or icons with words (toggle under the logo; choice kept on this device) */
 .app{transition:grid-template-columns .5s var(--ease)}
@@ -570,7 +572,7 @@ svg.hist{width:100%;height:170px;display:block}
  #printRoot .paper:last-child{page-break-after:auto}
  #printRoot th{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
-/* sign-in and office registration (same steps as the OKB Portal) */
+/* sign-in and account verification (same steps as the OKB Portal) */
 .login{position:fixed;inset:0;overflow:auto;display:flex;justify-content:center;align-items:flex-start;padding:clamp(10px,3.5vh,28px) 12px}
 .lt{display:flex;gap:12px;align-items:center;margin:0 0 14px}
 .lt h2{margin:0;font-size:19px;font-weight:800;letter-spacing:.03em;text-transform:uppercase;line-height:1.15}
@@ -630,7 +632,8 @@ svg.hist{width:100%;height:170px;display:block}
 .memo table{border-collapse:collapse}.memo td{vertical-align:top;padding:2px 6px 2px 0}
 .memo .bl{color:#B4570F}
 .rgcard .li{align-items:flex-start}
-.rgcard .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.rgcard .acts{display:flex;flex-direction:row;gap:8px;flex-wrap:wrap;margin-top:10px}
+html.classic .rgcard .acts{border:0;gap:6px}
 .rgcard .meta{font-size:13px;color:var(--mu);margin-top:4px;line-height:1.5}
 .rgcard .meta b{color:var(--tx);font-weight:600;display:inline}
 .lrow.two .btn{font-size:14px;padding:12px 14px}
@@ -2359,16 +2362,23 @@ html.clean .ph.org.gxrp .gxfl span.on{background:#fff}
 /* =====================================================================
    SIGN-IN WITH THE MAP (25 Dec 2026): the layout of the OKB Portal's sign-in.
    A header across the top; under it the card on the left and, on the right, a
-   map of the Philippines that follows the region and the office chosen (GMAP
-   in the script). Phones and narrow windows: the card alone.
+   map of the Philippines that follows the region and the office chosen, and
+   what is typed (GMAP in the script). The card: its title, the search box (the
+   cursor is in it when the page opens), the region buttons, and at the foot
+   the "Account verification" notice, which took the place of the Register
+   office tab. Phones and narrow windows: the card alone.
    ===================================================================== */
 html:is(.clean,.modern,.classic) .login{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;padding:0;overflow:hidden auto;
  --c:#161618;--cl:rgba(255,255,255,.08);--strip:#0D0D0F;--on:#2C2C31;--ik:#F5F5F6;--mt:#A3A3AA;--tile:linear-gradient(180deg,#27272B,#1E1E21);--tl:rgba(255,255,255,.07);--fld:#0F0F11;--pg:11,10,10;
+ --ob:#0F0F11;--obl:rgba(255,255,255,.2);--obs:0 14px 28px -18px #000;--sgb:#1C1C1F;--sgl:rgba(255,255,255,.14);--sgs:0 40px 80px -20px #000,0 10px 26px -10px rgba(0,0,0,.8);--sga:#33200F;--sgi:rgba(255,138,61,.5);--mk:#FF9A57;
+ --vf:#2B1B0F;--vfl:#5E3818;--vft:#D9BBA5;--vfs:0 16px 28px -20px #000;--vn:#1E1E22;--vnl:rgba(255,255,255,.1);
  --cs3:0 40px 90px -30px rgba(0,0,0,.95),0 0 0 1px rgba(255,255,255,.08);--dsp:Manrope,"Segoe UI",system-ui,sans-serif;
  background:radial-gradient(55% 70% at 80% 42%,rgba(255,107,20,.15),transparent 72%),radial-gradient(50% 60% at 4% 108%,rgba(255,107,20,.22),transparent 70%),radial-gradient(circle,rgba(255,255,255,.055) 1px,transparent 1.5px) 0 0/22px 22px,#0B0A0A}
 html.clean .login{--c:#fff;--cl:rgba(22,22,26,.08);--strip:#F3F3F5;--on:#fff;--ik:#16161A;--mt:#6B6B73;--tile:#fff;--tl:rgba(22,22,26,.1);--fld:#F5F5F7;--pg:245,245,247;
+ --ob:#fff;--obl:rgba(22,22,26,.2);--obs:0 14px 26px -18px rgba(22,22,26,.5);--sgb:#fff;--sgl:rgba(22,22,26,.12);--sgs:0 36px 70px -20px rgba(22,22,26,.42),0 8px 22px -8px rgba(22,22,26,.16);--sga:#FFF1E7;--sgi:rgba(242,96,14,.42);--mk:#D2460A;
+ --vf:#FFF3EA;--vfl:#FFD3B6;--vft:#6E4C38;--vfs:0 16px 28px -20px rgba(226,86,10,.6);--vn:#F4F4F7;--vnl:rgba(22,22,26,.1);
  --cs3:0 2px 6px rgba(22,22,26,.04),0 36px 74px -28px rgba(22,22,26,.32),0 0 0 1px rgba(22,22,26,.06);--dsp:"Inter Tight","Inter",system-ui,sans-serif;background:none}
-html.classic .login{--c:#F0F0F0;--cl:#C8C8C8;--strip:#F0F0F0;--on:#fff;--ik:#000;--mt:#444;--tile:linear-gradient(#FDFDFD,#E1E1E1);--tl:#8E8F8F;--fld:#fff;--pg:240,240,240;--cs3:0 4px 14px rgba(0,0,0,.25);--dsp:Tahoma,Arial,sans-serif;background:#F0F0F0}
+html.classic .login{--c:#F0F0F0;--cl:#C8C8C8;--strip:#F0F0F0;--on:#fff;--ik:#000;--mt:#444;--tile:linear-gradient(#FDFDFD,#E1E1E1);--tl:#8E8F8F;--fld:#fff;--pg:240,240,240;--ob:#fff;--obl:#7A7A7A;--obs:none;--sgb:#fff;--sgl:#707070;--sgs:3px 3px 8px rgba(0,0,0,.28);--sga:#CCE8FF;--sgi:#99D1FF;--mk:#000;--vf:#FFFBE6;--vfl:#E0C97A;--vft:#333;--vfs:none;--vn:#fff;--vnl:#C8C8C8;--cs3:0 4px 14px rgba(0,0,0,.25);--dsp:Tahoma,Arial,sans-serif;background:#F0F0F0}
 /* the header: the eFleet logo with its orange line, and two buttons */
 html:is(.clean,.modern,.classic) .login .lgh{flex:none;position:relative;z-index:5;display:flex;align-items:center;gap:16px;height:74px;padding:0 clamp(16px,3.4vw,48px);background:#121214;box-shadow:0 1px 0 rgba(255,255,255,.07),0 18px 40px -24px #000}
 html.clean .login .lgh{background:#fff;box-shadow:0 1px 0 rgba(22,22,26,.07),0 18px 40px -26px rgba(22,22,26,.4)}
@@ -2390,29 +2400,68 @@ html:is(.clean,.modern,.classic) .login .lgh .lr .lk .ti{font-size:17px}
 /* the card and the map side by side */
 html:is(.clean,.modern,.classic) .login .lpanel{flex:1 1 0;min-height:0;display:flex;align-items:flex-start;justify-content:center;padding:18px clamp(12px,2.4vw,32px)}
 html:is(.clean,.modern,.classic) .login .lpanel.has-map{gap:var(--gm-gap,56px)}
-html:is(.clean,.modern,.classic) .login .lcard{flex:0 1 auto;width:min(540px,calc(100% / var(--z,1)));zoom:var(--z,1);margin:auto 0;padding:0;background:var(--c);border-radius:26px;box-shadow:var(--cs3);overflow:hidden;animation:none}
+html:is(.clean,.modern,.classic) .login .lcard{flex:0 1 auto;width:min(540px,calc(100% / var(--z,1)));zoom:var(--z,1);margin:auto 0;padding:0;background:var(--c);border-radius:26px;box-shadow:var(--cs3);overflow:visible;animation:none}
 html:is(.clean,.modern,.classic) .login .lpanel.has-map .lcard{flex:0 0 auto;width:540px}
-/* two tabs across the top of the card; the white one slides */
-html:is(.clean,.modern,.classic) .login .ltabs{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0;padding:6px;border-radius:0;background:var(--strip);box-shadow:inset 0 -1px 0 var(--cl)}
-html:is(.clean,.modern,.classic) .login .ltabs::before{content:'';position:absolute;left:6px;top:6px;bottom:6px;width:calc(50% - 9px);border-radius:20px;background:var(--on);box-shadow:0 8px 18px -10px rgba(0,0,0,.4),0 0 0 1px var(--cl);transition:transform .55s var(--ease)}
-html:is(.clean,.modern,.classic) .login .ltabs[data-on="reg"]::before{transform:translateX(calc(100% + 6px))}
-html:is(.clean,.modern,.classic) .login .ltabs button,html:is(.clean,.modern,.classic) .login .ltabs button.on{position:relative;z-index:1;display:flex;gap:8px;align-items:center;justify-content:center;height:46px;padding:0 10px;border:0;border-radius:20px;background:none;box-shadow:none;color:var(--mt);cursor:pointer;font:600 15px/1 var(--dsp);white-space:nowrap;transition:color .35s}
-html:is(.clean,.modern,.classic) .login .ltabs button.on{color:var(--ik)}
-html:is(.clean,.modern,.classic) .login .ltabs button.on .ti{color:var(--or)}
+/* the title of the card; the form, the BOE e-mail and the trial sign-in have a way back beside it */
+html:is(.clean,.modern,.classic) .login .lbar{display:flex;align-items:center;gap:13px;min-height:40px;padding:20px 22px 0}
+html:is(.clean,.modern,.classic) .login .lbar .ic{width:40px;height:40px;border-radius:14px;font-size:20px;flex:none}
+html:is(.clean,.modern,.classic) .login .lbar h2{margin:0;font:800 26px/1.1 var(--dsp);letter-spacing:-.025em;word-spacing:.07em;color:var(--ik)}
+html:is(.clean,.modern,.classic) .login .lbar h2 em{font-style:normal;color:var(--or)}
+html:is(.clean,.modern,.classic) .login .lbar .lbk{flex:none;width:40px;height:40px;display:grid;place-items:center;border:0;border-radius:14px;background:var(--tile);color:var(--ik);cursor:pointer;font-size:19px;box-shadow:inset 0 0 0 1px var(--tl),0 8px 16px -12px rgba(22,22,26,.5);transition:transform .35s var(--ease),box-shadow .3s}
+html:is(.clean,.modern,.classic) .login .lbar .lbk:focus-visible{outline:0;box-shadow:inset 0 0 0 2px var(--or)}
+@media(hover:hover){html:is(.clean,.modern,.classic) .login .lbar .lbk:hover{transform:translateX(-3px);box-shadow:inset 0 0 0 1.5px var(--or),0 12px 20px -12px rgba(22,22,26,.5)}}
 @media(max-height:820px){html:is(.clean,.modern,.classic) .login .lt{margin:0 0 10px}}
-html:is(.clean,.modern,.classic) .login #lBody{padding:18px 20px 2px}
-html:is(.clean,.modern,.classic) .login .err{margin:10px 24px 0;min-height:0}
+html:is(.clean,.modern,.classic) .login #lBody{padding:16px 22px 2px}
+html:is(.clean,.modern,.classic) .login .lbar:not([data-v="in"])~#lBody{padding-bottom:22px}
+html:is(.clean,.modern,.classic) .login .err{margin:10px 24px 0;min-height:0;animation:leIn .3s var(--ease)}
+@keyframes leIn{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:none}}
 html:is(.clean,.modern,.classic) .login .err:empty{display:none}
-html:is(.clean,.modern,.classic) .login .llinks{margin:16px 0 0;padding:13px 22px 15px;border-top:1px solid var(--cl)}
+html:is(.clean,.modern,.classic) .login .llinks{margin:16px 0 0;padding:14px 24px 17px;border-top:1px solid var(--cl)}
 html:is(.clean,.modern,.classic) .login .lt{margin:0 0 14px}
-/* the row over the region buttons, and the search */
-html:is(.clean,.modern,.classic) .login .lrowh{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px}
+html:is(.clean,.modern,.classic) .login .lt h2{font:800 19px/1.2 var(--dsp);letter-spacing:-.015em;word-spacing:.06em;text-transform:none;color:var(--ik)}
+html.clean .login .prog .done::before{background:#F2600E}
+html.clean .login .prog .cur::before{background:linear-gradient(90deg,#F2600E,#FF9A57)}
+html:is(.clean,.modern,.classic) .login .lsay{margin:0 0 15px;text-align:left;font-size:14px;line-height:1.5;color:var(--mt)}
+html:is(.clean,.modern,.classic) .login .lsay b{color:var(--ik)}
+/* the search box, with the cursor in it when the page opens */
+html:is(.clean,.modern,.classic) .login .lfw{position:relative;z-index:6;margin:0 0 14px}
+html:is(.clean,.modern,.classic) .login .lfind{display:flex;align-items:center;gap:12px;height:56px;padding:0 9px 0 18px;border-radius:18px;background:var(--ob);box-shadow:inset 0 0 0 1.5px var(--obl),var(--obs);transition:box-shadow .3s var(--ease);cursor:text}
+html:is(.clean,.modern,.classic) .login .lfind:focus-within{box-shadow:inset 0 0 0 2px var(--or),0 0 0 5px rgba(255,107,20,.15),var(--obs)}
+html:is(.clean,.modern,.classic) .login .lfind>.ti{color:var(--ik);font-size:20px;flex:none}
+html:is(.clean,.modern,.classic) .login .lfind input{flex:1;width:100%;min-width:0;height:100%;text-overflow:ellipsis;border:0;background:none;outline:0;padding:0;font:600 17px/1.2 var(--dsp);letter-spacing:-.01em;color:var(--ik);caret-color:var(--or)}
+html:is(.clean,.modern,.classic) .login .lfind input::placeholder{color:var(--mt);opacity:1;font-weight:500}
+html:is(.clean,.modern,.classic) .login .lfx{flex:none;width:38px;height:38px;display:grid;place-items:center;border:0;border-radius:12px;background:none;color:var(--mt);font-size:17px;cursor:pointer;opacity:0;transform:scale(.7);pointer-events:none;transition:opacity .2s,transform .3s var(--ease),background .2s}
+html:is(.clean,.modern,.classic) .login .lfx.on{opacity:1;transform:none;pointer-events:auto}
+@media(hover:hover){html:is(.clean,.modern,.classic) .login .lfx:hover{background:var(--strip);color:var(--ik)}}
+/* the offices that match, under the box and over the card: the box and the card never move while typing */
+html:is(.clean,.modern,.classic) .login .sg{position:absolute;left:-8px;right:-8px;top:calc(100% + 8px);z-index:20;overflow:hidden;border-radius:20px;background:var(--sgb);box-shadow:0 0 0 1px var(--sgl),var(--sgs);opacity:0;visibility:hidden;pointer-events:none;transform:translateY(-8px) scale(.985);transform-origin:50% 0;transition:opacity .22s var(--ease),transform .34s var(--ease),visibility 0s linear .24s}
+html:is(.clean,.modern,.classic) .login .sg.on{opacity:1;visibility:visible;pointer-events:auto;transform:none;transition:opacity .22s var(--ease),transform .34s var(--ease),visibility 0s}
+html:is(.clean,.modern,.classic) .login .sgl{position:relative;max-height:var(--sg-max,420px);overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--obl) transparent;overscroll-behavior:contain;padding:7px 8px}
+html:is(.clean,.modern,.classic) .login .sgr{display:flex;align-items:center;gap:13px;width:100%;min-height:52px;padding:7px 11px 7px 8px;border:0;border-radius:14px;background:none;color:var(--ik);text-align:left;cursor:pointer;transition:background .18s,box-shadow .18s}
+html:is(.clean,.modern,.classic) .login .sgr.act{background:var(--sga);box-shadow:inset 0 0 0 1.5px var(--sgi)}
+html:is(.clean,.modern,.classic) .login .sgr .ic{position:relative;width:38px;height:38px;border-radius:12px;flex:none}
+html:is(.clean,.modern,.classic) .login .sgr .grow{flex:1;min-width:0;display:flex;align-items:baseline;gap:9px}
+html:is(.clean,.modern,.classic) .login .sgr b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:600 15.5px/1.35 var(--dsp);letter-spacing:-.005em;color:var(--ik)}
+html:is(.clean,.modern,.classic) .login .sgr mark{background:none;color:var(--mk)}
+html:is(.clean,.modern,.classic) .login .sgr .grow.two{flex-direction:column;align-items:flex-start;gap:1px}
+html:is(.clean,.modern,.classic) .login .sgr .two b{max-width:100%}
+html:is(.clean,.modern,.classic) .login .sgr small{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:500 12.5px/1.3 var(--dsp);color:var(--mt)}
+html:is(.clean,.modern,.classic) .login .sgr small i{font-style:normal;font-weight:600;color:var(--ik)}
+html:is(.clean,.modern,.classic) .login .sgd{position:absolute;right:-4px;bottom:-4px;width:14px;height:14px;border-radius:50%;box-shadow:0 0 0 2.5px var(--sgb),0 2px 5px 2px rgba(0,0,0,.25)}
+html:is(.clean,.modern,.classic) .login .sgr .rgc{flex:none;font:700 12.5px/1 var(--dsp);color:var(--mt)}
+html:is(.clean,.modern,.classic) .login .sgr .pill{flex:none}
+html:is(.clean,.modern,.classic) .login .sgk{flex:none;display:inline-flex;align-items:center;height:25px;max-width:0;margin-left:-13px;padding:0;overflow:hidden;border-radius:8px;box-shadow:inset 0 0 0 1px var(--obl);color:var(--ik);font:700 11.5px/1 var(--dsp);opacity:0;transition:opacity .2s,max-width .28s var(--ease),margin .28s var(--ease),padding .28s var(--ease)}
+html:is(.clean,.modern,.classic) .login .sgr.go .sgk{max-width:70px;margin-left:0;padding:0 9px;opacity:1}
+@media(pointer:coarse){html:is(.clean,.modern,.classic) .login .sgk{display:none}}
+html:is(.clean,.modern,.classic) .login .sgn{padding:15px 15px 16px;font-size:14px;line-height:1.5;color:var(--mt)}
+html:is(.clean,.modern,.classic) .login .sgn b{color:var(--ik)}
+html:is(.clean,.modern,.classic) .login .sgm{padding:9px 12px 8px;font-size:12.5px;font-weight:600;color:var(--mt)}
+/* his sentence over the region buttons; where there is no map beside the card it does not speak of one */
 html:is(.clean,.modern,.classic) .login .lbl{color:var(--ik);font:700 14px/1.3 var(--dsp);margin:16px 0 9px}
-html:is(.clean,.modern,.classic) .login .lrowh .lbl{margin:0}
-html:is(.clean,.modern,.classic) .login .lfind{display:flex;align-items:center;gap:8px;height:38px;width:min(232px,54%);padding:0 14px;border-radius:999px;background:var(--fld);box-shadow:inset 0 0 0 1px var(--cl);transition:box-shadow .3s;cursor:text}
-html:is(.clean,.modern,.classic) .login .lfind:focus-within{box-shadow:inset 0 0 0 2px var(--or)}
-html:is(.clean,.modern,.classic) .login .lfind .ti{color:var(--mt);font-size:16px;flex:none}
-html:is(.clean,.modern,.classic) .login .lfind input{flex:1;width:100%;min-width:0;text-overflow:ellipsis;border:0;background:none;outline:0;padding:0;font-size:13.5px;color:var(--ik)}
+html:is(.clean,.modern,.classic) .login .lbl.ask{margin:0 0 10px}
+.login .ask .am{display:none}
+.login .lpanel.has-map .ask .am{display:inline}
+.login .lpanel.has-map .ask .an{display:none}
 html:is(.clean,.modern,.classic) .login .rgrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
 html:is(.clean,.modern,.classic) .login .rgb{height:52px;display:grid;place-items:center;padding:0 2px;border:0;cursor:pointer;border-radius:14px;background:var(--tile);box-shadow:inset 0 0 0 1px var(--tl),0 8px 16px -12px rgba(22,22,26,.45);transition:transform .35s var(--ease),box-shadow .35s}
 html:is(.clean,.modern,.classic) .login .rgb:focus-visible{outline:0;box-shadow:inset 0 0 0 2px var(--or),0 14px 22px -12px rgba(22,22,26,.5)}
@@ -2429,9 +2478,9 @@ html:is(.clean,.modern,.classic) .login .rban b{font:700 15px/1.25 var(--dsp)}
 html:is(.clean,.modern,.classic) .login .rban button{height:36px;padding:0 14px;background:rgba(0,0,0,.24);color:#fff;transition:background .3s}
 html.clean .login .rban button{background:rgba(255,255,255,.14)}
 html.clean .login .rban button:hover{background:rgba(255,255,255,.24)}
-html:is(.clean,.modern,.classic) .login .ulist{gap:8px;padding:2px 2px 4px;max-height:max(176px,calc((100vh - 110px)/var(--k,1) - 234px));max-height:max(176px,calc((100dvh - 110px)/var(--k,1) - 234px));scrollbar-width:thin;
+html:is(.clean,.modern,.classic) .login .ulist{gap:8px;padding:2px 2px 4px;max-height:max(176px,calc((100vh - 110px)/var(--k,1) - 386px));max-height:max(176px,calc((100dvh - 110px)/var(--k,1) - 386px));scrollbar-width:thin;
 -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 var(--ft,0px),#000 calc(100% - var(--fb,0px)),transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 var(--ft,0px),#000 calc(100% - var(--fb,0px)),transparent 100%)}
-html:is(.clean,.modern,.classic) .login .ulist.who{max-height:max(150px,calc((100vh - 110px)/var(--k,1) - 350px));max-height:max(150px,calc((100dvh - 110px)/var(--k,1) - 350px))}
+html:is(.clean,.modern,.classic) .login .ulist.who{max-height:max(150px,calc((100vh - 110px)/var(--k,1) - 362px));max-height:max(150px,calc((100dvh - 110px)/var(--k,1) - 362px))}
 html:is(.clean,.modern,.classic) .login .ulist .li{padding:8px 12px 8px 9px;border-radius:16px;gap:12px;background:var(--tile);box-shadow:inset 0 0 0 1px var(--tl);flex:none;transition:transform .3s var(--ease),box-shadow .3s}
 html:is(.clean,.modern,.classic) .login .ulist .li:hover{transform:none;background:var(--tile);box-shadow:inset 0 0 0 1px var(--tl)}
 html:is(.clean,.modern,.classic) .login .ulist .li:focus-visible{outline:0;box-shadow:inset 0 0 0 2px var(--or)}
@@ -2453,14 +2502,45 @@ html.clean .login .st-Registered{background:#E2F4E9;color:#166B3C}
 html.clean .login .st-Pending{background:#FFF0DA;color:#8A5000}
 html.clean .login .lk.trial,html.clean .login .lk.trial:hover,html.clean .login .lk.trial .ti{color:#fff}
 html:is(.clean,.modern,.classic) .login .lcap{margin:9px 0 0;text-align:center;font-size:12.5px;color:var(--mt)}
-/* one view gives way to the next (lSwap): the old one slides out, the pieces of the new one come in one after another, the card glides to its new height */
+/* the notice at the foot of the card: "Account verification" */
+html:is(.clean,.modern,.classic) .login .vf{position:relative;display:flex;align-items:center;gap:14px;margin:16px 14px 0;padding:13px 14px;border-radius:20px;background:var(--vf);box-shadow:inset 0 0 0 1px var(--vfl),var(--vfs)}
+html:is(.clean,.modern,.classic) .login .vf .ic{position:relative;width:42px;height:42px;border-radius:14px;font-size:21px;flex:none}
+html:is(.clean,.modern,.classic) .login .vf .grow{flex:1;min-width:0}
+html:is(.clean,.modern,.classic) .login .vf b{display:block;font:700 15.5px/1.25 var(--dsp);letter-spacing:-.01em;color:var(--ik)}
+html:is(.clean,.modern,.classic) .login .vf small{display:block;margin-top:3px;font-size:13px;line-height:1.4;color:var(--vft)}
+html:is(.clean,.modern,.classic) .login .vf .btn{flex:none;height:42px;padding:0 18px;font:700 14px/1 var(--dsp);background:linear-gradient(180deg,#FF8A3D,#E2560A);color:#fff;box-shadow:0 12px 22px -10px rgba(226,86,10,.8),inset 0 1px 0 rgba(255,255,255,.3)}
+html:is(.clean,.modern,.classic) .login .vfd{position:absolute;right:-4px;top:-4px;width:12px;height:12px;border-radius:50%;background:#E11D48;box-shadow:0 0 0 2.5px var(--vf)}
+html:is(.clean,.modern,.classic) .login .vfd::after{content:'';position:absolute;inset:-2px;border-radius:50%;border:2px solid #E11D48;opacity:0;animation:vfPing 2.6s cubic-bezier(.22,.8,.24,1) 1.4s 3}
+@keyframes vfPing{0%{opacity:.6;transform:scale(1)}45%,100%{opacity:0;transform:scale(2.4)}}
+html:is(.clean,.modern,.classic) .login .vf.sent{background:var(--vn);box-shadow:inset 0 0 0 1px var(--vnl)}
+html:is(.clean,.modern,.classic) .login .vf.sent small{color:var(--mt)}
+html:is(.clean,.modern,.classic) .login .lfoot{position:relative;display:flow-root}
+html:is(.clean,.modern,.classic) .login .lfoot[hidden]{display:none}
+html:is(.clean,.modern,.classic) .login .vf.old{position:absolute;left:0;right:0;top:0;z-index:1;pointer-events:none}
+html:is(.clean,.modern,.classic) .login .vf.old.w{background:none;box-shadow:none}
+html:is(.clean,.modern,.classic) .login .vf.old.w :is(.ic,.btn){visibility:hidden}
+/* one view gives way to the next (lSwap): the old one slides out, the pieces of the new one come in one after another, the card glides to its new height.
+   A piece that goes on (the office that was picked) is carried over by .lfly, on top of the card */
+html:is(.clean,.modern,.classic) .login .lfoot.gl{overflow:hidden;transition:height .56s cubic-bezier(.3,.75,.2,1)}
+html:is(.clean,.modern,.classic) .login .lfoot.gl.hi>*{animation:lpUp .5s .12s var(--ease) both}
+@keyframes lpUp{from{opacity:0;transform:translateY(9px)}}
+html:is(.clean,.modern,.classic) .login .lfly{position:absolute;z-index:30;display:flex;align-items:center;gap:12px;overflow:hidden;pointer-events:none;background:var(--tile);color:var(--ik)}
+html:is(.clean,.modern,.classic) .login .lfly .ic{width:38px;height:38px;border-radius:12px;flex:none}
+html:is(.clean,.modern,.classic) .login .lfly .grow{flex:1;min-width:0}
+html:is(.clean,.modern,.classic) .login .lfly b{display:block;font-family:var(--dsp);font-weight:700;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html:is(.clean,.modern,.classic) .login .lfly small{display:block;overflow:hidden;font-size:12.5px;color:var(--mt);white-space:nowrap;text-overflow:ellipsis}
+html:is(.clean,.modern,.classic) .login #lBody.mo .lsel{visibility:hidden}
 html:is(.clean,.modern,.classic) .login #lBody.gl{overflow:hidden;transition:height .56s cubic-bezier(.3,.75,.2,1)}
+html:is(.clean,.modern,.classic) .login #lBody.gl-o{overflow:visible}
 html:is(.clean,.modern,.classic) .login #lBody.gl-o>*{opacity:0;transform:translateX(-16px);transition:opacity .14s linear,transform .16s ease-in}
 html:is(.clean,.modern,.classic) .login #lBody.gl-ob>*{opacity:0;transform:translateX(16px);transition:opacity .14s linear,transform .16s ease-in}
+html:is(.clean,.modern,.classic) .login #lBody.gl-k>.lfw{opacity:1;transform:none;transition:none}
+html:is(.clean,.modern,.classic) .login #lBody.gl-s>*{transform:none;transition:opacity .06s linear}
+html:is(.clean,.modern,.classic) .login #lBody.gl-s>.lfw{transition:opacity .1s .05s linear}
 html:is(.clean,.modern,.classic) .login #lBody.gl-i .lp{animation:lpIn .48s calc(var(--n,0) * 24ms) var(--ease) both}
 html:is(.clean,.modern,.classic) .login #lBody.gl-r .lp{animation:lpBk .48s calc(var(--n,0) * 24ms) var(--ease) both}
-@keyframes lpIn{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
-@keyframes lpBk{from{opacity:0;transform:translateX(-18px)}to{opacity:1;transform:none}}
+@keyframes lpIn{from{opacity:0;transform:translateX(18px)}}
+@keyframes lpBk{from{opacity:0;transform:translateX(-18px)}}
 /* the map (GMAP) */
 .gmap{display:none;position:relative;flex:0 0 auto;min-width:0;margin:auto 0;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
 .lpanel.has-map .gmap{display:block}
@@ -2499,17 +2579,44 @@ html.classic .login .lgh .lr .lk{height:24px;padding:0 9px;border-radius:3px;bor
 html.classic .login .lgh .lr .lk:hover{background:linear-gradient(#EAF6FD,#D9F0FC);border-color:#3C7FB1;color:#000}
 html.classic .login .lgh .lr .lk .ti{font-size:14px}
 html.classic .login .lcard{border:1px solid #707070;border-radius:0}
-html.classic .login .lcard::before{content:"eFleet \00B7  Sign in";display:flex;align-items:center;height:26px;padding:0 10px;background:#fff;border-bottom:1px solid #D0D0D0;font:12px Tahoma,Arial,sans-serif;color:#000}
-html.classic .login .ltabs{display:flex;gap:0;padding:8px 12px 0;background:none;box-shadow:inset 0 -1px 0 #A0A0A0}
-html.classic .login .ltabs::before{display:none}
-html.classic .login .ltabs button,html.classic .login .ltabs button.on{flex:0 0 auto;height:26px;padding:0 12px;border:1px solid transparent;border-bottom:0;border-radius:0;font:12px Tahoma,Arial,sans-serif;color:#000}
-html.classic .login .ltabs button.on{background:#F0F0F0;border:1px solid #A0A0A0;border-bottom-color:#F0F0F0}
-html.classic .login .ltabs button.on .ti{color:#000}
+html.classic .login .lbar{min-height:28px;height:28px;padding:0 6px 0 10px;gap:7px;background:#fff;border-bottom:1px solid #D0D0D0}
+html.classic .login .lbar .ic{display:none}
+html.classic .login .lbar h2,html.classic .login .lbar h2 em{font:12px Tahoma,Arial,sans-serif;letter-spacing:0;color:#000}
+html.classic .login .lbar h2::before{content:"eFleet \00B7  "}
+html.classic .login .lbar .lbk{width:24px;height:20px;border-radius:2px;border:1px solid #8E8F8F;box-shadow:none;font-size:13px;transform:none;margin-left:-5px}
+html.classic .login .lbar .lbk:hover,html.classic .login .lbar .lbk:focus-visible{background:linear-gradient(#EAF6FD,#D9F0FC);border-color:#3C7FB1;box-shadow:none;transform:none}
 html.classic .login #lBody{padding:14px 14px 2px}
+html.classic .login .lbar:not([data-v="in"])~#lBody{padding-bottom:14px}
 html.classic .login .lbl{font:bold 12px Tahoma,Arial,sans-serif}
-html.classic .login .lfind{height:24px;border-radius:0;padding:0 6px;box-shadow:none;border:1px solid #7A7A7A}
+html.classic .login .lt h2{font:bold 13px Tahoma,Arial,sans-serif;letter-spacing:0;word-spacing:0}
+html.classic .login .lsay{font:12px/1.5 Tahoma,Arial,sans-serif;color:#333}
+html.classic .login .lbl.ask{margin:0 0 8px}
+html.classic .login .lfw{margin-bottom:12px}
+html.classic .login .lfind{height:30px;border-radius:0;padding:0 3px 0 8px;gap:7px;box-shadow:none;border:1px solid #7A7A7A;transition:none}
 html.classic .login .lfind:focus-within{box-shadow:none;border-color:#0078D7}
-html.classic .login .lfind input{font:12px Tahoma,Arial,sans-serif}
+html.classic .login .lfind>.ti{font-size:14px;color:#555}
+html.classic .login .lfind input{font:13px Tahoma,Arial,sans-serif;letter-spacing:0;caret-color:#000}
+html.classic .login .lfind input::placeholder{font-weight:400;color:#767676}
+html.classic .login .lfx{width:22px;height:22px;border-radius:0;font-size:13px;transition:none;transform:none}
+html.classic .login .sg{left:0;right:0;top:calc(100% + 1px);border-radius:0;box-shadow:0 0 0 1px #707070,3px 3px 8px rgba(0,0,0,.28);transition:none;transform:none}
+html.classic .login .sgl{padding:0}
+html.classic .login .sgr{min-height:30px;padding:3px 8px;gap:9px;border-radius:0;box-shadow:inset 0 -1px 0 #E6E6E6}
+html.classic .login .sgr.act{box-shadow:inset 0 0 0 1px #99D1FF}
+html.classic .login .sgr .ic{width:22px;height:22px;border-radius:0;background:none;box-shadow:none;color:#444}
+html.classic .login .sgr b{font:12px Tahoma,Arial,sans-serif;letter-spacing:0}
+html.classic .login .sgr mark{text-decoration:underline}
+html.classic .login .sgr .rgc{font:11px Tahoma,Arial,sans-serif;color:#444}
+html.classic .login .sgr small{font:11px/1.35 Tahoma,Arial,sans-serif;color:#444}
+html.classic .login .sgr small i{font-weight:400}
+html.classic .login .sgd{right:-3px;bottom:-2px;width:8px;height:8px;box-shadow:0 0 0 1px #fff}
+html.classic .login .sgk{display:none}
+html.classic .login .sgn,html.classic .login .sgm{padding:9px 10px;font:12px/1.5 Tahoma,Arial,sans-serif;color:#333}
+html.classic .login .vf{margin:12px 14px 0;padding:8px 9px;gap:9px;border-radius:0;box-shadow:inset 0 0 0 1px var(--vfl)}
+html.classic .login .vf .ic{display:none}
+html.classic .login .vf b{font:bold 12px Tahoma,Arial,sans-serif;letter-spacing:0}
+html.classic .login .vf small{margin-top:1px;font:11px/1.4 Tahoma,Arial,sans-serif;color:#333}
+html.classic .login .vf .btn{height:26px;padding:0 12px;border:1px solid #3C7FB1;border-radius:3px;background:linear-gradient(#FDFDFD,#E1E1E1);box-shadow:inset 0 0 0 1px #9CC3E3;color:#000;font:bold 12px Tahoma,Arial,sans-serif}
+html.classic .login .vf .btn:hover{background:linear-gradient(#EAF6FD,#D9F0FC)}
 html.classic .login .rgrid{gap:5px}
 html.classic .login .rgb{height:36px;border-radius:3px;border:1px solid #8E8F8F;box-shadow:none;transform:none}
 html.classic .login .rgb:hover,html.classic .login .rgb:focus-visible{background:linear-gradient(#EAF6FD,#D9F0FC);border-color:#3C7FB1;box-shadow:none}
@@ -2530,7 +2637,7 @@ html.classic .login .shp svg{width:20px;height:20px}
 html.classic .login .lsel{border-radius:0;background:#fff;box-shadow:none;border:1px solid #3C7FB1;padding:6px 8px}
 html.classic .login .lsel b{font:bold 13px Tahoma,Arial,sans-serif}
 html.classic .login .lsel small,html.classic .login .lcap{font:11px Tahoma,Arial,sans-serif}
-html.classic .login .llinks{padding:9px 14px 10px}
+html.classic .login .llinks{margin-top:12px;padding:9px 14px 10px}
 html.classic .login .err{margin:8px 14px 0}
 .login .gmap{--ik:#F5F5F6}
 html.clean .login .gmap{--ik:#16161A}
@@ -2553,7 +2660,43 @@ html.classic .gm-tip{border-radius:0;background:#FFFFE1;color:#000;font-weight:4
  html.classic .login .lgh .lr .lk{width:auto;height:24px;padding:0 8px}
  html:is(.clean,.modern,.classic) .login .lpanel{padding:12px 10px}
  html:is(.clean,.modern,.classic) .login .lcard{border-radius:24px}
- html:is(.clean,.modern,.classic) .login #lBody{padding:14px 14px 2px}
+ html:is(.clean,.modern,.classic) .login .lbar{padding:15px 16px 0;gap:11px}
+ html:is(.clean,.modern,.classic) .login .lbar .ic,html:is(.clean,.modern,.classic) .login .lbar .lbk{width:38px;height:38px;border-radius:13px}
+ html:is(.clean,.modern,.classic) .login .lbar h2{font-size:23px}
+ html:is(.clean,.modern,.classic) .login #lBody{padding:13px 14px 2px}
+ html:is(.clean,.modern,.classic) .login .lbar:not([data-v="in"])~#lBody{padding-bottom:16px}
+ html:is(.clean,.modern,.classic) .login .lfw{margin-bottom:12px}
+ html:is(.clean,.modern,.classic) .login .lfind{height:54px;padding-left:15px;gap:10px;border-radius:17px}
+ html:is(.clean,.modern,.classic) .login .lfind input{font-size:16px}
+ html:is(.clean,.modern,.classic) .login .sg{border-radius:18px}
+ html:is(.clean,.modern,.classic) .login .sg{left:-4px;right:-4px}
+ html.classic .login .sg{left:0;right:0}
+ html:is(.clean,.modern,.classic) .login .sgr{gap:11px;padding-right:9px}
+ html:is(.clean,.modern,.classic) .login .sgr b{font-size:15px;white-space:normal;line-height:1.25}
+ html:is(.clean,.modern,.classic) .login .vf{margin:14px 10px 0;padding:11px 12px;gap:11px;border-radius:18px}
+ html:is(.clean,.modern,.classic) .login .vf .ic{width:38px;height:38px;border-radius:13px;font-size:19px}
+ html:is(.clean,.modern,.classic) .login .vf b{font-size:14.5px}
+ html:is(.clean,.modern,.classic) .login .vf small{font-size:12.5px}
+ html:is(.clean,.modern,.classic) .login .vf .btn{height:40px;padding:0 14px;font-size:13.5px}
+ html:is(.clean,.modern,.classic) .login .vf.need{flex-wrap:wrap}
+ html:is(.clean,.modern,.classic) .login .vf.need .grow{flex:1 1 60%}
+ html:is(.clean,.modern,.classic) .login .vf.need .btn{flex:1 1 100%}
+ html:is(.clean,.modern,.classic) .login .ulist .pill.st-Not,html:is(.clean,.modern,.classic) .login .sgr .pill{gap:0;padding:6px;font-size:0}
+ html:is(.clean,.modern,.classic) .login .ulist .pill.st-Not .ti,html:is(.clean,.modern,.classic) .login .sgr .pill .ti{font-size:15px}
+ html:is(.clean,.modern,.classic) .login .lsel b{font-size:15px}
+ html:is(.clean,.modern,.classic) .login .prog{grid-template-columns:.78fr .82fr 1.2fr 1.22fr}
+ html:is(.clean,.modern,.classic) .login .prog div{font-size:9.5px;letter-spacing:.03em;white-space:nowrap}
+ html.classic .login .lbar{height:28px;padding:0 6px 0 10px}
+ html.classic .login .lbar .lbk{width:26px;height:22px;border-radius:2px}
+ html.classic .login .lbar h2{font-size:12px}
+ html.classic .login .lfind{height:38px;border-radius:0}
+ html.classic .login .lfind input{font-size:16px}
+ html.classic .login .sg,html.classic .login .vf{border-radius:0}
+ html.classic .login .sgr b{font-size:13px}
+ html.classic .login .vf b{font-size:12px}
+ html.classic .login .vf small{font-size:11px}
+ html.classic .login .vf .btn{height:36px;font-size:12.5px}
+ html.classic .login .lcard .btn{min-height:40px;font-size:13px} html.classic .login .lcard .btn.sm{min-height:34px;font-size:12px} html.classic .login .lcard .inp{min-height:40px;padding:3px 9px}
  html:is(.clean,.modern,.classic) .login .rgrid{gap:6px}
  html:is(.clean,.modern,.classic) .login .rgb{height:48px;border-radius:12px}
  html:is(.clean,.modern,.classic) .login .rgb b{font-size:15.5px}
@@ -2561,35 +2704,53 @@ html.classic .gm-tip{border-radius:0;background:#FFFFE1;color:#000;font-weight:4
  html:is(.clean,.modern,.classic) .login .rban button span{display:none}
  html:is(.clean,.modern,.classic) .login .rban button{width:36px;padding:0;justify-content:center;flex:none}
  html.classic .login .rban button{width:28px}
- html:is(.clean,.modern,.classic) .login .ulist{max-height:max(176px,calc(100vh - 316px));max-height:max(176px,calc(100dvh - 316px))}
+ html:is(.clean,.modern,.classic) .login .ulist{max-height:max(176px,calc(100vh - 438px));max-height:max(176px,calc(100dvh - 438px))}
  html:is(.clean,.modern,.classic) .login .llinks{padding:12px 16px 14px;margin-top:14px;gap:8px}
  html:is(.clean,.modern,.classic) .login .lks{gap:8px 14px}
  html.classic .login .lcard{border-radius:0}
  html.classic .login .rgb{height:40px;border-radius:3px}
  html.classic .login .rgb b{font-size:13px}
 }
-@media(max-height:600px) and (min-width:900px){html:is(.clean,.modern,.classic) .login .lgh{height:56px} html:is(.clean,.modern,.classic) .login .lgh img{height:38px} html:is(.clean,.modern,.classic) .login .lgh::after{width:117px} html:is(.clean,.modern,.classic) .login .lgh .lr .lk{height:38px} html.classic .login .lgh{height:40px} html.classic .login .lgh .lr .lk{height:24px} html:is(.clean,.modern,.classic) .login .lpanel{padding-top:14px;padding-bottom:14px} html:is(.clean,.modern,.classic) .login .ulist{max-height:max(176px,calc(100vh - 318px));max-height:max(176px,calc(100dvh - 318px))} html:is(.clean,.modern,.classic) .login .ulist.who{max-height:max(150px,calc(100vh - 434px));max-height:max(150px,calc(100dvh - 434px))}}
-/* a phone on its side: the tabs and links on the left, the rest beside them */
+@media(max-height:600px) and (min-width:900px){html:is(.clean,.modern,.classic) .login .lgh{height:56px} html:is(.clean,.modern,.classic) .login .lgh img{height:38px} html:is(.clean,.modern,.classic) .login .lgh::after{width:117px} html:is(.clean,.modern,.classic) .login .lgh .lr .lk{height:38px} html.classic .login .lgh{height:40px} html.classic .login .lgh .lr .lk{height:24px} html:is(.clean,.modern,.classic) .login .lpanel{padding-top:14px;padding-bottom:14px} html:is(.clean,.modern,.classic) .login .ulist{max-height:max(176px,calc(100vh - 446px));max-height:max(176px,calc(100dvh - 446px))} html:is(.clean,.modern,.classic) .login .ulist.who{max-height:max(150px,calc(100vh - 446px));max-height:max(150px,calc(100dvh - 446px))} html:is(.clean,.modern,.classic) .login .lbar{padding-top:14px;min-height:36px} html:is(.clean,.modern,.classic) .login .lbar .ic,html:is(.clean,.modern,.classic) .login .lbar .lbk{width:36px;height:36px;border-radius:12px;font-size:18px} html:is(.clean,.modern,.classic) .login .lbar h2{font-size:23px} html:is(.clean,.modern,.classic) .login #lBody{padding-top:12px} html:is(.clean,.modern,.classic) .login .lfw{margin-bottom:10px} html:is(.clean,.modern,.classic) .login .lfind{height:48px;border-radius:16px} html:is(.clean,.modern,.classic) .login .vf{margin-top:12px;padding:9px 12px} html:is(.clean,.modern,.classic) .login .vf .ic{width:36px;height:36px} html:is(.clean,.modern,.classic) .login .vf .btn{height:36px} html:is(.clean,.modern,.classic) .login .llinks{margin-top:12px;padding:10px 24px 12px} html.classic .login .lbar{padding-top:0;min-height:28px} html.classic .login .lfind{height:28px;border-radius:0} html.classic .login .vf{border-radius:0} html.classic .login .vf .btn{height:26px}}
+/* a phone on its side: the title, the notice and the links on the left, the rest beside them */
 @media(max-height:560px) and (min-width:640px) and (max-width:899px),(max-height:483px) and (min-width:640px){
  html:is(.clean,.modern,.classic) .login .lgh{height:52px}
  html:is(.clean,.modern,.classic) .login .lgh img{height:34px}
  html:is(.clean,.modern,.classic) .login .lgh::after{width:105px}
  html:is(.clean,.modern,.classic) .login .lpanel{padding:10px 14px}
- html:is(.clean,.modern,.classic) .login .lcard{width:min(940px,calc(100% / var(--z,1)));display:grid;grid-template-columns:minmax(196px,250px) minmax(0,1fr);grid-template-rows:auto 1fr auto;grid-template-areas:"tabs body" "links body" "err err";column-gap:0}
- html:is(.clean,.modern,.classic) .login .ltabs{grid-area:tabs;grid-template-columns:1fr;box-shadow:none;background:none;padding:12px 0 0 12px}
- html:is(.clean,.modern,.classic) .login .ltabs::before{left:12px;top:12px;bottom:auto;width:calc(100% - 12px);height:42px;border-radius:14px}
- html:is(.clean,.modern,.classic) .login .ltabs[data-on="reg"]::before{transform:translateY(48px)}
- html:is(.clean,.modern,.classic) .login .ltabs button,html:is(.clean,.modern,.classic) .login .ltabs button.on{height:42px}
- html:is(.clean,.modern,.classic) .login #lBody{grid-area:body;padding:14px 16px 14px 18px}
- html:is(.clean,.modern,.classic) .login .llinks{grid-area:links;border-top:0;margin:0;padding:12px 0 12px 16px;flex-direction:column;align-items:flex-start}
+ html:is(.clean,.modern,.classic) .login .lcard{width:min(940px,calc(100% / var(--z,1)));display:grid;grid-template-columns:minmax(210px,262px) minmax(0,1fr);grid-template-rows:auto auto 1fr auto;grid-template-areas:"bar body" "vf body" "links body" "err err";column-gap:0}
+ html:is(.clean,.modern,.classic) .login .lbar{grid-area:bar;padding:14px 0 0 16px;gap:10px}
+ html:is(.clean,.modern,.classic) .login .lbar .ic,html:is(.clean,.modern,.classic) .login .lbar .lbk{width:36px;height:36px;border-radius:12px;font-size:18px}
+ html:is(.clean,.modern,.classic) .login .lbar h2{font-size:21px}
+ html:is(.clean,.modern,.classic) .login .lbar[data-v="reg"] h2{font-size:19px}
+ html:is(.clean,.modern,.classic) .login #lBody,html:is(.clean,.modern,.classic) .login .lbar:not([data-v="in"])~#lBody{grid-area:body;padding:14px 16px 14px 18px}
+ html:is(.clean,.modern,.classic) .login .lfw{margin-bottom:10px}
+ html:is(.clean,.modern,.classic) .login .lfind{height:46px;border-radius:15px}
+ html:is(.clean,.modern,.classic) .login #lVfw{grid-area:vf}
+ html:is(.clean,.modern,.classic) .login .vf{flex-wrap:wrap;margin:12px 0 0 12px;padding:10px 11px;gap:9px 10px}
+ html:is(.clean,.modern,.classic) .login .vf .ic{width:32px;height:32px;border-radius:11px;font-size:17px}
+ html:is(.clean,.modern,.classic) .login .vf .grow{flex:1 1 60%}
+ html:is(.clean,.modern,.classic) .login .vf small{font-size:12px}
+ html:is(.clean,.modern,.classic) .login .vf .btn{flex:1 1 100%;height:34px}
+ html:is(.clean,.modern,.classic) .login #lLkw{grid-area:links}
+ html:is(.clean,.modern,.classic) .login .llinks{border-top:0;margin:0;padding:12px 0 12px 16px;flex-direction:column;align-items:flex-start}
  html:is(.clean,.modern,.classic) .login .lks{flex-direction:column;align-items:flex-start;gap:10px}
  html:is(.clean,.modern,.classic) .login .err{grid-area:err;margin:0 18px 12px}
- html:is(.clean,.modern,.classic) .login .ulist{max-height:max(150px,calc(100vh - 190px));max-height:max(150px,calc(100dvh - 190px))}
+ html:is(.clean,.modern,.classic) .login .ulist{max-height:max(150px,calc(100vh - 226px));max-height:max(150px,calc(100dvh - 226px))}
  html:is(.clean,.modern,.classic) .login .ulist.who{max-height:150px}
- html.classic .login .lcard{grid-template-rows:auto auto 1fr auto;grid-template-areas:"bar bar" "tabs body" "links body" "err err"}
- html.classic .login .lcard::before{grid-area:bar}
+ html:is(.clean,.modern,.classic) .login .sgr .pill{gap:0;padding:6px;font-size:0}
+ html:is(.clean,.modern,.classic) .login .sgr .pill .ti{font-size:15px}
+ html:is(.clean,.modern,.classic) .login .rgb b.sm{font-size:clamp(7.4px,1.2vw,10.5px);letter-spacing:-.03em}
+ html.classic .login .lcard{grid-template-areas:"bar bar" "vf body" "links body" "err err";grid-template-rows:auto auto 1fr auto}
+ html.classic .login .lbar{padding:0 6px 0 10px}
+ html.classic .login .lbar h2,html.classic .login .lbar[data-v="reg"] h2{font-size:12px}
+ html.classic .login .lbar .lbk{width:26px;height:22px;border-radius:2px}
+ html.classic .login .lfind{height:36px;border-radius:0}
 }
-@media(max-width:350px){html:is(.clean,.modern,.classic) .login .lgh .ln{display:none} html:is(.clean,.modern,.classic) .login .lrowh .lbl{font-size:13px;white-space:nowrap} html:is(.clean,.modern,.classic) .login .lrowh{gap:9px} html:is(.clean,.modern,.classic) .login .lfind{padding:0 11px;gap:6px}}
+@media(max-width:374px){html:is(.clean,.modern,.classic) .login .vf{flex-wrap:wrap} html:is(.clean,.modern,.classic) .login .vf .grow{flex:1 1 60%} html:is(.clean,.modern,.classic) .login .vf .btn{flex:1 1 100%} html:is(.clean,.modern,.classic) .login .sgr .rgc{display:none} html:is(.clean,.modern,.classic) .login .lsel .btn{width:40px;padding:0;gap:0;font-size:0;justify-content:center} html:is(.clean,.modern,.classic) .login .lsel .btn .ti{font-size:17px}}
+@media(max-width:350px){html:is(.clean,.modern,.classic) .login .lgh .ln{display:none} html:is(.clean,.modern,.classic) .login .lfind{padding-left:13px;gap:9px} html:is(.clean,.modern,.classic) .login .lbar h2{font-size:21px} html:is(.clean,.modern,.classic) .login .lbl.ask{font-size:13px} html.classic .login .lbar h2{font-size:12px}}
+/* a phone, while an office is being typed: the card stands at the top, clear of the keyboard */
+.login .lpanel.typing .lcard{margin-top:0!important}
 /* the page comes in, with the opening as it lifts or after signing out: the header, then the card, then the map (loginIn) */
 .login.in .lgh{animation:lgIn .8s var(--ease) both}
 .login.in .lgh::after{animation:lgLine .9s .45s var(--ease) both}
@@ -2646,7 +2807,7 @@ window.addEventListener('error', function (e) {   // a script error shows a mess
 </head>
 <body>
 
-<!-- sign-in: choose region, then office (same steps as the OKB Portal) -->
+<!-- sign-in: type or choose the office; the notice at the foot opens the Account verification form (same as the OKB Portal) -->
 <section class="login" id="login" hidden>
  <header class="lgh">
   <img src="https://raw.githubusercontent.com/tenrenti01/eFleetPortal/main/efleet-wordmark-t.png" alt="eFleet"><img class="ink" src="https://raw.githubusercontent.com/tenrenti01/eFleetPortal/main/efleet-wordmark-ink.png" alt="eFleet">
@@ -2655,10 +2816,11 @@ window.addEventListener('error', function (e) {   // a script error shows a mess
  </header>
  <div class="lpanel" id="lPanel">
   <div class="lcard">
-   <div class="ltabs" id="lTabs"><button data-lt="in" class="on"><i class="ti ti-key"></i>Sign in</button><button data-lt="reg"><i class="ti ti-building-plus"></i>Register office</button></div>
+   <div class="lbar" id="lBar"></div>
    <div id="lBody"></div>
-   <div class="err" id="lErr"></div>
-   <div class="llinks"><span class="lks"><button class="lk" id="lBoe"><i class="ti ti-shield-check"></i>BOE · sign in by e-mail</button><button class="lk trial" id="lTrial" hidden><i class="ti ti-flask"></i>Trial · admin sign-in</button></span></div>
+   <div class="err" id="lErr" role="alert"></div>
+   <div class="lfoot" id="lVfw" hidden></div>
+   <div class="lfoot shown" id="lLkw"><div class="llinks"><span class="lks"><button class="lk" id="lBoe"><i class="ti ti-shield-check"></i>BOE · sign in by e-mail</button><button class="lk trial" id="lTrial" hidden><i class="ti ti-flask"></i>Trial · admin sign-in</button></span></div></div>
   </div>
  </div>
 </section>
@@ -2679,7 +2841,7 @@ window.addEventListener('error', function (e) {   // a script error shows a mess
   <button class="db" data-go="dredgers" aria-label="Dredgers"><i class="ti ti-ship"></i><span class="tip">Dredgers</span></button>
   <button class="db" data-go="field" aria-label="Field updates"><i class="ti ti-clipboard-check"></i><span class="tip">Field updates</span></button>
   <button class="db" data-go="team" aria-label="Team"><i class="ti ti-users"></i><span class="tip">Team and access</span></button>
-  <button class="db" data-go="regs" aria-label="Registrations" id="dkRegs" hidden><i class="ti ti-building-plus"></i><span class="tip">Registrations</span><span class="bd" id="bdRg" hidden></span></button>
+  <button class="db" data-go="regs" aria-label="Account verification" id="dkRegs" hidden><i class="ti ti-shield-check"></i><span class="tip"><span class="tp1">Account verification</span><span class="tp2">Verification</span></span><span class="bd" id="bdRg" hidden></span></button>
   <div class="sp"></div>
   <button class="db" id="logout" aria-label="Sign out"><i class="ti ti-logout"></i><span class="tip">Sign out</span></button>
  </nav>
@@ -2832,16 +2994,17 @@ function closeSheet() { $('#shade').classList.remove('on'); $('#sheet').classLis
 $('#shX').onclick = closeSheet; $('#shade').onclick = closeSheet;
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet(); });
 
-/* ---------------- sign-in by region and office, and office registration ---------------- */
+/* ---------------- sign-in by region and office, and the account verification of an office ---------------- */
 let DIR = null;
-const LS = { tab: 'in', mode: 'office', region: '', q: '', unit: null, accs: null, acc: '', to: '', email: '', sent: false };
-const RG = { step: 0, ok: false, region: '', q: '', unit: null, email: '', sent: '', confirmed: false, regToken: '', name: '', pos: '', mobile: '', file: null, done: null };
+const LS = { tab: 'in', mode: 'office', region: '', unit: null, typed: false, accs: null, acc: '', to: '', email: '', sent: false };   // tab 'reg': the Account verification form is on the card (it was the Register office tab). typed: the office was picked from what was typed
+const RG = { step: 0, ok: false, region: '', unit: null, typed: false, email: '', sent: '', confirmed: false, regToken: '', name: '', pos: '', mobile: '', file: null, done: null };
 const uKey = u => u.office + '|' + (u.fleet || '');
 const findU = k => DIR.units.find(u => uKey(u) === k);
 const regName = c => (DIR.regions.find(r => r.code === c) || {}).name || c;
 const lErr = m => { $('#lErr').textContent = m || ''; };
 const STI = { Registered: 'circle-check', Pending: 'hourglass-high', 'Not registered': 'circle-dashed' };
-const uPill = s => `<span class="pill st-${s === 'Not registered' ? 'Not' : s}"><i class="ti ti-${STI[s]}"></i>${esc(s)}</span>`;
+const STW = { Registered: 'Verified', Pending: 'Being checked', 'Not registered': 'Not verified' };   // the words on the page for the three states the server keeps
+const uPill = s => `<span class="pill st-${s === 'Not registered' ? 'Not' : s}"><i class="ti ti-${STI[s]}"></i>${esc(STW[s] || s)}</span>`;
 
 async function loadDir(force) {   // regions and offices for sign-in: drawn at once from this device's copy, refreshed in the background
   if (DIR && !force) return DIR;
@@ -2851,19 +3014,29 @@ async function loadDir(force) {   // regions and offices for sign-in: drawn at o
 }
 function dirCached() { try { const c = JSON.parse(localStorage.getItem('efleet.dir') || 'null'); if (c && c.d && Date.now() - c.t < CMAX) { DIR = c.d; dirRefresh(); return true; } } catch (e) {} return false; }
 function dirSave() { try { localStorage.setItem('efleet.dir', JSON.stringify({ t: Date.now(), d: DIR })); } catch (e) {} }
-function dirRefresh() {   // redraw the sign-in card only if something changed and nobody is typing in it
+function dirRefresh() {   // redraw the sign-in card only if something changed and nobody is filling it in (the search box and what is typed in it stay as they are)
   if (dirRefresh.on) return; dirRefresh.on = 1;
+  const redraw = () => { const L = $('#login'), a = document.activeElement; if (!L || L.hidden || (L.contains(a) && a.id !== 'pQ')) return; if (lSwap.on) { setTimeout(redraw, 300); return; } drawLogin(true); };
   call('getDirectory').then(d => { const changed = JSON.stringify(d) !== JSON.stringify(DIR); DIR = d; dirSave();
-    if (changed) { [LS, RG].forEach(S => { if (S.unit) S.unit = findU(uKey(S.unit)) || null; }); MEMO.offices = null; const L = $('#login'); if (L && !L.hidden && !L.contains(document.activeElement)) drawLogin(true); } }, () => {}).finally(() => { dirRefresh.on = 0; });
+    if (changed) { [LS, RG].forEach(S => { if (S.unit) S.unit = findU(uKey(S.unit)) || null; }); MEMO.offices = null; redraw(); } }, () => {}).finally(() => { dirRefresh.on = 0; });
 }
-window.addEventListener('message', e => {   // the GitHub page answers "ready": it can play the opening again
+/* The GitHub page round this one: it plays the opening over the sign-in page. "host": it can play it again; "shown": it is lifting, the page on
+   show comes in with it; "focus": it is gone, the cursor may go into the search box; "type": a letter typed while the cursor was still on that page; "see": how much of the page shows above a phone's keyboard. */
+let UP = true, SEE = 0;   // UP = the page can be seen (no opening over it)
+const toTop = m => { try { if (window.top !== window) window.top.postMessage(m, '*'); } catch (e) {} };
+window.addEventListener('message', e => {
   if (e.source !== window.top || !e.data) return;
-  if (e.data.efleet === 'host') document.documentElement.classList.add('efhost'); else if (e.data.efleet === 'shown') { loginIn(); FLOW.arrive(); }   // (its opening is lifting: the page on show comes in with it)
+  const m = e.data.efleet;
+  if (m === 'host') { document.documentElement.classList.add('efhost'); UP = false; }
+  else if (m === 'shown') { UP = true; loginIn(); FLOW.arrive(); lFocus(); }
+  else if (m === 'focus') lFocus();
+  else if (m === 'type') lType(String(e.data.key || ''));
+  else if (m === 'see') { SEE = +e.data.h || 0; const f = lFinderNow(); if (f) f.room(); }
 });
-function replayOpening() { try { window.top.postMessage({ efleet: 'replay' }, '*'); } catch (e) {} }
-function efReady() {   // tells the GitHub page that the first screen is on show, so its opening can finish
+function replayOpening() { UP = !document.documentElement.classList.contains('efhost'); toTop({ efleet: 'replay', gate: !$('#login').hidden }); }
+function efReady() {   // tells the GitHub page that the first screen is on show, so its opening can finish; gate: it is the sign-in page, where typing goes into the search box
   if (efReady.sent) return; efReady.sent = true;
-  try { if (window.top !== window) window.top.postMessage({ efleet: 'ready' }, '*'); } catch (e) {}
+  toTop({ efleet: 'ready', gate: !$('#login').hidden });
   topColor(true);
 }
 function signedOut() {
@@ -2872,12 +3045,12 @@ function signedOut() {
   Promise.resolve(drawLogin()).then(efReady, efReady);
 }
 function fitLogin() {   // the sign-in card always fits the screen: when it is taller than the space, it is scaled down (not below 55%); on a large screen it grows (lBig)
-  const L = $('#login'), c = L && L.querySelector('.lcard'), B = $('#lBody');
-  if (!c || L.hidden || (B.classList.contains('gl') && B.style.height !== 'auto')) return;   // (while the card glides to a new height, its size is already worked out: see lSwap)
+  const L = $('#login'), c = L && L.querySelector('.lcard');
+  if (!c || L.hidden || lSwap.on === 1) return;   // (while the card glides to a new height, its size is already worked out: see lSwap)
   const k = lBig(); L.style.setProperty('--k', k.toFixed(3)); lFade();
   const P = $('#lPanel'), cs = getComputedStyle(P), avail = P.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
   const ae = document.activeElement;
-  if (ae && c.contains(ae) && /^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName) && fitLogin.avail && avail < fitLogin.avail) return;   // phone keyboard open: keep the size
+  if (ae && lTouch() && c.contains(ae) && /^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName) && fitLogin.avail && avail < fitLogin.avail) return;   // phone keyboard open: keep the size
   const was = c.style.getPropertyValue('--z');
   c.style.removeProperty('--z');
   const h = c.offsetHeight;   // layout height, not affected by the card's rise animation
@@ -2892,27 +3065,55 @@ function fitLogin() {   // the sign-in card always fits the screen: when it is t
   document.addEventListener('focusout', () => setTimeout(later, 250));
   try { new ResizeObserver(later).observe(document.querySelector('#login .lcard')); } catch (e) {}
 })();
-async function drawLogin(quiet, dir) {   // dir: 1 a step further, -1 a step back (see lSwap)
-  $$('#lTabs [data-lt]').forEach(b => b.classList.toggle('on', b.dataset.lt === LS.tab));
-  $('#lTabs').hidden = LS.mode === 'mail' || LS.mode === 'trial'; $('#lTabs').dataset.on = LS.tab;
+async function drawLogin(quiet, dir, o) {   // dir: 1 a step further, -1 a step back; o: a piece that goes on (see lSwap)
   const el = $('#lBody');
   if (!DIR) dirCached();
   if (!DIR) {
-    el.innerHTML = '<div class="lspin"><i class="ti ti-loader-2"></i><div>Loading the offices</div></div>';
+    el.innerHTML = '<div class="lspin"><i class="ti ti-loader-2"></i><div>Loading the offices</div></div>'; lFoot();
     try { await loadDir(); } catch (e) { el.innerHTML = `<div class="lnote"><i class="ti ti-alert-triangle"></i><div>${esc(e.message)}<br><button class="btn sm" id="lRetry">Try again</button></div></div>`; $('#lRetry').onclick = () => drawLogin(); return; }
   }
-  lLinks();
   const draw = () => { if (LS.mode === 'mail') drawMail(el); else if (LS.mode === 'trial') drawTrial(el); else if (LS.tab === 'reg') drawReg(el); else drawIn(el); };
-  if (quiet || el.querySelector('.lspin')) { draw(); fitLogin(); } else lSwap(draw, dir || 1);
+  if (quiet || el.querySelector('.lspin')) { draw(); lFoot(); fitLogin(); lFocus(); } else lSwap(draw, dir || 1, o);
 }
-$$('#lTabs [data-lt]').forEach(b => b.onclick = () => { if (LS.tab === b.dataset.lt) return; LS.tab = b.dataset.lt; lErr(); drawLogin(false, LS.tab === 'reg' ? 1 : -1); });
-function lLinks() {   // BOE e-mail sign-in and, during the trial phase, the admin sign-in
-  const alt = LS.mode === 'mail' || LS.mode === 'trial';
-  $('#lBoe').innerHTML = alt ? '<i class="ti ti-arrow-left"></i>Back to office sign-in' : '<i class="ti ti-shield-check"></i>BOE · sign in by e-mail';
-  $('#lTrial').hidden = alt || !(DIR && DIR.trial);
+/* The card shows one thing: signing in, or, with a way back beside its title, the Account verification form, the BOE e-mail sign-in or the trial sign-in */
+const LT = { in: ['Sign', 'in'], reg: ['Account', 'verification'], mail: ['BOE', 'sign-in'], trial: ['Trial', 'sign-in'] };
+const lView = () => LS.mode === 'mail' || LS.mode === 'trial' ? LS.mode : LS.tab === 'reg' ? 'reg' : 'in';
+function lFoot() {   // the title, the notice and the links that belong to what is on the card
+  const v = lView(), b = $('#lBar'), first = !b.dataset.v, w = $('#lVfw'), n = vfState(), key = n ? n.key : '';
+  if (b.dataset.v !== v) {
+    b.dataset.v = v;
+    b.innerHTML = (v === 'in' ? '<span class="ic dk"><i class="ti ti-key"></i></span>' : '<button class="lbk" id="lBk" aria-label="Back to sign in" title="Back to sign in"><i class="ti ti-arrow-left"></i></button>') + `<h2>${LT[v][0]} <em>${LT[v][1]}</em></h2>`;
+    const k = $('#lBk'); if (k) k.onclick = lBack;
+    if (!first && !lStill && !isSimple() && b.animate) [...b.children].forEach((x, i) => x.animate([{ opacity: 0, transform: 'translateY(9px)' }, { opacity: 1, transform: 'none' }], { duration: 430, delay: 60 + i * 55, easing: 'cubic-bezier(.22,.8,.24,1)', fill: 'backwards' }));
+  }
+  if (w.dataset.key !== key) {
+    w.dataset.key = key; w.hidden = !n;
+    w.innerHTML = !n ? '' : `<div class="vf ${n.sent ? 'sent' : n.unit ? 'need' : ''}" role="status"><span class="ic ${n.sent ? 'dk' : ''}"><i class="ti ti-${n.sent ? 'hourglass-high' : 'shield-check'}"></i>${n.sent ? '' : '<i class="vfd"></i>'}</span><span class="grow"><b>${esc(n.t)}</b><small>${esc(n.s)}</small></span>${n.go ? '<button class="btn" id="vfGo"><i class="ti ti-send"></i>Submit</button>' : ''}</div>`;
+    const g = $('#vfGo'); if (g) g.onclick = () => lVerify(n.unit);
+  }
+  $('#lLkw').hidden = v !== 'in'; $('#lTrial').hidden = !(DIR && DIR.trial);
 }
-function lMode(m) { LS.mode = m; LS.sent = false; lErr(); drawLogin(false, m === 'office' ? -1 : 1); }
-$('#lBoe').onclick = () => lMode(LS.mode === 'mail' || LS.mode === 'trial' ? 'office' : 'mail');
+/* The notice (25 Dec 2026). Every office submits its signed letter once: who may use eFleet for it, with which official e-mail. No office chosen: what
+   it is, for anyone. An office chosen: about that office, and only while its letter is still to be sent (Submit) or being checked. A verified office sees none. */
+function vfState() {
+  if (!DIR || lView() !== 'in' || LS.mode !== 'office') return null;
+  const u = LS.unit, nm = u && u.name.replace(' \u00b7 ', ' ');
+  if (!u) return { key: 'any', t: 'Account verification', s: 'Every office submits its signed letter once.', go: true };
+  if (u.status === 'Registered') return null;
+  if (u.status === 'Pending') return { key: 'sent:' + uKey(u), sent: true, t: 'Account verification submitted', s: 'The Bureau of Equipment is checking the letter of ' + nm + '. You will get an e-mail once it is approved.' };
+  return { key: 'need:' + uKey(u), t: 'Account verification needed', s: nm + ' can sign in once its signed letter is approved.', go: true, unit: u };
+}
+function lVerify(u) {   // Submit: the form opens on the card. What was filled in before is still there, unless it was for another office; an office chosen already is not asked again
+  if (RG.done || (u && (!RG.unit || uKey(RG.unit) !== uKey(u)))) { const ok = RG.ok; resetReg(); RG.ok = ok; if (u) { RG.unit = u; RG.region = u.region; RG.typed = LS.typed; } }
+  LS.tab = 'reg'; lErr(); drawLogin(false, 1);
+}
+function lBack() {   // from the form, the BOE e-mail or the trial sign-in: back to signing in
+  lErr(); LS.sent = false; LS.mode = 'office'; LS.tab = 'in';
+  if (RG.done) { resetReg(); LS.unit = null; LS.region = ''; LS.accs = null; loadDir(true).then(() => { MEMO.offices = null; drawLogin(false, -1); }, () => drawLogin(false, -1)); return; }
+  drawLogin(false, -1);
+}
+function lMode(m) { LS.mode = m; LS.sent = false; lErr(); drawLogin(false, 1); }
+$('#lBoe').onclick = () => lMode('mail');
 $('#lTrial').onclick = () => lMode('trial');
 
 /* the small outline of every DEO and region, for the icon beside an office: fitted into 64 by 64, two letters a point, a dot between pieces (from the sign-in map's own lines) */
@@ -2920,13 +3121,15 @@ const SHAPES = {"deo":{"NCR-LAS-PINAS-MUNTINLUPA-DEO":"f0fyexdvetbrbqYlYjWfUeTZO
 /* ---------------- the sign-in map (25 Dec 2026; the OKB Portal's own, in eFleet's colours) ----------------
    A greyscale map of the Philippines on the right of the sign-in card. Its shapes are the DEOs' own borders, from the
    "DPWH DEOs Borders" tab of the PGD, kept in the file ph-deo-map.json beside the GitHub page.
-   - A region is picked: the other regions fade and the map glides to it. An office is picked: its own area takes
-     colour, the map glides in and the names of its cities and municipalities are written on it. A Regional Office
-     colours its whole region, the Central Office the whole country.
+   - A region is picked: the other regions fade and the map glides to it. An office is picked: its own area takes its
+     bright colour and lifts off the map, the map glides in and the names of its cities and municipalities are written on
+     it. A Regional Office lifts its whole region and shows its provinces, the Central Office colours the whole country.
+   - What is typed in the search box shows at once: every office that matches in its own bright colour (GMAP.find), the
+     rest steps back; the map goes nearer when they are close together, and a click on one of them picks it.
    - Pointing at a region or an office in the card shows it on the map, and both can be picked on the map itself.
    - Wide screens. If the file cannot be read, the card simply stands in the middle of the page. */
 const GMAP = (() => {
-  const FILE = 'https:' + '/' + '/tenrenti01.github.io/eFleetPortal/ph-deo-map.json?v=20261225';
+  const FILE = 'https:' + '/' + '/tenrenti01.github.io/eFleetPortal/ph-deo-map.json?v=20261225p';
   const still = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
   const K = Math.cos(12.9 * Math.PI / 180);            // east–west shrink at the country's middle latitude
   const SHADE = { NCR: 3, CAR: 4, I: 1, II: 2, III: 0, 'IV-A': 2, MIMAROPA: 1, V: 4, VI: 3, VII: 2, NIR: 0, VIII: 1, IX: 3, X: 1, XI: 4, XII: 2, XIII: 3 };
@@ -2935,11 +3138,13 @@ const GMAP = (() => {
   const VIVID = ['#2f9bff', '#ff7a2a', '#ffd21f', '#19c79a', '#ff5a9e', '#9d6bff'];
   const WHITE = [255, 255, 255];
   /* the colours of each look: five greys (two regions that touch never share one), BARMM and Sulu, the lines, the light
-     from the top left, the chosen office, the names on it, and the shadows */
+     from the top left, the Central Office (the whole country), the names on the map, and the shadows. What is chosen keeps
+     its own bright colour and stands rise px above the map, on an edge of that colour turned towards deep (its shadow falls
+     in deep as well; in the dark look it also glows a little) */
   const LOOK = {
-    clean: { greys: ['#8b8b92', '#97979d', '#a4a4aa', '#b1b1b6', '#bebec3'], other: '#d6d6da', line: '#ffffff', edge: 1, hi: [0.24, 0.07], hot: ['#ff9a57', '#ff6b14', '#e2560a'], ink: '#16161a', glow: 'rgba(250,250,251,', land: 'rgba(30,30,38,', lift: 'rgba(190,72,6,', inner: 0.3, far: 0.16 },
-    modern: { greys: ['#4a4a51', '#53535a', '#5d5d64', '#404046', '#67676e'], other: '#29292d', line: '#0b0a0a', edge: 1, hi: [0.16, 0.05], hot: ['#ffa15f', '#ff6b14', '#dd520a'], ink: '#ffffff', glow: 'rgba(66,22,0,', land: 'rgba(0,0,0,', lift: 'rgba(255,107,20,', inner: 0.42, far: 0.26 },
-    simple: { greys: ['#9a9a9a', '#a5a5a5', '#b0b0b0', '#bbbbbb', '#c6c6c6'], other: '#dcdcdc', line: '#ffffff', edge: 1, hi: [0, 0], hot: ['#3d9ae6', '#0f7bd0', '#0a66b0'], ink: '#000000', glow: 'rgba(255,255,255,', land: '', lift: '', inner: 0.35, far: 0.18 }
+    clean: { greys: ['#8b8b92', '#97979d', '#a4a4aa', '#b1b1b6', '#bebec3'], other: '#d6d6da', line: '#ffffff', edge: 1, hi: [0.24, 0.07], hot: ['#ff9a57', '#ff6b14', '#e2560a'], ink: '#16161a', glow: 'rgba(250,250,251,', land: 'rgba(30,30,38,', rise: 6, deep: [22, 22, 32], inner: 0.3, far: 0.16 },
+    modern: { greys: ['#4a4a51', '#53535a', '#5d5d64', '#404046', '#67676e'], other: '#29292d', line: '#0b0a0a', edge: 1, hi: [0.16, 0.05], hot: ['#ffa15f', '#ff6b14', '#dd520a'], ink: '#ffffff', glow: 'rgba(14,12,12,', land: 'rgba(0,0,0,', rise: 6, deep: [0, 0, 0], halo: 1, inner: 0.42, far: 0.26 },
+    simple: { greys: ['#9a9a9a', '#a5a5a5', '#b0b0b0', '#bbbbbb', '#c6c6c6'], other: '#dcdcdc', line: '#ffffff', edge: 1, hi: [0, 0], hot: ['#3d9ae6', '#0f7bd0', '#0a66b0'], ink: '#000000', glow: 'rgba(255,255,255,', land: '', rise: 0, deep: [0, 0, 0], inner: 0.35, far: 0.18 }
   };
   let T = LOOK.clean;
   const FADE = 0.2;                                    // what is left of a region that is not the picked one
@@ -2986,26 +3191,33 @@ const GMAP = (() => {
     const rings = g => (g.type === 'Polygon' ? [g.arcs] : g.type === 'MultiPolygon' ? g.arcs : []);
     const join = (a, b) => { if (b[0] < a[0]) a[0] = b[0]; if (b[1] < a[1]) a[1] = b[1]; if (b[2] > a[2]) a[2] = b[2]; if (b[3] > a[3]) a[3] = b[3]; };
     const list = [], regions = {}, byId = {}, world = [1e9, 1e9, -1e9, -1e9], shapes = [], land = new Path2D();
+    /* provs: [name, east, north, the room for its name in km, the number of its colour]; v of a DEO is the place of its province in that list */
+    const provs = (Array.isArray(topo.provs) ? topo.provs : []).map(t => ({ name: String(t[0]), x: t[1] * K, y: -t[2], room: (+t[3] || 0) / 110.57, rgb: hex(VIVID[((+t[4] || 0) % 6 + 6) % 6]), path: new Path2D(), box: [1e9, 1e9, -1e9, -1e9], in: false }));
     topo.objects.deo.geometries.forEach((g, n) => {
       const p = g.properties, abbr = p.a;
       let r = regions[abbr];
-      if (!r) { r = regions[abbr] = { abbr: abbr, shapes: [], path: new Path2D(), inner: new Path2D(), muni: new Path2D(), box: [1e9, 1e9, -1e9, -1e9], frame: [1e9, 1e9, -1e9, -1e9], shade: SHADE[abbr] === undefined ? list.length % 5 : SHADE[abbr] }; list.push(r); }
-      const s = { id: g.id, abbr: abbr, name: p.n, path: new Path2D(), muni: null, towns: null, rgb: hex(VIVID[(((p.c === undefined ? n : +p.c) % 6) + 6) % 6]), box: [1e9, 1e9, -1e9, -1e9], frame: [p.f[0] * K, -p.f[3], p.f[2] * K, -p.f[1]] };
-      rings(g).forEach(poly => poly.forEach(rg => ring([s.path, r.path, land], s.box, rg, n)));
+      if (!r) { r = regions[abbr] = { abbr: abbr, shapes: [], path: new Path2D(), inner: new Path2D(), muni: new Path2D(), rim: new Path2D(), pline: new Path2D(), provs: [], box: [1e9, 1e9, -1e9, -1e9], frame: [1e9, 1e9, -1e9, -1e9], shade: SHADE[abbr] === undefined ? list.length % 5 : SHADE[abbr] }; list.push(r); }
+      const pv = p.v === undefined ? null : provs[p.v] || null;
+      if (pv && !pv.in) { pv.in = true; r.provs.push(pv); }
+      const s = { id: g.id, abbr: abbr, name: p.n, path: new Path2D(), prov: pv, muni: null, towns: null, rgb: hex(VIVID[(((p.c === undefined ? n : +p.c) % 6) + 6) % 6]), box: [1e9, 1e9, -1e9, -1e9], frame: [p.f[0] * K, -p.f[3], p.f[2] * K, -p.f[1]] };
+      rings(g).forEach(poly => poly.forEach(rg => ring(pv ? [s.path, r.path, land, pv.path] : [s.path, r.path, land], s.box, rg, n)));
+      if (pv) join(pv.box, s.box);
       r.shapes.push(s); shapes.push(s); join(r.box, s.box); join(r.frame, s.frame); join(world, s.box);
       byId[s.id] = s;
     });
     const other = { path: new Path2D(), muni: new Path2D(), box: [1e9, 1e9, -1e9, -1e9] };
     ((topo.objects.other && topo.objects.other.geometries) || []).forEach(g => rings(g).forEach(poly => poly.forEach(rg => ring([other.path], other.box, rg, -1))));
     if (other.box[0] < 1e8) join(world, other.box);
-    /* the lines between two shapes: between two regions (drawn everywhere), or between two DEOs of one region */
+    /* the lines between two shapes: between two regions (drawn everywhere), or between two DEOs of one region.
+       pline: those between two provinces of a region. rim: the way round a region, coast and border, with nothing inside it */
     const between = new Path2D();
+    const run = (p, a) => { p.moveTo(a[0], a[1]); for (let k = 2; k < a.length; k += 2) p.lineTo(a[k], a[k + 1]); };
     used.forEach((who, j) => {
+      const sa = who[0] < 0 ? null : shapes[who[0]], sb = who.length < 2 || who[1] < 0 ? null : shapes[who[1]], ra = sa ? sa.abbr : '', rb = sb ? sb.abbr : '', a = arcs[j];
+      if (ra !== rb) { if (ra) run(regions[ra].rim, a); if (rb) run(regions[rb].rim, a); }
       if (who.length < 2) return;                        // one side only: the coast
-      const ra = who[0] < 0 ? '' : shapes[who[0]].abbr, rb = who[1] < 0 ? '' : shapes[who[1]].abbr;
-      const p = ra === rb && ra ? regions[ra].inner : between, a = arcs[j];
-      p.moveTo(a[0], a[1]);
-      for (let k = 2; k < a.length; k += 2) p.lineTo(a[k], a[k + 1]);
+      run(ra === rb && ra ? regions[ra].inner : between, a);
+      if (ra && ra === rb && sa.prov !== sb.prov) run(regions[ra].pline, a);
     });
     /* The cities and municipalities (24 Dec 2026). muni: for each DEO (and for BARMM, "OTHER") the lines between
        its cities and municipalities, each a chain of the file's lines. towns: [name, C(ity) or M(unicipality),
@@ -3036,13 +3248,20 @@ const GMAP = (() => {
       (s.towns || (s.towns = [])).push({ name: t[0], city: t[1] === 'C', x: t[3] * K, y: -t[4], room: (+t[5] || 0) / 110.57, part: !!t[6] });
       towns++;
     });
+    /* what is written on a Regional Office's area: its provinces; for NCR its cities (one that two DEOs share is written once) */
+    list.forEach(r => {
+      if (r.provs.length || !provs.length) { r.names = r.provs; return; }
+      const by = {};
+      r.shapes.forEach(s => (s.towns || []).forEach(t => { if (!by[t.name] || by[t.name].room < t.room) by[t.name] = t; }));
+      r.names = Object.keys(by).map(k => by[k]);
+    });
     return { list: list, regions: regions, byId: byId, other: other, between: between, world: world, land: land, muni: lines, towns: towns };
   }
 
-  function load() {
+  function load(any) {                                    // any: also on a small window, which has no map of its own (the search box asks for the cities and towns)
     if (loading) return loading;
     if (typeof Path2D === 'undefined' || typeof fetch !== 'function') { loading = Promise.resolve(null); return loading; }
-    if (!roomy()) return Promise.resolve(null);            // (asked again if the window grows: see mount)
+    if (!any && !roomy()) return Promise.resolve(null);            // (asked again if the window grows: see mount)
     loading = fetch(FILE, { cache: 'force-cache' }).then(r => { if (!r.ok) throw new Error('map ' + r.status); return r.json(); })
       .then(t => { data = decode(t); return data; })
       .catch(() => { data = null; loading = null; return null; });       // no map: the card stands in the middle, as on a phone
@@ -3051,21 +3270,27 @@ const GMAP = (() => {
 
   /* ---------------- the camera ---------------- */
   /* where the camera must be for a box of the map to sit inside the canvas, leaving `pad` free on each side */
-  function frameOf(box, pad) {
+  function frameOf(box, pad, most) {
     const w = live.w, h = live.h;
     const bw = Math.max(box[2] - box[0], 0.002), bh = Math.max(box[3] - box[1], 0.002);
-    const z = Math.min((w - pad.l - pad.r) / bw, (h - pad.t - pad.b) / bh, ZMAX);
+    const z = Math.min((w - pad.l - pad.r) / bw, (h - pad.t - pad.b) / bh, most || ZMAX);
     return { cx: (box[0] + box[2]) / 2 - (pad.l - pad.r) / (2 * z), cy: (box[1] + box[3]) / 2 - (pad.t - pad.b) / (2 * z), z: z };
   }
   function aimOf(sel) {
     const w = live.w, h = live.h, cap = 46 * live.k;               // the words at the top left need a little room
+    if (live.find && live.find.box) {
+      const all = aimOfAll(w, h), a = frameOf(live.find.box, { l: w * 0.18, r: w * 0.18, t: h * 0.17, b: h * 0.17 }, h / 1.1);        // (at least 1.1 degrees from top to bottom: the surroundings stay to be seen)
+      live.find.near = a.z > all.z * 1.5;
+      return live.find.near ? a : all;
+    }
     if (sel.mode === 'deo') return frameOf(sel.shape.frame, { l: w * 0.2, r: w * 0.2, t: h * 0.19 + cap, b: h * 0.19 });
     if (sel.mode === 'ro') return frameOf(data.regions[sel.abbr].frame, { l: w * 0.11, r: w * 0.11, t: h * 0.1 + cap, b: h * 0.1 });
     if (sel.mode === 'region') return frameOf(data.regions[sel.abbr].frame, { l: w * 0.17, r: w * 0.17, t: h * 0.16 + cap, b: h * 0.16 });
     if (sel.mode === 'central') return frameOf(data.world, { l: w * 0.035, r: w * 0.035, t: h * 0.046 + 66 * live.k, b: h * 0.03 });       // the islands at the top stay clear of the words
     if (sel.mode === 'co') return frameOf(data.world, { l: w * 0.075, r: w * 0.075, t: h * 0.046 + 66 * live.k, b: h * 0.045 });
-    return frameOf(data.world, { l: w * 0.075, r: w * 0.075, t: h * 0.055, b: h * 0.055 });
+    return aimOfAll(w, h);
   }
+  function aimOfAll(w, h) { return frameOf(data.world, { l: w * 0.075, r: w * 0.075, t: h * 0.055, b: h * 0.055 }); }
   /* The glide from one view to another: it zooms and moves at once along the path that looks smoothest to the
      eye, pulling back a little first when the two views are far apart (van Wijk and Nuij, "Smooth and
      efficient zooming and panning", 2003). A view is [centre x, centre y, width shown]. */
@@ -3102,7 +3327,7 @@ const GMAP = (() => {
     if (u && code === 'CO') return { mode: 'central', abbr: '', shape: null, office: u };
     if (u && data.regions[code]) {
       if (u.cat === 'Regional Office') return { mode: 'ro', abbr: code, shape: null, office: u };
-      const s = data.byId[uSlug(u)];
+      const s = shapeOf(u);
       if (s) return { mode: 'deo', abbr: code, shape: s, office: u };
       return { mode: 'region', abbr: code, shape: null, office: u };            // an office whose area is not on the map yet: its region
     }
@@ -3137,45 +3362,80 @@ const GMAP = (() => {
   /* every strength the drawing uses, for what is picked (sel) and what is pointed at (hov) */
   function retarget() {
     const sel = live.sel, hv = live.hov || {}, wide = sel.mode === 'all' || sel.mode === 'co' || sel.mode === 'central';
+    const F = live.find, some = !!F && F.S.size > 0;      // offices that match what is typed
     data.list.forEach(r => {
       const x = live.R[r.abbr], mine = !wide && r.abbr === sel.abbr, pointed = hv.abbr === r.abbr;
       /* an office is chosen: the rest of its region steps back a little too, so the chosen area stands out */
       /* pointed at (its button, the map, or its Regional Office in the list): every DEO of the region in its own bright colour */
       const lit = (pointed || hv.ro === r.abbr) && sel.mode !== 'central' && !(sel.mode === 'ro' && mine);
-      x.a.to = lit ? 1 : wide ? (hv.abbr && sel.mode !== 'central' ? 0.5 : 1) : mine ? (sel.mode === 'deo' ? SIBS : 1) : FADE;
-      x.col.to = lit ? 1 : 0;
+      x.a.to = lit ? 1 : wide ? ((hv.abbr && sel.mode !== 'central') || some ? (some && F.near && !F.regs.has(r.abbr) ? FADE : 0.5) : 1) : mine ? (sel.mode === 'deo' ? SIBS : 1) : FADE;
+      /* its Regional Office chosen, or pointed at in the list: its provinces, in place of its DEOs */
+      const asProvs = r.provs.length > 0 && sel.mode !== 'central' && ((sel.mode === 'ro' && mine) || hv.ro === r.abbr);
+      x.prv.to = asProvs ? 1 : 0;
+      x.col.to = !asProvs && (lit || (sel.mode === 'ro' && mine)) ? 1 : 0;
       x.inn.to = mine ? 1 : lit ? 0.95 : wide ? T.inner : 0.3;
       /* the lines between cities and municipalities: a hint over the whole country, clear in the region that is
          picked (or pointed at); the regions that have stepped back show none */
       x.mun.to = mine ? MUN : lit ? MUN_POINT : wide ? T.far : 0;
       x.hot.to = (sel.mode === 'ro' && mine) || sel.mode === 'central' ? 1 : 0;
     });
-    live.oth.to = wide ? 1 : 0.42;
+    live.oth.to = wide && !(F && F.near) ? 1 : 0.42;
     live.om.to = wide ? T.far : 0;
-    live.vig.to = wide ? 0 : 1;                           // zoomed in: the map melts away sooner toward the edges
-    live.spot.to = sel.mode === 'deo' ? 1 : 0;            // an office chosen: what is around it melts away in an oval, like a spotlight on it
+    live.vig.to = wide && !(F && F.near) ? 0 : 1;                           // zoomed in: the map melts away sooner toward the edges
+    live.spot.to = sel.mode === 'deo' || (F && F.near) ? 1 : 0;            // an office chosen: what is around it melts away in an oval, like a spotlight on it
     live.S.forEach(x => { x.hot.to = 0; x.tint.to = 0; });
     const of = s => live.S.get(s) || live.S.set(s, { hot: val(0), tint: val(0) }).get(s);
     if (sel.mode === 'deo') of(sel.shape).hot.to = 1;
+    if (F) F.S.forEach(s => { of(s).tint.to = hv.shape || hv.ro || hv.abbr ? 0.34 : 1; });        // one of them pointed at in the list: the others step back
     if (hv.shape && hv.shape !== sel.shape) of(hv.shape).tint.to = 1;
-    live.pin.classList.toggle('on', sel.mode === 'central');
+    live.pin.classList.toggle('on', sel.mode === 'central' || (!!F && F.cent));
     kick();
+  }
+  /* ---- several at once (25 Dec 2026): the offices that match what is typed ----
+     Each DEO that matches shows in its own bright colour and the rest of the country steps back. The camera shows the whole
+     country, or goes nearer when all of them are close together; it waits a moment first, so it does not move at every
+     letter. A match that is only a few pixels wide on the screen gets a dot in its colour. */
+  function shapeOf(u) { return !u || !data ? null : data.byId[uSlug(u)] || null; }
+  function found() {                                        // held.find (the offices) -> what the map shows
+    const list = held.find;
+    if (!list) return null;
+    const S = [], regs = new Set(), box = [1e9, 1e9, -1e9, -1e9]; let cent = false;
+    list.forEach(o => {
+      if (o.region === 'CO') { cent = true; return; }
+      const s = shapeOf(o);
+      if (!s) return;
+      S.push(s); regs.add(s.abbr);
+      const f = s.frame; if (f[0] < box[0]) box[0] = f[0]; if (f[1] < box[1]) box[1] = f[1]; if (f[2] > box[2]) box[2] = f[2]; if (f[3] > box[3]) box[3] = f[3];
+    });
+    return { S: new Set(S), regs: regs, cent: cent && !S.length, box: S.length ? box : null, near: false, key: 'find:' + S.map(s => s.id).join() + (cent && !S.length ? '|co' : '') };
+  }
+  function find(list, quiet) {
+    held.find = list || null;
+    if (!live || !live.w || !data) return;
+    if (!list && !live.find) return;
+    if (quiet && !list) { live.find = null; clearTimeout(live.findT); live.key = ''; return; }        // (show, right after this, says where the map goes)
+    show(held.st);
   }
   function show(st, jump) {
     if (!live || !live.w) return;                          // (no room for the map now: it is brought up to date when it gets its place)
-    const sel = read(st), key = sel.mode + ':' + sel.abbr + ':' + (sel.shape ? sel.shape.id : '') + ':' + (sel.office ? sel.office.office : '');
+    const now = found();
+    if (!(now && live.find && now.key === live.find.key)) live.find = now;        // (the same matches: the camera's wait goes on)
+    const F = live.find, sel = F ? { mode: 'all', abbr: '', shape: null, office: null } : read(st), key = F ? F.key : sel.mode + ':' + sel.abbr + ':' + (sel.shape ? sel.shape.id : '') + ':' + (sel.office ? sel.office.office : '');
     if (key === live.key && !jump) return;
     live.key = key; live.sel = sel;
     if (live.nmOn) { live.nm.classList.remove('on'); live.nmOn = false; }          // the names of the office that was chosen go; those of the new one come when the map is at rest
     caption(sel, jump);
+    clearTimeout(live.findT);
+    const aim = aimOf(sel);                                 // (says too whether the matches are close together: F.near)
     retarget();
     if (jump) settleNow();
-    flyTo(aimOf(sel), jump);
+    if (F && !jump) live.findT = setTimeout(() => { if (live && live.find === F) flyTo(aim); }, 260);
+    else flyTo(aim, jump);
   }
 
   /* every strength at once where it is going (a view shown without a glide) */
   function settleNow() {
-    data.list.forEach(r => { const x = live.R[r.abbr]; x.a.v = x.a.to; x.col.v = x.col.to; x.inn.v = x.inn.to; x.mun.v = x.mun.to; x.hot.v = x.hot.to; });
+    data.list.forEach(r => { const x = live.R[r.abbr]; x.a.v = x.a.to; x.col.v = x.col.to; x.prv.v = x.prv.to; x.inn.v = x.inn.to; x.mun.v = x.mun.to; x.hot.v = x.hot.to; });
     live.oth.v = live.oth.to; live.om.v = live.om.to; live.vig.v = live.vig.to; live.spot.v = live.spot.to;
     live.S.forEach((x, s) => { x.hot.v = x.hot.to; x.tint.v = x.tint.to; if (!x.hot.v && !x.tint.v) live.S.delete(s); });
   }
@@ -3205,7 +3465,7 @@ const GMAP = (() => {
       else if (live.lag <= -45 && live.qFly < 1) { live.qFly = Math.min(1, live.qFly * 1.2); live.lag = 0; }
     }
     const jump = still || !live.seen, k = jump ? 1 : 1 - Math.exp(-dt / 150), ks = jump ? 1 : 1 - Math.exp(-dt / 210);
-    data.list.forEach(r => { const x = live.R[r.abbr]; busy = glide(x.a, k) || busy; busy = glide(x.col, k) || busy; busy = glide(x.inn, k) || busy; busy = glide(x.mun, ks) || busy; busy = glide(x.hot, ks) || busy; });
+    data.list.forEach(r => { const x = live.R[r.abbr]; busy = glide(x.a, k) || busy; busy = glide(x.col, k) || busy; busy = glide(x.prv, k) || busy; busy = glide(x.inn, k) || busy; busy = glide(x.mun, ks) || busy; busy = glide(x.hot, ks) || busy; });
     busy = glide(live.oth, k) || busy; busy = glide(live.om, ks) || busy; busy = glide(live.vig, k) || busy; busy = glide(live.spot, ks) || busy;
     live.S.forEach((x, s) => { const a = glide(x.hot, ks), b = glide(x.tint, k); if (a || b) busy = true; else if (!x.hot.v && !x.tint.v) live.S.delete(s); });
     /* blurred shadows cost the most to draw, so they are not drawn while the map moves: they fade out as it
@@ -3214,7 +3474,7 @@ const GMAP = (() => {
     if (flying && live.shOn) { live.sh.classList.remove('on'); live.shOn = false; }
     if (flying && live.nmOn) { live.nm.classList.remove('on'); live.nmOn = false; }          // the names too: they are written again where the map comes to rest
     live.lift.to = flying ? 0 : 1;
-    busy = glide(live.lift, flying ? 1 : k) || busy;
+    busy = glide(live.lift, flying && !jump ? 1 - Math.exp(-dt / 45) : k) || busy;
     if (live.warm > 0) busy = true;
     draw();
     if (busy) { live.raf = requestAnimationFrame(tick); return; }
@@ -3235,12 +3495,13 @@ const GMAP = (() => {
     if (!live.shOn) { live.sh.classList.add('on'); live.shOn = true; }
     if (!live.nmOn) { live.nm.classList.add('on'); live.nmOn = true; }
   }
-  /* An office is chosen and the map is at rest: the names of the cities and municipalities it covers are written
-     on its area (24 Dec 2026), on a layer of their own that fades in. The places with the most room are written
+  /* An office is chosen and the map is at rest: the names of the cities and municipalities it covers (a Regional
+     Office: of its provinces) are written on its area (24 Dec 2026), on a layer of their own that fades in. The places with the most room are written
      first. A name is written at the place kept for it in the file, or a little above or below it; one that would
      still run into a name already written, into the words at the top, or off the map, is left out. */
   function townName(t) { return /^City of /i.test(t.name) ? t.name.replace(/^City of /i, '') + ' City' : t.name; }
   const NAME_SIZES = [13, 12, 11, 10];                 // the size the names are written in: the largest at which every name finds a place
+  const PROV_SIZES = [18, 17, 16, 15, 14, 13, 12, 11];   // … the names of the provinces: fewer, on larger areas
   /* Where a name may stand, as parts of its own width and height from the place kept for it: there, just above or
      below, a little aside; and, when none of those is free, farther out with a fine line back to its place. */
   const NAME_NEAR = [[0, 0], [0, -0.84], [0, 0.84], [-0.36, -0.88], [0.36, -0.88], [-0.36, 0.88], [0.36, 0.88]];
@@ -3269,7 +3530,9 @@ const GMAP = (() => {
     x.setTransform(1, 0, 0, 1, 0, 0);
     x.clearRect(0, 0, live.nmc.width, live.nmc.height);
     live.named = []; live.nameSize = 0; live.nameMissed = 0;
-    const towns = sel.mode === 'deo' && sel.shape ? sel.shape.towns : null;
+    const ofRO = sel.mode === 'ro' ? data.regions[sel.abbr] : null;            // a Regional Office: its provinces (NCR: its cities)
+    const towns = ofRO ? ofRO.names : sel.mode === 'deo' && sel.shape ? sel.shape.towns : null;
+    const sizes = ofRO && ofRO.provs.length ? PROV_SIZES : NAME_SIZES;
     if (!towns || !towns.length || !w || !h) return;
     /* the page's own lettering: if it is not on the device yet, it is asked for and the names are written again when it is */
     try {
@@ -3301,7 +3564,7 @@ const GMAP = (() => {
       const lh = size * 1.02, taken = fixed.slice(), out = [], leads = [], pts = [];
       let missed = 0;
       sorted.forEach(t => {
-        const sx = (t.x - c.cx) * z + w / 2, sy = (t.y - c.cy) * z + h / 2;
+        const sx = (t.x - c.cx) * z + w / 2, sy = (t.y - c.cy) * z + h / 2 - T.rise;          // (the chosen area stands that much above the map)
         if (sx < mx || sx > w - mx || sy < mt || sy > h - mb) return;          // a place beyond the edge of the map (a far island): it has no name here
         const rows = split(townName(t).toUpperCase(), Math.max(58, t.room * z * 1.9));
         pts.push({ t: t, sx: sx, sy: sy, rows: rows, tw: Math.max.apply(null, rows.map(r => x.measureText(r).width)), th: rows.length * lh, done: false, far: false });
@@ -3339,10 +3602,10 @@ const GMAP = (() => {
        crowded for that at any size, a name left out counts most, then smaller letters for every name, then a
        name set aside with a line. */
     let best = null;
-    sizes: for (const base of NAME_SIZES) for (const guard of [false, true]) {
-      const L = lay(base * live.k, guard), score = L.missed * 100 + L.far * 3 + (NAME_SIZES[0] - base) * 2;
+    tries: for (const base of sizes) for (const guard of [false, true]) {
+      const L = lay(base * live.k, guard), score = L.missed * 100 + L.far * 3 + (sizes[0] - base) * 2;
       if (!best || score < best.score) { best = L; best.score = score; }
-      if (!L.missed && !L.far) break sizes;
+      if (!L.missed && !L.far) break tries;
     }
     x.font = '600 ' + best.size + 'px ' + live.font;
     live.nameSize = best.size; live.nameMissed = best.missed;
@@ -3374,7 +3637,7 @@ const GMAP = (() => {
     x.setTransform(z * d, 0, 0, z * d, (w / 2 - c.cx * z) * d, (h / 2 - c.cy * z) * d);
     /* what casts a shadow: the regions at (nearly) full strength. All of them (the whole country) are one
        shape, so the blur is worked out once and not seventeen times. */
-    const strong = data.list.filter(r => live.R[r.abbr].a.to > 0.55), solid = strong.length === data.list.length ? [data.land] : strong.map(r => r.path);
+    const strong = data.list.filter(r => live.find ? !live.find.near || live.find.regs.has(r.abbr) : live.R[r.abbr].a.to > 0.55), solid = strong.length === data.list.length ? [data.land] : strong.map(r => r.path);
     x.fillStyle = '#000'; x.shadowBlur = 16 * d; x.shadowOffsetY = 11 * d;
     solid.forEach(q => { x.shadowColor = T.land + '.2)'; x.fill(q); });
     if (live.oth.to > 0.9) { x.shadowColor = T.land + '.1)'; x.fill(data.other.path); }
@@ -3406,19 +3669,26 @@ const GMAP = (() => {
       g.addColorStop(0, blend(base, WHITE, T.hi[0])); g.addColorStop(0.5, blend(base, WHITE, T.hi[1])); g.addColorStop(1, blend(base, WHITE, 0));
       ctx.globalAlpha = x.a.v; ctx.fillStyle = g; ctx.fill(r.path);
     });
-    /* a Regional Office (its whole region) or a central office (the whole country) in colour */
-    seen.forEach(r => {
+    /* a central office: the whole country in colour */
+    if (live.sel.mode === 'central') seen.forEach(r => {
       const x = live.R[r.abbr], m = x.hot.v;
       if (m < 0.01) return;
-      ctx.globalAlpha = m * x.a.v; ctx.fillStyle = live.sel.mode === 'central' ? live.gWorld : grad(r); ctx.fill(r.path);
+      ctx.globalAlpha = m * x.a.v; ctx.fillStyle = live.gWorld; ctx.fill(r.path);
     });
     /* a region that is pointed at (25 Dec 2026): each of its DEOs in its own bright colour, over the grey; the white
        lines between them are drawn next, so the colours meet on a line */
     seen.forEach(r => {
-      const x = live.R[r.abbr], m = x.col.v * (1 - x.hot.v);
+      const x = live.R[r.abbr], m = live.sel.mode === 'central' ? x.col.v * (1 - x.hot.v) : x.col.v;
       if (m < 0.01) return;
       ctx.globalAlpha = m * x.a.v;
       r.shapes.forEach(sh => { ctx.fillStyle = vgrad(sh); ctx.fill(sh.path); });
+    });
+    /* a Regional Office pointed at in the list: its provinces, each in one colour */
+    seen.forEach(r => {
+      const x = live.R[r.abbr];
+      if (x.prv.v < 0.01) return;
+      ctx.globalAlpha = x.prv.v * x.a.v;
+      r.provs.forEach(q => { ctx.fillStyle = vgrad(q); ctx.fill(q.path); });
     });
     /* the lines: between the cities and municipalities inside each DEO (the finest and faintest; 24 Dec 2026),
        between the DEOs of a region, then between the regions */
@@ -3426,33 +3696,48 @@ const GMAP = (() => {
     if (data.muni) {
       ctx.lineWidth = MUN_W / z;
       if (live.om.v * live.oth.v > 0.02) { ctx.globalAlpha = live.om.v * live.oth.v; ctx.stroke(data.other.muni); }
-      seen.forEach(r => { const x = live.R[r.abbr], a = x.mun.v * (0.3 + 0.7 * x.a.v); if (a < 0.02) return; ctx.globalAlpha = a; ctx.stroke(r.muni); });
+      seen.forEach(r => { const x = live.R[r.abbr], a = x.mun.v * (0.3 + 0.7 * x.a.v) * (1 - x.prv.v); if (a < 0.02) return; ctx.globalAlpha = a; ctx.stroke(r.muni); });
     }
     /* (where the municipal lines are clear, the DEO lines are a little wider, so the two are told apart) */
-    seen.forEach(r => { const x = live.R[r.abbr], a = x.inn.v * (0.35 + 0.65 * x.a.v); if (a < 0.03) return; ctx.globalAlpha = a; ctx.lineWidth = (0.8 + (data.muni ? 0.45 * clamp((x.mun.v - T.far) / (MUN - T.far), 0, 1) : 0)) / z; ctx.stroke(r.inner); });
+    seen.forEach(r => { const x = live.R[r.abbr], a = x.inn.v * (0.35 + 0.65 * x.a.v) * (1 - x.prv.v); if (a < 0.03) return; ctx.globalAlpha = a; ctx.lineWidth = (0.8 + (data.muni ? 0.45 * clamp((x.mun.v - T.far) / (MUN - T.far), 0, 1) : 0)) / z; ctx.stroke(r.inner); });
+    seen.forEach(r => { const x = live.R[r.abbr]; if (x.prv.v < 0.03) return; ctx.globalAlpha = x.prv.v; ctx.lineWidth = 1.5 / z; ctx.stroke(r.pline); });
     ctx.globalAlpha = T.edge; ctx.lineWidth = 1.2 / z; ctx.stroke(data.between);
-    /* a DEO pointed at (its own bright colour, with its cities and municipalities in white on it), the chosen DEO
-       (the portal's orange, lifted off the map by its shadow) */
+    const near = !!live.find && live.find.near;
+    const tints = () => {
+    /* a DEO pointed at: its own bright colour, with its cities and municipalities in white on it (the chosen one is drawn after the melt, below) */
     live.S.forEach((x, s) => {
       const m = x.tint.v * (1 - x.hot.v);
       if (m < 0.01) return;
       ctx.globalAlpha = m; ctx.fillStyle = vgrad(s); ctx.fill(s.path);
-      if (s.muni) { ctx.globalAlpha = m * 0.8; ctx.lineWidth = 0.8 / z; ctx.stroke(s.muni); }
+      /* (among the matches of what is typed, a small area keeps its colour full: its town lines are only a hint until it is large) */
+      const towns = live.find ? 0.8 * clamp((Math.max(s.frame[2] - s.frame[0], s.frame[3] - s.frame[1]) * z - 50) / 130, 0.12, 1) : 0.8;
+      if (s.muni) { ctx.globalAlpha = m * towns; ctx.lineWidth = 0.8 / z; ctx.stroke(s.muni); }
       ctx.globalAlpha = m; ctx.lineWidth = 1.3 / z; ctx.stroke(s.path);
+      if (live.find) {                                      // a match that is very small at this distance: a dot in its colour
+        const f = s.frame, px = Math.max(f[2] - f[0], f[3] - f[1]) * z, k = clamp((17 - px) / 7, 0, 1);
+        if (k > 0.01) {
+          ctx.globalAlpha = m * k; ctx.beginPath(); ctx.arc((f[0] + f[2]) / 2, (f[1] + f[3]) / 2, 5.4 / z, 0, 6.2832);
+          ctx.lineWidth = 3.4 / z; ctx.stroke(); ctx.fillStyle = blend(s.rgb, s.rgb, 0); ctx.fill();
+        }
+      }
     });
+    };
+    if (!near) tints();
     meltOval(ctx, d);
     ctx.setTransform(z * d, 0, 0, z * d, (w / 2 - c.cx * z) * d, (h / 2 - c.cy * z) * d);
-    ctx.strokeStyle = T.line;
-    live.S.forEach((x, s) => {
-      if (x.hot.v < 0.01) return;
-      ctx.globalAlpha = x.hot.v;
-      const lift = live.lift.v * x.hot.v;                  // at rest the chosen office lifts off the map: a warm shadow under it
-      if (lift > 0.02 && T.lift) { ctx.shadowColor = T.lift + (0.5 * lift).toFixed(3) + ')'; ctx.shadowBlur = 22 * d * lift; ctx.shadowOffsetY = 8 * d * lift; }
-      ctx.fillStyle = grad(s); ctx.fill(s.path);
-      ctx.shadowColor = 'transparent'; ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
-      ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.5 / z; ctx.stroke(s.path);
-      if (s.muni) { ctx.globalAlpha = x.hot.v * 0.86; ctx.lineWidth = 0.9 / z; ctx.stroke(s.muni); }       // its cities and municipalities, white on its colour
+    ctx.strokeStyle = near ? '#fff' : T.line;
+    if (near) tints();                                      // (matches close together: they stay whole while the land around them melts away)
+    if (live.sel.mode !== 'central') seen.forEach(r => { const x = live.R[r.abbr]; if (x.hot.v > 0.01) raise(ctx, d, z, r.path, r.provs.length ? r.provs : r.shapes, r, x.hot.v); });
+    /* a DEO of that region pointed at on the map: it is lighter, with its outline, on the lifted area */
+    if (live.sel.mode === 'ro') live.S.forEach((x, s) => {
+      const R = live.R[s.abbr], m = x.tint.v * R.hot.v;
+      if (s.abbr !== live.sel.abbr || !s.prov || m < 0.01) return;
+      ctx.save(); ctx.translate(0, -T.rise * R.hot.v / z);
+      ctx.globalAlpha = m * 0.3; ctx.fillStyle = '#fff'; ctx.fill(s.path);
+      ctx.globalAlpha = m; ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.5 / z; ctx.stroke(s.path);
+      ctx.restore();
     });
+    live.S.forEach((x, s) => { if (x.hot.v > 0.01) raise(ctx, d, z, s.path, [s], null, x.hot.v); });
     meltEdges(ctx, d);
     /* The first frames after the map is put on the page: every kind of drawing it will need later (a coloured
        area with its warm shadow, the two melts) is used once here, too faintly to be seen, so the browser has
@@ -3461,8 +3746,8 @@ const GMAP = (() => {
       live.warm--;
       const s0 = data.list[0].shapes[0], v0 = live.vig.v, p0 = live.spot.v;
       ctx.setTransform(z * d, 0, 0, z * d, (w / 2 - c.cx * z) * d, (h / 2 - c.cy * z) * d);
-      ctx.globalAlpha = 0.004; ctx.shadowColor = 'rgba(190,72,6,.5)'; ctx.shadowBlur = 22 * d; ctx.shadowOffsetY = 8 * d;
-      ctx.fillStyle = grad(s0); ctx.fill(s0.path);
+      ctx.globalAlpha = 0.004; ctx.shadowColor = 'rgba(' + T.deep.join() + ',.42)'; ctx.shadowBlur = 30 * d; ctx.shadowOffsetY = 17 * d;
+      ctx.fillStyle = vgrad(s0); ctx.fill(s0.path);
       ctx.shadowColor = 'transparent'; ctx.shadowBlur = 0; ctx.shadowOffsetY = 0; ctx.globalAlpha = 1;
       live.vig.v = Math.max(v0, 0.025); live.spot.v = Math.max(p0, 0.025);
       meltOval(ctx, d); meltEdges(ctx, d);
@@ -3471,6 +3756,35 @@ const GMAP = (() => {
     /* the Central Office's mark follows the map */
     if (live.pin.classList.contains('on')) live.pin.style.transform = 'translate(' + ((HQ[0] - c.cx) * z + w / 2).toFixed(1) + 'px,' + ((HQ[1] - c.cy) * z + h / 2).toFixed(1) + 'px)';
     live.seen = true;
+  }
+  /* What is chosen, lifted off the map: one DEO, or a whole region (r) as one piece. m = how far it is chosen (0 to 1).
+     It rises T.rise px on an edge of its own colour made darker. Its two shadows (a close one, and a wide soft one farther
+     down) are drawn at rest only: blurs cost the most while the map moves (see frame). */
+  function raise(ctx, d, z, path, parts, r, m) {
+    const up = T.rise * m / z, lift = live.lift.v * m;
+    ctx.save();
+    ctx.globalAlpha = m;
+    if (lift > 0.02 && T.rise) {
+      ctx.fillStyle = 'rgb(' + T.deep.join() + ')';
+      if (T.halo) { ctx.shadowColor = 'rgba(' + (r ? [255, 122, 42] : parts[0].rgb).join() + ',' + (0.4 * lift).toFixed(3) + ')'; ctx.shadowBlur = 44 * d * lift; ctx.shadowOffsetY = 0; ctx.fill(path); }
+      ctx.shadowColor = 'rgba(' + T.deep.join() + ',' + (0.42 * lift).toFixed(3) + ')'; ctx.shadowBlur = 30 * d * lift; ctx.shadowOffsetY = 17 * d * lift; ctx.fill(path);
+      ctx.shadowColor = 'rgba(' + T.deep.join() + ',' + (0.34 * lift).toFixed(3) + ')'; ctx.shadowBlur = 8 * d * lift; ctx.shadowOffsetY = 5 * d * lift; ctx.fill(path);
+      ctx.shadowColor = 'transparent'; ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
+    }
+    const steps = T.rise ? Math.max(1, Math.ceil(T.rise * m / 1.5)) : 0;
+    parts.forEach(sh => { sh.edge = sh.edge || blend(sh.rgb, T.deep, 0.46); });
+    for (let i = 0; i < steps; i++) {
+      parts.forEach(sh => { ctx.fillStyle = sh.edge; ctx.fill(sh.path); });
+      ctx.translate(0, -up / steps);
+    }
+    parts.forEach(sh => { ctx.fillStyle = vgrad(sh); ctx.fill(sh.path); });
+    ctx.strokeStyle = '#fff';
+    parts.forEach(sh => { if (sh.muni) { ctx.globalAlpha = m * (r ? 0.62 : 0.86); ctx.lineWidth = (r ? 0.7 : 0.9) / z; ctx.stroke(sh.muni); } });
+    ctx.globalAlpha = m;
+    const pv = r && r.provs.length;                       // (a region's own path has the lines of its DEOs in it; its rim has not)
+    if (r) { ctx.lineWidth = (pv ? 1.7 : 1.25) / z; ctx.stroke(pv ? r.pline : r.inner); }
+    ctx.lineWidth = 1.5 / z; ctx.stroke(pv ? r.rim : path);
+    ctx.restore();
   }
   /* The map melts away toward the edges of its space, so a zoomed view never ends on a hard line; zoomed in,
      it melts sooner (and more at the top, where the words are). The melt is kept as a small picture and laid
@@ -3524,17 +3838,6 @@ const GMAP = (() => {
     }
     return g;
   }
-  function grad(o) {                                       // the orange of a shape, lit from its top left
-    let g = live.grads.get(o);
-    if (!g) {
-      const b = o.frame || o.box;
-      g = live.ctx.createLinearGradient(b[0], b[1], b[2], b[3]);
-      g.addColorStop(0, T.hot[0]); g.addColorStop(0.55, T.hot[1]); g.addColorStop(1, T.hot[2]);
-      live.grads.set(o, g);
-    }
-    return g;
-  }
-
   /* ---------------- the pointer on the map ---------------- */
   function under(e) {
     const b = live.canvas.getBoundingClientRect(), c = live.cam;
@@ -3547,6 +3850,7 @@ const GMAP = (() => {
   }
   function target(s) {                                     // what a click on shape s would pick: a region, or a DEO of the region already open
     if (!s || !live.pick) return null;
+    if (live.find && live.find.S.has(s)) return unitOf(s.id) ? { shape: s } : null;        // one of the matches: that office itself
     const sel = live.sel, wide = sel.mode === 'all' || sel.mode === 'co' || sel.mode === 'central';
     if (wide || s.abbr !== sel.abbr) return { abbr: s.abbr };
     return unitOf(s.id) ? { shape: s } : null;
@@ -3619,7 +3923,8 @@ const GMAP = (() => {
   function dress() {
     T = LOOK[lookNow()] || LOOK.clean;
     live.grey = T.greys.map(hex);
-    live.shKey = ''; live.grads = new Map(); live.vgrads = new Map();
+    live.shKey = ''; live.vgrads = new Map();
+    data.list.forEach(r => r.shapes.concat(r.provs).forEach(q => { q.edge = null; }));
     live.gWorld = live.ctx.createLinearGradient(data.world[0], data.world[1], data.world[2], data.world[3]);
     live.gWorld.addColorStop(0, T.hot[0]); live.gWorld.addColorStop(0.55, T.hot[1]); live.gWorld.addColorStop(1, T.hot[2]);
     live.font = getComputedStyle(live.nmc).fontFamily || 'sans-serif';
@@ -3646,8 +3951,8 @@ const GMAP = (() => {
         grey: [], warm: 3, melt: document.createElement('canvas'), meltV: -1, vig: val(0), oval: document.createElement('canvas'), ovalV: -1, spot: val(0), lift: val(0), q: 1, qFly: 1, px: 1, lag: 0,
         cap: el.querySelector('.gm-cap'), capK: el.querySelector('.gm-k'), capB: el.querySelector('.gm-t'), tip: el.querySelector('.gm-tip'), pin: el.querySelector('.gm-pin'),
         w: 0, h: 0, k: 1, dpr: 0, cam: { cx: 0, cy: 0, z: 1 }, fly: null, raf: 0, last: 0, seen: false, key: '', capKey: '', sel: { mode: 'all', abbr: '', shape: null, office: null }, hov: null,
-        R: {}, S: new Map(), oth: val(1), grads: new Map(), vgrads: new Map(), pick: held.pick };
-      data.list.forEach(r => { live.R[r.abbr] = { a: val(1), col: val(0), inn: val(T.inner), mun: val(T.far), hot: val(0) }; });
+        R: {}, S: new Map(), oth: val(1), vgrads: new Map(), pick: held.pick };
+      data.list.forEach(r => { live.R[r.abbr] = { a: val(1), col: val(0), prv: val(0), inn: val(T.inner), mun: val(T.far), hot: val(0) }; });
       /* the names are written with the page's own lettering: if it arrives after they were written, they are written again */
       try { const me = live, again = () => { if (live === me) { live.shKey = ''; kick(); } }; document.fonts.load('600 12px ' + live.font.split(',')[0]).then(again, () => {}); document.fonts.ready.then(again); } catch (e) { /* written with the lettering at hand */ }
       T = LOOK[lookNow()] || LOOK.clean;
@@ -3669,7 +3974,7 @@ const GMAP = (() => {
   }
   function unmount() {
     if (!live) return;
-    cancelAnimationFrame(live.raf); cancelAnimationFrame(live.mv); clearTimeout(live.capT);
+    cancelAnimationFrame(live.raf); cancelAnimationFrame(live.mv); clearTimeout(live.capT); clearTimeout(live.findT);
     if (live.ro) live.ro.disconnect();
     window.removeEventListener('resize', live.onView);
     if (live.el.isConnected) live.el.remove();
@@ -3679,7 +3984,7 @@ const GMAP = (() => {
   /* The picker in use says so here: the map then follows its { abbr, officeId } and picks through it.
      With no picker on the page (the first Register step, the username sign-in) the map only shows. */
   function use(pick, st) {
-    held = { pick: pick || null, st: st || null };
+    held = { pick: pick || null, st: st || null, find: null };
     if (live) { live.pick = held.pick; point(null); show(held.st); }
   }
   function sync(st) { if (st && st === held.st && live) show(st); }
@@ -3690,11 +3995,13 @@ const GMAP = (() => {
     if (typeof h === 'string') { point(data.regions[h] ? { abbr: h } : null); return; }
     if (h.region === 'CO') { point(null); return; }
     if (h.cat === 'Regional Office') { point(data.regions[h.region] ? { ro: h.region } : null); return; }
-    const s = data.byId[uSlug(h)];
+    const s = shapeOf(h);
     point(s ? { shape: s } : null);
   }
   const safe = fn => function () { try { return fn.apply(null, arguments); } catch (e) { try { unmount(); } catch (x) { live = null; } } };
-  return { load: load, mount: safe(mount), unmount: safe(unmount), use: safe(use), sync: safe(sync), hover: safe(hover), theme: safe(theme), roomy: roomy,
+  return { load: load, mount: safe(mount), unmount: safe(unmount), use: safe(use), sync: safe(sync), hover: safe(hover), find: safe(find), theme: safe(theme), roomy: roomy,
+    colourOf(u) { try { const q = live && live.w ? shapeOf(u) : null; return q ? blend(q.rgb, q.rgb, 0) : ''; } catch (e) { return ''; } },          // the bright colour an office has on the map that shows now
+    towns(u) { const q = shapeOf(u); return q && q.towns ? q.towns.map(t => [townName(t), t.name, !!t.part]) : []; },                              // the cities and municipalities of an office's area
     get ready() { return !!data; }, get on() { return !!(live && live.w); },
     dots(most) {                                          // the land that shows now as dots, at most so many: [x, y, red, green, blue] on the page
       if (!live || !live.w) return [];
@@ -3708,11 +4015,12 @@ const GMAP = (() => {
     /* for the checks: every shape's id, the shape at a point of the page, and what the map is showing now */
     get ids() { return data ? Object.keys(data.byId) : []; },
     at(x, y) { const s = live && live.w ? under({ clientX: x, clientY: y }) : null; return s ? s.id : ''; },
-    get state() { return live ? { mode: live.sel.mode, abbr: live.sel.abbr, shape: live.sel.shape ? live.sel.shape.id : '', cam: [live.cam.cx, live.cam.cy, live.cam.z], w: live.w, h: live.h, busy: !!live.raf, hov: live.hov ? (live.hov.abbr || live.hov.ro || (live.hov.shape && live.hov.shape.id) || '') : '', words: [live.capK.textContent, live.capB.textContent], names: live.named.length, missed: live.nameMissed || 0, pin: live.pin.classList.contains('on') } : null; },
+    get state() { return live ? { mode: live.sel.mode, abbr: live.sel.abbr, shape: live.sel.shape ? live.sel.shape.id : '', cam: [live.cam.cx, live.cam.cy, live.cam.z], w: live.w, h: live.h, busy: !!live.raf, hov: live.hov ? (live.hov.abbr || live.hov.ro || (live.hov.shape && live.hov.shape.id) || '') : '', words: [live.capK.textContent, live.capB.textContent], names: live.named.length, named: live.named.map(n => n.name), missed: live.nameMissed || 0, pin: live.pin.classList.contains('on'),
+      find: live.find ? { ids: [...live.find.S].map(q => q.id), near: live.find.near, cent: live.find.cent } : null, tint: [...live.S].filter(x => x[1].tint.v > .5 && x[1].hot.v < .5).map(x => x[0].id), hot: [...live.S].filter(x => x[1].hot.v > .5).map(x => x[0].id), provs: Object.keys(live.R).filter(k => live.R[k].prv.v > .5), alpha: Object.keys(live.R).reduce((m, k) => { m[k] = +live.R[k].a.v.toFixed(2); return m; }, {}) } : null; },
     mid(id) { const s = data && data.byId[id]; if (!s || !live) return null; const c = live.cam, b = live.canvas.getBoundingClientRect(); return [((s.frame[0] + s.frame[2]) / 2 - c.cx) * c.z + live.w / 2 + b.left, ((s.frame[1] + s.frame[3]) / 2 - c.cy) * c.z + live.h / 2 + b.top]; } };
 })();
 
-/* shared pieces: the region buttons, one region's offices, the chosen office (25 Dec 2026: as on the OKB Portal, beside a map that follows them) */
+/* shared pieces: the search box and what matches, the region buttons, one region's offices, the chosen office (25 Dec 2026: as on the OKB Portal, beside a map that follows them) */
 const uSlug = u => u && u.cat === 'District Engineering Office' ? (u.region + '-' + u.office.replace(/district engineering office/i, 'DEO')).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase().replace(/[^A-Z0-9]+/g, '-').replace(/^-|-$/g, '') : '';   // the office's own shape on the map
 function unitOf(id) {   // a shape on the map -> its office
   if (unitOf.d !== DIR) { unitOf.d = DIR; unitOf.m = {}; ((DIR && DIR.units) || []).forEach(u => { const k = uSlug(u); if (k) unitOf.m[k] = u; }); }
@@ -3720,13 +4028,14 @@ function unitOf(id) {   // a shape on the map -> its office
 }
 const SHP_ABC = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_', SHP = {};
 const shpPath = c => SHP[c] || (SHP[c] = c.split('.').map(r => { let p = ''; for (let i = 0; i + 1 < r.length; i += 2) p += (i ? 'L' : 'M') + SHP_ABC.indexOf(r[i]) + ' ' + SHP_ABC.indexOf(r[i + 1]); return p + 'Z'; }).join(''));
-function uTile(u) {   // the outline of the office's area; the Central Office keeps a building
-  const ro = u.cat === 'Regional Office', c = ro ? SHAPES.region[u.region] : SHAPES.deo[uSlug(u)];
-  return c ? `<span class="ic shp ${ro ? '' : 'dk'}"><svg viewBox="-3 -3 70 70" aria-hidden="true"><path d="${shpPath(c)}"/></svg></span>`
-    : `<span class="ic ${ro || u.region === 'CO' ? '' : 'dk'}"><i class="ti ti-${ro ? 'building-community' : u.region === 'CO' ? 'building-bank' : 'building'}"></i></span>`;
+function uTile(u, dot) {   // the outline of the office's area; the Central Office keeps a building. dot: the colour its area has on the map
+  const ro = u.cat === 'Regional Office', c = ro ? SHAPES.region[u.region] : SHAPES.deo[uSlug(u)], d = dot ? `<i class="sgd" style="background:${dot}"></i>` : '';
+  return c ? `<span class="ic shp ${ro ? '' : 'dk'}"><svg viewBox="-3 -3 70 70" aria-hidden="true"><path d="${shpPath(c)}"/></svg>${d}</span>`
+    : `<span class="ic ${ro || u.region === 'CO' ? '' : 'dk'}"><i class="ti ti-${ro ? 'building-community' : u.region === 'CO' ? 'building-bank' : 'building'}"></i>${d}</span>`;
 }
 const regShort = c => { const n = String(regName(c)).replace(/\s*\([^)]*\)\s*$/, ''), i = n.indexOf(' - '); return i > 0 ? n.slice(0, i) + ' \u00b7 ' + n.slice(i + 3) : n; };
 const lStill = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const lTouch = () => matchMedia('(pointer: coarse)').matches;   // a phone or tablet: its keyboard comes on the screen
 const lBig = () => Math.min(1.3, Math.max(1, Math.min(innerWidth / 1640, innerHeight / 900)));   // a large screen: the card and the map grow with it, up to 1.3 times (--k)
 function lFade() {   // a list longer than its box fades at the edge where it goes on
   $$('#lBody .ulist').forEach(u => { const set = () => { u.style.setProperty('--ft', Math.min(28, u.scrollTop) + 'px'); u.style.setProperty('--fb', Math.max(0, Math.min(28, u.scrollHeight - u.clientHeight - u.scrollTop - 1)) + 'px'); }; u.onscroll = set; set(); });
@@ -3740,71 +4049,286 @@ function loginIn() {   // the sign-in page comes in piece by piece: with the ope
   const L = $('#login'); if (L.hidden || lStill || isSimple()) return;
   L.classList.remove('in'); void L.offsetWidth; L.classList.add('in'); clearTimeout(L._in); L._in = setTimeout(() => L.classList.remove('in'), 1700);
 }
-/* One view of the card gives way to the next: the old one slides out, the new one comes in piece by piece, and the card glides to
-   its new height. dir 1 = a step further, -1 = a step back, 0 = the same view, longer or shorter. */
-function lSwap(draw, dir) {
-  const el = $('#lBody');
-  clearTimeout(el._o); clearTimeout(el._t);
-  const clean = () => { el.style.height = ''; el.classList.remove('gl', 'gl-o', 'gl-ob', 'gl-i', 'gl-r'); };
-  if (lStill || isSimple() || !el.childElementCount || $('#login').hidden) { clean(); draw(); fitLogin(); return; }
-  const h0 = el.offsetHeight;
-  const run = () => {
-    const a = document.activeElement, keys = dir && a && a.tagName === 'BUTTON' && el.contains(a) && a.matches(':focus-visible');
-    clean(); draw();
-    el.style.height = 'auto'; fitLogin(); const h1 = el.offsetHeight;
-    el.style.height = h0 + 'px'; void el.offsetHeight;
-    if (dir) {   // the pieces of the new view, a list or the region buttons one by one
-      const P = []; [...el.children].forEach(c => c.matches('.rgrid, .ulist, .bul') ? P.push(...c.children) : P.push(c));
-      P.forEach((x, i) => { x.classList.add('lp'); x.style.setProperty('--n', Math.min(i, 18)); });
-      if (keys) { const f = el.querySelector('.rgb, .li') || el.querySelector('input, .btn.pri, .btn'); if (f) f.focus({ preventScroll: true }); }   // someone using the keyboard goes on from the new view
-    }
-    el.classList.add('gl'); if (dir) el.classList.add(dir > 0 ? 'gl-i' : 'gl-r');
-    el.style.height = h1 + 'px';
-    el._t = setTimeout(() => { clean(); fitLogin(); }, dir ? 1040 : 560);
+/* One view of the card gives way to the next: the old one slides out, the new one comes in piece by piece, and the parts of the card (what is on it,
+   the notice, the links) glide to their new heights together. dir 1 = a step further, -1 = a step back, 0 = the same view, longer or shorter.
+   o.keep: the search box stays where it is. o.from, o.to: a piece that goes on (the row of the office that was picked becomes the chosen office, and
+   back): a copy of it is carried from where it stands to where it will stand, while the rest changes. o.unit: the office it stands for. */
+function lSwap(draw, dir, o) {
+  o = o || {};
+  const el = $('#lBody'), P = [el, $('#lVfw'), $('#lLkw')], cls = ['gl', 'hi'], away = x => { const a = x.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 170, fill: 'forwards' }); setTimeout(() => a.cancel(), 1100); };
+  clearTimeout(lSwap.o); clearTimeout(lSwap.t);
+  const clean = () => {
+    lSwap.on = 0; if (lSwap.fly) { lSwap.fly.end(); lSwap.fly = null; }
+    P.forEach(p => { p.style.height = ''; p.classList.remove(...cls); if (p._gone) { p._gone = null; p.hidden = true; if (p !== P[2]) p.innerHTML = ''; } }); el.classList.remove('gl-o', 'gl-ob', 'gl-i', 'gl-r', 'gl-k', 'gl-s');
   };
-  if (!dir) { run(); return; }
-  el.style.height = h0 + 'px'; el.classList.remove('gl-i', 'gl-r'); el.classList.add('gl', dir > 0 ? 'gl-o' : 'gl-ob');
-  el._o = setTimeout(run, 150);
+  if (lStill || isSimple() || !el.childElementCount || $('#login').hidden) { clean(); draw(); lFoot(); fitLogin(); lFocus(); return; }
+  const h0 = P.map(p => p.hidden ? 0 : p.offsetHeight), a = document.activeElement, keys = dir && a && a.tagName === 'BUTTON' && el.contains(a) && a.matches(':focus-visible');
+  const run = () => {
+    const C = $('.lcard'), y0 = C.getBoundingClientRect().top, fly = lSwap.fly, was = P[1].hidden ? null : P[1].querySelector('.vf:not(.old)'), key = P[1].dataset.key; lSwap.fly = null; clean(); lSwap.fly = fly;
+    const typed = $('#lPanel').classList.contains('typing'); draw(); lFoot(); fitLogin();                                             // everything as it will be: its size is taken, then it sets out from where it was
+    const h1 = P.map(p => p.hidden ? 0 : p.offsetHeight), to = fly && o.to ? o.to() : fly ? el.querySelector('.lsel') : null;
+    if (fly) { if (to) fly.go(to); else { fly.end(); lSwap.fly = null; } }
+    lSwap.on = 1;
+    if (h0[1] && !h1[1] && was) { P[1].replaceChildren(was); P[1].hidden = false; P[1]._gone = 1; away(was); }        // the notice, or the links, leave: they fade while their room closes
+    else if (h1[1] && key !== P[1].dataset.key) {
+      if (!h0[1] || !was) P[1].classList.add('hi');
+      else {   // it stays, now about something else: the old one fades out over the new one (.w: only the words differ)
+        was.classList.add('old'); if (was.querySelector('.btn') && P[1].querySelector('.btn')) was.classList.add('w'); was.setAttribute('aria-hidden', 'true'); was.querySelectorAll('[id]').forEach(x => x.removeAttribute('id')); P[1].appendChild(was);
+        const x = was.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, fill: 'both' }); x.onfinish = x.oncancel = () => was.remove();
+        P[1].querySelector('.grow').animate([{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: 360, delay: 110, easing: 'cubic-bezier(.22,.8,.24,1)', fill: 'backwards' });
+      }
+    }
+    if (h0[2] && !h1[2]) { P[2].hidden = false; P[2]._gone = 1; away(P[2].firstElementChild); } else if (!h0[2] && h1[2]) P[2].classList.add('hi');
+    P.forEach((p, i) => { if (h0[i] !== h1[i]) { p.classList.add('gl'); p.style.transition = 'none'; p.style.height = h0[i] + 'px'; } }); void el.offsetHeight;
+    if (dir) {   // the pieces of the new view, a list or the region buttons one by one
+      const Q = []; [...el.children].forEach(c => { if (c === to || (o.keep && c.matches('.lfw'))) return; if (c.matches('.rgrid, .ulist, .bul')) Q.push(...c.children); else Q.push(c); });
+      Q.filter(x => x !== to).forEach((x, i) => { x.classList.add('lp'); x.style.setProperty('--n', Math.min(i, 18)); });
+      if (keys) { const f = el.querySelector('.rgb, .li') || el.querySelector('input, .btn.pri, .btn'); if (f) f.focus({ preventScroll: true }); }   // someone using the keyboard goes on from the new view
+      el.classList.add('gl', dir > 0 ? 'gl-i' : 'gl-r');
+    } else if (o.fresh) {   // the same view, with something that has just arrived
+      const Q = []; el.querySelectorAll(o.fresh).forEach(c => c.matches('.ulist') ? Q.push(...c.children) : Q.push(c)); Q.forEach((x, i) => { x.classList.add('lp'); x.style.setProperty('--n', Math.min(i, 18)); }); el.classList.add('gl-i');
+    }
+    const y1 = C.getBoundingClientRect().top; if (typed && Math.abs(y0 - y1) > 2) C.animate([{ transform: 'translateY(' + (y0 - y1) + 'px)' }, { transform: 'none' }], { duration: 560, easing: 'cubic-bezier(.3,.75,.2,1)' });
+    P.forEach((p, i) => { if (h0[i] !== h1[i]) { p.style.transition = ''; p.style.height = h1[i] + 'px'; } });
+    if (!keys) lFocus();
+    lSwap.t = setTimeout(() => { clean(); fitLogin(); }, dir ? 1040 : 580);
+  };
+  if (!dir) { const f = lSwap.fly; lSwap.fly = null; if (lSwap.on !== 2) clean(); lSwap.fly = f; run(); return; }
+  if (lSwap.fly) { lSwap.fly.end(); lSwap.fly = null; }
+  lSwap.on = 2;                                                              // (2: the old view is on its way out)
+  if (o.from && o.unit) lSwap.fly = lLift(o.from, o.unit);
+  el.classList.remove('gl', 'gl-i', 'gl-r'); el.classList.add(dir > 0 ? 'gl-o' : 'gl-ob'); if (o.keep) el.classList.add('gl-k'); if (o.from && o.from.closest('.sgl')) el.classList.add('gl-s');   // (gl-s: picked from the list that hangs over the card: what is behind it goes first)
+  lSwap.o = setTimeout(run, 150);
 }
-/* S holds what is picked: { region, unit, q }. Three views: every region, one region's offices (or what a search finds), the chosen office. */
+/* the piece that is carried over: the outline of the office and its name, laid over the card. It looks like the row it was lifted from and, on
+   arriving, like the piece it has become (the chosen office, a row of a list, or the empty search box) */
+function lLift(from, u) {
+  const C = $('.lcard'), at = e => { const c = C.getBoundingClientRect(), k = c.width / C.offsetWidth || 1, r = e.getBoundingClientRect(); return { left: (r.left - c.left) / k, top: (r.top - c.top) / k, width: r.width / k, height: r.height / k }; };
+  const look = e => { const g = getComputedStyle(e), b = e.querySelector('b'), i = e.querySelector('.ic'), s = e.querySelector('small'); return { sh: g.boxShadow, r: g.borderTopLeftRadius, p: i ? parseFloat(g.paddingLeft) : 14, f: b ? getComputedStyle(b).fontSize : '15px', s: s ? s.offsetHeight : 0 }; };
+  const A = at(from), a = look(from), f = document.createElement('div'); f.className = 'lfly'; f.setAttribute('aria-hidden', 'true');
+  f.innerHTML = uTile(u) + `<span class="grow"><b>${esc(u.name)}</b><small>${esc(regShort(u.region))}</small></span>`;
+  const px = v => v.toFixed(2) + 'px', box = (r, k) => ({ left: px(r.left), top: px(r.top), width: px(r.width), height: px(r.height), paddingLeft: px(k.p), boxShadow: k.sh, borderRadius: k.r });
+  Object.assign(f.style, box(A, a)); const b = f.querySelector('b'), s = f.querySelector('small'); b.style.fontSize = a.f; s.style.height = a.s + 'px'; s.style.opacity = a.s ? 1 : 0;
+  C.appendChild(f); from.style.opacity = 0;
+  let over = false, gone = false, tgt = null, t = 0;
+  const end = () => { if (over) return; over = true; clearTimeout(t); $('#lBody').classList.remove('mo'); if (tgt) tgt.style.opacity = ''; from.style.opacity = ''; if (f.isConnected && tgt && f.animate) { const x = f.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 150, fill: 'both' }); x.onfinish = x.oncancel = () => f.remove(); setTimeout(() => f.remove(), 260); } else f.remove(); };
+  return { end, go(to) {
+    if (gone) return; gone = true;                          // (the view was drawn again while it was on its way: it goes on)
+    const none = !to.querySelector('b'), E = { duration: none ? 340 : 520, easing: 'cubic-bezier(.4,0,.15,1)', fill: 'both' }, B = at(to), z = look(to);   // (none: the empty search box; the name fades on the way)
+    if (to.matches('.lsel')) $('#lBody').classList.add('mo'); else { tgt = to; to.style.opacity = 0; }
+    f.animate([box(A, a), box(B, z)], E); if (!none) { b.animate([{ fontSize: a.f }, { fontSize: z.f }], E); s.animate([{ height: a.s + 'px', opacity: a.s ? 1 : 0, marginTop: a.s ? '2px' : 0 }, { height: z.s + 'px', opacity: z.s ? 1 : 0, marginTop: z.s ? '2px' : 0 }], E); }
+    else [...f.children].forEach(x => x.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 190, fill: 'both', easing: 'ease-out' }));
+    t = setTimeout(() => { if (!tgt) tgt = $('#lBody .lsel'); end(); if (lSwap.fly && lSwap.fly.end === end) lSwap.fly = null; }, none ? 230 : 530);
+  } };
+}
+/* ---- typing an office ----
+   An office is found by the words of its own name, in any order, from the first letter: "oriental", "davao or", "iligan". A part inside a word
+   counts from 3 letters. Accents do not matter (n finds ñ). A region is found by its number or short name ("x", "10", "region 10", "4a", "ncr")
+   or by a word of its name that is in no office's own name ("bicol"): its Regional Office comes first, then its DEOs. The Bureau of Equipment
+   also as "boe", "co" and "central office". */
+const fold = v => String(v == null ? '' : v).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+const ROMAN = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII', 'XIII'];
+const lSort = us => us.sort((a, b) => (a.cat === 'Regional Office' ? 0 : 1) - (b.cat === 'Regional Office' ? 0 : 1) || a.name.localeCompare(b.name, 'en', { numeric: true }));   // the Regional Office first
+function regionTyped(q) {
+  const t = /^(?:dpwh )?(?:(?:regional office|region|reg|ro) ?)?(.*)$/.exec(q)[1].replace(/ /g, '').toUpperCase(); if (!t) return '';
+  const a = t.replace(/^(\d{1,2})(?=[AB]?$)/, d => ROMAN[+d] || d), want = a === 'IVA' ? 'IV-A' : a === 'IVB' ? 'MIMAROPA' : a, r = DIR.regions.find(x => x.code.toUpperCase() === want);
+  return r ? r.code : '';
+}
+function lWords() {   // every office in the order of the regions, with the words it is found by: its own name; and for a Regional Office the name of its region
+  if (lWords.d === DIR) return lWords.L;
+  const L = []; DIR.regions.forEach(r => lSort(DIR.units.filter(u => u.region === r.code)).forEach(u => {
+    const nm = fold(u.name + ' ' + u.full), ro = u.cat === 'Regional Office', co = u.region === 'CO';
+    L.push({ u, own: (co ? nm + ' ' + fold(u.full.split(/[^A-Za-z]+/).map(w => w[0] || '').join('')) + ' central office co' : ro ? 'regional office ro ' + nm + ' ' + fold(u.region) : nm), reg: ro ? fold(r.name) : '', co }); }));
+  lWords.d = DIR; return (lWords.L = L);
+}
+function lHit(hay, toks) {   // 0 = no, 1 = a part of a word, 2 = every word typed starts a word
+  let best = 2; const pad = ' ' + hay;
+  for (const t of toks) { if (pad.indexOf(' ' + t) >= 0) continue; if (t.length >= 3 && hay.indexOf(t) >= 0) best = 1; else return 0; }
+  return best;
+}
+const TOWN = new Map();   // the offices in the list that were found by a city or town of their area: [its name, only a part of it]
+function findTowns(q, toks) {   // no office has the name that was typed: the offices whose area has a city or town of that name ("pasay" finds the South Manila DEO)
+  if (findTowns.d !== DIR || !findTowns.L.length) { findTowns.d = DIR; findTowns.L = []; lWords().forEach(x => { if (!x.reg && !x.co) GMAP.towns(x.u).forEach(t => findTowns.L.push([x.u, fold(t[0]), fold(t[1]), t])); }); }
+  const best = new Map(); findTowns.L.forEach(x => {
+    if (lHit(x[1] + ' ' + x[2], toks) !== 2) return;
+    const k = x[1] === q || x[2] === q || x[1] === q + ' city' ? 0 : x[1].indexOf(q) === 0 ? 1 : 2, b = best.get(x[0]); if (!b || k < b[0]) best.set(x[0], [k, x[3]]);
+  });
+  return [...best].map((x, i) => [x[1][0], i, x[0], x[1][1]]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).map(x => { TOWN.set(uKey(x[2]), [x[3][0], x[3][2]]); return x[2]; });
+}
+function findOffices(text) {
+  TOWN.clear(); findOffices.weak = false; const all = lWords(), q = fold(text), toks = q.split(' ').filter(Boolean); if (!toks.length) return [];
+  const out = [], seen = new Set(), add = (u, k) => { if (!seen.has(u)) { seen.add(u); out.push([k, out.length, u]); } };
+  const ofRegion = (c, k) => { all.forEach(x => { if (x.u.region === c) add(x.u, x.reg || x.co ? k : k + .5); }); }, typed = regionTyped(q);
+  if (typed) ofRegion(typed, 0);
+  if (typed && /^(dpwh |regional office |region |reg |ro )/.test(q)) return out.map(x => x[2]);
+  let deos = 0;
+  all.forEach(x => { const h = lHit(x.own, toks); if (!h) return; if (!x.reg && !x.co) deos++; add(x.u, x.own.indexOf(q) === 0 || (x.co && (' ' + x.own + ' ').indexOf(' ' + q + ' ') >= 0) ? 2 : h === 2 ? 3 : 4); });
+  all.forEach(x => { if (x.reg && lHit(x.reg, toks) === 2) { if (deos) add(x.u, 1); else ofRegion(x.u.region, 1); } });
+  const L = out.sort((a, b) => a[0] - b[0] || a[1] - b[1]).map(x => x[2]); if (q.length < 3 || out.some(x => x[0] < 4)) return L;
+  findOffices.weak = true; const T = findTowns(q, toks); return T.concat(L.filter(u => !T.includes(u)));   // (also when the letters are only inside a longer word: "naga" is Naga City before Dinagat)
+}
+function markTyped(name, text) {   // the letters that were typed, marked in a name
+  const toks = fold(text).split(' ').filter(Boolean), src = String(name), at = []; let flat = '';
+  for (let i = 0; i < src.length; i++) for (const ch of src[i].normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()) { flat += /[a-z0-9]/.test(ch) ? ch : ' '; at.push(i); }
+  const on = new Uint8Array(src.length);
+  toks.forEach(t => { let k = (' ' + flat).indexOf(' ' + t); if (k < 0 && t.length >= 3) k = flat.indexOf(t); if (k >= 0) for (let j = k; j < k + t.length; j++) on[at[j]] = 1; });
+  let out = '', open = false;
+  for (let i = 0; i < src.length; i++) { if (!!on[i] !== open) { out += open ? '</mark>' : '<mark>'; open = !open; } out += esc(src[i]); }
+  return out + (open ? '</mark>' : '');
+}
+/* The search box, and the list of what matches under it. The list hangs over the card, so the box and the card never move while typing; the map
+   colours every match at once (GMAP.find). pick(office, its row) is set by whoever draws the picker. */
+const SG_MOST = 40, LM = [-1, -1];                         // how many matches are listed (the map colours all of them); where the mouse was last seen
+document.addEventListener('mousemove', e => { LM[0] = e.clientX; LM[1] = e.clientY; }, { capture: true, passive: true });
+const lFinderNow = () => { const f = $('#lBody .lfw'); return f ? f._f : null; };
+function lFinder(fw) {
+  const q = fw.querySelector('input'), sg = fw.querySelector('.sg'), box = fw.querySelector('.sgl'), wipe = fw.querySelector('.lfx'), plain = () => lStill || isSimple() || !box.animate;
+  let open = false, found = [], act = -1, parked = null, shutT = 0, asked = 0;
+  const rows = () => [...box.querySelectorAll('.sgr:not(.out)')];
+  const room = () => {   // the list may reach down to the edge of what shows (above a phone's keyboard)
+    const C = $('.lcard'), k = C.getBoundingClientRect().height / C.offsetHeight || 1, vv = window.visualViewport, end = Math.min(innerHeight, SEE || innerHeight, vv ? vv.height + vv.offsetTop : innerHeight);
+    sg.style.setProperty('--sg-max', Math.round(Math.max(150, Math.min(484, (end - q.getBoundingClientRect().bottom - 22) / k))) + 'px');
+  };
+  const rowOf = u => {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'sgr'; b.dataset.k = uKey(u); b.tabIndex = -1; b.setAttribute('role', 'option');
+    b.onclick = () => { const x = findU(b.dataset.k); if (x) F.pick(x, b); };
+    b.onmousemove = e => {   // a mouse that only rests where the list opens, or under rows that glide by, points at nothing: it counts once it moves
+      if (parked && Math.abs(e.clientX - parked[0]) < 3 && Math.abs(e.clientY - parked[1]) < 3) return; parked = null;
+      const i = found.findIndex(x => uKey(x) === b.dataset.k); if (i !== act) light(i, true);
+    };
+    b.onmouseleave = () => { if (!parked) light(-1); }; b.onmousedown = e => e.preventDefault();   // (the cursor stays in the box)
+    return b;
+  };
+  const fill = (b, u, text) => {
+    const tw = TOWN.get(uKey(u)), h = uTile(u, u.cat === 'District Engineering Office' ? GMAP.colourOf(u) : '')
+      + (tw ? `<span class="grow two"><b>${esc(u.name)}</b><small>Covers ${tw[1] ? 'part of ' : ''}<i>${markTyped(tw[0], text)}</i> · ${esc(u.region)}</small></span>` : `<span class="grow"><b>${markTyped(u.name, text)}</b>${u.cat === 'District Engineering Office' ? `<span class="rgc">${esc(u.region)}</span>` : ''}</span>`)
+      + `${u.status === 'Not registered' ? '' : uPill(u.status)}<span class="sgk">Enter</span>`;
+    if (b._h !== h) { b._h = h; b.innerHTML = h; }
+  };
+  const light = (i, mouse) => {   // the row that Enter would pick is told by a small "Enter"; the one pointed at, or walked to with the arrows, is lit and stands out on the map
+    act = i; const R = rows(); R.forEach((r, k) => { const on = k === act; r.classList.toggle('act', on); r.classList.toggle('go', k === Math.max(0, act)); r.setAttribute('aria-selected', on ? 'true' : 'false'); });
+    const r = R[act]; if (r && !mouse) { const t = r.offsetTop - 7, e = r.offsetTop + r.offsetHeight + 7; if (t < box.scrollTop) box.scrollTop = t; else if (e > box.scrollTop + box.clientHeight) box.scrollTop = e - box.clientHeight; }
+    GMAP.hover(found[act] || null);
+  };
+  const paint = text => {   // from one letter to the next the rows that stay glide to their new places, new ones fade in, the others fade away, and the list takes its new height in the same movement
+    const smooth = open && !plain(), L = found.slice(0, SG_MOST), ids = new Set(L.map(uKey)), kept = new Map(), y0 = new Map(), h0 = sg.offsetHeight, top0 = box.scrollTop;
+    rows().forEach(r => { y0.set(r.dataset.k, r.offsetTop); kept.set(r.dataset.k, r); }); box.querySelectorAll('.sgr.out').forEach(r => r.remove());
+    [...kept].forEach(([id, r]) => {
+      if (ids.has(id)) return; kept.delete(id); if (!smooth) { r.remove(); return; }
+      r.classList.add('out'); r.style.cssText = 'position:absolute;left:8px;right:8px;width:auto;top:' + y0.get(id) + 'px;pointer-events:none';
+      const a = r.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 150, fill: 'both' }); a.onfinish = a.oncancel = () => r.remove(); setTimeout(() => r.remove(), 260);
+    });
+    box.querySelectorAll('.sgn, .sgm').forEach(x => x.remove()); const fresh = [];
+    L.forEach(u => { let r = kept.get(uKey(u)); if (!r) { r = rowOf(u); fresh.push(r); } fill(r, u, text); box.appendChild(r); });
+    if (!L.length) box.insertAdjacentHTML('beforeend', `<div class="sgn">No office matches <b>${esc(text)}</b>. Check the spelling, or click your region instead.</div>`);
+    else if (found.length > L.length) box.insertAdjacentHTML('beforeend', `<div class="sgm">${found.length - L.length} more. Keep typing to narrow it down.</div>`);
+    box.scrollTop = 0; act = -1; rows().forEach((r, k) => { r.classList.remove('act'); r.classList.toggle('go', k === 0); r.setAttribute('aria-selected', 'false'); });
+    const E = 'cubic-bezier(.22,.8,.24,1)';
+    if (smooth) {
+      kept.forEach((r, id) => { const d = y0.get(id) - top0 - r.offsetTop; if (Math.abs(d) > 1) r.animate([{ transform: 'translateY(' + d + 'px)' }, { transform: 'none' }], { duration: 300, easing: E }); });
+      const h1 = sg.offsetHeight; if (Math.abs(h1 - h0) > 1) sg.animate([{ height: h0 + 'px' }, { height: h1 + 'px' }], { duration: 300, easing: E });
+    }
+    if (!plain()) fresh.forEach((r, i) => r.animate([{ opacity: 0, transform: 'translateY(7px)' }, { opacity: 1, transform: 'none' }], { duration: 280, delay: Math.min(i, 9) * 24, easing: E, fill: 'backwards' }));
+  };
+  const seek = () => {
+    const text = q.value.trim(); wipe.classList.toggle('on', !!q.value); lErr(); if (!fold(text)) { shut(); return; }
+    found = findOffices(text); clearTimeout(shutT); parked = LM.slice(); room(); paint(text); open = true;
+    sg.classList.add('on'); q.setAttribute('aria-expanded', 'true'); GMAP.find(found);
+    if (findOffices.weak && !GMAP.ready && Date.now() - asked > 6000) { asked = Date.now(); GMAP.load(true).then(d => { if (d && open && q.isConnected) seek(); }); }   // (a phone has no map here: the cities and towns come when they are needed)
+  };
+  const shut = quiet => {   // the list goes; quiet: whoever closed it tells the map where it goes next
+    if (quiet && q.value) q.value = ''; wipe.classList.toggle('on', !!q.value); if (!open) return;
+    open = false; found = []; act = -1; sg.classList.remove('on'); q.setAttribute('aria-expanded', 'false'); GMAP.find(null, !!quiet);
+    clearTimeout(shutT); shutT = setTimeout(() => { if (!open) box.innerHTML = ''; }, plain() ? 0 : 280);
+  };
+  const P = $('#lPanel');
+  q.oninput = () => { if (!UP) toTop({ efleet: 'typing' }); seek(); };        // (typing already: the opening steps aside)
+  q.onkeydown = e => {
+    if (e.key === 'Escape') { if (UP && q.value) { e.preventDefault(); e.stopPropagation(); q.value = ''; shut(); } }
+    else if (e.key === 'Enter') { e.preventDefault(); const i = Math.max(0, act); if (open && found[i]) F.pick(found[i], rows()[i]); }
+    else if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && open && found.length) { e.preventDefault(); const n = Math.min(found.length, SG_MOST); light(e.key === 'ArrowDown' ? (act + 1) % n : act <= 0 ? n - 1 : act - 1); }
+  };
+  /* on a phone the card goes to the top of the page while the box is in use, clear of the keyboard */
+  const typing = on => { if (!lTouch() || P.classList.contains('typing') === on) return; const C = $('.lcard'), y = C.getBoundingClientRect().top; P.classList.toggle('typing', on); const d = y - C.getBoundingClientRect().top; if (Math.abs(d) > 2 && !plain()) C.animate([{ transform: 'translateY(' + d + 'px)' }, { transform: 'none' }], { duration: 380, easing: 'cubic-bezier(.3,.75,.2,1)' }); if (open) room(); };
+  q.onfocus = () => { clearTimeout(q._t); typing(true); }; q.onblur = () => { q._t = setTimeout(() => { if (document.activeElement !== q && !(q.isConnected && q.value)) typing(false); }, 220); };
+  wipe.onmousedown = e => e.preventDefault(); wipe.onclick = () => { q.value = ''; shut(); q.focus({ preventScroll: true }); };
+  const F = fw._f = { pick: () => {}, seek, shut, room: () => { if (open) room(); }, row: u => rows().find(r => r.dataset.k === uKey(u)) || null, put: t => { q.value += t; q.oninput(); }, get open() { return open; } };
+  return F;
+}
+let LBUF = '';                                             // letters typed before the search box was there
+function lType(k) {   // a key pressed while the cursor was still on the GitHub page round this one
+  const f = lFinderNow(), q = $('#pQ'); if ($('#login').hidden) return;
+  if (!f) { if (!DIR && k.length === 1) LBUF += k; return; }
+  if (k === 'Backspace') { q.value = q.value.slice(0, -1); q.oninput(); } else if (k.length === 1) f.put(k);
+  lFocus();
+}
+function lFocus() {   // the cursor goes into the search box: when the page opens, after signing out, on the way back to it. Not on a phone or tablet, where the keyboard would cover the regions
+  const q = $('#pQ'), a = document.activeElement;
+  if (LBUF && q) { const t = LBUF; LBUF = ''; lFinderNow().put(t); }
+  if (!q || (a === q && document.hasFocus()) || lTouch() || $('#login').hidden || (FLOW.on && !FLOW.leaving) || $('#sheet').classList.contains('on') || (a && a !== document.body && $('#login').contains(a) && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))) return;
+  if (!document.hasFocus()) { try { window.focus(); } catch (e) {} if (a === q) q.blur(); }          // (inside the GitHub page: this frame first, then the box)
+  q.focus({ preventScroll: true });
+}
+document.addEventListener('keydown', e => {   // typing with the cursor nowhere (after a click on the map, say) goes into the search box as well: the key itself lands there
+  if ($('#login').hidden) return;
+  if (e.key === 'Escape' && !UP) { toTop({ efleet: 'skip' }); return; }
+  if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey || !e.key || e.key.length !== 1 || !/[\p{L}\p{N}]/u.test(e.key)) return;
+  const a = document.activeElement; if (!(a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))) lFocus();
+});
+/* S holds what is picked: { region, unit, typed }. The search box, and under it every region or one region's offices; or the chosen office. */
 function officePicker(S) {
-  const q = S.q.trim().toLowerCase(), u = S.unit;
+  const u = S.unit;
+  if (u) return `<div class="lsel">${uTile(u)}<span class="grow"><b>${esc(u.name)}</b><small>${esc(regShort(u.region))}</small></span><button class="btn sm" id="pChg" aria-label="Change the office"><i class="ti ti-arrow-left"></i>Change</button></div>`;
+  const find = `<div class="lfw" data-k="${S === RG ? 'reg' : 'in'}"><label class="lfind"><i class="ti ti-search"></i><input id="pQ" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="pS" aria-label="Type your office" placeholder="Type your office" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go"><button type="button" class="lfx" aria-label="Clear" tabindex="-1"><i class="ti ti-x"></i></button></label><div class="sg"><div class="sgl" id="pS" role="listbox" aria-label="Offices that match"></div></div></div>`;
   const row = x => `<button class="li" data-u="${esc(uKey(x))}">${uTile(x)}<span class="grow"><b>${esc(x.name)}</b></span>${uPill(x.status)}</button>`;
-  const find = `<label class="lfind"><i class="ti ti-search"></i><input id="pQ" placeholder="Search office" value="${esc(S.q)}" autocomplete="off" aria-label="Search any office"></label>`;
-  if (q) {
-    const hits = DIR.units.filter(x => (x.name + ' ' + x.full + ' ' + x.region + ' ' + regName(x.region)).toLowerCase().indexOf(q) >= 0).slice(0, 40);
-    return `<div class="lrowh"><span class="lbl">${hits.length ? hits.length + ' office' + (hits.length > 1 ? 's' : '') + ' found' : 'No office matches'}</span>${find}</div>${hits.length ? `<div class="ulist">${hits.map(row).join('')}</div>` : ''}`;
-  }
-  if (u) return `<div class="lsel">${uTile(u)}<span class="grow"><b>${esc(u.name)}</b><small>${esc(regShort(u.region))}</small></span><button class="btn sm" id="pChg"><i class="ti ti-arrow-left"></i>Change</button></div>`;
-  if (!S.region) return `<div class="lrowh"><span class="lbl">Choose your region</span>${find}</div><div class="rgrid">${DIR.regions.map(r => {
-    const us = DIR.units.filter(x => x.region === r.code), n = us.filter(x => x.status === 'Registered').length, t = r.name + ' \u00b7 ' + n + ' of ' + us.length + ' registered';
+  if (!S.region) return find + `<div class="lbl ask"><span class="am">Select your Area in the Map or Click Below</span><span class="an">Or Select your Area Below</span></div><div class="rgrid">${DIR.regions.map(r => {
+    const us = DIR.units.filter(x => x.region === r.code), n = us.filter(x => x.status === 'Registered').length, t = r.name + ' \u00b7 ' + n + ' of ' + us.length + ' verified';
     return `<button class="rgb ${r.code === 'CO' ? 'co' : ''}" data-r="${r.code}" title="${esc(t)}" aria-label="${esc(r.name)}"><b class="${r.code.length > 5 ? 'sm' : ''}">${esc(r.code)}</b></button>`; }).join('')}</div>`;
-  const us = DIR.units.filter(x => x.region === S.region).sort((a, b) => (a.cat === 'Regional Office' ? 0 : 1) - (b.cat === 'Regional Office' ? 0 : 1) || (a.name < b.name ? -1 : 1)), n = us.filter(x => x.status === 'Registered').length;
-  return `<div class="rban"><span class="cd">${esc(S.region)}</span><span class="grow"><b>${esc(regShort(S.region))}</b><small>${us.length} office${us.length > 1 ? 's' : ''} \u00b7 ${n} registered</small></span><button id="pAll"><i class="ti ti-arrow-left"></i><span>All regions</span></button></div>
+  const us = lSort(DIR.units.filter(x => x.region === S.region)), n = us.filter(x => x.status === 'Registered').length;
+  return find + `<div class="rban"><span class="cd">${esc(S.region)}</span><span class="grow"><b>${esc(regShort(S.region))}</b><small>${us.length} office${us.length > 1 ? 's' : ''} \u00b7 ${n} verified</small></span><button id="pAll"><i class="ti ti-arrow-left"></i><span>All regions</span></button></div>
       <div class="ulist">${us.map(row).join('')}</div>`;
 }
-function wirePicker(S, redraw, onPick) {   // the card and the map pick through the same three functions
+function lFill(el, html) {   // a new view on the card. The search box, with the cursor and what is typed in it, is not made anew when both views have it
+  const t = document.createElement('div'); t.innerHTML = html;
+  const n = [...t.children].find(c => c.matches('.lfw')), was = [...el.children].find(c => c.matches('.lfw'));
+  if (!n || !was || was.dataset.k !== n.dataset.k) { el.replaceChildren(...t.childNodes); return; }
+  [...el.childNodes].forEach(c => { if (c !== was) c.remove(); });
+  let before = true; [...t.childNodes].forEach(c => { if (c === n) before = false; else if (before) el.insertBefore(c, was); else el.appendChild(c); });
+}
+function wirePicker(S, redraw, onPick) {   // the search box, the card and the map pick through the same three functions
   const only = c => { const us = DIR.units.filter(x => x.region === c); return us.length === 1 ? us[0] : null; };
-  const office = u => { S.unit = u; S.region = u.region; S.q = ''; onPick(u); };
+  const rowIn = u => $$('#lBody .ulist [data-u]').find(b => b.dataset.u === uKey(u)) || null;
+  const seen = b => { if (!b) return null; const s = b.closest('.ulist, .sgl'), r = b.getBoundingClientRect(), q = s && s.getBoundingClientRect(); return r.height && (!q || (r.top >= q.top - 4 && r.bottom <= q.bottom + 4)) ? b : null; };   // (a row its list hides is not carried)
+  const fw = $('#lBody .lfw'), F = fw ? fw._f || lFinder(fw) : null;
+  const office = (u, row) => {
+    S.typed = !!(F && F.open); row = seen(row || (F && F.open ? F.row(u) : rowIn(u)));
+    S.unit = u; S.region = u.region; GMAP.find(null, true); GMAP.hover(null); GMAP.sync(S); onPick(u, row ? { from: row, unit: u } : {});
+  };
   const region = c => {
     if (only(c)) { if (S.unit !== only(c)) office(only(c)); return; }   // the Central Office has one office: it is picked at once
-    const back = !!S.unit && S.region === c; if (S.region === c && !S.unit && !S.q) return;
-    S.region = c; S.unit = null; S.q = ''; GMAP.sync(S); lSwap(redraw, back ? -1 : 1);
+    const back = !!S.unit && S.region === c, same = S.region === c && !S.unit; if (F) F.shut(true); if (same) { GMAP.sync(S); return; }
+    const u = S.unit; S.region = c; S.unit = null; S.typed = false; GMAP.sync(S); lSwap(redraw, back ? -1 : 1, F ? { keep: true } : back ? { from: $('#lBody .lsel'), unit: u, to: () => lTurn(rowIn(u)) } : {});
   };
-  const back = () => { if (!S.unit || only(S.region)) S.region = ''; S.unit = null; S.q = ''; GMAP.sync(S); lSwap(redraw, -1); };
-  const q = $('#pQ');
-  if (q) {
-    q.oninput = () => { S.q = q.value; const pos = q.selectionStart; lSwap(redraw, 0); const n = $('#pQ'); if (n) { n.focus(); n.setSelectionRange(pos, pos); } };
-    q.onkeydown = e => { const hit = $$('#lBody [data-u]'); if (e.key === 'Enter' && hit.length === 1) hit[0].click(); else if (e.key === 'Escape' && q.value) { e.stopPropagation(); q.value = ''; q.oninput(); } };
-  }
-  const point = (b, what) => {   // pointing at a button, or reaching it with the keyboard, shows it on the map (a finger only picks)
-    b.onpointerenter = e => { if (e.pointerType === 'mouse') GMAP.hover(what); }; b.onpointerleave = e => { if (e.pointerType === 'mouse') GMAP.hover(null); };
-    b.onfocus = () => { if (b.matches(':focus-visible')) GMAP.hover(what); }; b.onblur = () => GMAP.hover(null);
+  const all = () => { if (F) F.shut(true); S.region = ''; GMAP.sync(S); lSwap(redraw, -1, { keep: true }); };
+  const change = () => {   // back to where the office was picked: the list of its region, or the empty search box and every region
+    const u = S.unit, sel = $('#lBody .lsel'); if (S.typed || only(S.region)) S.region = ''; S.unit = null; S.typed = false; GMAP.sync(S);
+    lSwap(redraw, -1, { from: sel, unit: u, to: () => S.region ? lTurn(rowIn(u)) : $('#lBody .lfind') });
+  };
+  if (F) { F.pick = office; if (F.open) setTimeout(() => { if (F.open) F.seek(); }, 0); }
+  let rest = LM.slice();
+  const point = (b, what) => {   // pointing at a button, or reaching it with the keyboard, shows it on the map (a finger only picks); a click leaves the cursor in the search box
+    let on = false; const see = e => { if (on || e.pointerType !== 'mouse' || (rest && Math.abs(e.clientX - rest[0]) < 3 && Math.abs(e.clientY - rest[1]) < 3)) return; rest = null; on = true; GMAP.hover(what); };   // (a mouse that only rests where the new view comes in points at nothing: it counts once it moves)
+    b.onpointerenter = b.onpointermove = see; b.onpointerleave = e => { if (on && e.pointerType === 'mouse') { on = false; GMAP.hover(null); } };
+    b.onfocus = () => { if (b.matches(':focus-visible')) GMAP.hover(what); }; b.onblur = () => GMAP.hover(null); b.onmousedown = e => { if (F) e.preventDefault(); };
   };
   $$('#lBody [data-r]').forEach(b => { b.onclick = () => region(b.dataset.r); point(b, b.dataset.r); });
-  $$('#lBody [data-u]').forEach(b => { const u = findU(b.dataset.u); b.onclick = () => office(u); point(b, u); });
-  ['#pAll', '#pChg'].forEach(k => { const b = $(k); if (b) b.onclick = back; });
+  $$('#lBody [data-u]').forEach(b => { const u = findU(b.dataset.u); b.onclick = () => office(u, b); point(b, u); });
+  const A = $('#pAll'), H = $('#pChg'); if (A) { A.onclick = all; A.onmousedown = e => e.preventDefault(); } if (H) H.onclick = change;
   GMAP.use({ region, office: id => { const u = unitOf(id); if (u && u !== S.unit) office(u); } }, S);
+}
+function lTurn(row) {   // a long list is turned to where that row is
+  const L = row && row.closest('.ulist'); if (!L) return row;
+  const t = row.offsetTop - L.offsetTop; if (t < L.scrollTop || t + row.offsetHeight > L.scrollTop + L.clientHeight) L.scrollTop = Math.max(0, t - (L.clientHeight - row.offsetHeight) / 2); lFade(); return row;
 }
 
 /* sign in */
@@ -3829,7 +4353,7 @@ function drawIn(el) {
     return;
   }
   let h = officePicker(LS);
-  const u = LS.q.trim() ? null : LS.unit;
+  const u = LS.unit;
   if (u && u.status === 'Registered') {
     h += '<div class="lbl">Who is signing in?</div>';
     if (!LS.accs) h += '<div class="lspin" style="padding:14px 0"><i class="ti ti-loader-2"></i></div>';
@@ -3837,20 +4361,16 @@ function drawIn(el) {
     else h += `<div class="ulist who">${LS.accs.map(a => `<button class="li ${LS.acc === a.id ? 'sel' : ''}" data-a="${esc(a.id)}"><span class="ic ${a.role === 'Office account' ? '' : 'dk'}"><i class="ti ti-${a.role === 'Office account' ? 'building-bank' : 'user'}"></i></span>
         <span class="grow"><b>${esc(a.name || a.to)}</b><small>${esc(a.role)}${a.name ? ' \u00b7 ' + esc(a.to) : ''}</small></span></button>`).join('')}</div>
         <button class="btn pri wide" id="iSend" style="margin-top:14px" ${LS.acc ? '' : 'disabled'}><i class="ti ti-send"></i>Send code</button><div class="lcap">A 6-digit code goes to that DPWH e-mail.</div>`;
-  } else if (u && u.status === 'Pending') {
-    h += '<div class="lnote"><i class="ti ti-hourglass-high"></i><div><b>Waiting for BOE approval.</b> You will get an e-mail once the registration is approved.</div></div>';
-  } else if (u) {
-    h += '<div class="lnote"><i class="ti ti-info-circle"></i><div><b>No eFleet account yet.</b> Register this office first; an official letter is needed.</div></div><button class="btn pri wide" id="iReg" style="margin-top:14px"><i class="ti ti-building-plus"></i>Register this office</button>';
-  }
-  el.innerHTML = h;
-  wirePicker(LS, () => drawIn(el), async u2 => {
-    LS.accs = null; LS.acc = ''; lErr(); GMAP.sync(LS); lSwap(() => drawIn(el), 1);
+  }                                                        // (an office that is not verified yet: the notice under it says what to do)
+  lFill(el, h);
+  wirePicker(LS, () => drawIn(el), async (u2, o) => {
+    const late = () => lSwap(() => drawIn(el), 0, { fresh: '.ulist.who, #iSend, .lcap, .lnote' });
+    LS.accs = null; LS.acc = ''; lErr(); lSwap(() => drawIn(el), 1, o);
     if (u2.status !== 'Registered') return;
-    try { const a = await call('getAccounts', u2.office, u2.fleet); if (LS.unit && uKey(LS.unit) === uKey(u2)) { LS.accs = a; if (a.length === 1) LS.acc = a[0].id; if ($('#lBody .lspin')) lSwap(() => drawIn(el), 0); } }
-    catch (x) { if (LS.unit && uKey(LS.unit) === uKey(u2)) { LS.accs = []; lErr(x.message); if ($('#lBody .lspin')) lSwap(() => drawIn(el), 0); } }
+    try { const a = await call('getAccounts', u2.office, u2.fleet); if (LS.unit && uKey(LS.unit) === uKey(u2)) { LS.accs = a; if (a.length === 1) LS.acc = a[0].id; if ($('#lBody .lspin')) late(); } }
+    catch (x) { if (LS.unit && uKey(LS.unit) === uKey(u2)) { LS.accs = []; lErr(x.message); if ($('#lBody .lspin')) late(); } }
   });
   $$('#lBody [data-a]').forEach(b => b.onclick = () => { LS.acc = b.dataset.a; $$('#lBody [data-a]').forEach(x => x.classList.toggle('sel', x === b)); $('#iSend').disabled = false; });
-  const reg = $('#iReg'); if (reg) reg.onclick = () => { LS.tab = 'reg'; RG.unit = u; RG.region = u.region; RG.q = ''; RG.step = RG.ok ? 1 : 0; lErr(); drawLogin(); };
   const send = $('#iSend');
   if (send && LS.accs) send.onclick = async () => {
     lErr(); send.disabled = true;
@@ -3862,11 +4382,12 @@ function drawIn(el) {
 /* BOE and Secretariat: sign in by e-mail */
 function drawMail(el) {
   GMAP.use(null, { region: 'CO' });
-  el.innerHTML = `<div class="lt"><span class="ic dk"><i class="ti ti-shield-check"></i></span><div><h2>BOE <em>sign-in</em></h2><p>For the Bureau of Equipment and eFleet administrators. Offices sign in by choosing their region and office.</p></div></div>
+  el.innerHTML = `<p class="lsay">For the Bureau of Equipment and eFleet administrators. Offices sign in by typing or choosing their office.</p>
     <div id="mA" ${LS.sent ? 'hidden' : ''}><label class="field"><span>Your DPWH e-mail</span><input class="inp" id="mE" type="email" autocomplete="email" placeholder="name@dpwh.gov.ph" value="${esc(LS.email)}"></label>
       <button class="btn pri wide" id="mS"><i class="ti ti-mail-forward"></i>Send me a sign-in code</button></div>
     <div id="mB" ${LS.sent ? '' : 'hidden'}><label class="field"><span>We sent a 6-digit code to ${esc(LS.to)}</span><input class="inp code" id="mC" inputmode="numeric" maxlength="6" placeholder="••••••"></label>
       <div class="lrow"><button class="btn back" id="mX"><i class="ti ti-arrow-left"></i>Back</button><button class="btn pri" id="mG"><i class="ti ti-login-2"></i>Sign in</button></div></div>`;
+  if (!lTouch()) $(LS.sent ? '#mC' : '#mE').focus({ preventScroll: true });
   $('#mE').onkeydown = e => { if (e.key === 'Enter') $('#mS').click(); };
   $('#mC').onkeydown = e => { if (e.key === 'Enter') $('#mG').click(); };
   $('#mS').onclick = async () => { lErr(); LS.email = $('#mE').value.trim(); $('#mS').disabled = true;
@@ -3881,11 +4402,11 @@ function drawMail(el) {
 /* trial phase: shared administrator sign-in (Settings "Trial Login" = Off removes it) */
 function drawTrial(el) {
   GMAP.use(null, null);
-  el.innerHTML = `<div class="lt"><span class="ic"><i class="ti ti-flask"></i></span><div><h2>Trial <em>sign-in</em></h2><p>For testing during the trial phase. <b>admin</b> sees and does everything, like the BOE administrator. <b>user</b> is an office account${DIR && DIR.trialOffice ? ' of ' + esc(DIR.trialOffice) : ''} that encodes and submits monthly reports.</p></div></div>
+  el.innerHTML = `<p class="lsay">For testing during the trial phase. <b>admin</b> sees and does everything, like the BOE administrator. <b>user</b> is an office account${DIR && DIR.trialOffice ? ' of ' + esc(DIR.trialOffice) : ''} that encodes and submits monthly reports.</p>
     <label class="field"><span>Username</span><input class="inp" id="tU" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false"></label>
     <label class="field"><span>Password</span><input class="inp" id="tP" type="password" autocomplete="current-password"></label>
     <button class="btn pri wide" id="tG"><i class="ti ti-login-2"></i>Sign in</button>`;
-  $('#tU').focus();
+  if (!lTouch()) $('#tU').focus({ preventScroll: true });
   $('#tU').onkeydown = e => { if (e.key === 'Enter') $('#tP').focus(); };
   $('#tP').onkeydown = e => { if (e.key === 'Enter') $('#tG').click(); };
   $('#tG').onclick = async () => { lErr(); $('#tG').disabled = true;
@@ -3894,26 +4415,26 @@ function drawTrial(el) {
     catch (x) { entryEnd(false); lErr(x.message); const p = $('#tP'); if (p) { p.value = ''; p.focus(); } } finally { const b = $('#tG'); if (b) b.disabled = false; } };
 }
 
-/* register office: before you register, office, e-mail, focal person, memorandum, review (same steps as the OKB Portal) */
+/* account verification: the letter, office, e-mail, focal person, memorandum, review (same steps as the OKB Portal; opened by the notice on the sign-in card) */
 const PROG = ['Office', 'E-mail', 'Focal person', 'Memorandum'];
 const prog = s => `<div class="prog">${PROG.map((p, i) => `<div class="${i + 1 < s ? 'done' : i + 1 === s ? 'cur' : ''}">${p}</div>`).join('')}</div>`;
 const memoTo = () => { const t = DIR.memoTo || {}; return { name: 'DIR. ' + String(t.name || '').toUpperCase(), title: (t.title || 'Director') + ', ' + (t.office || 'Bureau of Equipment') }; };
 const fSize = b => b < 1048576 ? Math.max(1, Math.round(b / 1024)) + ' KB' : (b / 1048576).toFixed(1) + ' MB';
 const dLabel = d => { const m = String(d || '').match(/^(\d{4})-(\d{2})-(\d{2})$/); return m ? MON[+m[2] - 1] + ' ' + (+m[3]) + ', ' + m[1] : ''; };
-function resetReg() { Object.assign(RG, { step: 0, ok: false, unit: null, region: '', q: '', email: '', sent: '', confirmed: false, regToken: '', name: '', pos: '', mobile: '', file: null, memoDate: '', memoNo: '', confirm: {}, done: null }); }
+function resetReg() { Object.assign(RG, { step: 0, ok: false, unit: null, region: '', typed: false, email: '', sent: '', confirmed: false, regToken: '', name: '', pos: '', mobile: '', file: null, memoDate: '', memoNo: '', confirm: {}, done: null }); }
 function drawReg(el) {
   const s = RG.step, u = RG.unit, T = memoTo();
   RG.confirm = RG.confirm || {};
   GMAP.use(null, RG);
   if (RG.done) {
-    el.innerHTML = `<div class="lt"><span class="ic"><i class="ti ti-circle-check"></i></span><div><h2>Registration <em>sent</em></h2><p>The Bureau of Equipment will check the memorandum. You will get an e-mail at ${esc(RG.done.to)} once it is approved.</p></div></div>
+    el.innerHTML = `<div class="lt"><span class="ic"><i class="ti ti-circle-check"></i></span><div><h2>Letter <em>submitted</em></h2><p>The Bureau of Equipment will check it. You will get an e-mail at ${esc(RG.done.to)} once the account is verified; then your office can sign in.</p></div></div>
       <div class="lnote ok"><i class="ti ti-building"></i><div><b>${esc(RG.done.unit)}</b><br>Reference: ${esc(RG.done.id)}</div></div>
       <button class="btn pri wide" id="rgOk" style="margin-top:16px"><i class="ti ti-arrow-left"></i>Back to sign in</button>`;
-    $('#rgOk').onclick = () => { resetReg(); LS.tab = 'in'; LS.unit = null; LS.accs = null; loadDir(true).then(() => { MEMO.offices = null; drawLogin(); }); };
+    $('#rgOk').onclick = lBack;
     return;
   }
   if (s === 0) {
-    el.innerHTML = `<div class="lt"><span class="ic"><i class="ti ti-file-text"></i></span><div><h2>Before you <em>register</em></h2><p>An official letter is required. Have it signed first; you will upload it at the end.</p></div></div>
+    el.innerHTML = `<div class="lt"><span class="ic"><i class="ti ti-file-text"></i></span><div><h2>Submit your <em>letter</em></h2><p>${u ? 'For <b>' + esc(u.name) + '</b>. ' : ''}Have it signed first; you will upload it at the end.</p></div></div>
       <p class="ltxt">Using this portal requires that your office submit an <b>official letter designating the person assigned to use this platform</b>. This provides a level of responsibility and accountability for the submitted contents, similar to signing a document.</p>
       <div class="tip2"><i class="ti ti-sparkles"></i><div>It may seem tedious, but this method will save all of us from repetitive signing and printing in the future.</div></div>
       <div class="bul"><div><i class="ti ti-user"></i><span>Addressed to <b>${esc(T.name)}</b>, ${esc(T.title)}</span></div>
@@ -3922,20 +4443,20 @@ function drawReg(el) {
       <div class="lrow two"><button class="btn" id="rgS"><i class="ti ti-eye"></i>See sample memorandum</button><button class="btn pri" id="rgD"><i class="ti ti-download"></i>Download a template</button></div>
       <label class="chk"><input type="checkbox" id="rgC" ${RG.ok ? 'checked' : ''}><span>My office has the <b>signed letter</b> (or will have it before I finish)</span></label>
       <button class="btn pri wide" id="rgN" style="margin-top:14px" ${RG.ok ? '' : 'disabled'}>Continue<i class="ti ti-chevron-right"></i></button>`;
-    $('#rgS').onclick = () => showMemoSample(() => openMemoMaker());
-    $('#rgD').onclick = () => openMemoMaker();
+    $('#rgS').onclick = () => showMemoSample(() => openMemoMaker(u ? { unit: u } : null));
+    $('#rgD').onclick = () => openMemoMaker(u ? { unit: u } : null);
     $('#rgC').onchange = e => { RG.ok = e.target.checked; $('#rgN').disabled = !RG.ok; };
-    $('#rgN').onclick = () => { RG.step = 1; drawLogin(); };
+    $('#rgN').onclick = () => { RG.step = u ? 2 : 1; drawLogin(); };                       // (an office chosen already is not asked again)
     return;
   }
   if (s === 1) {
     const note = !u ? '' : u.status === 'Registered'
-      ? `<div class="lnote" ><i class="ti ti-info-circle"></i><div><b>${esc(u.name)}</b> already has an approved account${u.acct ? ' (' + esc(u.acct) + ')' : ''}. A new memorandum replaces it once it is approved.</div></div>`
-      : u.status === 'Pending' ? `<div class="lnote" ><i class="ti ti-hourglass-high"></i><div>A registration for <b>${esc(u.name)}</b> is already waiting. Sending a new one replaces it.</div></div>` : '';
-    el.innerHTML = prog(1) + `<div class="lt"><span class="ic"><i class="ti ti-building"></i></span><div><h2>Register your <em>office</em></h2><p>One official DPWH e-mail per Regional Office, DEO or the Bureau of Equipment, named in a memorandum to ${esc(T.name)}.</p></div></div>`
-      + officePicker(RG) + (RG.q.trim() ? '' : note)
-      + `<div class="lrow"><button class="btn back" id="rgB"><i class="ti ti-arrow-left"></i>Back</button><button class="btn pri" id="rgN" ${u ? '' : 'disabled'}>Next<i class="ti ti-chevron-right"></i></button></div>`;
-    wirePicker(RG, () => drawReg(el), () => { if (RG.confirmed) { RG.confirmed = false; RG.sent = ''; RG.regToken = ''; } GMAP.sync(RG); lSwap(() => drawReg(el), 1); });
+      ? `<div class="lnote" ><i class="ti ti-info-circle"></i><div><b>${esc(u.name)}</b> is verified already${u.acct ? ' (' + esc(u.acct) + ')' : ''}. A new letter replaces its account once it is approved.</div></div>`
+      : u.status === 'Pending' ? `<div class="lnote" ><i class="ti ti-hourglass-high"></i><div>The letter of <b>${esc(u.name)}</b> is being checked. Send another one only if something in it was wrong; the new one replaces it.</div></div>` : '';
+    lFill(el, prog(1) + `<div class="lt"><span class="ic"><i class="ti ti-building"></i></span><div><h2>Your <em>office</em></h2><p>One official DPWH e-mail per Regional Office, DEO or the Bureau of Equipment, named in a memorandum to ${esc(T.name)}.</p></div></div>`
+      + officePicker(RG) + note
+      + `<div class="lrow"><button class="btn back" id="rgB"><i class="ti ti-arrow-left"></i>Back</button><button class="btn pri" id="rgN" ${u ? '' : 'disabled'}>Next<i class="ti ti-chevron-right"></i></button></div>`);
+    wirePicker(RG, () => drawReg(el), (u2, o) => { if (RG.confirmed) { RG.confirmed = false; RG.sent = ''; RG.regToken = ''; } lSwap(() => drawReg(el), 1, o); });
     $('#rgB').onclick = () => { RG.step = 0; drawLogin(false, -1); };
     $('#rgN').onclick = () => { RG.step = 2; drawLogin(); };
     return;
@@ -4024,7 +4545,7 @@ function drawReg(el) {
     el.innerHTML = prog(5) + `<div class="lt"><span class="ic"><i class="ti ti-checks"></i></span><div><h2>Review and <em>submit</em></h2><p>The Bureau of Equipment checks the memorandum before the account works.</p></div></div>
       <div class="review">${rv('Office', u.full)}${rv('Region', regName(u.region))}${rv('Official e-mail', RG.email)}${rv('Focal person', RG.name + ' · ' + RG.pos)}${rv('Mobile', RG.mobile)}
         ${rv('Memorandum', (RG.memoNo ? RG.memoNo + ' · ' : '') + dLabel(RG.memoDate) + ' · ' + (RG.file ? RG.file.name : ''))}</div>
-      <div class="lrow"><button class="btn back" id="rgB"><i class="ti ti-arrow-left"></i>Back</button><button class="btn pri" id="rgN"><i class="ti ti-send"></i>Submit registration</button></div>`;
+      <div class="lrow"><button class="btn back" id="rgB"><i class="ti ti-arrow-left"></i>Back</button><button class="btn pri" id="rgN"><i class="ti ti-send"></i>Submit</button></div>`;
     $('#rgB').onclick = () => { RG.step = 4; drawLogin(false, -1); };
     $('#rgN').onclick = async () => {
       lErr(); const b = $('#rgN'); b.disabled = true; b.innerHTML = '<i class="ti ti-loader-2"></i>Sending…';
@@ -4032,7 +4553,7 @@ function drawReg(el) {
         RG.done = await call('submitRegistration', RG.regToken, { name: RG.name, pos: RG.pos, mobile: RG.mobile, memoDate: RG.memoDate, memoNo: RG.memoNo, confirm: RG.confirm,
           memo: { name: RG.file.name, type: RG.file.type, data: RG.file.base64 } });
         drawLogin();
-      } catch (x) { lErr(x.message); b.disabled = false; b.innerHTML = '<i class="ti ti-send"></i>Submit registration'; }
+      } catch (x) { lErr(x.message); b.disabled = false; b.innerHTML = '<i class="ti ti-send"></i>Submit'; }
     };
   }
 }
@@ -4405,7 +4926,7 @@ const FLOW = (() => {
       if (over) run(f, Q.bar, [{ opacity: 0 }, { opacity: 1 }], { delay: 150, duration: 300, easing: 'ease-in-out' });
       Q.items.forEach((e, i) => run(f, e, [{ opacity: 0, transform: 'translateY(-6px)' }, { opacity: 1, transform: 'none' }], { delay: 330 + i * 70, duration: 460 }));
       try { run(f, Q.bar, [{ transform: 'scaleX(0)' }, { transform: 'none' }], { delay: 560, duration: 800, pseudoElement: '::after' }); } catch (e) { /* the line under the logo is just there */ }
-      const pcs = [...$$('#lTabs > *'), ...[...$('#lBody').children].flatMap(x => x.matches('.rgrid, .ulist') ? [...x.children] : [x]), ...$$('.login .lks > *')].filter(seen);
+      const pcs = [...$$('#lBar > *'), ...[...$('#lBody').children].flatMap(x => x.matches('.rgrid, .ulist') ? [...x.children] : [x]), ...$$('.login .vf, .login .lks > *')].filter(seen);
       pcs.forEach((e, i) => run(f, e, [{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { delay: (over ? 720 : 620) + i * Math.min(20, 460 / pcs.length), duration: 460 }));
       run(f, Q.map, [{ opacity: 0, transform: 'scale(.965) translateY(10px)' }, { opacity: 1, transform: 'none' }], { delay: 420, duration: 1000 });
       /* the logo */
@@ -4584,7 +5105,7 @@ function vtNames_(late) {   // what morphs and when: 1 background, 2 menu and to
       P.forEach((e, i) => { const at = 1 + i * step; add(e, 'vt-p' + i, at); inner(e, 'vt-p' + i, at); });
     }
   } else if (!late) {
-    add($('.lgh'), 'vt-lgh', .4); add($('.lcard'), 'vt-lcard', .45); add($('.gmap'), 'vt-gmap', .5, 1.1); add($('.ltabs'), 'vt-ltabs', .7); add($('#lTheme'), 'vt-ltheme', .76); add($('#lReplay'), 'vt-lreplay', .8);
+    add($('.lgh'), 'vt-lgh', .4); add($('.lcard'), 'vt-lcard', .45); add($('.gmap'), 'vt-gmap', .5, 1.1); add($('#lBar'), 'vt-lbar', .6); add($('.lfw'), 'vt-lfw', .68); add($('.login .vf'), 'vt-lvf', 1.05); add($('#lTheme'), 'vt-ltheme', .76); add($('#lReplay'), 'vt-lreplay', .8);
     inner($('.lcard'), 'vt-l', .62);
   }
   let st = $('#vtSeq'); if (!st) { st = document.createElement('style'); st.id = 'vtSeq'; document.head.appendChild(st); }
@@ -4619,10 +5140,10 @@ const CNAV = () => [   // Home is the eFleet logo (built when drawn: the dredgin
   ['Reports', [['§', 'Land-based equipment · DO 134 s2016'], ['report', 'Monthly report', 'ESPMUR and EDAUR for the month', 'clipboard-check'], ['forms', 'DO 134 forms', 'Ready to print or download', 'file-spreadsheet'], ['records', 'Report records', 'Every month on file, with its figures', 'archive'],
     ['§', 'Dredging · DO 7 s2016, DO 27 s2022, DO 31 s2023']].concat(DFORMS.map(f => ['dredge', f[0] === 'mdar' ? 'Monthly Dredging Accomplishment Report' : f[1], f[2], f[3], f[0]]))],
   ['Fleet', [['registry', 'Equipment', 'Every unit on the register', 'bulldozer'], ['dredgers', 'Dredgers', 'Where each dredger is and its state', 'ship'], ['field', 'Field updates', 'What inspectors recorded on site', 'map-pin-check']]],
-  ['Offices', [['board', 'All offices', 'Who has filed this month', 'map-2'], ['team', 'Team and access', 'Who prepares, reviews, approves', 'users'], ['regs', 'Registrations', 'Offices asking for an account', 'building-plus']]]];
+  ['Offices', [['board', 'All offices', 'Who has filed this month', 'map-2'], ['team', 'Team and access', 'Who prepares, reviews, approves', 'users'], ['regs', 'Account verification', 'Signed letters to check', 'shield-check']]]];
 const HERO = { home: ['Your fleet,', 'at a glance.'], dash: ['How the fleet is', 'performing.'], report: ['One report.', 'Every unit.'], inbox: ['What is', 'waiting for you.'],
   board: ['Who has filed', 'this month.'], dredgers: ['Every dredger,', 'on the map.'], registry: ['Every unit', 'on the register.'], field: ['Straight', 'from the field.'],
-  team: ['Who does', 'what.'], forms: ['Forms,', 'ready to print.'], regs: ['Offices', 'asking to join.'], dredge: ['Every dredging day,', 'on record.'], records: ['Every month,', 'on file.'] };
+  team: ['Who does', 'what.'], forms: ['Forms,', 'ready to print.'], regs: ['Letters', 'to check.'], dredge: ['Every dredging day,', 'on record.'], records: ['Every month,', 'on file.'] };
 const dockBtn = v => $('.dock [data-go="' + v + '"]');
 const navOk = v => v === '§' || (dockBtn(v) && !dockBtn(v).hidden);
 const navBadge = v => { const b = dockBtn(v), d = b && b.querySelector('.bd'); return d && !d.hidden && d.textContent ? d.textContent : ''; };
@@ -4700,7 +5221,7 @@ themeLbl();
 function sbar() {   // status bar of the Simple view
   const el = $('#sbar'); if (!el || !H || !CTX) return;
   const nav = $('.dock [data-go].on .tip'), p = String(PERIOD || ''), per = /^\d{4}-\d{2}/.test(p) ? MON3[+p.slice(5, 7) - 1] + ' ' + p.slice(0, 4) : p, r = rolesHere();
-  el.innerHTML = `<span><i class="ti ti-circle-check" style="color:#107C10"></i>Ready</span><span>${esc(nav ? nav.textContent : 'eFleet')}</span>`
+  el.innerHTML = `<span><i class="ti ti-circle-check" style="color:#107C10"></i>Ready</span><span>${esc(nav ? (nav.querySelector('.tp1') || nav).textContent : 'eFleet')}</span>`
     + `<span class="grow"><i class="ti ti-building"></i>${esc(CTX.office + (CTX.fleet ? ' (' + CTX.fleet + ')' : ''))}</span>`
     + (per ? `<span><i class="ti ti-calendar"></i>Reporting period: ${esc(per)}</span>` : '')
     + `<span><i class="ti ti-user"></i>${esc((H.me.name || H.me.email) + ' · ' + (r.length ? r.join(', ') : 'Viewer'))}</span>`
@@ -7659,7 +8180,7 @@ async function openMemoMaker(pre) {
   try { await Promise.all([memoOffices(), memoFonts()]); }
   catch (e) { $('#mtBody').innerHTML = `<div class="lnote"><i class="ti ti-alert-triangle"></i><div>The template maker could not load: ${esc(e.message)}</div></div>`; return; }
   if (MT.id >= 0 && !MEMO.offices.offices[MT.id]) MT.id = -1;
-  if (pre && pre.unit) {   // opened from a registration under way: start from what was typed there
+  if (pre && pre.unit) {   // opened from an account verification under way: start from what was typed there
     const i = MEMO.offices.offices.findIndex(x => x.key === uKey(pre.unit));
     if (i >= 0 && i !== MT.id) { const o = MEMO.offices.offices[i]; MT.id = i; MT.abbr = o.r; MT.address = o.a; MT.tel = o.t; MT.same = o.h ? null : false; MT.head = ''; MT.headPos = ''; }
     if (pre.focal && !MT.admin) { const m = String(pre.focal).match(/^(Engr\.|Arch\.|Atty\.|Dr\.|Mr\.|Ms\.)\s+(.*)$/); if (m) { MT.title = m[1]; MT.admin = m[2]; } else MT.admin = pre.focal; }
@@ -7783,7 +8304,7 @@ function memoStep(dir) {
 
   /* step 4: preview and download */
   const sum = (k, v) => `<div><span>${esc(k)}</span><b>${esc(v)}</b></div>`;
-  body.innerHTML = head('download', 'Check the memorandum, then download it', 'Print it, have it signed, then attach the scan when you register.') +
+  body.innerHTML = head('download', 'Check the memorandum, then download it', 'Print it, have it signed, then attach the scan to your account verification.') +
     `<div class="mt-final"><div class="mt-paper"><canvas id="mtCanvas"></canvas></div><div class="mt-opts">
       <div class="lbl" style="margin-top:0">File type</div><div class="seg" id="mtFmt"><button data-v="pdf" class="${MT.fmt === 'pdf' ? 'on' : ''}"><i class="ti ti-file-type-pdf"></i>PDF</button><button data-v="docx" class="${MT.fmt === 'docx' ? 'on' : ''}"><i class="ti ti-pencil"></i>Word</button></div>
       <div class="cap mt-fmtnote" id="mtNote"></div>
@@ -7814,9 +8335,9 @@ function memoStep(dir) {
   $('#mtDone').onclick = closeSheet;
 }
 
-/* ---------------- BOE: office registrations ---------------- */
+/* ---------------- BOE: account verification (the signed letters of the offices) ---------------- */
 async function vRegs() {
-  title('Registrations', 'Offices asking for an eFleet account'); const el = $('#v-regs'); spin(el, 'Reading registrations');
+  title('Account verification', 'The signed letters of the offices'); const el = $('#v-regs'); spin(el, 'Reading the letters');
   let L; try { L = await cget('getRegistrations'); } catch (e) { el.innerHTML = `<div class="empty"><i class="ti ti-alert-triangle"></i>${esc(e.message)}</div>`; return; }
   drawRegs(L);
 }
@@ -7824,25 +8345,25 @@ function drawRegs(L) {
   const el = $('#v-regs'), P = L.filter(r => r.status === 'Pending'), D = L.filter(r => r.status !== 'Pending');
   const bd = $('#bdRg'); bd.hidden = !P.length; bd.textContent = P.length;
   const reg = c => c === 'CO' ? 'Central Office' : 'Region ' + c;
-  el.innerHTML = `<div class="stats" style="margin-bottom:22px"><div class="stat or"><div class="big">${P.length}</div><div class="cap">waiting for approval</div></div>
-      <div class="stat"><div class="big">${L.filter(r => r.status === 'Approved').length}</div><div class="cap">offices approved</div></div>
+  el.innerHTML = `<div class="stats" style="margin-bottom:22px"><div class="stat or"><div class="big">${P.length}</div><div class="cap">letters to check</div></div>
+      <div class="stat"><div class="big">${L.filter(r => r.status === 'Approved').length}</div><div class="cap">offices verified</div></div>
       <div class="stat"><div class="big">${L.filter(r => r.status === 'Returned').length}</div><div class="cap">returned to the office</div></div>
-      <div class="stat"><div class="big">${L.length}</div><div class="cap">registrations in all</div></div></div>
-    <div class="ph warm rgcard"><div class="hd"><h3><span class="ic"><i class="ti ti-hourglass-high"></i></span>Waiting for approval<small>Check the signed memorandum, then approve or return</small></h3></div>
+      <div class="stat"><div class="big">${L.length}</div><div class="cap">letters in all</div></div></div>
+    <div class="ph warm rgcard"><div class="hd"><h3><span class="ic"><i class="ti ti-hourglass-high"></i></span>To check<small>Read the signed memorandum, then approve or return it</small></h3></div>
       <div class="list">${P.map(r => `<div class="li"><span class="ic"><i class="ti ti-${r.fleet ? 'truck' : 'building'}"></i></span><span class="grow"><b>${esc(r.unit)}</b>
         <div class="meta">${esc(reg(r.region))} · ${esc(r.office)}<br>Focal person: <b>${esc(r.name)}</b>, ${esc(r.pos)}<br>${esc(r.email)}${r.mobile ? ' · ' + esc(r.mobile) : ''}<br>Memorandum ${r.memoNo ? 'No. ' + esc(r.memoNo) + ', ' : ''}dated ${esc(r.memoDate || '—')} · sent ${esc(r.at)} · ${esc(r.id)}</div>
         <div class="acts"><button class="btn sm" data-memo="${esc(r.id)}"><i class="ti ti-file-text"></i>View memo</button><button class="btn sm pri" data-ok="${esc(r.id)}"><i class="ti ti-check"></i>Approve</button><button class="btn sm red" data-no="${esc(r.id)}"><i class="ti ti-arrow-back-up"></i>Return</button></div></span></div>`).join('')
-        || '<div class="empty"><i class="ti ti-mood-check"></i>No registration is waiting.</div>'}</div></div>
-    <div class="ph"><div class="hd"><h3><span class="ic dk"><i class="ti ti-history"></i></span>Decided<small>Approved offices can sign in; returned ones may register again</small></h3></div>
+        || '<div class="empty"><i class="ti ti-mood-check"></i>No letter is waiting.</div>'}</div></div>
+    <div class="ph"><div class="hd"><h3><span class="ic dk"><i class="ti ti-history"></i></span>Decided<small>Verified offices can sign in; returned ones may submit again</small></h3></div>
       <div class="list">${D.map(r => `<div class="li"><span class="ic dk"><i class="ti ti-${r.status === 'Approved' ? 'circle-check' : r.status === 'Replaced' ? 'replace' : 'arrow-back-up'}"></i></span><span class="grow"><b>${esc(r.unit)}</b>
         <small>${esc(reg(r.region))} · ${esc(r.name)} · ${esc(r.email)} · ${esc(r.status)} ${esc(r.decidedAt)}${r.remarks ? ' · ' + esc(r.remarks) : ''}</small></span>
         <button class="btn sm" data-memo="${esc(r.id)}"><i class="ti ti-file-text"></i>Memo</button></div>`).join('') || '<div class="empty">Nothing decided yet.</div>'}</div></div>`;
   $$('#v-regs [data-memo]').forEach(b => b.onclick = () => openMemo(b.dataset.memo));
   $$('#v-regs [data-ok]').forEach(b => b.onclick = async () => {
-    b.disabled = true; try { drawRegs(await call('decideRegistration', TOKEN, b.dataset.ok, 'approve', '')); afterWrite(); toast('Approved. The office was e-mailed and can now sign in.'); } catch (e) { toast(e.message, true); b.disabled = false; } });
+    b.disabled = true; try { drawRegs(await call('decideRegistration', TOKEN, b.dataset.ok, 'approve', '')); afterWrite(); toast('Verified. The office was e-mailed and can now sign in.'); } catch (e) { toast(e.message, true); b.disabled = false; } });
   $$('#v-regs [data-no]').forEach(b => b.onclick = () => {
     const r = L.find(x => x.id === b.dataset.no);
-    openSheet(`<div class="hd"><h3><span class="ic dk"><i class="ti ti-arrow-back-up"></i></span>Return the registration<small>${esc(r.unit)}</small></h3></div>
+    openSheet(`<div class="hd"><h3><span class="ic dk"><i class="ti ti-arrow-back-up"></i></span>Return the letter<small>${esc(r.unit)}</small></h3></div>
       <label class="field"><span>What should the office fix? This goes in the e-mail to ${esc(r.email)}.</span><textarea class="inp" id="rnR" rows="4" placeholder="e.g. The memorandum is not signed by the District Engineer."></textarea></label>
       <button class="btn red" id="rnG"><i class="ti ti-arrow-back-up"></i>Return to the office</button>`);
     $('#rnG').onclick = async () => { $('#rnG').disabled = true;
