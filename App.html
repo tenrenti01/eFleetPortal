@@ -3046,23 +3046,27 @@ function dirRefresh() {   // redraw the sign-in card only if something changed a
   call('getDirectory').then(d => { const changed = JSON.stringify(d) !== JSON.stringify(DIR); DIR = d; dirSave();
     if (changed) { [LS, RG].forEach(S => { if (S.unit) S.unit = findU(uKey(S.unit)) || null; }); MEMO.offices = null; redraw(); } }, () => {}).finally(() => { dirRefresh.on = 0; });
 }
-/* The GitHub page round this one: it plays the opening over the sign-in page. "host": it can play it again; "shown": it is lifting, the page on
-   show comes in with it; "focus": it is gone, the cursor may go into the search box; "type": a letter typed while the cursor was still on that page; "see": how much of the page shows above a phone's keyboard. */
+/* The GitHub page round this one: it plays the opening over the first page. "host": it can play it again; "ring", "lift": the sparks that circle the logo
+   there go on here (FLOW.wake, FLOW.lift); "shown": it was cut short and is clearing, the page on show comes in with it; "focus": it is gone, the cursor may
+   go into the search box; "type": a letter typed while the cursor was still on that page; "see": how much of the page shows above a phone's keyboard. */
 let UP = true, SEE = 0;   // UP = the page can be seen (no opening over it)
 const toTop = m => { try { if (window.top !== window) window.top.postMessage(m, '*'); } catch (e) {} };
 window.addEventListener('message', e => {
   if (e.source !== window.top || !e.data) return;
   const m = e.data.efleet;
   if (m === 'host') { document.documentElement.classList.add('efhost'); UP = false; }
-  else if (m === 'shown') { UP = true; loginIn(); FLOW.arrive(); lFocus(); lHold(); }
-  else if (m === 'focus') { lFocus(); lHold(); }
+  else if (m === 'ring') FLOW.wake(e.data);
+  else if (m === 'lift') FLOW.lift(+e.data.at);
+  else if (m === 'shown') lShown();
+  else if (m === 'focus') { FLOW.sleep(); lFocus(); lHold(); }
   else if (m === 'type') lType(String(e.data.key || ''));
   else if (m === 'see') { SEE = +e.data.h || 0; const f = lFinderNow(); if (f) f.room(); }
 });
+function lShown() { UP = true; FLOW.sleep(); loginIn(); FLOW.arrive(); lFocus(); lHold(); }
 function replayOpening() { UP = !document.documentElement.classList.contains('efhost'); toTop({ efleet: 'replay', gate: !$('#login').hidden }); }
 function efReady() {   // tells the GitHub page that the first screen is on show, so its opening can finish; gate: it is the sign-in page, where typing goes into the search box
   if (efReady.sent) return; efReady.sent = true;
-  toTop({ efleet: 'ready', gate: !$('#login').hidden });
+  toTop({ efleet: 'ready', gate: !$('#login').hidden, ring: FLOW.can });
   topColor(true);
 }
 function signedOut() {
@@ -4303,9 +4307,10 @@ function lType(k) {   // a key pressed while the cursor was still on the GitHub 
 function lFocus() {   // the cursor goes into the search box: when the page opens, after signing out, on the way back to it. Not on a phone or tablet, where the keyboard would cover the regions
   const q = $('#pQ'), a = document.activeElement;
   if (LBUF && q) { const t = LBUF; LBUF = ''; lFinderNow().put(t); }
-  if (!q || (a === q && document.hasFocus()) || lTouch() || $('#login').hidden || (FLOW.on && !FLOW.leaving) || $('#sheet').classList.contains('on') || (a && a !== document.body && $('#login').contains(a) && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))) return;
+  if (!q || (a === q && document.hasFocus()) || lTouch() || $('#login').hidden || (FLOW.on && !FLOW.leaving && !FLOW.landing) || $('#sheet').classList.contains('on') || (a && a !== document.body && $('#login').contains(a) && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))) return;
   if (!document.hasFocus()) { try { window.focus(); } catch (e) {} if (a === q) q.blur(); }          // (inside the GitHub page: this frame first, then the box)
   q.focus({ preventScroll: true });
+  if (UP && (document.activeElement !== q || !document.hasFocus())) toTop({ efleet: 'cursor' });      // (no click yet, and Chrome refuses it to a framed page: the GitHub page hands the focus over, see 'focus' there)
 }
 /* The cursor belongs in the search box for as long as the card waits for an office. It is put there again in the first seconds after the page has come
    in (something may take it away while the page settles), when the window or the tab is come back to, and a click beside the buttons (the map, an empty
@@ -4666,17 +4671,22 @@ const FLOW = (() => {
     } catch (e) { /* drawn on a plain canvas */ }
     let x = cv.getContext('2d'); if (!x) { const n = cv.cloneNode(); cv.replaceWith(n); cv = n; x = cv.getContext('2d'); }   // (a canvas that has tried one way cannot be asked for the other)
     const spr = (f) => { const c = document.createElement('canvas'); c.width = c.height = 64; const q = c.getContext('2d'), rg = q.createRadialGradient(32, 32, 0, 32, 32, 32); f.forEach(([a, b]) => rg.addColorStop(a, b)); q.fillStyle = rg; q.fillRect(0, 0, 64, 64); return c; };
-    const dot = {}, tone = (r, g2, b, h) => { const k = (r >> 4) + '.' + (g2 >> 4) + '.' + (b >> 4) + (h ? 'h' : ''), v = (a) => 'rgba(' + r + ',' + g2 + ',' + b + ',' + a + ')'; return dot[k] || (dot[k] = spr(h ? [[0, v(1)], [.2, v(1)], [.3, v(.34)], [1, v(0)]] : [[0, v(1)], [.667, v(1)], [1, v(0)]])); };
-    return { cv, most: 2600, draw(B, n, W, H, D, dark) {
+    const dot = {}, tone = (r, g2, b, h, lit) => { const k = (r >> 4) + '.' + (g2 >> 4) + '.' + (b >> 4) + (h ? lit ? 'l' : 'h' : ''), v = (a) => 'rgba(' + r + ',' + g2 + ',' + b + ',' + a + ')', u = lit ? 'rgba(255,240,220,1)' : v(1); return dot[k] || (dot[k] = spr(h ? [[0, u], [.17, u], [.25, v(.62)], [.34, v(.3)], [.5, v(.15)], [.7, v(.05)], [1, v(0)]] : [[0, v(1)], [.667, v(1)], [1, v(0)]])); };
+    return { cv, most: 2600, arcs: true, draw(B, n, W, H, D, dark) {
       x.setTransform(D, 0, 0, D, 0, 0); x.clearRect(0, 0, W, H); x.globalCompositeOperation = dark ? 'lighter' : 'source-over';
-      for (let i = 0, j = 0; i < n; i++, j += 8) { const a = B[j + 5]; if (a < .004) continue; const h = B[j + 7] > .05, z = B[j + 6] * (h ? 5 : 1.5); x.globalAlpha = a > 1 ? 1 : a; x.drawImage(tone(B[j + 2] * 255 | 0, B[j + 3] * 255 | 0, B[j + 4] * 255 | 0, h), B[j] - z, B[j + 1] - z, z * 2, z * 2); }
+      let was = -1;
+      for (let i = 0, j = 0; i < n; i++, j += 8) {
+        const a = B[j + 5]; if (a < .004) continue; const h = B[j + 7] > .05, r = B[j + 2] * 255 | 0, g2 = B[j + 3] * 255 | 0, b = B[j + 4] * 255 | 0; x.globalAlpha = a > 1 ? 1 : a;
+        if (!h && B[j + 6] < .7) { const c = r * 65536 + g2 * 256 + b, z = Math.max(.5, B[j + 6] * 1.15); if (c !== was) { was = c; x.fillStyle = 'rgb(' + r + ',' + g2 + ',' + b + ')'; } x.fillRect(B[j] - z, B[j + 1] - z, z * 2, z * 2); continue; }   // (the finest ones, and the arcs)
+        const z = B[j + 6] * (h ? 5 : 1.5); x.drawImage(tone(r, g2, b, h, dark), B[j] - z, B[j + 1] - z, z * 2, z * 2);
+      }
       x.globalAlpha = 1;
     }, end() {} };
   }
   /* how strongly the page shows its own dot at a point (the Clean page has a white light over them at the top) */
   const pageDot = (look, x, y, W, H) => look === 'modern' ? .055 : look === 'clean' ? .17 * (1 - .96 * Math.max(0, 1 - Math.hypot((x - W / 2) / (W * .75), y / (H * .6)) / .72)) : 0;
 
-  function swarm(S, from, land, tick) {
+  function swarm(S, from, land, tick, W0) {                // W0: the ring of the opening (see wake): its sparks are gathered already, and all goes by its clock until they leave
     const look = lookNow(), dark = look === 'modern', cv0 = make('').ownerDocument.createElement('canvas');
     cv0.className = 'ef-dots'; cv0.setAttribute('aria-hidden', 'true'); document.body.insertBefore(cv0, document.body.firstChild);
     const P = pen(cv0), cv = P.cv || cv0;
@@ -4686,13 +4696,14 @@ const FLOW = (() => {
     const homes = () => { const L = []; if (look === 'simple') return L; for (let y = GAP / 2; y < H + 2; y += GAP) for (let x = GAP / 2; x < W + 2; x += GAP) L.push([x, y]); return L; };
     const ring = (x, y) => { const a = (x - X) / (ex * R), b = (y - Y) / (ey * R); return [Math.hypot(a, b), Math.atan2(b, a)]; };
     /* every dot: hr ha = its home seen from the logo; hc = its colour and strength there; r w s a q = its place on the ring, speed, size, strength, halo; dl du = when it leaves, how long it flies */
-    let list = homes(); const own = list.length; if (list.length > P.most) list = list.filter((v, i) => i % Math.ceil(own / P.most) === 0);
-    if (look === 'simple') for (let i = 0; i < (W < 700 ? 420 : 1100); i++) list.push([Math.random() * W, Math.random() * H]);
-    const grid = list.length; list = list.concat(land.slice(0, Math.max(0, P.most - grid))); n = list.length;
+    let list = homes(); const own = list.length; if (list.length > P.most) list = list.filter((v, i) => i % Math.ceil(own / P.most) === 0); if (W0) list = Array(Math.min(W0.n, P.most)).fill(null);
+    if (look === 'simple' && !W0) for (let i = 0; i < (W < 700 ? 420 : 1100); i++) list.push([Math.random() * W, Math.random() * H]);
+    let grid = list.length; list = list.concat(land.slice(0, Math.max(0, P.most - grid))); n = list.length;
     const f32 = k => new Float32Array(n * (k || 1)), hr = f32(), ha = f32(), hc = f32(4), r = f32(), w = f32(), s = f32(), a = f32(), q = f32(), tw = f32(), e = f32(3), dl = f32(), du = f32(), B = new Float32Array((n + 5700) * 8);
     const at = f32(), r2 = f32(), a2 = f32(), m2 = f32(), pr = f32(), da = f32(), hc2 = f32(4), d2 = f32(), T2 = f32();
     const ink = look === 'clean' ? [22, 22, 26] : dark ? [255, 255, 255] : [120, 120, 120];
     const HOT = dark ? [[255, 160, 84], [255, 206, 164], [255, 122, 40], [255, 140, 60]] : [[242, 96, 14], [255, 134, 54], [226, 86, 10], [255, 160, 92]], DUST = dark ? [[255, 140, 70], [255, 180, 126], [196, 120, 80]] : [[242, 96, 14], [222, 122, 66], [158, 146, 138]];
+    const gather = () => {
     let far = 1; for (let i = 0; i < n; i++) { const p = list[i], g = ring(p[0], p[1]); hr[i] = g[0]; ha[i] = g[1]; far = Math.max(far, Math.hypot(p[0] - from[0], p[1] - from[1])); }
     const near = [...Array(n).keys()].sort((i, j) => ha[i] - ha[j]); let shift = 0; near.forEach((i, k) => { shift += turn(ha[i] - (k / n * TAU - Math.PI)); }); shift /= n;
     near.forEach((i, k) => { at[i] = turn(k / n * TAU - Math.PI + shift + (Math.random() - .5) * .3 - ha[i]) + 1.05; });   // how far each turns on its way in
@@ -4707,9 +4718,15 @@ const FLOW = (() => {
       e[i * 3] = c[0] / 255; e[i * 3 + 1] = c[1] / 255; e[i * 3 + 2] = c[2] / 255;
       dl[i] = .04 + .36 * Math.hypot(p[0] - from[0], p[1] - from[1]) / far + Math.random() * .07; du[i] = .86 + Math.random() * .22; tin = Math.max(tin, dl[i] + du[i]);
     });
+    };
+    if (!W0) gather(); else for (let i = 0; i < n; i++) {
+      const h = W0.hue[i], L = W0.q[i] > 0, c = h < HOT.length ? HOT[h] : DUST[h - HOT.length]; hr[i] = r[i] = W0.r[i]; ha[i] = W0.th[i]; w[i] = W0.w[i]; s[i] = W0.s[i]; a[i] = W0.a[i]; tw[i] = W0.tw[i]; q[i] = L ? (dark ? .55 : .34) : 0;
+      e[i * 3] = c[0] / 255; e[i * 3 + 1] = c[1] / 255; e[i * 3 + 2] = c[2] / 255; dl[i] = -9; du[i] = 1;
+    }
+    const clock = Date.now() - performance.now();
     function frame(now) {
       if (dead) return;
-      const dt = Math.min(.05, last ? (now - last) / 1000 : .016); last = now; t += dt; phi += dt * ph1 * soft((t - .05) / 1.1); if (o >= 0) o += dt;
+      const dt = Math.min(.05, last ? (now - last) / 1000 : .016); last = now; if (W0 && o < 0) { t = Math.max(1.2, (clock + now - W0.t0) / 1000); phi = t - .6; } else { t += dt; phi += dt * ph1 * soft((t - .05) / 1.1); } if (o >= 0) o += dt;
       const spin = ph1 * soft((t - .05) / 1.1);
       for (let i = 0, j = 0; i < n; i++, j += 8) {
         let g, th, m, C = hc, al;
@@ -4721,17 +4738,17 @@ const FLOW = (() => {
           const u = c01((o - d2[i]) / T2[i]), v = u * u * (3 - 2 * u), z = 1 - Math.pow(1 - v, 1.7);
           g = r2[i] + (pr[i] - r2[i]) * z; th = a2[i] + w[i] * spin * (d2[i] + T2[i] * (u - u * u / 2)) + da[i] * z; m = m2[i] * (1 - soft((u - .3) / .7)); C = hc2; al = hc2[i * 4 + 3];
         }
-        const y = Math.sin(th), L = q[i] > 0, b = L ? .62 + .38 * Math.sin(t * 3.1 + tw[i]) : 1, h = 1 - m, i3 = i * 3, i4 = i * 4;
+        const y = Math.sin(th), sd = y > .2 ? 1 : y < -.2 ? -1 : y * 5, L = q[i] > 0, b = L ? .62 + .38 * Math.sin(t * 3.1 + tw[i]) : 1, h = 1 - m, i3 = i * 3, i4 = i * 4;
         B[j] = X + Math.cos(th) * g * ex * R; B[j + 1] = Y + y * g * ey * R;
         B[j + 2] = C[i4] * h + e[i3] * m; B[j + 3] = C[i4 + 1] * h + e[i3 + 1] * m; B[j + 4] = C[i4 + 2] * h + e[i3 + 2] * m;
-        B[j + 5] = al * h + a[i] * m * (L ? b * (y > 0 ? 1 : .6) : y > 0 ? 1 : .75);      // the far side of the ring is dimmer
+        B[j + 5] = al * h + a[i] * m * (L ? b * (.8 + .2 * sd) : .875 + .125 * sd);      // the far side of the ring is dimmer
         B[j + 6] = h + s[i] * m * (L ? .85 + b * .4 : 1); B[j + 7] = q[i] * m;
       }
       /* three thin arcs that turn at their own pace, each fading into a tail: a fine row of dots, close enough to be a line */
       let N = n; const on = (o < 0 ? soft((t - .75) / .8) : 1 - soft(o / .4)) * (P.arcs ? 1 : 0);
       if (on > .01) ARCS.forEach(([k, sp, len, wd], i) => {
         const a0 = 2.1 * i + t * sp * ph1, rx = ex * R * rim * k * (o > 0 ? 1 + o * .3 : 1), ry = rx * ey / ex, m = Math.min(1900, Math.ceil(len * rx / .95));
-        for (let v = 0; v < m; v++) { const f = v / m, th = a0 + (sp > 0 ? len * f : -len * f), j = N++ * 8, near = Math.sin(th) > 0 ? 1 : .55, al = f * f * .8 * on * near + (1 - f) * f * .25 * on; B[j] = X + Math.cos(th) * rx; B[j + 1] = Y + Math.sin(th) * ry; B[j + 2] = HOT[0][0] / 255; B[j + 3] = HOT[0][1] / 255; B[j + 4] = HOT[0][2] / 255; B[j + 5] = al; B[j + 6] = D < 1.4 ? wd * 1.3 : wd; B[j + 7] = 0; }
+        for (let v = 0; v < m; v++) { const f = v / m, th = a0 + (sp > 0 ? len * f : -len * f), j = N++ * 8, yy = Math.sin(th), near = .775 + .225 * (yy > .2 ? 1 : yy < -.2 ? -1 : yy * 5), al = f * f * .8 * on * near + (1 - f) * f * .25 * on; B[j] = X + Math.cos(th) * rx; B[j + 1] = Y + Math.sin(th) * ry; B[j + 2] = HOT[0][0] / 255; B[j + 3] = HOT[0][1] / 255; B[j + 4] = HOT[0][2] / 255; B[j + 5] = al; B[j + 6] = D < 1.4 ? wd * 1.3 : wd; B[j + 7] = 0; }
       });
       P.draw(B, N, W, H, D, dark); if (tick) tick(dt, t, o);
       if (inDone && t >= tin) { const f = inDone; inDone = null; f(); }
@@ -4740,7 +4757,8 @@ const FLOW = (() => {
     }
     frame(performance.now());                              // (the first picture at once: the dots are never missing)
     return {
-      el: cv, seconds: tin, full: grid === own || look === 'simple',
+      el: cv, seconds: tin, full: W0 ? own <= n : grid === own || look === 'simple',
+      take(land) { const L = land.slice(0, Math.max(0, n - own)); grid = n - L.length; L.forEach((p, k) => { const i = grid + k; list[i] = p; hc.set([p[2] / 255, p[3] / 255, p[4] / 255, .95], i * 4); }); },   // so many of them belong to the map (the others to the page)
       speed(v) { ph1 = v; }, move(Q) { X = Q.X; Y = Q.Y; R = Q.R; ex = Q.ex; ey = Q.ey; },
       /* they go: settle = to the dots of the page; land = the map is there again, its dots go back to it */
       go(settle, land) {
@@ -4935,6 +4953,32 @@ const FLOW = (() => {
     f.landed = Promise.race([Promise.all([D, wait(T)]), wait(2600)]).then(() => { if (F === f) kill(); });
   }
 
+  /* ---- the opening. The GitHub page that plays it has the same ring round the same logo. A little before its end it sends the ring here (wake). Still
+     covered, this page puts it up just as it is there: the same sparks, in the same places at the same moment, and says so ("lit"). Then the dark opens
+     from the middle (lift), and it goes on as a sign-in does: the ring opens and becomes the page, the line opens into its first card ---- */
+  function wake(d) {
+    kill(); if (still()) return;
+    /* this page may begin lower than the opening does: Google can put a line of its own above it */
+    const Q = d.box || { x: 0, y: 0, w: innerWidth, h: innerHeight }, ox = Q.x + (Q.w - innerWidth) / 2, oy = Q.y + Q.h - innerHeight, S = Object.assign({}, d.S, { X: d.S.X - ox, Y: d.S.Y - oy, ty: d.S.ty - oy, by: d.S.by - oy });
+    const ok = !$('#app').hidden, P = ok ? null : signPage(), f = F = { go: [], top: [], S, hid: [], woke: true, gathered: Promise.resolve() }, L = $('#login');
+    clearTimeout(L._in); L.classList.remove('in'); if (P && P.map) P.map.classList.remove('gm-in');          // (nothing is on its way any more: it is measured where it will stand)
+    f.o = layer(S, ''); ['.fl-g', '.fl-b'].forEach(q => { f.o.querySelector(q).style.opacity = 1; }); f.o.querySelector('.fl-b i').style.transform = 'none';
+    f.dots = swarm(S, null, [], null, d);
+    if (lookNow() === 'modern') { f.gr = make('ef-ground'); document.body.insertBefore(f.gr, document.body.firstChild); }
+    root.classList.add('fly', 'hold'); if (!f.dots.full) root.classList.add('keep');
+    f.box = make('ef-box', ''); f.box.style.opacity = 0; f.dots.el.after(f.box);
+    if (P) { [P.card, P.map, P.bar].concat(P.items).forEach(e => run(f, e, [{ opacity: 0 }, { opacity: 0 }], { duration: 1 })); if (P.logo) { P.logo.style.visibility = 'hidden'; f.hid.push(P.logo); } }
+    requestAnimationFrame(() => requestAnimationFrame(() => { if (F === f) toTop({ efleet: 'lit', light: lookNow() !== 'modern' }); }));
+  }
+  function lift(at) {                                      // at: when the dark there began to open. First the ground shows, then the pieces come
+    const f = F; if (!f || !f.woke || f.due) return lShown(); f.due = true;
+    if (GMAP.on && !$('#login').hidden) f.dots.take(GMAP.dots(innerWidth < 1500 ? 1300 : 1900));
+    setTimeout(() => {
+      if (F !== f) { UP = true; return; }
+      f.off = true; UP = true; try { land(f, !$('#app').hidden); } catch (e) { kill(); if (window.console) console.warn('eFleet movement left out:', e); } lFocus(); lHold();
+    }, Math.max(0, Math.min(400, at + 360 - Date.now())));
+  }
+  function sleep() { if (F && F.woke && !F.due) kill(); }  // the opening was cut short: the ring is not taken on
   /* ---- a page that was covered (by the opening, by a slow start) comes in with what lifts from it ---- */
   function arrive() {
     if (F || still() || $('#app').hidden) return;
@@ -4990,7 +5034,7 @@ const FLOW = (() => {
     } catch (e) { kill(); out(); A.hidden = true; if (window.console) console.warn('eFleet movement left out:', e); }
   }
   const still = () => lStill || !document.body.animate;
-  return { start: safe(start), step: safe(step), end: safe(end), arrive: safe(arrive), leave: leave, kill: kill, get on() { return !!F; }, get leaving() { return !!(F && F.app); }, get gathered() { return F && F.gathered && !F.off ? F.gathered : null; }, get state() { return F; } };
+  return { start: safe(start), step: safe(step), end: safe(end), arrive: safe(arrive), wake: safe(wake), lift: safe(lift), sleep: sleep, leave: leave, kill: kill, get can() { return !still(); }, get landing() { return !!(F && F.woke && F.off); }, get on() { return !!F; }, get leaving() { return !!(F && F.app); }, get gathered() { return F && F.gathered && !F.off ? F.gathered : null; }, get state() { return F; } };
 })();
 /* the sign-in handlers say what is going on */
 function entryStart(btn) { return FLOW.start(btn, 'Checking your sign-in'); }
