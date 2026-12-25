@@ -8,7 +8,8 @@ eFleet is the DPWH Bureau of Equipment (BOE) portal for monthly heavy equipment 
 ## What it does
 
 - **Sign in by region and office.** Like the OKB Portal: pick a region (NCR to XIII, or CO), pick the office, pick who is signing in, then enter the 6-digit code sent to that person's DPWH e-mail. No Google account needed. BOE staff can also sign in by e-mail.
-- **Register office.** An office without an account registers in four steps: office, official @dpwh.gov.ph e-mail (confirmed by code), focal person, and a signed memorandum to the BOE Director (PDF or photo, template provided). BOE approves or returns it on the Registrations screen, and the office is e-mailed either way. Central Office lists only the two motor pools with equipment (Central Office and UPMO).
+- **The map beside the sign-in card.** On wide screens a map of the Philippines follows the card: a region is picked and the map glides to it, an office is picked and its own area takes colour with the names of its cities and municipalities. Regions and offices can also be picked on the map. Phones and narrow windows show the card alone.
+- **Register office.** An office without an account registers in four steps: office, official @dpwh.gov.ph e-mail (confirmed by code), focal person, and a signed memorandum to the BOE Director (PDF or photo, template provided). BOE approves or returns it on the Registrations screen, and the office is e-mailed either way. Central Office lists only the Bureau of Equipment.
 - **Monthly report (ESPMUR Form 1 + EDAUR).** Each office sees its own units, already filled in from its last report. Staff type only this month's days, reading, fuel and repairs. eFleet works out the A days and EDAUR Forms 1 and 2. Only the demand days per equipment type are new input.
 - **Approval trail (DO 134 s2016).** Draft → Prepared (Engineer II) → Reviewed (DME or Chief, EOS) → Approved (DE or RD) → Validated (Chief, EMD, district reports only) → Received (BOE). Any step can return the report with a note.
 - **All offices board.** Who has filed for the month, by region.
@@ -22,7 +23,10 @@ eFleet is the DPWH Bureau of Equipment (BOE) portal for monthly heavy equipment 
 |---|---|
 | `Code.gs` | Apps Script server code: sign-in, reading and saving reports, approvals |
 | `App.html` | The app's screen (HTML, CSS and JavaScript) served by Apps Script |
-| `index.html` | GitHub Pages page that opens the live app full screen |
+| `Inspect.html` | The separate screen for inspectors (units, location, status, photos), served by Apps Script |
+| `index.html` | GitHub Pages page: plays the opening, then shows the live app full screen |
+| `inspect.html` | GitHub Pages page that opens the inspectors' screen |
+| `ph-deo-map.json` | The shapes for the sign-in map, made from the PGD tab "DPWH DEOs Borders" (same file as in the OKB Portal). When a border changes in the PGD, make this file again; do not edit it by hand |
 
 ## Data
 
@@ -32,7 +36,7 @@ eFleet is the DPWH Bureau of Equipment (BOE) portal for monthly heavy equipment 
 
 ## Set up or update
 
-1. In Apps Script, keep two files: `Code.gs` and an HTML file named `App` (paste `App.html` into it).
+1. In Apps Script, keep three files: `Code.gs`, an HTML file named `App` (paste `App.html` into it) and an HTML file named `Inspect` (paste `Inspect.html` into it).
 2. Run `setup` once and allow the permissions it asks for.
 3. **Deploy → New deployment → Web app**, Execute as **Me**, Who has access **Anyone**.
 4. After any change: **Deploy → Manage deployments → Edit → Version: New version → Deploy**, so the same link keeps working.

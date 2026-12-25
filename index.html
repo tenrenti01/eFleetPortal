@@ -538,7 +538,9 @@ function EFIntro(o){
   const ease = k => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2, c01 = v => Math.max(0, Math.min(1, v));
   let loaded = false, done = false, eng = null, loadAt = 0;
   const boot = $("boot"), blogo = new Image(); blogo.src = LOGO_SRC; let BL = null;
-  const finish = () => { if (done) return; done = true; intro.classList.add("gone"); $("ictl").classList.remove("on"); if (!loaded) { boot.classList.add("on"); BL = efLoader(boot, { logo: blogo, indeterminate: true }); BL.step(0, "Opening eFleet…"); } try { frame.focus(); } catch (e) {} };
+  /* the strip above the page on phones and tablets (behind the clock) takes the colour of eFleet's own top edge; dark while the opening plays */
+  let topCol = ""; const tint = c => { if (!c) return; document.querySelector('meta[name="theme-color"]').content = c; document.documentElement.style.background = document.body.style.background = c; };
+  const finish = () => { if (done) return; done = true; tint(topCol); intro.classList.add("gone"); $("ictl").classList.remove("on"); if (!loaded) { boot.classList.add("on"); BL = efLoader(boot, { logo: blogo, indeterminate: true }); BL.step(0, "Opening eFleet…"); } try { frame.focus(); } catch (e) {} };
   /* eFleet says when its first screen is on show; fall back to the frame's load event in case that message never comes */
   const appReady = () => { if (loaded) return; loaded = true; frame.classList.add("on"); if (BL) { const b = BL; BL = null; b.done(); } else boot.classList.remove("on"); };
   window.addEventListener("message", e => { if (e.data && e.data.efleet === "ready") appReady(); });
@@ -574,7 +576,7 @@ function EFIntro(o){
       if (!intro.classList.contains("live")) intro.classList.add("live");   /* the canvas has drawn its first frame */
       if (t > 1200 && t < E.scatter) $("ictl").classList.add("on");   /* Sound and Skip only while the opening plays */
     },
-    onScatter: () => { intro.classList.add("through"); $("ictl").classList.remove("on"); },
+    onScatter: () => { intro.classList.add("through"); $("ictl").classList.remove("on"); tint(topCol); if (appWin) try { appWin.postMessage({ efleet: "shown" }, "*"); } catch (x) {} },   /* the dark lifts: the sign-in page comes in with it */
     onEnd: finish });
   const img = new Image();
   img.onload = () => {
@@ -589,12 +591,13 @@ function EFIntro(o){
   let appWin = null;
   window.addEventListener("message", e => {
     if (!e.data) return;
-    if (e.data.efleet === "ready") { appWin = e.source; try { e.source.postMessage({ efleet: "host" }, "*"); } catch (x) {} }
+    if (e.data.efleet === "ready") { appWin = e.source; try { e.source.postMessage({ efleet: "host" }, "*"); if (done) e.source.postMessage({ efleet: "shown" }, "*"); } catch (x) {} }
+    else if (e.data.efleet === "top" && e.source && e.source === appWin && /^#[0-9a-f]{6}$/i.test(e.data.color)) { topCol = e.data.color; if (done) tint(topCol); }
     else if (e.data.efleet === "replay" && e.source && e.source === appWin) replay();
   });
   function replay(){
     if (!done || !img.complete || !img.naturalWidth) return;   /* already playing */
-    done = false;
+    done = false; tint("#050302");
     eng.restart(EF_TIMING);
     intro.classList.remove("gone", "through", "live"); $("ictl").classList.remove("on");
     intro.style.transition = "none"; intro.style.opacity = "0"; void intro.offsetWidth;

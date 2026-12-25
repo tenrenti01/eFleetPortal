@@ -38,7 +38,6 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 /* sign-in */
 .lcard{width:min(440px,100%);background:linear-gradient(180deg,#121213,#0A0A0B);border-radius:38px;padding:34px 30px 30px;position:relative;
 box-shadow:0 40px 100px rgba(0,0,0,.55),inset 0 0 0 1px rgba(255,255,255,.06);animation:rise .7s var(--ease)}
-.lcard::before{content:"";position:absolute;top:-1px;left:50%;width:150px;height:22px;transform:translateX(-50%);background:#a8470b;-webkit-mask:var(--notch) center/100% 100% no-repeat;mask:var(--notch) center/100% 100% no-repeat}
 .logo{width:84px;height:84px;border-radius:50%;margin:6px auto 16px;display:grid;place-items:center;font-weight:800;font-size:26px;color:#fff;letter-spacing:-.03em;
 background:radial-gradient(circle at 32% 28%,#FFA05A,#F2600E 48%,#7A2B05 100%);box-shadow:0 0 0 4px #fff,0 18px 40px rgba(255,107,20,.45)}
 .hero{display:block;width:100%;aspect-ratio:1672/941;object-fit:cover;border-radius:26px;margin:0 0 18px;background:#000;box-shadow:0 18px 40px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,255,255,.06)}
@@ -535,6 +534,7 @@ border-radius:26px;padding:12px 14px 12px 20px;box-shadow:0 -10px 30px rgba(0,0,
 .sheet{position:fixed;left:50%;bottom:0;width:min(860px,100%);max-height:88vh;overflow:auto;transform:translate(-50%,104%);transition:transform .5s var(--ease);z-index:51;
 background:linear-gradient(180deg,#151517,#0C0C0D);border-radius:34px 34px 0 0;padding:34px 24px 28px;box-shadow:0 -30px 80px rgba(0,0,0,.6),inset 0 0 0 1px rgba(255,255,255,.06)}
 .sheet.on{transform:translate(-50%,0)}
+html:root .sheet:not(.on){box-shadow:none;transition:transform .5s var(--ease),box-shadow 0s .5s}   /* closed, it waits just under the screen: no grey band at the foot of the page */
 .sheet::before{content:"";position:absolute;top:12px;left:50%;width:54px;height:5px;border-radius:5px;background:#444;transform:translateX(-50%)}
 .sheet .x{position:absolute;top:16px;right:18px;border:0;background:#26262A;width:38px;height:38px;border-radius:50%;cursor:pointer;font-size:18px;display:grid;place-items:center}
 .toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,40px);opacity:0;background:#fff;color:#111;border-radius:999px;padding:12px 20px;font-weight:600;z-index:60;
@@ -582,26 +582,11 @@ svg.hist{width:100%;height:170px;display:block}
 }
 /* sign-in and office registration (same steps as the OKB Portal) */
 .login{position:fixed;inset:0;overflow:auto;display:flex;justify-content:center;align-items:flex-start;padding:clamp(10px,3.5vh,28px) 12px}
-.login .lcard{width:min(540px,calc(100% / var(--z,1)));margin:auto 0;padding:30px 26px 22px;zoom:var(--z,1)}   /* --z: set by fitLogin() so the card always fits the screen */
-.lhead{display:flex;flex-direction:column;align-items:center;margin:2px 0 12px}
-.lhead img{height:62px;width:auto;display:block;mix-blend-mode:lighten}
-.lhead .k{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--or2);font-weight:700;margin-bottom:8px}
-.ltabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#0F0F10;border-radius:999px;padding:5px;box-shadow:inset 0 0 0 1px var(--ln);margin:6px 0 18px}
-.ltabs button{border:0;background:none;border-radius:999px;padding:11px 10px;cursor:pointer;font-weight:600;color:var(--mu);display:flex;gap:8px;align-items:center;justify-content:center;transition:background .35s,color .35s,box-shadow .35s}
-.ltabs button.on{background:linear-gradient(180deg,#FF8A3D,#E2560A);color:#fff;box-shadow:0 8px 20px rgba(255,107,20,.35)}
-#lBody{animation:rise .45s var(--ease)}
 .lt{display:flex;gap:12px;align-items:center;margin:0 0 14px}
 .lt h2{margin:0;font-size:19px;font-weight:800;letter-spacing:.03em;text-transform:uppercase;line-height:1.15}
 .lt h2 em{font-style:normal;color:var(--or)}
 .lt p{margin:3px 0 0;text-align:left;color:var(--mu);font-size:13px;line-height:1.4}
 .lbl{font-size:13px;font-weight:700;color:var(--tx);margin:14px 0 8px}
-.rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:8px}
-.rgb{border:0;cursor:pointer;border-radius:16px;padding:10px 4px 8px;background:linear-gradient(180deg,#1E1E21,#151517);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 6px 14px rgba(0,0,0,.35);transition:transform .3s var(--ease),background .3s;text-align:center;color:var(--tx)}
-.rgb:hover{transform:translateY(-2px);background:linear-gradient(180deg,#2A2A2E,#1A1A1D)}
-.rgb b{display:block;font-size:17px;font-weight:800;letter-spacing:-.01em;white-space:nowrap;line-height:1.3}
-.rgb b.sm{font-size:11px;letter-spacing:0;padding:3px 0 2px}
-.rgb small{display:block;font-size:11px;color:var(--mu)}
-.rgb.co b{color:var(--or)}
 .rban{display:flex;align-items:center;gap:12px;border-radius:20px;padding:10px 10px 10px 12px;background:linear-gradient(180deg,#FF7A26,#E2560A);color:#fff;margin:12px 0 10px;box-shadow:0 10px 24px rgba(255,107,20,.3)}
 .rban .cd{min-width:48px;height:40px;border-radius:12px;background:#fff;color:#E2560A;font-weight:800;display:grid;place-items:center;font-size:12px;padding:0 6px}
 .rban .grow{flex:1;min-width:0}.rban b{display:block;line-height:1.25}.rban small{display:block;font-size:12px;opacity:.92}
@@ -659,31 +644,7 @@ svg.hist{width:100%;height:170px;display:block}
 .rgcard .meta{font-size:13px;color:var(--mu);margin-top:4px;line-height:1.5}
 .rgcard .meta b{color:var(--tx);font-weight:600;display:inline}
 .lrow.two .btn{font-size:14px;padding:12px 14px}
-@media(max-width:520px){.login .lcard{padding:26px 16px 18px}.ltabs button{font-size:14px;padding:10px 6px;white-space:nowrap}.ulist .li b{white-space:normal;line-height:1.3}.ulist .pill{padding:4px 8px;font-size:11px}.lrow.two{flex-direction:column}.ulist .li{gap:10px}.rgcard .hd h3{flex-wrap:wrap}}
-/* the sign-in card fits every screen: tighter spacing on short screens, five region columns on phones,
-   two columns on short wide screens (phones on their side); fitLogin() scales whatever is still too tall */
-@media(max-height:820px){
- .login .lcard{padding:22px 22px 16px}
- .lhead{margin:0 0 8px}.lhead img{height:50px}
- .ltabs{margin:2px 0 12px}.ltabs button{padding:9px 10px}
- .lt{margin:0 0 10px}.lbl{margin:10px 0 6px}
- .rgb{padding:7px 4px 6px;border-radius:14px}
- .llinks{margin-top:12px;padding-top:10px}
-}
-@media(max-width:520px){
- .rgrid{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
- .rgb b{font-size:15px}.rgb b.sm{font-size:clamp(8px,2.4vw,11px);letter-spacing:-.01em}
- .llinks{gap:8px}.lks{gap:8px 14px}
-}
-@media(max-height:560px) and (min-width:640px){
- .login .lcard{width:min(940px,calc(100% / var(--z,1)));display:grid;grid-template-columns:minmax(220px,290px) minmax(0,1fr);
-  grid-template-rows:auto auto auto 1fr;grid-template-areas:"head body" "tabs body" "links body" "err body";column-gap:26px;align-items:start}
- .lhead{grid-area:head;margin:4px 0 10px}.ltabs{grid-area:tabs;margin:0}#lBody{grid-area:body}#lErr{grid-area:err}
- .ltabs button{font-size:13px;padding:9px 6px;gap:6px;white-space:nowrap}
- .llinks{grid-area:links;flex-direction:column;align-items:flex-start;border-top:0;margin-top:12px;padding-top:0}
- .lks{flex-direction:column;align-items:flex-start;gap:10px}
- .rgrid{grid-template-columns:repeat(6,minmax(0,1fr))}
-}
+@media(max-width:520px){.ulist .li b{white-space:normal;line-height:1.3}.ulist .pill{padding:4px 8px;font-size:11px}.lrow.two{flex-direction:column}.ulist .li{gap:10px}.rgcard .hd h3{flex-wrap:wrap}}
 /* memo template maker (same steps as the OKB Portal) */
 .sheet.wide{width:min(1120px,100%)}
 .mt{display:flex;flex-direction:column;gap:14px}
@@ -1059,27 +1020,11 @@ html.classic .spin{color:#444}
 html.classic .spin i,html.classic .lspin i{color:#0078D7;font-size:32px}
 
 /* sign-in window */
-html.classic .lcard,html.classic .login .lcard{background:#F0F0F0;border:1px solid #707070;border-radius:0;box-shadow:0 4px 14px rgba(0,0,0,.25);padding:36px 14px 12px}
-html.classic .lcard::before{content:"eFleet \00B7  Sign in";display:flex;align-items:center;top:0;left:0;right:0;width:auto;height:26px;line-height:25px;transform:none;background:#fff;-webkit-mask:none;mask:none;border-bottom:1px solid #D0D0D0;font:12px Tahoma,Arial,sans-serif;color:#000;padding:0 10px}
-html.classic .lhead{margin:0 0 8px;align-items:flex-start}
-html.classic .lhead img{display:none}
-html.classic .lhead::after{content:"eFleet";font:bold 20px Tahoma,Arial,sans-serif;color:#000}
-html.classic .lhead .k{font:11px Tahoma,Arial,sans-serif;color:#444;letter-spacing:0;text-transform:none;margin:0}
-html.classic .ltabs{display:flex;gap:0;background:none;border-radius:0;padding:0;box-shadow:none;border-bottom:1px solid #A0A0A0;margin:4px 0 10px}
-html.classic .ltabs button{flex:0 0 auto;border:1px solid transparent;border-bottom:0;border-radius:0;padding:4px 12px;color:#000;font:12px Tahoma,Arial,sans-serif;margin-bottom:-1px;background:none;box-shadow:none}
-html.classic .ltabs button.on{background:#fff;border-color:#A0A0A0;color:#000;box-shadow:none}
 html.classic .lt{gap:8px;margin:0 0 8px}
 html.classic .lt h2{font:bold 14px Tahoma,Arial,sans-serif;letter-spacing:0;text-transform:none}
 html.classic .lt h2 em{color:#000}
 html.classic .lt p{color:#444;font-size:11px}
 html.classic .lbl{font:bold 12px Tahoma,Arial,sans-serif;margin:8px 0 4px}
-html.classic .rgrid{gap:4px}
-html.classic .rgb{border:1px solid #8E8F8F;border-radius:3px;background:linear-gradient(#FDFDFD,#E1E1E1);box-shadow:none;padding:4px 2px;color:#000;transform:none}
-html.classic .rgb:hover{background:linear-gradient(#EAF6FD,#D9F0FC);border-color:#3C7FB1;transform:none}
-html.classic .rgb b{font:bold 13px Tahoma,Arial,sans-serif}
-html.classic .rgb b.sm{font-size:10px}
-html.classic .rgb small{color:#444;font-size:10px}
-html.classic .rgb.co b{color:#000}
 html.classic .rban{background:#E5F3FB;border:1px solid #3C7FB1;border-radius:0;box-shadow:none;color:#000;padding:4px 6px;margin:8px 0}
 html.classic .rban .cd{background:#fff;color:#000;border:1px solid #A0A0A0;border-radius:0;height:26px;min-width:40px}
 html.classic .rban button{border-radius:3px;border:1px solid #8E8F8F;background:linear-gradient(#FDFDFD,#E1E1E1);color:#000;padding:2px 8px;font:12px Tahoma,Arial,sans-serif}
@@ -2000,9 +1945,6 @@ html.clean .sheet::before{background:#ECECEE}
 html.clean .sheet .x{background:#F3F3F5}
 html.clean .toast{box-shadow:0 18px 40px rgba(22,22,26,0.104)}
 html.clean .fwrap{background:#F3F3F5;box-shadow:inset 0 0 0 1px rgba(22,22,26,0.066)}
-html.clean .ltabs{background:#FFFFFF}
-html.clean .rgb{background:linear-gradient(180deg,#F6F6F8,#FFFFFF);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 6px 14px rgba(22,22,26,0.091)}
-html.clean .rgb:hover{background:linear-gradient(180deg,#F2F2F4,#F7F7F9)}
 html.clean .rban button{background:rgba(22,22,26,0.132)}
 html.clean .ulist .li.sel{box-shadow:inset 0 0 0 2px var(--or),0 6px 16px rgba(22,22,26,0.078);background:linear-gradient(180deg,#FAF3ED,#F8F3EF)}
 html.clean .st-Registered{background:#EDFAF4;color:#1DAF63}
@@ -2224,7 +2166,8 @@ html.clean .chero{display:block;padding:clamp(34px,6.5vh,76px) 0 clamp(26px,4.5v
 .lkm button.on .ti{background:linear-gradient(180deg,#FF8A3D,#E2560A)}
 .lkm button b{display:block;font-size:14px;font-weight:700}
 .lkm button small{display:block;font-size:12px;color:#A3A3AA}
-.lkm button .ck2{margin-left:auto;font-size:18px;color:#FF9450;visibility:hidden}
+.lkm button .ti.ck2,.lkm button.on .ti.ck2,html.clean .lkm button .ti.ck2,html.clean .lkm button.on .ti.ck2{margin-left:auto;width:auto;height:auto;background:none;font-size:20px;color:var(--or)}   /* a plain tick, not on a tile */
+.lkm button .ck2{visibility:hidden}
 .lkm button.on .ck2{visibility:visible}
 html.classic .lkm{border-radius:0;background:#fff;color:#000;box-shadow:0 4px 14px rgba(0,0,0,.25);border:1px solid #A0A0A0;padding:4px;width:260px;animation:none;font:12px Tahoma,Arial,sans-serif}
 html.classic .lkm .lh{font:bold 11px Tahoma,Arial,sans-serif;letter-spacing:0;text-transform:none;color:#000;margin:4px 6px}
@@ -2242,12 +2185,11 @@ html.clean .lkm button .ti{background:linear-gradient(180deg,#34343A,#16161A)}
 html.clean .lkm button.on .ti{background:linear-gradient(180deg,#FF8A3D,#E2560A)}
 html.clean .lkm button b{font-family:var(--disp)}
 html.clean .lkm button small{color:var(--mu)}
-html.clean .lkm button .ck2{color:var(--or)}
 
 /* ---- Clean look: cards, figures, lists, buttons ---- */
 html.clean .ph,html.clean .ph.warm{background:#fff;border-radius:30px;padding:clamp(22px,2vw,32px);box-shadow:var(--cs)}
 html.clean .ph.org{background:linear-gradient(155deg,#FF8133 0%,#F2600E 55%,#E2560A 100%);color:#fff;padding-top:clamp(22px,2vw,32px);box-shadow:0 26px 50px -22px rgba(226,86,10,.65),0 0 0 1px rgba(226,86,10,.2)}
-html.clean .ph.org::before,html.clean .lcard::before{display:none}
+html.clean .ph.org::before{display:none}
 html.clean .ph+.ph{margin-top:28px}
 html.clean :is(.tri,.duo,.dgrid)>.ph+.ph{margin-top:0}
 /* cards in a row: same top, same height, nothing left hanging */
@@ -2348,19 +2290,8 @@ html.clean .toast.bad{background:#D93A30}
 html.clean .fwrap{background:#EDEDF0;box-shadow:none}
 html.clean .paper{box-shadow:0 18px 40px -14px rgba(22,22,26,.3)}
 /* sign-in */
-html.clean .login .lcard{background:#fff;border-radius:34px;box-shadow:var(--cs2)}
-.lhead img.ink{display:none}
-html.clean .lhead img{display:none}
-html.clean .lhead img.ink{display:block;mix-blend-mode:normal;height:56px}
-html.clean .ltabs{background:#F3F3F5;box-shadow:none}
-html.clean .ltabs button{color:#55555C;font-family:var(--disp)}
-html.clean .ltabs button.on{background:var(--ink);color:#fff;box-shadow:0 10px 20px -10px rgba(22,22,26,.6)}
 html.clean .lt h2{font-family:var(--disp);letter-spacing:-.01em;color:var(--ink)}
 html.clean .lbl{color:var(--ink);font-family:var(--disp)}
-html.clean .rgb{background:#F5F5F7;box-shadow:none}
-html.clean .rgb:hover{background:#fff;box-shadow:inset 0 0 0 1.5px var(--ink)}
-html.clean .rgb b{font-family:var(--disp);color:var(--ink)}
-html.clean .rgb.co b{color:var(--or2)}
 html.clean .ulist .li.sel{background:#FFF4EC;box-shadow:inset 0 0 0 2px var(--or)}
 html.clean .rban{box-shadow:0 18px 34px -16px rgba(226,86,10,.6)}
 html.clean .rban button{background:rgba(0,0,0,.16);color:#fff}
@@ -2434,6 +2365,250 @@ html.clean .ph.org.gxrp .gxfl span.on{background:#fff}
  html.clean main:has(#v-home.on) #chero .hk{margin-bottom:6px;font-size:14px}
 }
 /* CLEAN LOOK END */
+/* SIGN-IN MAP START */
+/* =====================================================================
+   SIGN-IN WITH THE MAP (25 Dec 2026): the layout of the OKB Portal's sign-in.
+   A header across the top; under it the card on the left and, on the right, a
+   map of the Philippines that follows the region and the office chosen (GMAP
+   in the script). Phones and narrow windows: the card alone.
+   ===================================================================== */
+html:is(.clean,.modern,.classic) .login{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;padding:0;overflow:hidden auto;
+ --c:#161618;--cl:rgba(255,255,255,.08);--strip:#0D0D0F;--on:#2C2C31;--ik:#F5F5F6;--mt:#A3A3AA;--tile:linear-gradient(180deg,#27272B,#1E1E21);--tl:rgba(255,255,255,.07);--fld:#0F0F11;--pg:11,10,10;
+ --cs3:0 40px 90px -30px rgba(0,0,0,.95),0 0 0 1px rgba(255,255,255,.08);--dsp:Manrope,"Segoe UI",system-ui,sans-serif;
+ background:radial-gradient(55% 70% at 80% 42%,rgba(255,107,20,.15),transparent 72%),radial-gradient(50% 60% at 4% 108%,rgba(255,107,20,.22),transparent 70%),radial-gradient(circle,rgba(255,255,255,.055) 1px,transparent 1.5px) 0 0/22px 22px,#0B0A0A}
+html.clean .login{--c:#fff;--cl:rgba(22,22,26,.08);--strip:#F3F3F5;--on:#fff;--ik:#16161A;--mt:#6B6B73;--tile:#fff;--tl:rgba(22,22,26,.1);--fld:#F5F5F7;--pg:245,245,247;
+ --cs3:0 2px 6px rgba(22,22,26,.04),0 36px 74px -28px rgba(22,22,26,.32),0 0 0 1px rgba(22,22,26,.06);--dsp:"Inter Tight","Inter",system-ui,sans-serif;background:none}
+html.classic .login{--c:#F0F0F0;--cl:#C8C8C8;--strip:#F0F0F0;--on:#fff;--ik:#000;--mt:#444;--tile:linear-gradient(#FDFDFD,#E1E1E1);--tl:#8E8F8F;--fld:#fff;--pg:240,240,240;--cs3:0 4px 14px rgba(0,0,0,.25);--dsp:Tahoma,Arial,sans-serif;background:#F0F0F0}
+/* the header: the eFleet logo with its orange line, and two buttons */
+html:is(.clean,.modern,.classic) .login .lgh{flex:none;position:relative;z-index:5;display:flex;align-items:center;gap:16px;height:74px;padding:0 clamp(16px,3.4vw,48px);background:#121214;box-shadow:0 1px 0 rgba(255,255,255,.07),0 18px 40px -24px #000}
+html.clean .login .lgh{background:#fff;box-shadow:0 1px 0 rgba(22,22,26,.07),0 18px 40px -26px rgba(22,22,26,.4)}
+html:is(.clean,.modern,.classic) .login .lgh::after{content:'';position:absolute;left:clamp(16px,3.4vw,48px);bottom:0;width:138px;height:3px;border-radius:3px 3px 0 0;background:linear-gradient(90deg,#FF8A3D,#E2560A);transform-origin:left}
+@keyframes lgLine{from{transform:scaleX(0)}to{transform:none}}
+html:is(.clean,.modern,.classic) .login .lgh img{height:45px;width:auto;display:block;flex:none}
+html:is(.clean,.modern,.classic) .login .lgh img.ink{display:none}
+html.clean .login .lgh img{display:none}
+html.clean .login .lgh img.ink{display:block}
+html:is(.clean,.modern,.classic) .login .lgh .ln{display:flex;flex-direction:column;gap:1px;padding-left:16px;border-left:1px solid var(--cl);line-height:1.25;min-width:0}
+html:is(.clean,.modern,.classic) .login .lgh .ln b{font:700 15.5px/1.25 var(--dsp);letter-spacing:-.01em;color:var(--ik);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html:is(.clean,.modern,.classic) .login .lgh .ln small{font-size:12.5px;color:var(--mt);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html:is(.clean,.modern,.classic) .login .lgh .lr{margin-left:auto;display:flex;align-items:center;gap:10px;flex:none}
+html:is(.clean,.modern,.classic) .login .lgh .lr .lk{height:42px;padding:0 17px;gap:8px;border-radius:999px;font:600 14px/1 var(--dsp);color:var(--ik);background:rgba(255,255,255,.08);transition:background .3s,transform .3s var(--ease)}
+html.clean .login .lgh .lr .lk{background:#F2F2F4}
+@media(hover:hover){html:is(.clean,.modern,.classic) .login .lgh .lr .lk:hover{transform:translateY(-1px);background:rgba(255,255,255,.15);color:var(--ik)}}
+@media(hover:hover){html.clean .login .lgh .lr .lk:hover{background:#E9E9EC}}
+html:is(.clean,.modern,.classic) .login .lgh .lr .lk .ti{font-size:17px}
+/* the card and the map side by side */
+html:is(.clean,.modern,.classic) .login .lpanel{flex:1 1 0;min-height:0;display:flex;align-items:flex-start;justify-content:center;padding:18px clamp(12px,2.4vw,32px)}
+html:is(.clean,.modern,.classic) .login .lpanel.has-map{gap:var(--gm-gap,56px)}
+html:is(.clean,.modern,.classic) .login .lcard{flex:0 1 auto;width:min(540px,calc(100% / var(--z,1)));zoom:var(--z,1);margin:auto 0;padding:0;background:var(--c);border-radius:26px;box-shadow:var(--cs3);overflow:hidden;animation:none}
+html:is(.clean,.modern,.classic) .login .lpanel.has-map .lcard{flex:0 0 auto;width:540px}
+/* two tabs across the top of the card; the white one slides */
+html:is(.clean,.modern,.classic) .login .ltabs{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0;padding:6px;border-radius:0;background:var(--strip);box-shadow:inset 0 -1px 0 var(--cl)}
+html:is(.clean,.modern,.classic) .login .ltabs::before{content:'';position:absolute;left:6px;top:6px;bottom:6px;width:calc(50% - 9px);border-radius:20px;background:var(--on);box-shadow:0 8px 18px -10px rgba(0,0,0,.4),0 0 0 1px var(--cl);transition:transform .55s var(--ease)}
+html:is(.clean,.modern,.classic) .login .ltabs[data-on="reg"]::before{transform:translateX(calc(100% + 6px))}
+html:is(.clean,.modern,.classic) .login .ltabs button,html:is(.clean,.modern,.classic) .login .ltabs button.on{position:relative;z-index:1;display:flex;gap:8px;align-items:center;justify-content:center;height:46px;padding:0 10px;border:0;border-radius:20px;background:none;box-shadow:none;color:var(--mt);cursor:pointer;font:600 15px/1 var(--dsp);white-space:nowrap;transition:color .35s}
+html:is(.clean,.modern,.classic) .login .ltabs button.on{color:var(--ik)}
+html:is(.clean,.modern,.classic) .login .ltabs button.on .ti{color:var(--or)}
+@media(max-height:820px){html:is(.clean,.modern,.classic) .login .lt{margin:0 0 10px}}
+html:is(.clean,.modern,.classic) .login #lBody{padding:18px 20px 2px}
+html:is(.clean,.modern,.classic) .login .err{margin:10px 24px 0;min-height:0}
+html:is(.clean,.modern,.classic) .login .err:empty{display:none}
+html:is(.clean,.modern,.classic) .login .llinks{margin:16px 0 0;padding:13px 22px 15px;border-top:1px solid var(--cl)}
+html:is(.clean,.modern,.classic) .login .lt{margin:0 0 14px}
+/* the row over the region buttons, and the search */
+html:is(.clean,.modern,.classic) .login .lrowh{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px}
+html:is(.clean,.modern,.classic) .login .lbl{color:var(--ik);font:700 14px/1.3 var(--dsp);margin:16px 0 9px}
+html:is(.clean,.modern,.classic) .login .lrowh .lbl{margin:0}
+html:is(.clean,.modern,.classic) .login .lfind{display:flex;align-items:center;gap:8px;height:38px;width:min(232px,54%);padding:0 14px;border-radius:999px;background:var(--fld);box-shadow:inset 0 0 0 1px var(--cl);transition:box-shadow .3s;cursor:text}
+html:is(.clean,.modern,.classic) .login .lfind:focus-within{box-shadow:inset 0 0 0 2px var(--or)}
+html:is(.clean,.modern,.classic) .login .lfind .ti{color:var(--mt);font-size:16px;flex:none}
+html:is(.clean,.modern,.classic) .login .lfind input{flex:1;width:100%;min-width:0;text-overflow:ellipsis;border:0;background:none;outline:0;padding:0;font-size:13.5px;color:var(--ik)}
+html:is(.clean,.modern,.classic) .login .rgrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+html:is(.clean,.modern,.classic) .login .rgb{height:52px;display:grid;place-items:center;padding:0 2px;border:0;cursor:pointer;border-radius:14px;background:var(--tile);box-shadow:inset 0 0 0 1px var(--tl),0 8px 16px -12px rgba(22,22,26,.45);transition:transform .35s var(--ease),box-shadow .35s}
+html:is(.clean,.modern,.classic) .login .rgb:focus-visible{outline:0;box-shadow:inset 0 0 0 2px var(--or),0 14px 22px -12px rgba(22,22,26,.5)}
+@media(hover:hover){html:is(.clean,.modern,.classic) .login .rgb:hover{transform:translateY(-2px);box-shadow:inset 0 0 0 1.5px var(--or),0 14px 22px -12px rgba(22,22,26,.5)}}
+html:is(.clean,.modern,.classic) .login .rgb b{display:block;font:800 17.5px/1 var(--dsp);letter-spacing:-.01em;color:var(--ik);white-space:nowrap}
+html:is(.clean,.modern,.classic) .login .rgb b.sm{font-size:11.5px;letter-spacing:-.01em}
+html:is(.clean,.modern,.classic) .login .rgb.co b{color:var(--or)}
+/* one region: its name, then its offices */
+html:is(.clean,.modern,.classic) .login .rban{margin:0 0 10px;padding:9px 10px 9px 9px;border-radius:18px;gap:12px}
+html.clean .login .rban{background:linear-gradient(115deg,#34343B,#141417);box-shadow:0 16px 28px -18px rgba(22,22,26,.8)}
+html:is(.clean,.modern,.classic) .login .rban .cd{min-width:44px;height:40px;padding:0 9px;border-radius:12px;font:800 14px/1 var(--dsp);color:#E2560A}
+html.clean .login .rban .cd{color:#16161A}
+html:is(.clean,.modern,.classic) .login .rban b{font:700 15px/1.25 var(--dsp)}
+html:is(.clean,.modern,.classic) .login .rban button{height:36px;padding:0 14px;background:rgba(0,0,0,.24);color:#fff;transition:background .3s}
+html.clean .login .rban button{background:rgba(255,255,255,.14)}
+html.clean .login .rban button:hover{background:rgba(255,255,255,.24)}
+html:is(.clean,.modern,.classic) .login .ulist{gap:8px;padding:2px 2px 4px;max-height:max(176px,calc(100vh - 344px));max-height:max(176px,calc(100dvh - 344px));scrollbar-width:thin;
+-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 var(--ft,0px),#000 calc(100% - var(--fb,0px)),transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 var(--ft,0px),#000 calc(100% - var(--fb,0px)),transparent 100%)}
+html:is(.clean,.modern,.classic) .login .ulist.who{max-height:max(150px,calc(100vh - 460px));max-height:max(150px,calc(100dvh - 460px))}
+html:is(.clean,.modern,.classic) .login .ulist .li{padding:8px 12px 8px 9px;border-radius:16px;gap:12px;background:var(--tile);box-shadow:inset 0 0 0 1px var(--tl);flex:none;transition:transform .3s var(--ease),box-shadow .3s}
+html:is(.clean,.modern,.classic) .login .ulist .li:hover{transform:none;background:var(--tile);box-shadow:inset 0 0 0 1px var(--tl)}
+html:is(.clean,.modern,.classic) .login .ulist .li:focus-visible{outline:0;box-shadow:inset 0 0 0 2px var(--or)}
+@media(hover:hover){html:is(.clean,.modern,.classic) .login .ulist .li:hover{box-shadow:inset 0 0 0 1.5px var(--or),0 12px 20px -14px rgba(22,22,26,.5)}}
+html:is(.clean,.modern,.classic) .login .ulist .li b{font:600 14.5px/1.3 var(--dsp);color:var(--ik)}
+html:is(.clean,.modern,.classic) .login .ulist .li.sel,html:is(.clean,.modern,.classic) .login .ulist .li.sel:hover{box-shadow:inset 0 0 0 2px var(--or)}
+html:is(.clean,.modern,.classic) .login .ulist .ic,html:is(.clean,.modern,.classic) .login .lsel .ic{width:38px;height:38px;border-radius:12px;flex:none}
+html:is(.clean,.modern,.classic) .login .shp svg{width:27px;height:27px;display:block;fill:currentColor}
+/* the chosen office */
+html:is(.clean,.modern,.classic) .login .lsel{display:flex;align-items:center;gap:12px;padding:11px 12px 11px 11px;border-radius:18px;background:var(--tile);box-shadow:inset 0 0 0 1.5px var(--or),0 0 0 4px rgba(255,107,20,.12)}
+html:is(.clean,.modern,.classic) .login .lsel .grow{flex:1;min-width:0}
+html:is(.clean,.modern,.classic) .login .lsel b{display:block;font:700 16px/1.25 var(--dsp);color:var(--ik)}
+html:is(.clean,.modern,.classic) .login .lsel small{display:block;margin-top:2px;font-size:12.5px;color:var(--mt)}
+html:is(.clean,.modern,.classic) .login .lsel .btn{flex:none}
+html:is(.clean,.modern,.classic) .login .lnote{margin-top:14px}
+html.clean .login .lnote b{color:var(--ink)}
+/* who can sign in already is seen at a glance: green, waiting is amber, the rest stays grey */
+html.clean .login .st-Registered{background:#E2F4E9;color:#166B3C}
+html.clean .login .st-Pending{background:#FFF0DA;color:#8A5000}
+html.clean .login .lk.trial,html.clean .login .lk.trial:hover,html.clean .login .lk.trial .ti{color:#fff}
+html:is(.clean,.modern,.classic) .login .lcap{margin:9px 0 0;text-align:center;font-size:12.5px;color:var(--mt)}
+/* one view gives way to the next (lSwap): the old one slides out, the pieces of the new one come in one after another, the card glides to its new height */
+html:is(.clean,.modern,.classic) .login #lBody.gl{overflow:hidden;transition:height .56s cubic-bezier(.3,.75,.2,1)}
+html:is(.clean,.modern,.classic) .login #lBody.gl-o>*{opacity:0;transform:translateX(-16px);transition:opacity .14s linear,transform .16s ease-in}
+html:is(.clean,.modern,.classic) .login #lBody.gl-ob>*{opacity:0;transform:translateX(16px);transition:opacity .14s linear,transform .16s ease-in}
+html:is(.clean,.modern,.classic) .login #lBody.gl-i .lp{animation:lpIn .48s calc(var(--n,0) * 24ms) var(--ease) both}
+html:is(.clean,.modern,.classic) .login #lBody.gl-r .lp{animation:lpBk .48s calc(var(--n,0) * 24ms) var(--ease) both}
+@keyframes lpIn{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
+@keyframes lpBk{from{opacity:0;transform:translateX(-18px)}to{opacity:1;transform:none}}
+/* the map (GMAP) */
+.gmap{display:none;position:relative;flex:0 0 auto;min-width:0;margin:auto 0;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.lpanel.has-map .gmap{display:block}
+.gmap.gm-in{animation:gmIn 1.1s cubic-bezier(.22,.8,.24,1) both}
+@keyframes gmIn{from{opacity:0;transform:scale(.965) translateY(10px)}to{opacity:1;transform:none}}
+.gmap canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.gmap .gm-sh{pointer-events:none;opacity:0;transition:opacity .16s linear}
+.gmap .gm-sh.on{opacity:1;transition:opacity .6s cubic-bezier(.22,.8,.24,1)}
+.gmap .gm-nm{pointer-events:none;opacity:0;transition:opacity .14s linear;font-family:var(--dsp)}
+.gmap .gm-nm.on{opacity:1;transition:opacity .55s cubic-bezier(.22,.8,.24,1) .1s}
+.gm-cap{position:absolute;left:7.5%;top:4.6%;right:7.5%;pointer-events:none;opacity:0;transform:translateY(8px);transition:opacity .5s cubic-bezier(.22,.8,.24,1),transform .6s cubic-bezier(.22,.8,.24,1)}
+.gm-cap.on{opacity:1;transform:none}
+.gm-cap.swap{opacity:0;transform:translateY(-7px);transition-duration:.18s,.18s}
+.gm-k{display:block;font:700 11.5px/1.2 var(--dsp);letter-spacing:.17em;text-transform:uppercase;color:var(--or);text-shadow:0 0 6px rgb(var(--pg)),0 0 14px rgb(var(--pg)),0 0 2px rgb(var(--pg))}
+.gm-t{display:block;margin-top:5px;font:800 36px/1.02 var(--dsp);letter-spacing:-.035em;color:var(--ik);text-shadow:0 0 8px rgb(var(--pg)),0 0 18px rgb(var(--pg)),0 0 3px rgb(var(--pg));overflow-wrap:anywhere}
+@media(max-height:760px){.gm-t{font-size:29px}}
+@media(max-height:600px){.gm-k{font-size:10.5px;letter-spacing:.08em}.gm-t{font-size:26px}}
+.gm-tip{position:absolute;left:0;top:0;z-index:3;max-width:260px;padding:7px 12px;border-radius:11px;background:#16161A;color:#fff;font:600 12.5px/1.3 var(--dsp);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:0 12px 26px -10px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.1);pointer-events:none;opacity:0;transition:opacity .22s cubic-bezier(.4,0,.2,1)}
+.gm-tip.on{opacity:1}
+.gm-pin{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none;opacity:0;transition:opacity .5s cubic-bezier(.4,0,.2,1)}
+.gm-pin.on{opacity:1;transition-delay:.35s}
+.gm-pin i{position:absolute;left:-6px;top:-6px;width:12px;height:12px;border-radius:50%;background:#fff;border:3px solid #16161A;box-shadow:0 3px 8px rgba(0,0,0,.45)}
+.gm-pin i::after{content:'';position:absolute;left:-12px;top:-12px;width:30px;height:30px;border-radius:50%;border:2px solid #fff;opacity:0}
+.gm-pin.on i::after{animation:gmPing 2.4s cubic-bezier(.22,.8,.24,1) infinite}
+@keyframes gmPing{0%{transform:scale(.35);opacity:.95}100%{transform:scale(1.5);opacity:0}}
+/* the Simple look: a plain window beside the map */
+html.classic .login .lgh{height:40px;background:linear-gradient(#FFFFFF,#E3E3E3);border-bottom:1px solid #A0A0A0;box-shadow:none;gap:10px;padding:0 12px}
+html.classic .login .lgh::after{display:none}
+html.classic .login .lgh img{display:none}
+html.classic .login .lgh .ln{flex-direction:row;align-items:baseline;gap:8px;border:0;padding:0}
+html.classic .login .lgh .ln::before{content:"eFleet";font:bold 16px Tahoma,Arial,sans-serif;color:#000}
+html.classic .login .lgh .ln b{font:12px Tahoma,Arial,sans-serif;color:#000}
+html.classic .login .lgh .ln small{font:11px Tahoma,Arial,sans-serif}
+html.classic .login .lgh .lr{gap:6px}
+html.classic .login .lgh .lr .lk{height:24px;padding:0 9px;border-radius:3px;border:1px solid #8E8F8F;background:linear-gradient(#FDFDFD,#E1E1E1);color:#000;text-decoration:none;font:12px Tahoma,Arial,sans-serif;transform:none}
+html.classic .login .lgh .lr .lk:hover{background:linear-gradient(#EAF6FD,#D9F0FC);border-color:#3C7FB1;color:#000}
+html.classic .login .lgh .lr .lk .ti{font-size:14px}
+html.classic .login .lcard{border:1px solid #707070;border-radius:0}
+html.classic .login .lcard::before{content:"eFleet \00B7  Sign in";display:flex;align-items:center;height:26px;padding:0 10px;background:#fff;border-bottom:1px solid #D0D0D0;font:12px Tahoma,Arial,sans-serif;color:#000}
+html.classic .login .ltabs{display:flex;gap:0;padding:8px 12px 0;background:none;box-shadow:inset 0 -1px 0 #A0A0A0}
+html.classic .login .ltabs::before{display:none}
+html.classic .login .ltabs button,html.classic .login .ltabs button.on{flex:0 0 auto;height:26px;padding:0 12px;border:1px solid transparent;border-bottom:0;border-radius:0;font:12px Tahoma,Arial,sans-serif;color:#000}
+html.classic .login .ltabs button.on{background:#F0F0F0;border:1px solid #A0A0A0;border-bottom-color:#F0F0F0}
+html.classic .login .ltabs button.on .ti{color:#000}
+html.classic .login #lBody{padding:14px 14px 2px}
+html.classic .login .lbl{font:bold 12px Tahoma,Arial,sans-serif}
+html.classic .login .lfind{height:24px;border-radius:0;padding:0 6px;box-shadow:none;border:1px solid #7A7A7A}
+html.classic .login .lfind:focus-within{box-shadow:none;border-color:#0078D7}
+html.classic .login .lfind input{font:12px Tahoma,Arial,sans-serif}
+html.classic .login .rgrid{gap:5px}
+html.classic .login .rgb{height:36px;border-radius:3px;border:1px solid #8E8F8F;box-shadow:none;transform:none}
+html.classic .login .rgb:hover,html.classic .login .rgb:focus-visible{background:linear-gradient(#EAF6FD,#D9F0FC);border-color:#3C7FB1;box-shadow:none}
+html.classic .login .rgb b{font:bold 13px Tahoma,Arial,sans-serif}
+html.classic .login .rgb b.sm{font-size:10px}
+html.classic .login .rgb.co b{color:#000}
+html.classic .login .rban{background:#E5F3FB;border:1px solid #3C7FB1;border-radius:0;box-shadow:none;color:#000;padding:4px 6px}
+html.classic .login .rban .cd{height:28px;min-width:38px;border-radius:0;border:1px solid #A0A0A0;color:#000;font:bold 12px Tahoma,Arial,sans-serif}
+html.classic .login .rban b{font:bold 12px Tahoma,Arial,sans-serif}
+html.classic .login .rban button{height:24px;border-radius:3px;border:1px solid #8E8F8F;background:linear-gradient(#FDFDFD,#E1E1E1);color:#000;padding:0 8px}
+html.classic .login .ulist{gap:0;padding:0;-webkit-mask-image:none;mask-image:none}
+html.classic .login .ulist .li{border-radius:0;padding:4px 8px;background:#fff;box-shadow:inset 0 -1px 0 #E3E3E3}
+html.classic .login .ulist .li:hover,html.classic .login .ulist .li:focus-visible{background:#E5F3FB;box-shadow:inset 0 0 0 1px #99D1FF}
+html.classic .login .ulist .li.sel{background:#CCE8FF;box-shadow:inset 0 0 0 1px #99D1FF}
+html.classic .login .ulist .li b{font:12px Tahoma,Arial,sans-serif}
+html.classic .login .ulist .ic,html.classic .login .lsel .ic{width:22px;height:22px;border-radius:0;background:none;box-shadow:none;color:#444}
+html.classic .login .shp svg{width:20px;height:20px}
+html.classic .login .lsel{border-radius:0;background:#fff;box-shadow:none;border:1px solid #3C7FB1;padding:6px 8px}
+html.classic .login .lsel b{font:bold 13px Tahoma,Arial,sans-serif}
+html.classic .login .lsel small,html.classic .login .lcap{font:11px Tahoma,Arial,sans-serif}
+html.classic .login .llinks{padding:9px 14px 10px}
+html.classic .login .err{margin:8px 14px 0}
+.login .gmap{--ik:#F5F5F6}
+html.clean .login .gmap{--ik:#16161A}
+html.classic .login .gmap{--ik:#000}
+html.classic .gm-t{font-weight:700;font-size:26px;letter-spacing:0}
+html.classic .gm-k{letter-spacing:.06em;color:#0066CC}
+html.classic .gm-tip{border-radius:0;background:#FFFFE1;color:#000;font-weight:400;box-shadow:0 0 0 1px #767676,2px 2px 4px rgba(0,0,0,.25);padding:3px 7px}
+/* phones */
+@media(max-width:620px){
+ html:is(.clean,.modern,.classic) .login .lgh{height:60px;gap:12px}
+ html:is(.clean,.modern,.classic) .login .lgh img{height:36px}
+ html:is(.clean,.modern,.classic) .login .lgh::after{width:111px}
+ html:is(.clean,.modern,.classic) .login .lgh .ln small{display:none}
+ html:is(.clean,.modern,.classic) .login .lgh .ln{padding-left:12px}
+ html:is(.clean,.modern,.classic) .login .lgh .ln b{font-size:13.5px;white-space:normal;line-height:1.2}
+ html:is(.clean,.modern,.classic) .login .lgh .lr{gap:8px}
+ html:is(.clean,.modern,.classic) .login .lgh .lr .lk{width:40px;height:40px;padding:0;justify-content:center}
+ html:is(.clean,.modern,.classic) .login .lgh .lr .lk span{display:none}
+ html.classic .login .lgh{height:40px}
+ html.classic .login .lgh .lr .lk{width:auto;height:24px;padding:0 8px}
+ html:is(.clean,.modern,.classic) .login .lpanel{padding:12px 10px}
+ html:is(.clean,.modern,.classic) .login .lcard{border-radius:24px}
+ html:is(.clean,.modern,.classic) .login #lBody{padding:14px 14px 2px}
+ html:is(.clean,.modern,.classic) .login .rgrid{gap:6px}
+ html:is(.clean,.modern,.classic) .login .rgb{height:48px;border-radius:12px}
+ html:is(.clean,.modern,.classic) .login .rgb b{font-size:15.5px}
+ html:is(.clean,.modern,.classic) .login .rgb b.sm{font-size:clamp(7.6px,2.25vw,10.5px);letter-spacing:-.03em}
+ html:is(.clean,.modern,.classic) .login .rban button span{display:none}
+ html:is(.clean,.modern,.classic) .login .rban button{width:36px;padding:0;justify-content:center;flex:none}
+ html.classic .login .rban button{width:28px}
+ html:is(.clean,.modern,.classic) .login .ulist{max-height:max(176px,calc(100vh - 316px));max-height:max(176px,calc(100dvh - 316px))}
+ html:is(.clean,.modern,.classic) .login .llinks{padding:12px 16px 14px;margin-top:14px;gap:8px}
+ html:is(.clean,.modern,.classic) .login .lks{gap:8px 14px}
+ html.classic .login .lcard{border-radius:0}
+ html.classic .login .rgb{height:40px;border-radius:3px}
+ html.classic .login .rgb b{font-size:13px}
+}
+@media(max-height:600px) and (min-width:900px){html:is(.clean,.modern,.classic) .login .lgh{height:56px} html:is(.clean,.modern,.classic) .login .lgh img{height:38px} html:is(.clean,.modern,.classic) .login .lgh::after{width:117px} html:is(.clean,.modern,.classic) .login .lgh .lr .lk{height:38px} html.classic .login .lgh{height:40px} html.classic .login .lgh .lr .lk{height:24px} html:is(.clean,.modern,.classic) .login .lpanel{padding-top:14px;padding-bottom:14px} html:is(.clean,.modern,.classic) .login .ulist{max-height:max(176px,calc(100vh - 318px));max-height:max(176px,calc(100dvh - 318px))} html:is(.clean,.modern,.classic) .login .ulist.who{max-height:max(150px,calc(100vh - 434px));max-height:max(150px,calc(100dvh - 434px))}}
+/* a phone on its side: the tabs and links on the left, the rest beside them */
+@media(max-height:560px) and (min-width:640px) and (max-width:899px),(max-height:483px) and (min-width:640px){
+ html:is(.clean,.modern,.classic) .login .lgh{height:52px}
+ html:is(.clean,.modern,.classic) .login .lgh img{height:34px}
+ html:is(.clean,.modern,.classic) .login .lgh::after{width:105px}
+ html:is(.clean,.modern,.classic) .login .lpanel{padding:10px 14px}
+ html:is(.clean,.modern,.classic) .login .lcard{width:min(940px,calc(100% / var(--z,1)));display:grid;grid-template-columns:minmax(196px,250px) minmax(0,1fr);grid-template-rows:auto 1fr auto;grid-template-areas:"tabs body" "links body" "err err";column-gap:0}
+ html:is(.clean,.modern,.classic) .login .ltabs{grid-area:tabs;grid-template-columns:1fr;box-shadow:none;background:none;padding:12px 0 0 12px}
+ html:is(.clean,.modern,.classic) .login .ltabs::before{left:12px;top:12px;bottom:auto;width:calc(100% - 12px);height:42px;border-radius:14px}
+ html:is(.clean,.modern,.classic) .login .ltabs[data-on="reg"]::before{transform:translateY(48px)}
+ html:is(.clean,.modern,.classic) .login .ltabs button,html:is(.clean,.modern,.classic) .login .ltabs button.on{height:42px}
+ html:is(.clean,.modern,.classic) .login #lBody{grid-area:body;padding:14px 16px 14px 18px}
+ html:is(.clean,.modern,.classic) .login .llinks{grid-area:links;border-top:0;margin:0;padding:12px 0 12px 16px;flex-direction:column;align-items:flex-start}
+ html:is(.clean,.modern,.classic) .login .lks{flex-direction:column;align-items:flex-start;gap:10px}
+ html:is(.clean,.modern,.classic) .login .err{grid-area:err;margin:0 18px 12px}
+ html:is(.clean,.modern,.classic) .login .ulist{max-height:max(150px,calc(100vh - 190px));max-height:max(150px,calc(100dvh - 190px))}
+ html:is(.clean,.modern,.classic) .login .ulist.who{max-height:150px}
+ html.classic .login .lcard{grid-template-rows:auto auto 1fr auto;grid-template-areas:"bar bar" "tabs body" "links body" "err err"}
+ html.classic .login .lcard::before{grid-area:bar}
+}
+@media(max-width:350px){html:is(.clean,.modern,.classic) .login .lgh .ln{display:none} html:is(.clean,.modern,.classic) .login .lrowh .lbl{font-size:13px;white-space:nowrap} html:is(.clean,.modern,.classic) .login .lrowh{gap:9px} html:is(.clean,.modern,.classic) .login .lfind{padding:0 11px;gap:6px}}
+/* the page comes in, with the opening as it lifts or after signing out: the header, then the card, then the map (loginIn) */
+.login.in .lgh{animation:lgIn .8s var(--ease) both}
+.login.in .lgh::after{animation:lgLine .9s .45s var(--ease) both}
+html:is(.clean,.modern) .login.in .lcard{animation:lcIn .9s .12s var(--ease) both}
+.login.in .gmap{animation:gmIn 1.2s .26s cubic-bezier(.22,.8,.24,1) both}
+@keyframes lgIn{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
+@keyframes lcIn{from{opacity:0;transform:translateY(22px) scale(.985)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.gmap .gm-nm,.gmap .gm-nm.on{transition:none}}
+/* SIGN-IN MAP END */
 </style>
 <script>
 window.addEventListener('error', function (e) {   // a script error shows a message instead of a blank page
@@ -2453,12 +2628,18 @@ window.addEventListener('error', function (e) {   // a script error shows a mess
 <div class="efl" id="entry" hidden aria-live="polite"><div class="efl-t" data-el="txt"></div><div class="efl-b"><i data-el="bar"></i></div></div>
 <img id="eflLogo" src="https://raw.githubusercontent.com/tenrenti01/eFleetPortal/main/efleet-wordmark-t.png" alt="" hidden>
 <section class="login" id="login" hidden>
- <div class="lcard">
-  <div class="lhead"><img src="https://raw.githubusercontent.com/tenrenti01/eFleetPortal/main/efleet-wordmark.png" alt="eFleet" onerror="this.outerHTML='<h1>eFleet</h1>'"><img class="ink" src="https://raw.githubusercontent.com/tenrenti01/eFleetPortal/main/efleet-wordmark-ink.png" alt="eFleet"></div>
-  <div class="ltabs" id="lTabs"><button data-lt="in" class="on"><i class="ti ti-key"></i>Sign in</button><button data-lt="reg"><i class="ti ti-building-plus"></i>Register office</button></div>
-  <div id="lBody"></div>
-  <div class="err" id="lErr"></div>
-  <div class="llinks"><span class="lks"><button class="lk" id="lBoe"><i class="ti ti-shield-check"></i>BOE · sign in by e-mail</button><button class="lk trial" id="lTrial" hidden><i class="ti ti-flask"></i>Trial · admin sign-in</button><button class="lk" id="lTheme"></button><button class="lk" id="lReplay"><i class="ti ti-player-play"></i>Replay opening</button></span><span class="cap">eFleet · DPWH Bureau of Equipment</span></div>
+ <header class="lgh">
+  <img src="https://raw.githubusercontent.com/tenrenti01/eFleetPortal/main/efleet-wordmark-t.png" alt="eFleet"><img class="ink" src="https://raw.githubusercontent.com/tenrenti01/eFleetPortal/main/efleet-wordmark-ink.png" alt="eFleet">
+  <span class="ln"><b>Bureau of Equipment</b><small>Department of Public Works and Highways</small></span>
+  <span class="lr"><button class="lk" id="lReplay" title="Replay opening" aria-label="Replay opening"><i class="ti ti-player-play"></i><span>Replay opening</span></button><button class="lk" id="lTheme" aria-label="Look"></button></span>
+ </header>
+ <div class="lpanel" id="lPanel">
+  <div class="lcard">
+   <div class="ltabs" id="lTabs"><button data-lt="in" class="on"><i class="ti ti-key"></i>Sign in</button><button data-lt="reg"><i class="ti ti-building-plus"></i>Register office</button></div>
+   <div id="lBody"></div>
+   <div class="err" id="lErr"></div>
+   <div class="llinks"><span class="lks"><button class="lk" id="lBoe"><i class="ti ti-shield-check"></i>BOE · sign in by e-mail</button><button class="lk trial" id="lTrial" hidden><i class="ti ti-flask"></i>Trial · admin sign-in</button></span></div>
+  </div>
  </div>
 </section>
 
@@ -2653,25 +2834,28 @@ function dirSave() { try { localStorage.setItem('efleet.dir', JSON.stringify({ t
 function dirRefresh() {   // redraw the sign-in card only if something changed and nobody is typing in it
   if (dirRefresh.on) return; dirRefresh.on = 1;
   call('getDirectory').then(d => { const changed = JSON.stringify(d) !== JSON.stringify(DIR); DIR = d; dirSave();
-    if (changed) { MEMO.offices = null; const L = $('#login'); if (L && !L.hidden && !L.contains(document.activeElement)) drawLogin(true); } }, () => {}).finally(() => { dirRefresh.on = 0; });
+    if (changed) { [LS, RG].forEach(S => { if (S.unit) S.unit = findU(uKey(S.unit)) || null; }); MEMO.offices = null; const L = $('#login'); if (L && !L.hidden && !L.contains(document.activeElement)) drawLogin(true); } }, () => {}).finally(() => { dirRefresh.on = 0; });
 }
 window.addEventListener('message', e => {   // the GitHub page answers "ready": it can play the opening again
-  if (e.source === window.top && e.data && e.data.efleet === 'host') document.documentElement.classList.add('efhost');
+  if (e.source !== window.top || !e.data) return;
+  if (e.data.efleet === 'host') document.documentElement.classList.add('efhost'); else if (e.data.efleet === 'shown') loginIn();   // (its opening is lifting)
 });
 function replayOpening() { try { window.top.postMessage({ efleet: 'replay' }, '*'); } catch (e) {} }
 function efReady() {   // tells the GitHub page that the first screen is on show, so its opening can finish
   if (efReady.sent) return; efReady.sent = true;
   try { if (window.top !== window) window.top.postMessage({ efleet: 'ready' }, '*'); } catch (e) {}
+  topColor(true);
 }
 function signedOut() {
-  WARM++; CACHE.clear(); TOKEN = ''; store.set('efleet.tok', null); try { localStorage.removeItem('efleet.h'); } catch (e) {} $('#app').hidden = true; $('#login').hidden = false;   // saved copies stay (per person) so the next sign-in opens at once
+  WARM++; CACHE.clear(); TOKEN = ''; store.set('efleet.tok', null); try { localStorage.removeItem('efleet.h'); } catch (e) {} $('#app').hidden = true; $('#login').hidden = false; GMAP.mount($('#login')); loginIn(); topColor();   // saved copies stay (per person) so the next sign-in opens at once
   if (LS.mode === 'code') LS.mode = 'office';
   Promise.resolve(drawLogin()).then(efReady, efReady);
 }
 function fitLogin() {   // the sign-in card always fits the screen: when it is taller than the space, it is scaled down (not below 55%)
-  const L = $('#login'), c = L && L.querySelector('.lcard');
-  if (!c || L.hidden) return;
-  const cs = getComputedStyle(L), avail = L.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+  const L = $('#login'), c = L && L.querySelector('.lcard'), B = $('#lBody');
+  if (!c || L.hidden || (B.classList.contains('gl') && B.style.height !== 'auto')) return;   // (while the card glides to a new height, its size is already worked out: see lSwap)
+  lFade();
+  const P = $('#lPanel'), cs = getComputedStyle(P), avail = P.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
   const ae = document.activeElement;
   if (ae && c.contains(ae) && /^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName) && fitLogin.avail && avail < fitLogin.avail) return;   // phone keyboard open: keep the size
   const was = c.style.getPropertyValue('--z');
@@ -2688,9 +2872,9 @@ function fitLogin() {   // the sign-in card always fits the screen: when it is t
   document.addEventListener('focusout', () => setTimeout(later, 250));
   try { new ResizeObserver(later).observe(document.querySelector('#login .lcard')); } catch (e) {}
 })();
-async function drawLogin(quiet) {
+async function drawLogin(quiet, dir) {   // dir: 1 a step further, -1 a step back (see lSwap)
   $$('#lTabs [data-lt]').forEach(b => b.classList.toggle('on', b.dataset.lt === LS.tab));
-  $('#lTabs').hidden = LS.mode === 'mail' || LS.mode === 'trial';
+  $('#lTabs').hidden = LS.mode === 'mail' || LS.mode === 'trial'; $('#lTabs').dataset.on = LS.tab;
   const el = $('#lBody');
   if (!DIR) dirCached();
   if (!DIR) {
@@ -2698,62 +2882,913 @@ async function drawLogin(quiet) {
     try { await loadDir(); } catch (e) { el.innerHTML = `<div class="lnote"><i class="ti ti-alert-triangle"></i><div>${esc(e.message)}<br><button class="btn sm" id="lRetry">Try again</button></div></div>`; $('#lRetry').onclick = () => drawLogin(); return; }
   }
   lLinks();
-  if (!quiet) { el.style.animation = 'none'; void el.offsetWidth; el.style.animation = ''; }
-  if (LS.mode === 'mail') return drawMail(el);
-  if (LS.mode === 'trial') return drawTrial(el);
-  if (LS.tab === 'reg') return drawReg(el);
-  drawIn(el);
+  const draw = () => { if (LS.mode === 'mail') drawMail(el); else if (LS.mode === 'trial') drawTrial(el); else if (LS.tab === 'reg') drawReg(el); else drawIn(el); };
+  if (quiet || el.querySelector('.lspin')) { draw(); fitLogin(); } else lSwap(draw, dir || 1);
 }
-$$('#lTabs [data-lt]').forEach(b => b.onclick = () => { LS.tab = b.dataset.lt; lErr(); drawLogin(); });
+$$('#lTabs [data-lt]').forEach(b => b.onclick = () => { if (LS.tab === b.dataset.lt) return; LS.tab = b.dataset.lt; lErr(); drawLogin(false, LS.tab === 'reg' ? 1 : -1); });
 function lLinks() {   // BOE e-mail sign-in and, during the trial phase, the admin sign-in
   const alt = LS.mode === 'mail' || LS.mode === 'trial';
   $('#lBoe').innerHTML = alt ? '<i class="ti ti-arrow-left"></i>Back to office sign-in' : '<i class="ti ti-shield-check"></i>BOE · sign in by e-mail';
   $('#lTrial').hidden = alt || !(DIR && DIR.trial);
 }
-function lMode(m) { LS.mode = m; LS.sent = false; lErr(); drawLogin(); }
+function lMode(m) { LS.mode = m; LS.sent = false; lErr(); drawLogin(false, m === 'office' ? -1 : 1); }
 $('#lBoe').onclick = () => lMode(LS.mode === 'mail' || LS.mode === 'trial' ? 'office' : 'mail');
 $('#lTrial').onclick = () => lMode('trial');
 
-/* shared pieces: search, region buttons, office list */
-function officePicker(S, mode) {
-  const q = S.q.trim().toLowerCase();
-  let h = `<input class="inp" id="pQ" placeholder="Search any office" value="${esc(S.q)}" autocomplete="off">`;
-  const row = u => `<button class="li ${S.unit && uKey(S.unit) === uKey(u) ? 'sel' : ''}" data-u="${esc(uKey(u))}"><span class="ic ${u.cat === 'District Engineering Office' ? 'dk' : ''}"><i class="ti ti-${u.fleet ? 'truck' : u.cat === 'Regional Office' ? 'building-community' : 'building'}"></i></span>
-     <span class="grow"><b>${esc(u.name)}</b></span>${uPill(u.status)}</button>`;
-  if (q) {
-    const hits = DIR.units.filter(u => (u.name + ' ' + u.full + ' ' + u.region + ' ' + regName(u.region)).toLowerCase().indexOf(q) >= 0).slice(0, 40);
-    h += `<div class="lbl">${hits.length ? hits.length + ' office' + (hits.length > 1 ? 's' : '') + ' found' : 'No office matches'}</div><div class="ulist">${hits.map(row).join('')}</div>`;
-  } else if (!S.region) {
-    h += `<div class="lbl">Choose your region</div><div class="rgrid">${DIR.regions.map(r => {
-      const us = DIR.units.filter(u => u.region === r.code), n = us.filter(u => u.status === 'Registered').length;
-      return `<button class="rgb ${r.code === 'CO' ? 'co' : ''}" data-r="${r.code}" title="${esc(r.name)}"><b class="${r.code.length > 5 ? 'sm' : ''}">${esc(r.code)}</b><small>${n}/${us.length}</small></button>`; }).join('')}</div>`;
-  } else {
-    const us = DIR.units.filter(u => u.region === S.region).sort((a, b) => (a.cat === 'Regional Office' ? 0 : 1) - (b.cat === 'Regional Office' ? 0 : 1) || (a.name < b.name ? -1 : 1));
-    const n = us.filter(u => u.status === 'Registered').length;
-    h += `<div class="rban"><span class="cd">${esc(S.region)}</span><span class="grow"><b>${esc(regName(S.region))}</b><small>${us.length} office${us.length > 1 ? 's' : ''} · ${n} registered</small></span><button id="pAll"><i class="ti ti-arrow-left"></i>All regions</button></div>
-      <div class="ulist">${us.map(row).join('')}</div>`;
+/* the small outline of every DEO and region, for the icon beside an office: fitted into 64 by 64, two letters a point, a dot between pieces (from the sign-in map's own lines) */
+const SHAPES = {"deo":{"NCR-LAS-PINAS-MUNTINLUPA-DEO":"f0fyexdvetbrbqYlYjWfUeTZOWMTNPLKMJMHNHNGRAXCWEbJbPfQjYpVrWtUtRvQvJ0KyPzUxZydxpyv0yw4v4u2r4o4m7h_d-d2","NCR-MALABON-NAVOTAS-DEO":"q6o6n5l6l5i7i6g5cycxbvcuRhNYANFIGFIEOKOLQMaVhQnZneqctcufwfxh1j8e_h_i8j3nzpwnsopqlpmtltnvlxmyk0n0n3q4","NCR-METRO-MANILA-1ST-DEO":"bWaafZiaiWjXkWfRfOhKjJiHkElCmDpAqBsBtDuCwCxFvKvMuLsMrLpMoPoQnRqZoZoapapdnelimlpnnuntlvjzezb-X_X1U0QsUqVpXoXqYqZobrbqdqbpdmcmdjYgThOdRZPWQTSTUVYUYVaV","NCR-METRO-MANILA-2ND-DEO":"NoNmOmPiRiPmRmSiMfObOWUVTUWUXWWbXbXdWfXgYfaefihglgrjqrrtq4p4o7m9l8f_b3Y2YxSsUqOoOm.WIeAlFtFzJyMzNxRzTxTwVuQtTqTrRoRnTlUkTfWcVcSaRbOYM","NCR-METRO-MANILA-3RD-DEO":"_L_M6O5Q2UzUqUpWlXlYjZkaiahcgcgfhghjkmjobwY6Y7X6U7T6U7P7O4N4O2NyPzTxUybuZsWvQrOtOqLlKlJkBaAWDXEWGVGXIXMcPaQbSaUaVaTWUWXOaObPePeOkMkJjIkIlFpErFvFyGyHzHzI1H2I6I6K8K9J_K","NCR-NORTH-MANILA-DEO":"PPROSQdPdMeNeOgOgNhMjMjOmPkX9r_u-w7z4z2y3wwsttqtnwlxgwetctZuMtCuBrKpFkEjFiLqOqOpMpOoMnOnOmMlOlMkOkOjMjNiMhNgLgLcMbKaJVMVOWNTDUAQMRPO","NCR-QUEZON-CITY-1ST-DEO":"I_E7F3E2IsKpQjRhPeObNaNXOXPVRUTTSRWQXOhOkPoKoHqHuGuFwGyFzC2B7A3E4G2I1M1O2P1T2U5T6V4W3b1a0b1fygykxnuqsqspponnmqmoinjsgtatbuavcxawayO5","NCR-QUEZON-CITY-2ND-DEO":"M0AqKhdVdShTeRgPeOeNoNsLrIsCvCvExExH0C2D3F9F9H_I-M8J5N3T2T2U3W3Y0azcxfwivjwovpyqyu4y515243200008y9y7u6k9l3l1kygzfwcwbwXyXwStQuOtNvNx","NCR-SOUTH-MANILA-DEO":"aZWPTMRMRKPMQKPJOLPJOINKOINHLKNGMFMDLDLEJIFFGDKBOBOATBWAXAZDdEfDiAkBnAtDsFtGwFzDuLuMiYjckephpmqmqnrnrsxs68y9v_s-o5k6k8j7k5j1i1jzireresWtVlYkVb","CAR-ABRA-DEO":"PORNYLbGfFiBkBoCqAuCwK0K1L3S3W2X2a2c4e3g0h0ivlusqzo7n8c_Y-X7X3U2S0PzMxPqQlKlImHjJhJb","CAR-APAYAO-1ST-DEO":"FaGZIZLYNVMUSUdAjAlMpMrPpWygxlts1u4x6548z-x9s9s8q6o6k_h-e7c8b7Z7Y6Y0VpSoNoLe","CAR-APAYAO-2ND-DEO":"-l9s7u7244x1s_n6pznwjwhkakP4K4K5I8G-D9E8C6D2CyHoChBdESEOFJKJMFOEOCQBUATFWAcBcCiFiMkNoRsR1W2Y9a8c8f9f-i","CAR-BAGUIO-CITY-DEO":"7J9f_n936326v6q0SyRuOrOjSjThRdKbFQAIBFXFaGjGlHsHwJ2I","CAR-BENGUET-1ST-DEO":"4R3X4g2hyuwuvwtwp9Y_Q6L5L3JxJtIsIqHqHpFnCmFhFXITLSRSSWXZZbcdhbgahZeYkUoPrIrCyC4A9L6M.YpZpZmZhOgQkSlRlRoWoXp","CAR-BENGUET-2ND-DEO":"OzGyHwGvKnNiOiSZQYQMTMVHbCjClAmAqBrDtExDyDzL4O5U4fxhqhqnpomwi1c5f7e7e9a_Y-W9U6Q5P3","CAR-IFUGAO-1ST-DEO":"ZUZRcPiPnT0V1Y3Z1d2g3h7g7k_n9p9r8t6t5u6x5y4w1zyys1o0n1j0f2a2V5N_M_I-G7CyAtBgAaDYFSIOMEPBTBXATRWV","CAR-IFUGAO-2ND-DEO":"uqrrotltlwjxkyj0gyfvdvcvbscpboamPkMhKhHhEjElCmAjDVOTQUZUoMtM1L_L_Q-T_f8j7j5n0o","CAR-LOWER-KALINGA-DEO":"3k1pzpwtvyqwhxd1Y3W4T2S4P4O8L-F_C8E5E3G1HwKsLoMnKkLhNePePbSWWTWRSOSKUIUEaFcGiDkAkCmEoCpDoEqFqKrMxN1Q3R4P5Q9X9a7h4h","CAR-MOUNTAIN-PROVINCE-1ST-DEO":"KwKiIbJVOONLUJZJcFcAiBtBzD1F3P3Uzbycumqnomlph0e3c9a_W9U6TzSyO0Mz","CAR-MOUNTAIN-PROVINCE-2ND-DEO":"_n2nuopnavKvAyBxEpIiJfHYLbQcUbaZbVeVfTiVkUpRsO2N8R9Z-a","CAR-UPPER-KALINGA-DEO":"umsnrsown1l3l5j8m_g-e9a4V2H1NnRjSfRYZTaRfQgMcJdHcCfAgBjBjDmCnDsGtGxA1B2C0K0O3R4T0Vxawduesgsk","I-ILOCOS-NORTE-1ST-DEO":"ymyozs1v0ws2n4m5j5i4e5Z3U_T_R7M5M3K4H4HyLtQiPaMRSMULYNgNkJjFkDpBqArAsDtDtExJ2K4I4J1Z1d","I-ILOCOS-NORTE-2ND-DEO":"GXFVKPNQPOPRTRUTVTVUXXZXaUeOjQoPpRsQtPvPyN8G_K6V7a6d8g5l4mzkvlpqjtezU2R5N1LuItArAqEnFjIgIfFc","I-ILOCOS-SUR-1ST-DEO":"P6N3PsRpSlQkPkPjQiRkTkZgZcccbYXXaVXUXSXQaQcOcNfOfMeLeKdJdGeEdApDrFtNyTtbppmtk0k5k6e3Z4Y6X_V_","I-ILOCOS-SUR-2ND-DEO":"juhwgzezf6c_a7c5a3b2a2a1YzZuUvStUqVmTaRZTXTQVPVLUITESDSAUAXBWDWGZFeFdKbOcSgSkWkalcpdtcudrgqjstptou","I-LA-UNION-1ST-DEO":"hugwf2e1c8a_W_L7K3J3H1H0K3M2OzMxNwRrShRfRcPVRPXLcHcDeAgDiEnBsDvAwDvGwHuLuOvQxQzSzTxVxWyV0XzYzZ1Z1a0c2e1izj0m4p4s0ywwtxqwnxkx","I-LA-UNION-2ND-DEO":"V0UwVrSlTiTaSXQXQVSQSLYNbNdLeGfGgAjClCnCqDsCvDsJsPoQlVmamgimmmopnrprptquqys4r-f_c4Y1X3","I-PANGASINAN-1ST-DEO":"wyyzz8x9u8q4o4m9j_h-g_g-c_a-d8d6XuTvSyQxOyMuPoNlOjNePdOYNYOTQQOPPJQGTDXEXCaAcAdBeBfGdKePkSjTmVoYpXpWqWrXyawbxcvexhwjyjwlvlunrpvs.lFmGmHoJmMoPoRmShMfKeLeJgIhGiHjF","I-PANGASINAN-2ND-DEO":"qiunsnpmonmtpupwmym1j4h8c9b_RuQpNoMfKfJcJYFVITJRKRMPPSRSURZShPmMrGtEsAxAzHzN4O3P1T2U4T4V6W5X2WzXzUwRqUoToSmSiViZafagcecgbhfkfojmknnlnj","I-PANGASINAN-3RD-DEO":"R2O_B9B5C4D5E5C2D0IyJxKxJtGoGlFlFhIgMhOfLfLcJdHbJWLWFVEVFTENDNEMBEHEIAJAYHqF0J2O4Q6X8c8f-k8s4u3w4y22120305x8v5n1n0l0g3W5UzSz","I-PANGASINAN-4TH-DEO":"MkKhEeGcGYFZFaCaCYJVJUKSRORLQHYDYCaCbBcEeDfEqAvGvIwKvLxLwPxQyV2c3i2h0i0jtltovsttstssrtqy918334s_p8l5j6e4e1a0ZzbudmemgohnjomngfceZgZkWlWnVoUoSmPnOpLqLpNm","II-BATANES-DEO":"UQSMUJVIYBaAdDbGcIaJZN.i1g1gzhvjumrlopmsntposlunymzlzk1.a_Y9Z1c2d5d8b8.V7U6U3V3W4","II-CAGAYAN-1ST-DEO":"R2M3I7F6HxIyKxKwHwGtIpKlBkCjFiFeHbHXGWDXAWDOHRJQdYgYlWsQtOuPvOuLwE2D3E5K-P_U8b5g2hzlynztzw00x3y5w7x8Y8X7X3","II-CAGAYAN-2ND-DEO":"NjOeTcVdjlhplplskviwmwk0k1m1l2j8k_i_f9d9c8a7b3a1byezfygoZlWkWhUgTgRhSgQgOj.hGdEbBdAgBhAiF.tWsUuTtSuQxPyR.XOVMWIXL","II-CAGAYAN-3RD-DEO":"itYwTwQrPsLpHoFiDiChAbCZEZKeMfOeNYOTSUVRaPiQiVjV-V8W8Y9c_f-h-i-n_p0qot","II-ISABELA-1ST-DEO":"xbzbzc3c6b7e6e7f8e7d8d_i9i8q9s6v1tjzb2a0V0SwPwLtLsOsOoLnLoGoDaAYAVCQKPPNVNgKqJ","II-ISABELA-2ND-DEO":"S6S0TwSeQdQUOTPNSJUJXAaAaDeGfMjXjdrdscvcwewfxfwjtkulsksmmomqsuuyryrxnzn3q4q8o_k_i8i4g4c8X-V-V9S7T6","II-ISABELA-3RD-DEO":"7e0ewdtnsorsnvjqeofldhYeWaRZQXUWTUQTQSTRWTYTbWeWfXzQ2S5Q6R-Q_S-W7Z.OnMmIlInGnGoDoBmAjEiHeHbJcLbNZOZPdMfUhViVjXkbickanUnUqRp","II-ISABELA-4TH-DEO":"3T_U9X9Z1pxrmpXwNjEiDdCcAbBbBaDaHYJdNcOaRaTbXeZeacfbhaiZhXdZbYaWSVVSXSYPbPcPeTiWkajdofsjyc1S","II-NUEVA-VIZCAYA-DEO":"TSVRYSZRdSiQmQoOpPqOqLqKtKtHvEwCyDyB1C3F2G3K4R_S-U7U5W3k0kzm2sxvuyqzmwhwgxcyc0a1Z9U9T7M-M9J8K9I-F7C6B1EuGsGoDnBmAcHWMT","II-NUEVA-VIZCAYA-2ND-DEO":"rdsftgthphqiwour1x3y31s7q_jzinimYiMkJgEeGWKVNMMHOAQARCUCUIXJXLUQVTYUeThUiQlNoNqPsOwL2N1Q4T7T6Uxe","II-QUIRINO-DEO":"8M_NyeT7P9F1HyGwFwEvBsAqEqFpDoCmGnJmMiPhUbQaNXOUKTISGOJNKFLERCWDZHaHmXxS","III-AURORA-DEO":"P_N3PxOuQrMfNdUaTYjLrAzBxDyFzEyGwJyJxMsQqTpUvLtKsNoQeSXZXfafbhZjZkVpUtSvRvQwR2","III-BATAAN-1ST-DEO":"ARCPGQIOLOOOOPPOTQZPaQbNeLfMfOhOiKjLlLmNrPrQtQsOoLnHnCsCsEwLyK0L3T-X-Y_a_d9e7c7a6b9f9p_s9u8z-5775647z7w9p8m9l8g7U7S3WwYuQtOuMtIkGkHgEbBcBaAYCV","III-BATAAN-2ND-DEO":"0P2T3k7t6x8y7091-8492-z_v-u8n7l5VzXxVuSqRmSgQbRXMVKSBCNCSDUEXDeEhCmCnBpCsAvBxDuFwExJ","III-BATAAN-3RD-DEO":"b5a4b3Z1azZxbwbtasbrZmYlWmVkUkSlRjQkOhMgKdKZKYLXNXPWOVQVXSaWfWcahijkjqltlwx01z05x9u-s-s9q-p9o8m9n_m_k-i8g7f8f7b6.mElGnJnKjIiJhIgKZJUKVIdFdDfBlAmC","III-BULACAN-1ST-DEO":"uzt0t2r2r8o_n-n9i7e4f0cyd1b1X2V1S1QzP0N1L0KyIzI0AyDpCmDlFgKeHdIZJYIWJSLSRTdMiLhJiInHnFoFmBpArAsDsIvL2M3O2T3V9T-U_X_Z9Z7b6b5f2i1n0n0r2t3v3x0xyzxyv0","III-BULACAN-2ND-DEO":"doXnWmTmSpQqNqLtMuJvHtEtIzH0DwBxAqCqCpDpFnFoJmJlGhIcKaLXOVOSNRJSIRJNNOPMRMROTQTTVRWSVRTSTQRORMSLUNXMXNaObReRfPjQlRlTnU_T-ezfueugmgkjij","III-BULACAN-3RD-DEO":"XzXyUzTxSyQyNzExCwAoDpDnGmBiCgGgIZEWDTFSGQFOJMNMQJZGoGrNyQ6Q7c_t-0-5n5k4l2j1f1e2b3a0","III-NUEVA-ECIJA-1ST-DEO":"ezd3V8U_P-Q7P6P3NyPsLsHoFjEbPYTbVdXbWaYZZUcTdPZCdBjBkAoArCuCyEzG0S7g2j2mwntrqrmqlsixhw.sTsXuXuYtZsatcvazc1byZvYvWsV","III-NUEVA-ECIJA-2ND-DEO":"7n9s7u56z6u4s0ozhzc1Y3W3R5P8N9K6E4EzA0AyBzBwCuAtArCmGmInIjMiNgOgSdTZbTdOiPmPoLwJwG2C_e9l8n","III-PAMPANGA-1ST-DEO":"X-T_R7P6Q1RyQxQvRtTtTrRrSqRpSmUmUkRjQgNfLbMaIYIVMWMTPRQRSNRMSLQMPLWIYKbIcEeEdDfBiAiGkHqIrLtMwKyH1G1LzM0O3Q3T2XyXxZ1dzdzfwexgvgwjvkslsnpnirdrcydybzZ3Z5","III-PAMPANGA-2ND-DEO":"tPtRoQoUtWrYucyezi0i2j3l0mzp0rzs1s1u0uxxxzz1y4y6w_u9u7r8r-q8n8m8j7h2f2dybxcvcuYtWmUmSkSaQUJPILKGPESDWAWIZJiJkLmKqMrNrO","III-PAMPANGA-3RD-DEO":"9N-N-S_S9U-X8X7b1gxetfqhohmimjpiqjolpmosnulsgvhwgwgydwdvbuWrUsQqEqApAdIbMYRYUWVSXRdPdRfQhRjQpRuNxP2Q3O","III-TARLAC-DEO":"0W1Y5c-c_e9g7k8m3n6r2w1zzyu0m0gxI-A4DnGhLfJcLaQZRVVSVQXOcNgRmNpMtBvCyQ","III-TARLAC-2ND-DEO":"sYxWzX0U4P1K7J9O9T_V_X9b9d8f8h-j9l9p8o4p4q2qzovqnqlrktiufvYyV0P2LuFnAkbWiY","III-ZAMBALES-1ST-DEO":"izf2i_g-f9d8f6d7d5c3ctaiTZUYUWWWXVWSWRURUOVKSIUHTEYEaAbAdChDiGnPlRjUicogrjtnsptrlriwgygz","III-ZAMBALES-2ND-DEO":"YsWpWnRnRqSsTzR1O9M_L9J_FnDiJaFaEWGUGTLRNOMNSAtAzF2K2W4Y6Y8f5f4h2gzjzloqntpwozqzs2r4m6i9e8f9d_d-Y9Y7a6d5d3a2b1bzc1e0f1hyfweybwbs","IV-A-BATANGAS-1ST-DEO":"LpKnKlJkIiKkLjMhKdLdKbLaLXKRLQKPJPHOHMJLJKHKHJGIGHJHGEGDHCGCHAPCQGWIUJUKVMXOZMaNeNePiRlRoTpYqZqayewhxoxqyszq1t5s5t4xyzxvtthpboZpYpWqVuYzY0X1QzP0S8Q_L6M4K1L0KwLt","IV-A-BATANGAS-2ND-DEO":"pqdtcsYranalbibfXbTZQaKjHlFhJcLcMZIUKTKQSPTQSSYRZPbTgSgWfYkYpdphshsivhzi0k0f3f2k4k-j_n_p2wzwwstsrq.JsBpAlBnGpMpOrNr","IV-A-BATANGAS-3RD-DEO":"g1e4W5Y2Q2Q1S0TzUuRuPvNsMuKsLqJlJiLeCZCXAWGRIRJTUPWMaLgGoGuI3J6N7b_h9i5h2a1b1dxgwgwfsjtlsoroqlmlmgodmbiakViRbQZSVRTSSUQUPVRYSdRhSiQmQpRqWtWxXzaxcxcwewfrfpjolsi0i1.VbUZVYXabYccbgVjUg","IV-A-BATANGAS-4TH-DEO":"AdCcCbFUDQEOJNKQLQMOLLNJPHPJQIVDXJbKdJeKcSdWiZhatcwbzf2g3f6i8i8j9k6n5s6w8y72-1_3_43805u8v5t0m3k2l1kwhxi2fzbzX0XzUyUuOoIoJlIjJgHgCh","IV-A-CAVITE-DEO":"e9a3X1WvUrYqardqcqbnYnVjVgUfUcSaPZYSbNeLhBkAmAkBjEgGhIlHmFpLqLqNuSuTvWwXpXoYmYoholnlmqpwp0r3s9n_m9j6i7","IV-A-CAVITE-2ND-DEO":"OkLkIiHiFeBdBWEUFUGTGUITJTLTOSPSROXLZJbJeMdMePeSlYlZiZhZdZfdgjjllpopqornus8n_n-q6s3s1wrzpxnyi2ixevbvXtWqSqRpPrMpLl","IV-A-CAVITE-3RD-DEO":"ncobrcsbtcqhphnmmqqootpwnxmyi6j7Y_X4V1VwSqTlUlThUgTeSWUWVUdUbUaRbPWKXIVITFSDaAaCaFdIiShWjXhahdmana","IV-A-LAGUNA-1ST-DEO":"wlxlxoswtxs0o0mzkzk2j2j3j7g_a0Z0ZzWxWuUuUwSxSvQvPsOrQpVlWjXjXlalYkYjakahZgZeehfdebbYZZXYVdTfRcSbRRSRTQRORNTKTJWGbGaFbDaBcAfFfHlIlKnMkPpYuk","IV-A-LAGUNA-2ND-DEO":"DGGDJBKCLAOCNDOESFTHXKaQiZkemenjmjmmlnmppqqpsrtqvpxmzo2o4n8n-r9t-u9w14x6t_r-p3m0dybyTvHwFvDvCuGlIjLjJgLaHcIXKUKSLSOMPLOKMMJLILIKGJBNBK","IV-A-LAGUNA-3RD-DEO":"UJYCcAgHjIkLnJoFrFsGsMuMxPySzR4c-i_m8oxowssvpvmxf0d2b6X7T9P9N-I_J6E2CxAjCkGeKdTUUSTQUOTK","IV-A-QUEZON-1ST-DEO":"cabcbfephshvjwh0m4l6g6d9Z_V5X3X0b0bzbydubuXlZkYiViTdSdSaOYPJRFSAVBXIcSbThadb.oQnPlOnJoJsIxLxNvLuMvPtQtRwUwZsdqdqYrZrY.mtnumwlu","IV-A-QUEZON-2ND-DEO":"FnAlAhBcGbIbNZQVaQbOhOlRrbsfxcybzb0Z3Z6c6e_i5k2k0nzmspksexdxewcwZtYuVtSqPrNqKqJpFp","IV-A-QUEZON-3RD-DEO":"ySyUwUwWxZxa0e0f6j5k2g1h4j8r9u91-2_54918x3y1y0yzywwrrmqjlgmgkeifighdcecaVRTQSRQPNPMNIMFJEJBHBFAFADBCEDEEFHHGPISOTMWMYOYQcPjVnVnTpQpOtPwS","IV-A-QUEZON-4TH-DEO":"GbJcLaRfajgkhifhefkhkfldkekcfadXiTiRjRiYlXkalbpbsW_eyhxhvjsjrivowrppnsoukufpcqanYnXoVkNjMgKfIiEgDhEjDjAfBd.YbTYPUQRbaeece.IjGlGkHiIi","IV-A-RIZAL-1ST-DEO":"YhXiWfTfThRhSdRbSZSYSXRUSSVRVPXRcNfOgMgKjIlDkBjAsBtDuNtQtUsVrTqUoSlTkSkTnXhYdbddffegfifkhkgsgvftgsereqcocm.hwi6k8j_g3","IV-A-RIZAL-2ND-DEO":"m0nwlrjqiogpfmdncmbqZqZwZnYnYiWhadfccZcYgXjakZkWlTkKjJbIcJdLbPZRYUWTQWPTNSNQOQOOPPPNOMOKQHMIQESETBZCZAmAmEmFnKmMrQuRvTuWvYyYybzcyczfygzhuhrjporrrspsp2r5o6k_j-j6l5.c8a7axbyc4e4d6c6","MIMAROPA-MARINDUQUE-DEO":"XFYFZHbGfIiIiGkGkEoHpJnJoKqJsOpOrQuQwO0Q4V2W2Z0XzXzZ2c3e6f5g8i4j3nuttwqyqzs1r4q8n_k_g9c7a2MwJpFnFlGdDUIPJLKKKJNHMDLCNAPCODQDSGVI.zLzMtLuI.3Y7c7e5c4d3a.0G4G5J2H1I","MIMAROPA-MINDORO-OCCIDENTAL-DEO":"ntnskrjhgbdYaYaXZWYRXRVSVTUSSQTOWNjPnOoRkWwd1e1s031_z-w-v8w7t5p0qx.PCRFQGRGRHQGKDKBMA.RCSBTDRD","MIMAROPA-MINDORO-ORIENTAL-DEO":"RPWTZScTfShRmWqZwgyi1j2m1o1p4q6p9q_s8w6w5u2vzyy1x2p2l1lwbtRnAeHSHLKKOLOJPJPKNLOOPO.xmwjvitjsismqsusxo","MIMAROPA-PALAWAN-1ST-DEO":"Q6N3O2N2O1Q1RyS1T0VyUxVxXvXsVrVpUoVnUmVmWpasapYoYmWlWkXjXlYkXiZjZgZfZcbZcbdcbhdkblbocpepdtftfuhyd2a1X3T_S_S8.pJoJmElEmAtGuFvEvFxGyHyJwJtIrKqJ.nSnRpPoOnQlMmKoLpLoMqNqOrPqQqR.jxluovpwoymxnyk0izixiw.hYhXiYlXlWlXka.wMvNuLvKwK.eifiekdj","MIMAROPA-PALAWAN-2ND-DEO":"hQhOmKpKpLqLuHuFwFwDzA1F4E5F4G7I1NuPtSpYlagfcgagZhZiYmUmNsPiSeVdXYcUcSeRgS.H_E6F6E4G2I1J7.QxPwQtRsTtSw.MvMuOtPt.H1G0HzI1","MIMAROPA-PALAWAN-3RD-DEO":"Z0W4U7U9S_N6P5N3H6ExHuIqKqMpOmSjWeYcZbYabYcVbUgRhNjNjPhPjQjSlSmNlMlHnIoGqHtHtDuDtBuCvBvA7M5StVpVmYkXiYhejgimglgieiemgmgoioiphp","MIMAROPA-ROMBLON-DEO":"EvGvIsFqEqEoCoBnBoAlBjCfDeFeHbIWHSGQGOKMMMQITITLRLQMSPSTPWOhNlKtMwLxKwIzI3G0GyDyEs.pasXuWwWzW7X_e9l5p4n0myhrfqd.eNfRhShWfYcXbTcSbQcPdMeM","MIMAROPA-SOUTHERN-MINDORO-DEO":"mJnMlPmSlYpdrjpkmoiqjshvhyj1f0g6f5e6d3c3b5Y5V_UxXdVHfIgIgFjDmCnDoDqAqCmG","V-ALBAY-1ST-DEO":"XyPrPqJoHhGhEfGdHWGSALAGJFNKWNebefffhmknnpnqsttvtytzv0uwxwyz1113y3o1k6.0i2j3k4j5k7k7l_m-p7q6s4u4v81614222111y0zyvxvyuyo0oxlxkwjxi.kZpbqbtcufyfxgwjqfmc","V-ALBAY-2ND-DEO":"dpYrUuStRqPpHsGrJpJnDkAlEgIXMUUZTfWiUkTkTlUmTnWpYoalbidiefhfihjhiogp.oRoUrRsRtUvTuSzTzUwUxWsYpXpWlWiSjSiRlRnS.2W9Y-a_c1bwZ","V-ALBAY-3RD-DEO":"j7g-c7b4U1O2N4G7ByCuBrBlFhEeHdHcCTASFOLLOMPLQJOGSGTHTFaBhChFiFmDqDtBwDyK3L3M_T5Yzmssrvwu6x7y6114w5u3","V-CAMARINES-NORTE-DEO":"vRwRyP0Q2S1T2U3T4U8U-b9e-e_l9n5v2yRjPnJsCtAsBoFnGlEiEdFdFfGfGdFbGbHbJcHYJTKUNTNROSPQSPTNVPWOYQZPXNaNiQhSjTkTlRlSlUnRoToSrUpOrNtNuP","V-CAMARINES-NORTE-SUB-DEO":"p5hzdzcwZwavYtTrKlOhSXVUUQVMTMULUJVISBTAUAbIbLaLfMhQjSkSpYpZrXsZuZudsesjwpzq0szu14x5w9w_.vVxVxZ.dHdJeLcKcH","V-CAMARINES-SUR-1ST-DEO":"AUaNhRlSnUmVoVpXsX4g3i2n-s_w6uzpwriyfsYnWnYmWmVkRiQjPiOiOjLiKgLeJcKbGZCZBWCV","V-CAMARINES-SUR-2ND-DEO":"6g9i_p5s6u1x533411xyvyuxmuirhsbpYpUlQkPiMhMgFaEYAXDXGSJTLSVLaKdHmNqPrQsQnVlVlWnYrXpcvbybyc1d4c9c8f","V-CAMARINES-SUR-3RD-DEO":"4z5y2x0yyxu0tyqyp0l0g2f0dtarcqcododmYmTnQmQkNkIlFmHfCgAeAdDdGZJYJScRdRdQiOlJnNnPpQrPtRwVzY0fzf3g4k-p_r-s_v8y","V-CAMARINES-SUR-4TH-DEO":"mnkoemcqawbya0a1d1f4X4X3S2SyPwOuMtMqKmGlFiIhIfFYIUJRGVCSASAPCPCNEMCJEJHLIJKJKIJHJGLILKMMKMKOLONMQQPURWTVTSVTWWYVZWbVeXfXfYmZoZoWpWoUqVsa0f2e4g8h9k_m_n8m7n2mzpwq.mUjWgWfVfThTjTkRkSlS.zYxVyRzR0Y","V-CAMARINES-SUR-5TH-DEO":"-h8l8m5o1oxqwpwmsmqlmmhpirhqdqepbnYnWsXvZuavP1O3IyHuDpCiDhCgBfEdAVFSFQLOLNQLULVKXKZLcJfKhIjJjKoIxKxNzM4N4S_a_c","V-CATANDUANES-DEO":"tUuWxXxYyX0Zza0bzc0dzf0h0iyizlymxqyrxszt0vwxwwtxt5q7p3i3e7f-c_X7W5T3P2O3N1O0LvSrWhWXXWYTWOWKWEXEYFaFeAfCkIjJlLmQoRqVrStS.qQpPpNtQsR","V-MASBATE-1ST-DEO":"POSTXUZVaahkfjdiYZTZRVPVQUOTNRLRMPLQKNEMCKBKCGAEDDEEDDFBGDICIDIEJENKMKOL.4q6p6s5s6t7w9z-494-5-7_7--313zzvxqwqvnwoxnxkyk1n3o.CDBCDBDC","V-MASBATE-2ND-DEO":"qNrQtStWwUxVxXzY0X2Y6ezk3p2q4q4v0wyvxwuwvutpojhjfkasXuT0Q2O5L7J-H_F9K1MqNrPrPpSoRkSkTjQgNjMhNdOcQZQURUSQRNPNOASCUCZFXGZLWMWPZMaMaJdHhInN","V-MASBATE-3RD-DEO":"4-3_1_tzmukuisdpWnToQnRmPkRgOdIaHYIXPVQTQQOQOOKISAXJYIXFZDcEfJhIhGkHmNtVwc1j1kxhwevewfvgxjxlyk0q3w2348.LuKtKqLq.eCgDgE","V-SORSOGON-DEO":"NXPYWVXXYXZacbfYlVpVrNuPvP0U4W6Z7Y8T_S9V9a5d4p5r5t2u0tyn0l2h1d0cuesercncmgkhkkijhmenblaoYpXnYmWmXlUkUnTmThRiQmOkLjHfEfAbGX.swjyirlnkmporp.fphrgreq","V-SORSOGON-2ND-DEO":"p2p4n5o6o8n9i_c9X4W0U1TzPxMpMlWkVdTaWbXXbXdZffhhlgmdlblSlOqJrEtAyBzHuJtLuNtRsRsSqTsVtVuVtXvZubvfsotsstswozo1.QXQWRWSYRY","VI-AKLAN-DEO":"rwq0n4j7e7d4e2e0czcwZtZqboZlaiaecZbUNOIOEQDTATDPEIJGKEVNbOfPgPhQiRjRoVvWwZyc4h3i0gydxdweyhyi0h2i3k3l1k0k1m3l4i_l_n7n7r3r2twswutx.1hxeyd","VI-ANTIQUE-DEO":"atboejdceZdXeVeQgPgGfEVDZAbAjDjEjGiIjNiQkUldqkqnoqnqnrlsjwfzd4c8d9a_Y9b0Zv","VI-CAPIZ-1ST-DEO":"HaHXIVEQCRBQAOBNFLGGSHWGXHWIcPcReQmVhYgagdfdhefgfhgijfkanboaua2V7T8R_Q9V8W7a3g2i3k3m1nvoprntmwo1i3g3d5XyPyPwLvKtKnGfHdGc","VI-CAPIZ-2ND-DEO":"ookpiqhucwYvSvMsE0BxAtBmAjEjJgNcOXQYTVTTaTbSfSfOiNjNjMlPpPqNpLqLsNvNyQxRxVxWzbzf2i6i9k_m9p_q9u3w3u2rqtnq","VI-GUIMARAS-DEO":"uputrwrynzn3l4k5g5f6d6c4e5e4d2b3W-S_Q9R8P6O1PzM0MzJxLtQsSrQoVmVlSnRjQiQfRcTbTZWXZUYQaQcRdQePhOiMhJiGoDoBqA0H1L0R2V1W1Zzdyhwkxl","VI-ILOILO-1ST-DEO":"8U_Z-c8c7d1dvfoflhggcjYjQqMqKrIuIxGyF2D2C4A3BpHdRVUUXKaIdIeHgJlLoTrTvVyU0S3S","VI-ILOILO-2ND-DEO":"b1cvgsdrdoanakYhShOfNbKZLYLUMSPURTSLRGSCVAbEiDkBnBoCrBtFtHsHsOqStWuYyczf1g1hzgsiposrtvsws0q2p5l-i_d9c_b8Z7a7Z4b3a2","VI-ILOILO-3RD-DEO":"rttuswquntmuk2h3h5e4e6f6e8d9c8d6b4a5Z9W8T-T_O5L1MwMsTrWmVkUkWhdfcbeYoUnQqMrJyA0DxJxIwIxJwKyLxMzL0MzQwTyUyXyYwZxbubtcugtitovowtuu.yyw1uxvwzv.wpxjykxo","VI-ILOILO-4TH-DEO":"rZuUyWzU3W2Z8c-e7g7i8j7k-k_o9n7p6o4o0rzpwnvrsrqupunumsfpbqZsZrVtRrNqIgGfGeDeAbBYAVDWETGRKRMUPTQVSVUYWZXYZccchhli","VI-ILOILO-6TH-DEO":"z0xzw0rzk_g-c6a6Y3W3V2RyOzMwLwMtLrMjMhBTMGWLeKkMrJtGsEuEvB2AzFxHvKxQvYuYrWpZpdoergtl3n5s7s8u7w-x705745z300","VI-ILOILO-CITY-DEO":"rAzF3G4I5M8O3Y4c7a-c-d-f_i9j-l6o8p7w4w5yz6o4n5k5W_H_A9D2G2H2J3L3K0LzMwRsSqQoQlOkNdLbPYWbWVbUdSbQcOfPiMmO","VII-BOHOL-1ST-DEO":"bzXxVtYlXlUhNiMfMaQSUPXLZKYIZHbHbFcGbHcIfFmDmBsAsCvFvIyK0K0M7Q5U2X1c0d0ewewfvkxqwsrup2.NzPzTwYzZ2P-I_G-H7E5.NMJQJLML.SIWKUMRLQJ.NPPPRROTMR","VII-BOHOL-2ND-DEO":"NWOUQRSSURVQdRePgQjUlTlRoToWqWxbzazZ0Z2c4e6j5k5i4i4l2k2lwolrnommlpjphtdwdvbvWrVrSqRrQoPpOrNsNvMvLuKvGtFrCqAkDkEiGaIZIaKaKZ._R8V9V-Y8Y7X5X4Y5a3b2a2X1W1V3V4T5T6V6T","VII-BOHOL-3RD-DEO":"_c_i8k3l1h0hwlsmrtntnviwfyayVxLzAyBsFrGqElFhIhJcLaNWOXPWPTQTRRTPUSVRXTYSeXfWfYjUlRoQoOpPnT6M7N6O6P5R9S8S8U3Y6Z9c","VII-CEBU-1ST-DEO":"0RxRsTqYjdekeqbrZqXrT5U9U_C5FzLtMmOlQhVXbQcNhHoHpFsDrCvBwA0B2J5K6N9N8P3S","VII-CEBU-2ND-DEO":"P6O4PwVxaichbfdbaacZdUgPjClAwEvNsOrQqUoVnalckjiogtdzZ2W8T_P-","VII-CEBU-3RD-DEO":"sQrUsVtVvXvatapelimnlnlojqgqdtW5V8T_N6R2SyWsWoXmdgfahZgVkQjOnJoHqGsAyCyEwLwRvR","VII-CEBU-4TH-DEO":"xVsbtctduevdzeyfznxt0ypxm3n5l7l_f9d8itkqkplnljlkkjigmcmYqbpZoXpWnRnOtIuEwExD1C0F2GyLyS.RSNUNRNQJJMGOAQCRETNXQXSUT.ZKaMZNYNYL.lNkPkN","VII-CEBU-5TH-DEO":"HtErFpDmBnAmBiDiEiGiGgGfGbHWIPJNIMKJLISIRMRQOTRiPjQkQlRmRrOyO0Q1O3L0KxJxIuHv.1fxfvezX4Z6c5e.vevgrhpjmjmhoepYsYua._P_Q9U5W5U8Q","VII-CEBU-6TH-DEO":"NUMQNCQARLULVPZSYUbUaWhdbgZfadZdXdZgYgagbiZkUoRnOqLoMkKiLdNc.Z4T9P7R3Q2N3M2NyPxQsekfkgokqnptktlrooqlvhxfze0f0f1d5b6Z6.0w1x1z02y4z4w_v_u9v8v6t5u9t-n9q5r5s3u2v0v2x2vz","VII-CEBU-7TH-DEO":"lAsGoNlbhgglfmhofsgueva-Z_V-T-XjagaabadZdWcSaSZRaNbLcPdOfFiDiC","VII-CEBU-CITY-DEO":"URVPaNdKkBqAxCyF0GzY0hzi0kylwpzryv0xw0v3r3o6o8m_g-e6b4YwYuXsRqQsMtNnLjLdPXRW","NIR-BACOLOD-CITY-DEO":"YxOxAuFrHmIkHiIeKbJbLbMXKWKVNWOXOObScVfXoWva8b_dvhmkgkfocsat","NIR-NEGROS-OCCIDENTAL-1ST-DEO":"hpgrdsbvW0Z1Y5Z6Y9Q7P2NzH2D1FwIrKsVoOnLmImGkAiAhCgCZAYATARBRBOKLOMUGbChDjEpHsIvH3J5L7K9L_P5S","NIR-NEGROS-OCCIDENTAL-2ND-DEO":"sfgyc_JvKtJsMqNmNgLXMRLONKRMYMcLdKdHeGgGgEhDmDvA1H1LzMzN2O2S","NIR-NEGROS-OCCIDENTAL-3RD-DEO":"uBvE9QkwX9X_W_R6Q1MzJtKpHoFpEoGmFlEmCkEhDcEaCXHRJJPIdJiHpA","NIR-NEGROS-OCCIDENTAL-4TH-DEO":"mtmvjwhxi1g2a4M2M1L1LyMxKoFiEZATFOKPMOPMPJSHhIfPiPmRoPtOuNyRzTyWzY_c6nurnr","NIR-NEGROS-OCCIDENTAL-5TH-DEO":"G4JwIvJrGpHoLkNgRfZWcUtD0A1E2E1G4G5H3J4J5L4O3P2R1Q1SyWwktourssttqwozh2d_T7R4.qzrzr0o4n3","NIR-NEGROS-ORIENTAL-1ST-DEO":"gChAoApCwEvIvNrVrYnimjkoiphritgwi5h9f-e_T3V1UzVzPwVpXheVlNlLiKkJkG","NIR-NEGROS-ORIENTAL-2ND-DEO":"2y306273786-2_15w5t4q4j5i4Z4TqNfOcMZKWJWHRKQKPGODOMEOGQFPDOCQAYEWFXIVLlWlXnZqbrcqeqcpbocmgnfrhtnypzrzt","NIR-NEGROS-ORIENTAL-3RD-DEO":"512505w9w8u8r7q9m-f6atZlYjRgIfAZAXMLTCYCYDWEXIYIaKbNaPgXljsjskyj7k8o_o-u","NIR-SIQUIJOR-DEO":"303101yzvys2r4n6i6e5b5Y1X1UyQvIoBkAhCgCcDbDZFZLbPbSYZZcYfTiTjRkOkHmFsFxK1W7a7c3c1e0j4p-p_t9x6z","VIII-BILIRAN-DEO":"VnSlSiOePcObLaKZPYRWaTcUhUpYtZzjyl1o2s7w726619w8v9v8u9r8p-p8n8n9l_h-g9d6d5a2YyXyUu.NENIJKFIDFFCHAKANB","VIII-EASTERN-SAMAR-DEO":"hJfLhMiOfSeVfZhagbecgciggggkhkhmjpiqovnxkzk3n3n1p2u-u_t_q8r7q6q5m7l5j5j7i8h6g6g7f6e8Z5W6WxZtVrVmTlTiViYgXZUQSQRISHTCVAYDYEbEcDcEfDgEjH","VIII-LEYTE-1ST-DEO":"x_v-u7n3m0l0ktjtepboWqWmTkQgOaQYTSTQQORNOLOJRHRFSBWCYBaEaAcAdDdFfCgEkBmEmGpGoIpKoKnMcRhXdZgbiajbkcjdlemfpeqgqjvktovrvxx1.mCpFoGlFlD","VIII-LEYTE-2ND-DEO":"gShVlZmdpbtdvexl2o4q4x141-z_x8v8i7g2e3e0cyZvateufrmpopponolnkjikiiejehZdVcZZZWXTNUKTKQLMJJJFHDICHAJBKJNNQMSOYNbKcKgHiJkM","VIII-LEYTE-3RD-DEO":"qwoxq1p2n3f4e7f-e_d_a1bxavctasbqaqZoblalYmZkYkWkUiVgUeUcWcXbWaTaSYUXVWRVQRRQPQQPPPNKNFRAeMmZnYnWlTlQnPoQtSsStUsXvZwcvfykxlwoxtuu","VIII-LEYTE-4TH-DEO":"P2N1M0KyJzHyJvGrGwCwBuFmElEhAdCbCYGWFTGRPPQNPKUHaInHpLqOnQlTqUwZwc1a1c3d4c6f5g8i-h_i9k7jymwqqpqsuvwxv0x3t4q0nsiqfnelcjZkZlVnVpWpWqVwS1","VIII-LEYTE-5TH-DEO":"cialZrbvc2b4Y5X7V7U9O_Q9P6SzPvMtLkMiOhPfQXQVRWTURJNDRATFfFhGjIlHnNtQuRuSuU0Zsdresfrg","VIII-NORTHERN-SAMAR-1ST-DEO":"CYCTAPCMDMEOGOHRJQKRKPOPOOQOPPRQSSWQWSWTXRZRbThSpUsTtU1T6R9S_l2wxutxtwsxqzozmynxlvkxboXnStKtIqImJjHgHd.VQTRQOSMTOVO","VIII-NORTHERN-SAMAR-2ND-DEO":"RrL4J0KvAqJgHNNMOKNITJVIYLcJdNhLhMjMjKiIkHlHmJrI0P3S2S2T3T5T5W7Z_a-b6c7d5g5j7i8j6m5l5n6n9m_k-m_n-p7o6p3q4n1jyhxhsonoesYuTt.gLfMdNdL","VIII-SAMAR-1ST-DEO":"_Q-W8ZvewmunwqwutuowjzhyiuevetaqamXjSiOiJeHbDXAQFQJMMNSTTSUTTUVVYTZTbRmWlZncrTsUwV7Q.HsIuIwHwEv.FoGpEqEo","VIII-SAMAR-2ND-DEO":"o1m0f1eyfwesdqapanXpWoWmXlZlYjcjfgedgahaiZfXaZXVUTYRdPeNcKeKdEmAnKqKuUvdrgpfojrkrqvswttys_r-.PbRbRdTcSdUfTgWiVlSjShTiTh.XcZdXgWeVc","VIII-SOUTHERN-LEYTE-1ST-DEO":"qirotsttuxw0w6v8w_v-u8p6l1h0fwavSvPsPoRoXmYkYjbicggeicgSeOeMfEhAkAjHkLjMkPpQrf","VIII-SOUTHERN-LEYTE-2ND-DEO":"keiehfinhodjYVWUPUQRPOPJdHdGcFeElAnBnElGnLmQpTqUrTtVubsgpg.u_t_s8r6q6mzixhvgoholrprszv3u5w9w_","VIII-TACLOBAN-CITY-DEO":"XsZrYmUlSpQpIkSdOXFOXEjAiDkGiJhOiUhcheljmmompmqjuovmxmypwtwy23421y3t6r472_u-u8q9p4q1o1mwgybw","IX-ISABELA-CITY-DEO":"vEvGwIvKvLwOwPvOuRvU0Y1c0d0gwhxjwjwlvowqutwty0y-X_S9R-R4T0TuSsOtNnKmKaOcRbSaSWWTWSeNhIkHlFqD.UPSNSJUGWEZDeAgBiDeGfJcOaPYOYNUMSMSO","IX-ZAMBOANGA-CITY-1ST-DEO":"JDMGSDvDzA2B3F4H4K3K4O0WxY0a0czixkxoypxsy1x4w3w8y8y-392-y-r7k5c0YxVzPtMpLiHUHOHNIKHF","IX-ZAMBOANGA-CITY-2ND-DEO":"SjSiWeXZZZaXYRaKfGgElAnErGrMrLvNtRqUpVpTnTmSlTkcjdifhfikgmiofrdtdwb0a5X9U_S-T-Q9RzSvRuUpTk.d6c8c5d4d2f1j0k2j4g4g5","IX-ZAMBOANGA-DEL-NORTE-1ST-DEO":"vNwM0N1005y5y6q7o8n-j9f_b_X9Q9O7N6M5K4K1ZyatetcqdobnbmdhZbbXeVfWiUbMeLgNjKkIhGiEhDgEfCeAlCqGtEuGrJsL","IX-ZAMBOANGA-DEL-NORTE-2ND-DEO":"T7P_O-Q4S4U2S2Q0PvRtOsNtMsNqNoQlQiOhLdPbPTRSTNWKiJoLrKvA0GvItLwPvSwUwVxXvXtbjdjfkglikijnhohrfugxezhzg3e4Y5","IX-ZAMBOANGA-DEL-NORTE-3RD-DEO":"RpOpMuEmFjDiDkCkAiDfKcTZWacYfWiSjTkVoWvVxT1U4R5T4U5V6V8W6X7b9e_e9f7f6l2l2kujojmnjohnfkdlblanUoTqRq","IX-ZAMBOANGA-DEL-NORTE-4TH-DEO":"vQnjojhqguh0h1e1e5Z-N_O6R3YzYyWxWuYrYoZkakZibhcfeeecbceXcSbSaQcPbOcOfIkFlDkAnBoApBoEyO","IX-ZAMBOANGA-DEL-SUR-1ST-DEO":"w2u4m7k6i6h-e8c3U4U3V1T0R1PzOzOyLxLvIuItGsEoCoBiChEdAcDYBVFRFNHNILIEKEKCMCNFVFYHgFkFlDoCvCwByByg7f8i9g-h_j8k8n9o7r_t9x_x-y7z626455z2","IX-ZAMBOANGA-DEL-SUR-2ND-DEO":"gIkKkLmMmNnNoPqOrPrRxQzU1W1X7b6h5kxnyrysvptqtsxuxyy10033254-3-191_z_x9w7s6r3o1owqvpuiuexgzd0czcyYvXrZqWnYnZpbqcpdqfodkZiZhafadXcWdVeVXXWWVWTVSSTRSPSLUNSLSLQJNEMFIKINGUBbAdBdEeF","IX-ZAMBOANGA-SIBUGAY-1ST-DEO":"nllomqksiphrgqdkbjakanXoZpZrVvUtSuTqRpPrPnQlQkRjTmUlSfQeQZPVRWRVVVUXWZbWbVbUdShUhQgPhLfJfIbGcAhBkEkGmGkInGqGrIuGvHvJwKuMuUtVsVrXpYrbobph.RySvTuXxXzY1a1avbucvevgxfygzhzj2f1d1d2g4g5f5d4a7W8V_S-R5Q4","IX-ZAMBOANGA-SIBUGAY-2ND-DEO":"EpJbOaKWNQRQRRTRUPbOdLfMhKjNlPqOsJzJ8K6U-W9X_Z-d_d_h8f5h6j1l0j0ixixjvixfweydxbwavbsbpYnYmZlYiZfbadUkTnRpQrQsWrWsVsUvSyRxSuQuRvOzL0I2F1DxBzAy","X-BUKIDNON-1ST-DEO":"vnwqxyy3x_p-qzmvmrnrnqmokqenboWnNkPdPcRbVVVPUNZJcIbGZFcAnAmHoLoPsUtavbyguj","X-BUKIDNON-2ND-DEO":"JiIgGfEbGbEYHXGVKRIQHPHNKJJHLGLEJBPDQEVEYFdFdCgDhEgIiIiLlIpOrOtNvOxM9N9Y7c8h_l_q4q4x0y0zsxr2o2n3g4f9c-W9V-S8Q6O7L8L6J6F3G1EzDyAzBvEtErGrItJpIn","X-BUKIDNON-3RD-DEO":"fQfOgMfLgKfJjIkHiEkElCpBvBzAzC4C1J3K4N1NyRwRvTwWugshqlnnoolxn1n3Y6X9R_M2KtHoMoNlMhOfObQaPXRVRQ","X-BUKIDNON-4TH-DEO":"WIcLhLjMoMpNuMxNxO0O3Q6O7R7S5S5Y_d2d0fzexfwfsaqcqapaqXpWmWmXjXXVYXXZXbVfXhVkVmTnUoToUsXtWyX0W3S0SyRxQuMsMpLpKmLlKjIiIgGfEbBaAXHVHSYPYM","X-CAGAYAN-DE-ORO-CITY-1ST-DEO":"sSqRrVpVpYpaqbocofnfommmmomplokvh0i1h3i3i6k7h_c_Z9XxSmPiPhOgQeRfUeTdUcVcWaWYXZXXaVaUcUcVeTfTgTeQgNgLjHlGmDoDpAxCuFtMuNuQ","X-CAGAYAN-DE-ORO-CITY-2ND-DEO":"OxAxEtDqFnEmClChEeFXMQNSMXOZSbXbadhboWsSsQuOvQwPxQ0O4O7P9Q8T-U4a9d_g8j9n6o6s8t7vzw","X-CAMIGUIN-DEO":"6t9w82613419w_t-o3c1QwPtIpCfCaDXCTDRDOGLFJIHLGODQCbAjDqLsPwQ0T6n5o5r6s","X-ILIGAN-CITY-DEO":"_r9t0txquvqwmuksgremclchTfXjXoVqRpQnOoPqLqMsKtJrIrIpFoGrFsBqAoAnElGjIjKhNaPYNPTPWSZQgSgRlSsRuQxU2e4p6r","X-LANAO-DEL-NORTE-1ST-DEO":"sVuVtTvTwWyVxUzUzT0S3U5T5Q2N8P8R-T_Y7b7e2gzgyerdrbrdodnWiYiegegceacbcdaeVfUeTgQfQeKfLiKjLlOkQlSoVoXsZvVyStOsOrMrKtIsHtHvGvHnEoEnDlClAkFeIdJaLbOaSVaRqSqU","X-LANAO-DEL-NORTE-2ND-DEO":"PWRXSWTYSZVZVhWhWfXeZebddddehfoprqrrovozj1Y0Z2Y4Q3P1O0M0NxKuItIsAqAoBlElFjDjFgBeDbGcIZNX.pPsOrNtMwNwQxQyJ3H4O7O7N8P_P_S-S-U9U9V5V5T0UzX1X0ZyZzbscnekahafWdWaWYVaTZQfQiRjQkQ","X-MISAMIS-OCCIDENTAL-DEO":"X4XyHxGJHJHKGMIQJPKHNDOCMBKCMAPARBQDVGXGYEcFgIiLmNlPmRnRoTqUsXsarbyhxl1p1u2w23573908p_m_j9j8X7","X-MISAMIS-OCCIDENTAL-2ND-DEO":"X8W-V-U_S9T9S7R8Q7N9G9GiGPHMGAXBXKiKiMlNpOzL2L2T5b5m3n1pzpzrswryr0p1q2o2l4l5h5e4","X-MISAMIS-ORIENTAL-1ST-DEO":"EZDVHRPQPPQPQQTRTTXUeZibidninmomwlzjzg1e2X0P2N2H4F6N7P8S7T7X6Y6b7e9f-h-j_l8l8014v6q6j4d1XoWgQfPgWyUyS2P3I3A2C0D1E0CtFoFg","X-MISAMIS-ORIENTAL-2ND-DEO":"VkVlXlUpTrUsRsPwNxNyIyFxEyCxAxCtCoEkJgNePeOg.lkjmglfkgihghdfcfZgZpZrXoNrNsSvYya4b_Y_b7hygxfugqgngmilimj","XI-DAVAO-CITY-DEO":"jBkDkEmFkInQoQsUzU3T1W1Z5X7b6c9g7i_i_j-l6p4s4v2xpzn2n7m5n0ixdxV0T3P5L-D3B0CzCyAwBuAuCrGuMpKnLlKjKcFaDWGXGTJUMTYUYObLaGaC","XI-DAVAO-CITY-2ND-DEO":"OIOHSGSAcAddffgakZmcngshvkslsnwlvpxpxqysvsuwqwqxrys1q2p1p2r5p9o_S9Q7R4U4UwOpNlRgRePeQbOWTUOQPQOK","XI-DAVAO-CITY-3RD-DEO":"jcjsfpaoZiWfQgQhPmOmMjMAiAiSkUkWjViYic.jsosqsrqsnxlynzoznzoxovqx5v8t_s_r8q9q7n7m6l2m2l0mykylukugwfu","XI-DAVAO-DE-ORO-1ST-DEO":"o4e-d_Z7a5WzXtXrWrXoWlWkZjXiWhagaccbdYgXjYkbkdonmnmqkukxsz1x13z1v1.aQXRUWSWSTPRPNLLKARASDUCXCZEaFbCbAdAdKbJcL","XI-DAVAO-DE-ORO-2ND-DEO":"gxbkaibiaeWdSePaSXRWPWPUROQLTMSAWAWDaGhBkBjCoRwhthvquqw9k_a-a5d1ew","XI-DAVAO-DEL-NORTE-DEO":"zs0u3vzxyzy103z4z7x7q_q6s3r1sxqwprnqoofoanZoFoFlDiGiIjOjOdPaPUNRNGKAjAkPpRpXtZuduexe0Y4W4Y7Y7Z5d8h7l5l5m4r","XI-DAVAO-DEL-NORTE-2ND-DEO":"VVUVUSVPUOUBWAaBjBjDkEmJoKnOoQmTlYjaiagdebbdagVh.o_n-k4l0jviugvfshoijjjkjllomrrqtpyr7.j-h-f6h5j5k7k8","XI-DAVAO-DEL-SUR-DEO":"sZsbrfsksrssvszwzywzw1x2u6qznzo1n4k7j8h8d_b9a7R_O-N4P3S1QyPyMwKrJlIlKbIZJYKYMXLWLSMSQQSQUPUNXMZJdAgC3E3J0MzOwRwStV","XI-DAVAO-OCCIDENTAL-DEO":"gjhffcfXdUaSZMZJbHaFcFbAdCgGjGiHkIjLlNqYrfqkoqf0a-Y_U-V8Z6eveq","XI-DAVAO-ORIENTAL-1ST-DEO":"b5afYYbZVNSCSBUBWAeAeEfFeHgIfKkMnRpQrSqTqXsYrbscthtiqjqkqmsmqprqqrrttsrypyo3m3l5k9l_f_f9d8a9Z8b7","XI-DAVAO-ORIENTAL-2ND-DEO":"i_h7e3f1dzbubqambkbgafaZXXUUUNSMSLSKSJjAnBoCoLnNoOqNtNtPrPpTnUsYscrcobpYmUjShThXfVmfjnkujvk0i3i8","XII-COTABATO-1ST-DEO":"szr2u4u5r3r6u7v-s_t9r7r9o9n7n6p6n2n0m0l4i2i0g0h4i4j6g6c9e2d2cyZxZvXvZrYrXpVoSqRqSoNpQcVbWWXUZUaNdAjDpDqGqItUpZpcocpeofompovsusssstrtsvsxxzy1v0.Y3W4U3V1","XII-COTABATO-2ND-DEO":"wwr5o7n9m-l9h_e-d_d7e6b6XxTsbfaddYbTcTcSbRaRXOTOPTOSMULROITHXKcKeJfFnEoAuCuDvJuJyNuOvTvWwWwXucuf0m0txt","XII-COTABATO-3RD-DEO":"lposr0t0s3v3v5v6q9q-o_m9m7d6d5c5c3d1c0cvdvdnZmbiZgbfadYcWfVeWbWZSaQYRPUMRAXBZEbEbGbIdIeJeLhMfUfXeXeYbXZYZbbbdcchfhgajcjWiUkSoSqUsUrWsZqdremm","XII-SARANGANI-DEO":"wnyjxfvdvbvYxVtTrQpPmPoKuJvKyJ0H0F2F4I5R8S9W9a_f8n8r3204z6y5z3xzvyuwsvrtsrtsuo.ZpCdAcAbCXaiiiiglgllolmqgq","XII-SOUTH-COTABATO-1ST-DEO":"eqepZjWgVhUhTeRcPcLXMRPRONRMQLRKQIUIXBiCjAlBnDlGiGkMgUlUpXpYrYtc0gxmxwpvoxozn4j_h-e-e2Z2Z0YzXr","XII-SOUTH-COTABATO-2ND-DEO":"ufylzl1m1p2p4o_w-y5y6_s_DsDhAhBfIeIdObSeTdWcYacbdZbXYWWTWLZIaKgIeEgAjCkHrMsMtNyJ5M2TyTzUyVzWwXxavb","XII-SULTAN-KUDARAT-1ST-DEO":"hpdqboZqZuWjUoUqTqNqMsHtAtAhWhYdXZXTZTYSbReSgYhXjcnhlinjmjnnsmtkvjuh1e3e3b7a8a7i8i8m_r-s3sxpssrslokjiigl","XII-SULTAN-KUDARAT-2ND-DEO":"DhCfDeCbBaCZBYCXDYFWCVERBGCENDUEWCZDZIlFvFuBxBxA0A1B2GzKZKZYiYnXpVwVxUxSyS0N4e6h8h-j-l5k3m1n0owlpnppjpirkrl2h9h_d_Z7X7Q2PwNwIrHmFkEl","XIII-AGUSAN-DEL-NORTE-DEO":"mjmmjmhkjgibjWhShNdEdCfBjLjJlGkFlDlAwDzF0H0P2Zzioi.RnVnboendqe1g4h7q7s6r5t5u8u_i_e-e9d9d7P7M9MzOzKtLrLoMnKkJfLkPn","XIII-AGUSAN-DEL-SUR-1ST-DEO":"pKqFqAxKyNzZ2d4i8p6r4r3s3v1x0xyvxvwyx2w309y-s_r9q-q8c8c_M_K8K3IzJtDsHnHjKiWiXkakkkkiiYkUmTmR","XIII-AGUSAN-DEL-SUR-2ND-DEO":"6z3yw2t0syoyo0n2l2k0h0f1dyFyFvJsGnElCfAdQdQaeaecfbgdmcobkVlUkQkNmNoPpOrNrKtJuJuLvLwNvQxTyUyV2Z2c7e5g6h4j9p9u_u-v_w","XIII-BUTUAN-CITY-DEO":"M8J1FxDUFRGLMIPIQIRLaLaDcDcBfA8AzN0TzVwXtXrcngoqqqqwt9s6n5o9m9j_M_","XIII-DINAGAT-ISLANDS-DEO":"gsgqendoeoepaoZqXqWoXoWmVlUiVkWkVjXdZdWbYbZdbbYXZXYVaTYTYPcPbMcJeLgKiDlApIlRmVlXncldmfofogmhmkpmqpoxozm1o3o4q5r6q-o9o_m_l8l3h0i1i0gyhxeyfwduetftesfr.YtavYv","XIII-SURIGAO-DEL-NORTE-1ST-DEO":"qSqVrXqZoZoarctbvgxgwislrmqmqnjnflfmhngodlbhZgZeXeXdWdWbZaXXZTZRfLhHgEkAlBlFmHpQ.awa1Y4Y8X-V_U9R8R4O4R2Q1R0TzSuRrSqRoSmWmVpYoZqXrXv.XTSYRXTTYQZPYMaP.gphqipkqkthtgsevdvdsfreq.apdtcuauavZvYsZrar.VaTYWVYZWa.PVPSQSRU","XIII-SURIGAO-DEL-NORTE-2ND-DEO":"QxMzGcHQLNLKNMRNSQUPWQXSZRYSZUZSaTbReScUcWbXdeghqkrmtnvm3p4r4s5t5w3wr_q5o2m0XwZsWqQoPq.bMaKbJaKZIbGcEdEeBgAgDiHlHhKeJ.hWiXhbeVgVhUiV.dAdDbEaGZEaCYDYCYBaC.nMoOpNpPoRmQmN.fOfNgNjRfQ.eTeRfQgR","XIII-SURIGAO-DEL-SUR-1ST-DEO":"zrzswxtxr0r1s2p2j6j8l-k_h-g9d9f6bzauWqVeSYNSMOMMVCVAYBZCaBZEWFWGaIcHbJcMhSlQoNqNnapcqcshthvkwjxlwnynypxp","XIII-SURIGAO-DEL-SUR-2ND-DEO":"s_r-r3g3i1h0jygygrZjchafddWaXWVTSSRQSOQOMJNGOGNDLDLAPAQCVDWFZHaGfHfGcFeEiElHrFsGrIuIuMsMrPrQtQtSrVoXpasbucniqnulzh0hzlzoyuzvxyw3x4y5w7u8"},"region":{"X":"gjfidkbjalYmWmVnTnSpOqPrOsQuPvPxNxLxKyHyFvCuEsDqDpGoKkMkPhUiXgZWcUeTfTfUiWlXmYoXoVpUoQpPoNpMpHsFxJzL0L2J2F3D4G4I5L4L4R2U5U5Y6a5c8e9i_l9n-r_x-1607353552516z7y8v8u7s8q5p6q4q2o0nxkt.KcKjGmFmDoDnAnATAUBRGUJZ","I":"rHsKrMrOkSiYkYjbmdmfpfohokmkkmkohviwjylzp0r4p7n6l7k6j8i9g8d_b7Z6Y7W7V4T5UxUwXvWya0a2b2e2h0fxfreqfpfmhigehahYfXfUhTgShRhPiOiMkHkDlCnCoBpArCsB.YwZxYyWx","XI":"dSbUbXXaXcVfUhUkWlWjanZocuczV_T_T-V9X4YyXuVrVnUmSoNoNnOmMiNePdRZSZSXRVRTRRSQRPQORLTLSJVKWHUAeAeBgBhCiAjAlCnAtAtEyHyJzOyPyQySzSwYvasarctfrfrdpbpcpdocqgpjptmmmekcjZhXgTgR.eddYbXcVfX","XII":"gEgFhEjHkGlHoHoGrFrEsEtEtHuItJuMtNvQvSuTrYoYneqipjplvkwjwixiyjzo0p1r2w03y9w_u7t6r4vyuvrvo2k2QtKlJiKhJhKfJcJbRbRdYcYaaaaYbXgdfegfifjejdmcmblblahagZhYgXhSfRgQgNfNeOeMcMdNcNdPeQcQdRcRdSdTcSbScRbQbRZQaRYSYQWOXNTMUJWIWHXGYAeB","NCR":"SMVOWNTJSHVHXJaJaHbEeEgDhAkAlBpCrCrDuBwBtGuHtIvJuJuLtLuNsNsQuRvRwTvWsWrYscrcseqgqisirmqmpomompkzk4l7j9j8h9f_e_e7e5azZyYuaraqZsapbparbpZoajahagZdYeYdXdYcXdWcYbVcWbVZXbWXXXUWXWSPPMRK","CAR":"TUWTaQcQeKcHdCeCgAhAhBhAiAkBkDmErGqNoNnNmPoRmUoUrZuavcvesitotsstnvmygze1c0b4Y_V_S-R7Q6R2UwUuVsZrYnZlWlWiSgUcQc","XIII":"TlWlZkZiVUXQaSbSaTbVhXjZhajbkakdlfpdoirlsoprqsnsmuowpwpvtvtwsytzs0t2s3s4v3u-t_s9n9l_k9i9h_g-f-e9V9W6T0SvQvSsSoRmRi.aLaKYKXIZHYGZHYEZEZCaDbAcCbHdKcNdOcPbMaM.nOmPnPoRlSjPmK.kTjWhViUiSjS.aQbOcP","MIMAROPA":"O1M4J7H7G9C_D8I2J2L0M0VqWrVpXoYmZmZlZmblciahagdidhbfcfcedecddaebedefdgfhejfjglemcnaqVsVuUuVvSzQ1.qEpCnCoBsBvBwCxC0E0F2F1K2M0N0PzPyQxQxPuNuLtKsG.kTiQiRiPlRmRnSnT.6A8B9C7E5D5A.jXjWiTkUkV.hkijjkikjlhmgl","NIR":"rUpclklmlqlrkrkslukvlvmxnxq3n9k_j-h_e-c2W0SxQuPrOrOqNqOmNlPjPhWhZecebXcUaPdOfKfDjDmAqCtBvDwCxFyGvPsS","II":"RERBVAfGmIqGqDsDuHtJrMrWscvcvdwcwewhyhyiwotusvouk0Y_W7V4T3P3N1PwQtRtTsYrZodmejddfZfXcXaSYSZPYOZNbNcHYFVCUDUCTC","III":"S1U6T8Q8O7N2M2K0LzKzLyKyLxLwJwJxIzGyGxFvFqElBgBfCeBbCZAYBYBWDWEUHWKbMbOYQYSXTVUWXVZXcSbOfNjOjTmYmWrUqT0K6D_E-F-G_F_H9J_J5Q4Q8K7K6M4NyPtUtXvYuaubrerhojpmnrnxixgyfye0czd1ZyVyTxSx","IV-A":"JpIoEnDoEqCpDrCsBqBiAhBhAgBgAeBfBdFbJWJYLXMbOaObReRgVfXcYdYbZcZaYZXbVdVYTWSZQVPWPVQSPRQOPPRNVNWHYBZCdNhReSeRdSfahehgihnlvovnulxmykxlthwewhxhxjyjzj1h_l4n4m3n0n3r3t2t3v6z5y7288694937340zxxwywxuxrsoroqlphmgmgnZqYsZuWvUxRvOwNwOtMsLsJuItKs.LoMpMoNnOmPlNkNiKjKn.lLkKjKkHnGqIqJpIpKnLpNpQnTmSmQnQ.qjmfmeultl.uMuNwOvQrN.0Q1RxR.JwHvHuKw","V":"pbpdpepfsduewgxfzfxiykynwrursprkrjukvhshrjoknjnimjhffgedfcdZbWUSSRUQTPRNPNPLNKNJSIKFJHHHIGHEJDJBLAMBMAQCQAUCVEYGYIZJZLYOaPdPfNeLfJeKcIeHdHeHfGgHfIgHhKiJjKnLoKpMtNuPsPqQlPkRkTnVoYrb.ktlwmvnwp0qyr0szw5u4w8w_t7o6o5m3n2l3l1jzh0d5b7a6c1d1ezczeudtdqgrfrftfuhs.3K4M3P4Q3R3T2T2S0SzUwSvQxPyNyHzG1K.ahbiejelgodkajZgWfVeXdXcYd.oqpsqwlqlo.uZuavZxavbsa.rYtYsbra.yb0cwb","VI":"lRlPnQoOsNuQxRvUvVwT0S5O6P5S4R6T5V5X5Z4Z3b3d4g3f3h1g0jxkylxlwkwmvltnrnqprrqupwmvmwkwjzezU1R4P4M9K_I-I7K5K0KyIwLpOlNeNcMaOYNTPSPKOIFHGFHCKAPEUFYIbIcLfOdMbMcOdOfPdPeQfQfOiPjR.n6k-j-j9i9g_g8e8f7g6h5g4g2i1i0k0kymxozo2","VII":"OqRmUiUgWdYaYZZWcTfKeIfHfGgHfDhAjAiFhHjIiMjNhSiZheiegfggdjakXnXoVoUvSyQ5L_K_K8MyOuNsNrOs.h5d3d1c0a0aydueuisjpkpmmqmrltntmuoxpypzq0szszu0uyw1y00y1xzv1u3q5.wWuVvTyV.uVsXqXsTuU.a4c3d5Z7Y5.gifjfhjg.0QzSyTyS","VIII":"qKqMrMrNpRrTpUqUrWqWqYsbrcuesgsiuiuhvixmvjtktjsjrlmjlljgfgfcdabbbafYfWgUfUdUaSaQZRXNUNRJOBOAPBRATCXCcBdAgAgBhBhAjAnEmFmHnHnIoHqIrK.fskxk1l2m4k5i4i7g2f2g_d8Z7a3Z2ZzbvasYoWmUnUqSpRoRpQpRnQlRkRhObPZTdScUcVfYfbccdccddecfdeggighfjgl.RYPWSVUWWZWbSb.YVaWaYbYbaaZaY","IX":"4E5E6Y8Y9Y8b9d7f6e1f1h3i2l0n0oznyo0p0r2s2u0vytwrxpuptrsqrpqoroqmsntntlrlskrjolpmomnskpiqjrgshrfrgphpgngiehdgbgYiUmUoWnVqUoRrRtSuRwPwPzO0O3M5L-J_E9C5C2EzIxGvIqIpKoJnKlIiLeNcNaRXZWbTcVeVkUnSnQlOmOmLoItHxHyD1DzA3C4B3C.gthsjujsmvkvlwkvhygv.M9M-M8O7P9"}};
+/* ---------------- the sign-in map (25 Dec 2026; the OKB Portal's own, in eFleet's colours) ----------------
+   A greyscale map of the Philippines on the right of the sign-in card. Its shapes are the DEOs' own borders, from the
+   "DPWH DEOs Borders" tab of the PGD, kept in the file ph-deo-map.json beside the GitHub page.
+   - A region is picked: the other regions fade and the map glides to it. An office is picked: its own area takes
+     colour, the map glides in and the names of its cities and municipalities are written on it. A Regional Office
+     colours its whole region, the Central Office the whole country.
+   - Pointing at a region or an office in the card shows it on the map, and both can be picked on the map itself.
+   - Wide screens. If the file cannot be read, the card simply stands in the middle of the page. */
+const GMAP = (() => {
+  const FILE = 'https:' + '/' + '/tenrenti01.github.io/eFleetPortal/ph-deo-map.json?v=20261225';
+  const still = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const K = Math.cos(12.9 * Math.PI / 180);            // east–west shrink at the country's middle latitude
+  const SHADE = { NCR: 3, CAR: 4, I: 1, II: 2, III: 0, 'IV-A': 2, MIMAROPA: 1, V: 4, VI: 3, VII: 2, NIR: 0, VIII: 1, IX: 3, X: 1, XI: 4, XII: 2, XIII: 3 };
+  /* what is pointed at: the six bright colours of the "DPWH DEO jurisdiction map" (its Shaded Relief design).
+     Each DEO has the number of its colour in the file (c), as on that map: neighbours always differ. */
+  const VIVID = ['#2f9bff', '#ff7a2a', '#ffd21f', '#19c79a', '#ff5a9e', '#9d6bff'];
+  const WHITE = [255, 255, 255];
+  /* the colours of each look: five greys (two regions that touch never share one), BARMM and Sulu, the lines, the light
+     from the top left, the chosen office, the names on it, and the shadows */
+  const LOOK = {
+    clean: { greys: ['#8b8b92', '#97979d', '#a4a4aa', '#b1b1b6', '#bebec3'], other: '#d6d6da', line: '#ffffff', edge: 1, hi: [0.24, 0.07], hot: ['#ff9a57', '#ff6b14', '#e2560a'], ink: '#16161a', glow: 'rgba(250,250,251,', land: 'rgba(30,30,38,', lift: 'rgba(190,72,6,', inner: 0.3, far: 0.16 },
+    modern: { greys: ['#4a4a51', '#53535a', '#5d5d64', '#404046', '#67676e'], other: '#29292d', line: '#0b0a0a', edge: 1, hi: [0.16, 0.05], hot: ['#ffa15f', '#ff6b14', '#dd520a'], ink: '#ffffff', glow: 'rgba(66,22,0,', land: 'rgba(0,0,0,', lift: 'rgba(255,107,20,', inner: 0.42, far: 0.26 },
+    simple: { greys: ['#9a9a9a', '#a5a5a5', '#b0b0b0', '#bbbbbb', '#c6c6c6'], other: '#dcdcdc', line: '#ffffff', edge: 1, hi: [0, 0], hot: ['#3d9ae6', '#0f7bd0', '#0a66b0'], ink: '#000000', glow: 'rgba(255,255,255,', land: '', lift: '', inner: 0.35, far: 0.18 }
+  };
+  let T = LOOK.clean;
+  const FADE = 0.2;                                    // what is left of a region that is not the picked one
+  const SIBS = 0.58;                                   // what is left of the other DEOs of a region once one of its offices is chosen
+  const MUN = 0.62;                                    // the lines between cities and municipalities: in the region that is picked (the DEO lines are 1)
+  const MUN_POINT = 0.44;                              // … in a region that is pointed at then
+  const MUN_W = 0.6;                                   // how wide they are, in screen px (a DEO line is 0.8, a region line 1.2)
+  const HQ = [120.9717 * K, -14.5883];                 // the DPWH Central Office: Bonifacio Drive, Port Area, Manila
+  const ZMAX = 7000;                                   // the closest the map goes (screen px per degree)
+  let data = null, loading = null, live = null, held = { pick: null, st: null };
+
+  const clamp = (x, a, b) => x < a ? a : x > b ? b : x;
+  const hex = h => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
+  const blend = (a, b, t) => 'rgb(' + Math.round(a[0] + (b[0] - a[0]) * t) + ',' + Math.round(a[1] + (b[1] - a[1]) * t) + ',' + Math.round(a[2] + (b[2] - a[2]) * t) + ')';
+  const val = v => ({ v: v, to: v });
+  const glide = (x, k) => { if (Math.abs(x.to - x.v) > 0.004) { x.v += (x.to - x.v) * k; return true; } x.v = x.to; return false; };
+  const easeIO = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+
+  /* ---------------- the file → shapes ---------------- */
+  /* The file is TopoJSON: every border is kept once, as a line of small whole-number steps, and each shape
+     lists the lines that go round it (a line number below 0 is walked backwards). */
+  function decode(topo) {
+    const sc = topo.transform.scale, tr = topo.transform.translate;
+    const arcs = topo.arcs.map(a => {
+      const out = new Float64Array(a.length * 2); let x = 0, y = 0;
+      for (let i = 0; i < a.length; i++) { x += a[i][0]; y += a[i][1]; out[i * 2] = (x * sc[0] + tr[0]) * K; out[i * 2 + 1] = -(y * sc[1] + tr[1]); }
+      return out;
+    });
+    const used = new Map();                              // line → the shapes on its two sides
+    const ring = (paths, box, r, who) => {
+      let started = false;
+      r.forEach(i => {
+        const j = i < 0 ? ~i : i, a = arcs[j], n = a.length / 2;
+        (used.get(j) || used.set(j, []).get(j)).push(who);
+        for (let k = 0; k < n; k++) {
+          const p = (i < 0 ? n - 1 - k : k) * 2, x = a[p], y = a[p + 1];
+          if (!started) { paths.forEach(q => q.moveTo(x, y)); started = true; }
+          else if (k > 0) paths.forEach(q => q.lineTo(x, y));           // a line starts where the one before it ended
+          if (x < box[0]) box[0] = x; if (y < box[1]) box[1] = y; if (x > box[2]) box[2] = x; if (y > box[3]) box[3] = y;
+        }
+      });
+      paths.forEach(q => q.closePath());
+    };
+    const rings = g => (g.type === 'Polygon' ? [g.arcs] : g.type === 'MultiPolygon' ? g.arcs : []);
+    const join = (a, b) => { if (b[0] < a[0]) a[0] = b[0]; if (b[1] < a[1]) a[1] = b[1]; if (b[2] > a[2]) a[2] = b[2]; if (b[3] > a[3]) a[3] = b[3]; };
+    const list = [], regions = {}, byId = {}, world = [1e9, 1e9, -1e9, -1e9], shapes = [], land = new Path2D();
+    topo.objects.deo.geometries.forEach((g, n) => {
+      const p = g.properties, abbr = p.a;
+      let r = regions[abbr];
+      if (!r) { r = regions[abbr] = { abbr: abbr, shapes: [], path: new Path2D(), inner: new Path2D(), muni: new Path2D(), box: [1e9, 1e9, -1e9, -1e9], frame: [1e9, 1e9, -1e9, -1e9], shade: SHADE[abbr] === undefined ? list.length % 5 : SHADE[abbr] }; list.push(r); }
+      const s = { id: g.id, abbr: abbr, name: p.n, path: new Path2D(), muni: null, towns: null, rgb: hex(VIVID[(((p.c === undefined ? n : +p.c) % 6) + 6) % 6]), box: [1e9, 1e9, -1e9, -1e9], frame: [p.f[0] * K, -p.f[3], p.f[2] * K, -p.f[1]] };
+      rings(g).forEach(poly => poly.forEach(rg => ring([s.path, r.path, land], s.box, rg, n)));
+      r.shapes.push(s); shapes.push(s); join(r.box, s.box); join(r.frame, s.frame); join(world, s.box);
+      byId[s.id] = s;
+    });
+    const other = { path: new Path2D(), muni: new Path2D(), box: [1e9, 1e9, -1e9, -1e9] };
+    ((topo.objects.other && topo.objects.other.geometries) || []).forEach(g => rings(g).forEach(poly => poly.forEach(rg => ring([other.path], other.box, rg, -1))));
+    if (other.box[0] < 1e8) join(world, other.box);
+    /* the lines between two shapes: between two regions (drawn everywhere), or between two DEOs of one region */
+    const between = new Path2D();
+    used.forEach((who, j) => {
+      if (who.length < 2) return;                        // one side only: the coast
+      const ra = who[0] < 0 ? '' : shapes[who[0]].abbr, rb = who[1] < 0 ? '' : shapes[who[1]].abbr;
+      const p = ra === rb && ra ? regions[ra].inner : between, a = arcs[j];
+      p.moveTo(a[0], a[1]);
+      for (let k = 2; k < a.length; k += 2) p.lineTo(a[k], a[k + 1]);
+    });
+    /* The cities and municipalities (24 Dec 2026). muni: for each DEO (and for BARMM, "OTHER") the lines between
+       its cities and municipalities, each a chain of the file's lines. towns: [name, C(ity) or M(unicipality),
+       the DEO's place in the list of shapes, east, north, the room for its name in km, 1 = part of a city].
+       A file without them (the one of 22 Dec) gives the map as it was. */
+    let lines = 0, towns = 0;
+    ((topo.objects.muni && topo.objects.muni.geometries) || []).forEach(g => {
+      const s = g.id === 'OTHER' ? other : byId[g.id];
+      if (!s || !g.arcs) return;
+      if (!s.muni) s.muni = new Path2D();
+      const paths = s === other ? [s.muni] : [s.muni, regions[s.abbr].muni];
+      (g.type === 'LineString' ? [g.arcs] : g.arcs).forEach(line => {
+        let started = false;
+        line.forEach(i => {
+          const a = arcs[i < 0 ? ~i : i], n = a.length / 2;
+          for (let k = 0; k < n; k++) {
+            const p = (i < 0 ? n - 1 - k : k) * 2;
+            if (!started) { paths.forEach(q => q.moveTo(a[p], a[p + 1])); started = true; }
+            else if (k > 0) paths.forEach(q => q.lineTo(a[p], a[p + 1]));
+          }
+        });
+        lines++;
+      });
+    });
+    (Array.isArray(topo.towns) ? topo.towns : []).forEach(t => {
+      const s = shapes[t[2]];
+      if (!s || typeof t[0] !== 'string' || !isFinite(t[3]) || !isFinite(t[4])) return;
+      (s.towns || (s.towns = [])).push({ name: t[0], city: t[1] === 'C', x: t[3] * K, y: -t[4], room: (+t[5] || 0) / 110.57, part: !!t[6] });
+      towns++;
+    });
+    return { list: list, regions: regions, byId: byId, other: other, between: between, world: world, land: land, muni: lines, towns: towns };
   }
-  return h;
+
+  function load() {
+    if (loading) return loading;
+    if (typeof Path2D === 'undefined' || typeof fetch !== 'function') { loading = Promise.resolve(null); return loading; }
+    if (!roomy()) return Promise.resolve(null);            // (asked again if the window grows: see mount)
+    loading = fetch(FILE, { cache: 'force-cache' }).then(r => { if (!r.ok) throw new Error('map ' + r.status); return r.json(); })
+      .then(t => { data = decode(t); return data; })
+      .catch(() => { data = null; loading = null; return null; });       // no map: the card stands in the middle, as on a phone
+    return loading;
+  }
+
+  /* ---------------- the camera ---------------- */
+  /* where the camera must be for a box of the map to sit inside the canvas, leaving `pad` free on each side */
+  function frameOf(box, pad) {
+    const w = live.w, h = live.h;
+    const bw = Math.max(box[2] - box[0], 0.002), bh = Math.max(box[3] - box[1], 0.002);
+    const z = Math.min((w - pad.l - pad.r) / bw, (h - pad.t - pad.b) / bh, ZMAX);
+    return { cx: (box[0] + box[2]) / 2 - (pad.l - pad.r) / (2 * z), cy: (box[1] + box[3]) / 2 - (pad.t - pad.b) / (2 * z), z: z };
+  }
+  function aimOf(sel) {
+    const w = live.w, h = live.h, cap = 46;               // the words at the top left need a little room
+    if (sel.mode === 'deo') return frameOf(sel.shape.frame, { l: w * 0.2, r: w * 0.2, t: h * 0.19 + cap, b: h * 0.19 });
+    if (sel.mode === 'ro') return frameOf(data.regions[sel.abbr].frame, { l: w * 0.11, r: w * 0.11, t: h * 0.1 + cap, b: h * 0.1 });
+    if (sel.mode === 'region') return frameOf(data.regions[sel.abbr].frame, { l: w * 0.17, r: w * 0.17, t: h * 0.16 + cap, b: h * 0.16 });
+    if (sel.mode === 'central') return frameOf(data.world, { l: w * 0.035, r: w * 0.035, t: h * 0.046 + 66, b: h * 0.03 });       // the islands at the top stay clear of the words
+    if (sel.mode === 'co') return frameOf(data.world, { l: w * 0.075, r: w * 0.075, t: h * 0.046 + 66, b: h * 0.045 });
+    return frameOf(data.world, { l: w * 0.075, r: w * 0.075, t: h * 0.055, b: h * 0.055 });
+  }
+  /* The glide from one view to another: it zooms and moves at once along the path that looks smoothest to the
+     eye, pulling back a little first when the two views are far apart (van Wijk and Nuij, "Smooth and
+     efficient zooming and panning", 2003). A view is [centre x, centre y, width shown]. */
+  function zoomPath(a, b) {
+    const RHO = Math.SQRT2, dx = b[0] - a[0], dy = b[1] - a[1], d2 = dx * dx + dy * dy, w0 = a[2], w1 = b[2];
+    const cosh = x => (Math.exp(x) + Math.exp(-x)) / 2, sinh = x => (Math.exp(x) - Math.exp(-x)) / 2, tanh = x => { const e = Math.exp(2 * x); return (e - 1) / (e + 1); };
+    let S, at;
+    if (d2 < 1e-12) {
+      S = Math.log(w1 / w0) / RHO;
+      at = t => [a[0] + t * dx, a[1] + t * dy, w0 * Math.exp(RHO * t * S)];
+    } else {
+      const d1 = Math.sqrt(d2), b0 = (w1 * w1 - w0 * w0 + 4 * d2) / (2 * w0 * 2 * d1), b1 = (w1 * w1 - w0 * w0 - 4 * d2) / (2 * w1 * 2 * d1);
+      const r0 = Math.log(Math.sqrt(b0 * b0 + 1) - b0), r1 = Math.log(Math.sqrt(b1 * b1 + 1) - b1);
+      S = (r1 - r0) / RHO;
+      at = t => { const s = t * S, c0 = cosh(r0), u = w0 / (2 * d1) * (c0 * tanh(RHO * s + r0) - sinh(r0)); return [a[0] + u * dx, a[1] + u * dy, w0 * c0 / cosh(RHO * s + r0)]; };
+    }
+    at.len = Math.abs(S);
+    return at;
+  }
+  function flyTo(t, jump) {
+    const c = live.cam;
+    if (jump || still || !live.seen) { c.cx = t.cx; c.cy = t.cy; c.z = t.z; live.fly = null; kick(); return; }
+    if (Math.abs(c.cx - t.cx) * c.z < 0.5 && Math.abs(c.cy - t.cy) * c.z < 0.5 && Math.abs(c.z / t.z - 1) < 0.002) { live.fly = null; return; }
+    const path = zoomPath([c.cx, c.cy, live.w / c.z], [t.cx, t.cy, live.w / t.z]);
+    live.fly = { path: path, t0: performance.now(), dur: clamp(path.len * 470, 680, 1250) };
+    live.lag = 0;
+    sharp(live.qFly);                                     // a device found slow keeps the map moving smoothly with fewer pixels (see tick)
+    kick();
+  }
+
+  /* ---------------- what is picked, what is pointed at ---------------- */
+  function read(st) {                                      // the picker's { region, unit } → what the map shows
+    const u = st && st.unit, code = (u && u.region) || (st && st.region) || '';
+    if (u && code === 'CO') return { mode: 'central', abbr: '', shape: null, office: u };
+    if (u && data.regions[code]) {
+      if (u.cat === 'Regional Office') return { mode: 'ro', abbr: code, shape: null, office: u };
+      const s = data.byId[uSlug(u)];
+      if (s) return { mode: 'deo', abbr: code, shape: s, office: u };
+      return { mode: 'region', abbr: code, shape: null, office: u };            // an office whose area is not on the map yet: its region
+    }
+    if (code === 'CO') return { mode: 'co', abbr: '', shape: null, office: null };
+    if (code && data.regions[code]) return { mode: 'region', abbr: code, shape: null, office: null };
+    return { mode: 'all', abbr: '', shape: null, office: null };
+  }
+  function regionWords(abbr) {                             // "Region II - Cagayan Valley" → ["Region II", "Cagayan Valley"]
+    const name = String(regName(abbr) || abbr), i = name.indexOf(' - ');
+    if (i > 0) return [name.slice(0, i), name.slice(i + 3).replace(/\s+Region$/i, '')];
+    const bare = name.replace(/\s*\([^)]*\)\s*$/, '');
+    return bare.toUpperCase().indexOf(abbr.toUpperCase()) === 0 ? ['Region', bare.replace(/\s+Region$/i, '')] : [abbr, bare];
+  }
+  function words(sel) {
+    if (sel.mode === 'all') return ['', ''];
+    if (sel.mode === 'co') return ['DPWH', 'Central Office'];
+    if (sel.mode === 'central') return ['Central Office', sel.office.name];
+    const rw = regionWords(sel.abbr);
+    if (!sel.office) return rw;
+    return [rw[0] === 'Region' ? rw[1] + ' Region' : rw[0] + ' \u00b7 ' + rw[1], sel.office.cat === 'Regional Office' ? 'Regional Office' : sel.office.name];
+  }
+  function caption(sel, jump) {
+    const w = words(sel), el = live.cap, key = w.join('|');
+    if (key === live.capKey) return;
+    live.capKey = key;
+    clearTimeout(live.capT);
+    const put = () => { live.capK.textContent = w[0]; live.capB.textContent = w[1]; el.classList.toggle('on', !!w[1]); el.classList.remove('swap'); };
+    if (jump || !live.seen || still || !el.classList.contains('on')) { put(); return; }
+    el.classList.add('swap');                             // the old words slide away, the new ones come in
+    live.capT = setTimeout(put, 190);
+  }
+  /* every strength the drawing uses, for what is picked (sel) and what is pointed at (hov) */
+  function retarget() {
+    const sel = live.sel, hv = live.hov || {}, wide = sel.mode === 'all' || sel.mode === 'co' || sel.mode === 'central';
+    data.list.forEach(r => {
+      const x = live.R[r.abbr], mine = !wide && r.abbr === sel.abbr, pointed = hv.abbr === r.abbr;
+      /* an office is chosen: the rest of its region steps back a little too, so the chosen area stands out */
+      /* pointed at (its button, the map, or its Regional Office in the list): every DEO of the region in its own bright colour */
+      const lit = (pointed || hv.ro === r.abbr) && sel.mode !== 'central' && !(sel.mode === 'ro' && mine);
+      x.a.to = lit ? 1 : wide ? (hv.abbr && sel.mode !== 'central' ? 0.5 : 1) : mine ? (sel.mode === 'deo' ? SIBS : 1) : FADE;
+      x.col.to = lit ? 1 : 0;
+      x.inn.to = mine ? 1 : lit ? 0.95 : wide ? T.inner : 0.3;
+      /* the lines between cities and municipalities: a hint over the whole country, clear in the region that is
+         picked (or pointed at); the regions that have stepped back show none */
+      x.mun.to = mine ? MUN : lit ? MUN_POINT : wide ? T.far : 0;
+      x.hot.to = (sel.mode === 'ro' && mine) || sel.mode === 'central' ? 1 : 0;
+    });
+    live.oth.to = wide ? 1 : 0.42;
+    live.om.to = wide ? T.far : 0;
+    live.vig.to = wide ? 0 : 1;                           // zoomed in: the map melts away sooner toward the edges
+    live.spot.to = sel.mode === 'deo' ? 1 : 0;            // an office chosen: what is around it melts away in an oval, like a spotlight on it
+    live.S.forEach(x => { x.hot.to = 0; x.tint.to = 0; });
+    const of = s => live.S.get(s) || live.S.set(s, { hot: val(0), tint: val(0) }).get(s);
+    if (sel.mode === 'deo') of(sel.shape).hot.to = 1;
+    if (hv.shape && hv.shape !== sel.shape) of(hv.shape).tint.to = 1;
+    live.pin.classList.toggle('on', sel.mode === 'central');
+    kick();
+  }
+  function show(st, jump) {
+    if (!live || !live.w) return;                          // (no room for the map now: it is brought up to date when it gets its place)
+    const sel = read(st), key = sel.mode + ':' + sel.abbr + ':' + (sel.shape ? sel.shape.id : '') + ':' + (sel.office ? sel.office.office : '');
+    if (key === live.key && !jump) return;
+    live.key = key; live.sel = sel;
+    if (live.nmOn) { live.nm.classList.remove('on'); live.nmOn = false; }          // the names of the office that was chosen go; those of the new one come when the map is at rest
+    caption(sel, jump);
+    retarget();
+    if (jump) settleNow();
+    flyTo(aimOf(sel), jump);
+  }
+
+  /* every strength at once where it is going (a view shown without a glide) */
+  function settleNow() {
+    data.list.forEach(r => { const x = live.R[r.abbr]; x.a.v = x.a.to; x.col.v = x.col.to; x.inn.v = x.inn.to; x.mun.v = x.mun.to; x.hot.v = x.hot.to; });
+    live.oth.v = live.oth.to; live.om.v = live.om.to; live.vig.v = live.vig.to; live.spot.v = live.spot.to;
+    live.S.forEach((x, s) => { x.hot.v = x.hot.to; x.tint.v = x.tint.to; if (!x.hot.v && !x.tint.v) live.S.delete(s); });
+  }
+
+  /* ---------------- drawing ---------------- */
+  function kick() { if (live && !live.raf) live.raf = requestAnimationFrame(tick); }
+  function tick(now) {
+    if (!live) return;
+    live.raf = 0;
+    try { frame(now); } catch (e) { unmount(); }           // a device that cannot draw it: the map steps out, the sign-in goes on
+  }
+  function frame(now) {
+    /* A screen that refreshes more than about 90 times a second (144 Hz, 165 Hz): the map is drawn on every
+       other refresh. It still moves at 70 to 80 pictures a second, evenly, and the card's own glide, which shares
+       the same time, is not held up. */
+    if (live.last && now - live.last < 9.5) { live.raf = requestAnimationFrame(tick); return; }
+    const dt = live.last ? Math.min(64, now - live.last) : 16.7; live.last = now;
+    let busy = false;
+    if (live.fly) {
+      const f = live.fly, u = clamp((now - f.t0) / f.dur, 0, 1), p = f.path(easeIO(u)), c = live.cam;
+      c.cx = p[0]; c.cy = p[1]; c.z = live.w / p[2];
+      if (u < 1) busy = true; else live.fly = null;
+      /* A device that cannot keep up (frames arriving late three times running) draws the moving map with
+         fewer pixels; at rest the map is drawn sharp again. A device that keeps up never notices. */
+      if (dt > 27) live.lag = Math.max(1, live.lag + 1); else if (dt < 19) live.lag = Math.min(0, live.lag) - 1;
+      if (live.lag >= 3 && live.q > 0.55) { live.qFly = Math.max(0.55, live.q * 0.74); sharp(live.qFly); live.lag = 0; }
+      else if (live.lag <= -45 && live.qFly < 1) { live.qFly = Math.min(1, live.qFly * 1.2); live.lag = 0; }
+    }
+    const jump = still || !live.seen, k = jump ? 1 : 1 - Math.exp(-dt / 150), ks = jump ? 1 : 1 - Math.exp(-dt / 210);
+    data.list.forEach(r => { const x = live.R[r.abbr]; busy = glide(x.a, k) || busy; busy = glide(x.col, k) || busy; busy = glide(x.inn, k) || busy; busy = glide(x.mun, ks) || busy; busy = glide(x.hot, ks) || busy; });
+    busy = glide(live.oth, k) || busy; busy = glide(live.om, ks) || busy; busy = glide(live.vig, k) || busy; busy = glide(live.spot, ks) || busy;
+    live.S.forEach((x, s) => { const a = glide(x.hot, ks), b = glide(x.tint, k); if (a || b) busy = true; else if (!x.hot.v && !x.tint.v) live.S.delete(s); });
+    /* blurred shadows cost the most to draw, so they are not drawn while the map moves: they fade out as it
+       leaves, and come back once it is at rest (the chosen office then lifts off the map) */
+    const flying = !!live.fly;
+    if (flying && live.shOn) { live.sh.classList.remove('on'); live.shOn = false; }
+    if (flying && live.nmOn) { live.nm.classList.remove('on'); live.nmOn = false; }          // the names too: they are written again where the map comes to rest
+    live.lift.to = flying ? 0 : 1;
+    busy = glide(live.lift, flying ? 1 : k) || busy;
+    if (live.warm > 0) busy = true;
+    draw();
+    if (busy) { live.raf = requestAnimationFrame(tick); return; }
+    live.last = 0;
+    if (live.q < 1) { sharp(1); draw(); }
+    rest();
+  }
+  /* how many of the screen's pixels the map is drawn with: 1 = all of them */
+  function sharp(q) {
+    if (!live || q === live.q) return;
+    live.q = q; live.px = live.dpr * q;
+    live.canvas.width = Math.round(live.w * live.px); live.canvas.height = Math.round(live.h * live.px);
+  }
+  /* at rest: the land's soft shadow is drawn once, on its own layer under the map, and fades in */
+  function rest() {
+    const c = live.cam, key = [c.cx.toFixed(4), c.cy.toFixed(4), c.z.toFixed(2), live.w, live.h, live.key].join();
+    if (key !== live.shKey) { live.shKey = key; shade(); names(); }
+    if (!live.shOn) { live.sh.classList.add('on'); live.shOn = true; }
+    if (!live.nmOn) { live.nm.classList.add('on'); live.nmOn = true; }
+  }
+  /* An office is chosen and the map is at rest: the names of the cities and municipalities it covers are written
+     on its area (24 Dec 2026), on a layer of their own that fades in. The places with the most room are written
+     first. A name is written at the place kept for it in the file, or a little above or below it; one that would
+     still run into a name already written, into the words at the top, or off the map, is left out. */
+  function townName(t) { return /^City of /i.test(t.name) ? t.name.replace(/^City of /i, '') + ' City' : t.name; }
+  const NAME_SIZES = [13, 12, 11, 10];                 // the size the names are written in: the largest at which every name finds a place
+  /* Where a name may stand, as parts of its own width and height from the place kept for it: there, just above or
+     below, a little aside; and, when none of those is free, farther out with a fine line back to its place. */
+  const NAME_NEAR = [[0, 0], [0, -0.84], [0, 0.84], [-0.36, -0.88], [0.36, -0.88], [-0.36, 0.88], [0.36, 0.88]];
+  const NAME_FAR = [[0.95, 0], [-0.95, 0], [0.8, -1.2], [-0.8, -1.2], [0.8, 1.2], [-0.8, 1.2], [0, -1.9], [0, 1.9], [1.35, -0.6], [-1.35, -0.6], [1.35, 0.6], [-1.35, 0.6],
+    [1.2, -2], [-1.2, -2], [1.2, 2], [-1.2, 2], [1.9, 0], [-1.9, 0], [0, -3], [0, 3], [1.9, -1.4], [-1.9, -1.4], [1.9, 1.4], [-1.9, 1.4],
+    [2.5, -0.7], [-2.5, -0.7], [2.5, 0.7], [-2.5, 0.7], [1.3, -3.2], [-1.3, -3.2], [1.3, 3.2], [-1.3, 3.2], [0, -4.2], [0, 4.2], [3, 0], [-3, 0], [2.6, -2.2], [-2.6, -2.2], [2.6, 2.2], [-2.6, 2.2]];
+  /* … and when none of those is free either (a crowded office), rings of places farther and farther out, the nearest first */
+  for (let k = 1; k <= 7; k++) for (let i = 0; i < 16; i++) { const a = (i + (k % 2) * 0.5) * Math.PI / 8; NAME_FAR.push([+(Math.cos(a) * (1.1 + 0.5 * k)).toFixed(2), +(Math.sin(a) * (1.6 + 0.95 * k)).toFixed(2)]); }
+  /* does the line a = [x1, y1, x2, y2] touch the box b = [left, top, right, bottom]? do two lines cross? */
+  function segBox(a, b) {
+    let t0 = 0, t1 = 1;
+    const dx = a[2] - a[0], dy = a[3] - a[1], P = [-dx, dx, -dy, dy], Q = [a[0] - b[0], b[2] - a[0], a[1] - b[1], b[3] - a[1]];
+    for (let i = 0; i < 4; i++) {
+      if (P[i] === 0) { if (Q[i] < 0) return false; continue; }
+      const r = Q[i] / P[i];
+      if (P[i] < 0) { if (r > t1) return false; if (r > t0) t0 = r; } else { if (r < t0) return false; if (r < t1) t1 = r; }
+    }
+    return true;
+  }
+  function segSeg(a, b) {
+    const o = (px, py, qx, qy, rx, ry) => Math.sign((qx - px) * (ry - py) - (qy - py) * (rx - px));
+    return o(a[0], a[1], a[2], a[3], b[0], b[1]) !== o(a[0], a[1], a[2], a[3], b[2], b[3]) && o(b[0], b[1], b[2], b[3], a[0], a[1]) !== o(b[0], b[1], b[2], b[3], a[2], a[3]);
+  }
+  function names() {
+    const x = live.nctx, d = live.dpr, c = live.cam, z = c.z, w = live.w, h = live.h, sel = live.sel;
+    x.setTransform(1, 0, 0, 1, 0, 0);
+    x.clearRect(0, 0, live.nmc.width, live.nmc.height);
+    live.named = []; live.nameSize = 0; live.nameMissed = 0;
+    const towns = sel.mode === 'deo' && sel.shape ? sel.shape.towns : null;
+    if (!towns || !towns.length || !w || !h) return;
+    /* the page's own lettering: if it is not on the device yet, it is asked for and the names are written again when it is */
+    try {
+      const spec = '600 12px ' + live.font;
+      if (document.fonts && !document.fonts.check(spec) && !live.fontBusy) {
+        const me = live; me.fontBusy = true;
+        document.fonts.load(spec).then(got => { me.fontBusy = false; if (live === me && got && got.length) { live.shKey = ''; kick(); } }, () => { me.fontBusy = false; });
+      }
+    } catch (e) { /* written with the lettering at hand */ }
+    x.setTransform(d, 0, 0, d, 0, 0);
+    x.textAlign = 'center'; x.textBaseline = 'middle'; x.lineJoin = 'round'; x.lineCap = 'round';
+    try { x.letterSpacing = '0.5px'; } catch (e) { /* an older browser: the letters stand a little closer */ }
+    /* what a name must keep clear of: the words at the top left (as wide as they are written), and the edges, where the map melts away */
+    const fixed = [], eb = live.el.getBoundingClientRect();
+    if (live.cap.classList.contains('on')) [live.capK, live.capB].forEach(el => {
+      try { const r = document.createRange(); r.selectNodeContents(el); const b = r.getBoundingClientRect(); if (b.width) fixed.push([b.left - eb.left - 8, b.top - eb.top - 6, b.right - eb.left + 8, b.bottom - eb.top + 6]); } catch (e) { /* no words measured: nothing to keep clear of */ }
+    });
+    const mx = w * 0.03, mt = h * 0.035, mb = h * 0.03, PAD = 2.5;
+    const sorted = towns.slice().sort((a, b) => b.room - a.room);
+    /* a long name is set on two lines, broken at the space nearest its middle */
+    const split = (text, most) => {
+      if (x.measureText(text).width <= most || text.indexOf(' ') < 0) return [text];
+      const ws = text.split(' '); let best = [text], bw = Infinity;
+      for (let i = 1; i < ws.length; i++) { const a = ws.slice(0, i).join(' '), b = ws.slice(i).join(' '), m = Math.max(x.measureText(a).width, x.measureText(b).width); if (m < bw) { bw = m; best = [a, b]; } }
+      return best;
+    };
+    const lay = (size, guard) => {
+      x.font = '600 ' + size + 'px ' + live.font;
+      const lh = size * 1.02, taken = fixed.slice(), out = [], leads = [], pts = [];
+      let missed = 0;
+      sorted.forEach(t => {
+        const sx = (t.x - c.cx) * z + w / 2, sy = (t.y - c.cy) * z + h / 2;
+        if (sx < mx || sx > w - mx || sy < mt || sy > h - mb) return;          // a place beyond the edge of the map (a far island): it has no name here
+        const rows = split(townName(t).toUpperCase(), Math.max(58, t.room * z * 1.9));
+        pts.push({ t: t, sx: sx, sy: sy, rows: rows, tw: Math.max.apply(null, rows.map(r => x.measureText(r).width)), th: rows.length * lh, done: false, far: false });
+      });
+      const inBox = (q, b) => q.sx > b[0] && q.sx < b[2] && q.sy > b[1] && q.sy < b[3];
+      const place = (me, list, far) => {
+        for (const sp of list) {
+          const px = me.sx + sp[0] * (me.tw + 10), py = me.sy + sp[1] * (me.th + 3), b = [px - me.tw / 2 - PAD, py - me.th / 2 - PAD, px + me.tw / 2 + PAD, py + me.th / 2 + PAD];
+          if (b[0] < mx || b[2] > w - mx || b[1] < mt || b[3] > h - mb || taken.some(q => b[0] < q[2] && b[2] > q[0] && b[1] < q[3] && b[3] > q[1])) continue;
+          let lead = null;
+          if (far) {
+            /* a name set aside: it does not sit on another place's spot, its line back crosses no other name, and it does not sit on another name's line */
+            if (pts.some(q => q !== me && inBox(q, b))) continue;
+            lead = [me.sx, me.sy, clamp(me.sx, b[0] + 2, b[2] - 2), clamp(me.sy, b[1] + 2, b[3] - 2)];
+            if (taken.some(q => segBox(lead, q)) || leads.some(q => segBox(q, b) || segSeg(q, lead))) continue;
+          } else {
+            if (leads.some(q => segBox(q, b))) continue;
+            /* (guard) a name at its own place does not cover the place of a name still to be written: that one could
+               then stand nowhere, not even aside, since the line back to its place would start under this name */
+            if (guard && pts.some(q => q !== me && !q.done && inBox(q, b))) continue;
+          }
+          taken.push(b);
+          if (lead) leads.push(lead);
+          me.done = true; me.far = !!far;
+          out.push({ t: me.t, rows: me.rows, x: px, y: py, b: b, far: !!far, sx: me.sx, sy: me.sy, lead: lead });
+          return true;
+        }
+        return false;
+      };
+      const todo = pts.filter(q => !place(q, NAME_NEAR, false));
+      todo.forEach(q => { if (!place(q, NAME_FAR, true)) missed++; });
+      return { size: size, lh: lh, out: out, missed: missed, far: out.filter(n => n.far).length };
+    };
+    /* The size: the largest at which every name stands at (or right by) its own place. Where the places are too
+       crowded for that at any size, a name left out counts most, then smaller letters for every name, then a
+       name set aside with a line. */
+    let best = null;
+    sizes: for (const size of NAME_SIZES) for (const guard of [false, true]) {
+      const L = lay(size, guard), score = L.missed * 100 + L.far * 3 + (NAME_SIZES[0] - size) * 2;
+      if (!best || score < best.score) { best = L; best.score = score; }
+      if (!L.missed && !L.far) break sizes;
+    }
+    x.font = '600 ' + best.size + 'px ' + live.font;
+    live.nameSize = best.size; live.nameMissed = best.missed;
+    /* first the fine lines from the names that were set aside back to their places, then the names over them */
+    best.out.forEach(n => {
+      if (!n.far) return;
+      x.beginPath(); x.moveTo(n.lead[0], n.lead[1]); x.lineTo(n.lead[2], n.lead[3]);
+      x.strokeStyle = T.glow + '.85)'; x.lineWidth = 2.6; x.stroke();
+      x.strokeStyle = T.ink; x.lineWidth = 0.9; x.globalAlpha = 0.8; x.stroke(); x.globalAlpha = 1;
+      x.beginPath(); x.arc(n.sx, n.sy, 2.1, 0, 6.2832); x.fillStyle = T.glow + '.95)'; x.fill();
+      x.beginPath(); x.arc(n.sx, n.sy, 1.2, 0, 6.2832); x.fillStyle = T.ink; x.fill();
+    });
+    best.out.forEach(n => {
+      live.named.push({ name: n.t.name, text: n.rows.join(' '), x: Math.round(n.x), y: Math.round(n.y), at: [Math.round(n.sx), Math.round(n.sy)], box: n.b.map(Math.round), far: n.far });
+      n.rows.forEach((row, i) => {
+        const y = n.y + (i - (n.rows.length - 1) / 2) * best.lh + 0.5;
+        x.shadowColor = T.glow + '.9)'; x.shadowBlur = 3 * d;
+        x.strokeStyle = T.glow + '.92)'; x.lineWidth = 2.6; x.strokeText(row, n.x, y);
+        x.shadowColor = 'transparent'; x.shadowBlur = 0;
+        x.fillStyle = T.ink; x.fillText(row, n.x, y);
+      });
+    });
+  }
+  function shade() {
+    const x = live.sctx, d = live.dpr, c = live.cam, z = c.z, w = live.w, h = live.h;
+    x.setTransform(1, 0, 0, 1, 0, 0); x.globalCompositeOperation = 'source-over'; x.globalAlpha = 1; x.shadowColor = 'transparent';
+    x.clearRect(0, 0, live.shc.width, live.shc.height);
+    if (!T.land) return;                                  // the Simple look: flat, no shadows
+    x.setTransform(z * d, 0, 0, z * d, (w / 2 - c.cx * z) * d, (h / 2 - c.cy * z) * d);
+    /* what casts a shadow: the regions at (nearly) full strength. All of them (the whole country) are one
+       shape, so the blur is worked out once and not seventeen times. */
+    const strong = data.list.filter(r => live.R[r.abbr].a.to > 0.55), solid = strong.length === data.list.length ? [data.land] : strong.map(r => r.path);
+    x.fillStyle = '#000'; x.shadowBlur = 16 * d; x.shadowOffsetY = 11 * d;
+    solid.forEach(q => { x.shadowColor = T.land + '.2)'; x.fill(q); });
+    if (live.oth.to > 0.9) { x.shadowColor = T.land + '.1)'; x.fill(data.other.path); }
+    x.shadowBlur = 2.5 * d; x.shadowOffsetY = 1.2 * d;
+    solid.forEach(q => { x.shadowColor = T.land + '.18)'; x.fill(q); });
+    /* the shapes themselves are taken out again: only what falls beside them stays */
+    x.shadowColor = 'transparent'; x.shadowBlur = 0; x.shadowOffsetY = 0; x.globalCompositeOperation = 'destination-out';
+    solid.forEach(q => x.fill(q));
+    if (live.oth.to > 0.9) x.fill(data.other.path);
+    meltOval(x, d);
+    meltEdges(x, d);
+  }
+  function draw() {
+    const ctx = live.ctx, w = live.w, h = live.h, d = live.px, c = live.cam, z = c.z;
+    if (!w || !h) return;
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over'; ctx.shadowColor = 'transparent';
+    ctx.clearRect(0, 0, live.canvas.width, live.canvas.height);
+    ctx.setTransform(z * d, 0, 0, z * d, (w / 2 - c.cx * z) * d, (h / 2 - c.cy * z) * d);
+    ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+    /* the land: BARMM and Sulu, then every region in its grey, with a soft light from the top left of the screen */
+    ctx.globalAlpha = live.oth.v; ctx.fillStyle = T.other; ctx.fill(data.other.path);
+    const lx0 = c.cx - w / 2 / z, ly0 = c.cy - h / 2 / z, lx1 = lx0 + w * 0.9 / z, ly1 = ly0 + h * 0.75 / z;
+    /* only the regions that are in view are drawn (zoomed in, most of the country is off the map) */
+    const vx1 = lx0 + w / z, vy1 = ly0 + h / z, seen = data.list.filter(r => r.box[2] >= lx0 && r.box[0] <= vx1 && r.box[3] >= ly0 && r.box[1] <= vy1);
+    seen.forEach(r => {
+      const x = live.R[r.abbr], base = live.grey[r.shade];
+      const g = ctx.createLinearGradient(lx0, ly0, lx1, ly1);
+      g.addColorStop(0, blend(base, WHITE, T.hi[0])); g.addColorStop(0.5, blend(base, WHITE, T.hi[1])); g.addColorStop(1, blend(base, WHITE, 0));
+      ctx.globalAlpha = x.a.v; ctx.fillStyle = g; ctx.fill(r.path);
+    });
+    /* a Regional Office (its whole region) or a central office (the whole country) in colour */
+    seen.forEach(r => {
+      const x = live.R[r.abbr], m = x.hot.v;
+      if (m < 0.01) return;
+      ctx.globalAlpha = m * x.a.v; ctx.fillStyle = live.sel.mode === 'central' ? live.gWorld : grad(r); ctx.fill(r.path);
+    });
+    /* a region that is pointed at (25 Dec 2026): each of its DEOs in its own bright colour, over the grey; the white
+       lines between them are drawn next, so the colours meet on a line */
+    seen.forEach(r => {
+      const x = live.R[r.abbr], m = x.col.v * (1 - x.hot.v);
+      if (m < 0.01) return;
+      ctx.globalAlpha = m * x.a.v;
+      r.shapes.forEach(sh => { ctx.fillStyle = vgrad(sh); ctx.fill(sh.path); });
+    });
+    /* the lines: between the cities and municipalities inside each DEO (the finest and faintest; 24 Dec 2026),
+       between the DEOs of a region, then between the regions */
+    ctx.strokeStyle = T.line;
+    if (data.muni) {
+      ctx.lineWidth = MUN_W / z;
+      if (live.om.v * live.oth.v > 0.02) { ctx.globalAlpha = live.om.v * live.oth.v; ctx.stroke(data.other.muni); }
+      seen.forEach(r => { const x = live.R[r.abbr], a = x.mun.v * (0.3 + 0.7 * x.a.v); if (a < 0.02) return; ctx.globalAlpha = a; ctx.stroke(r.muni); });
+    }
+    /* (where the municipal lines are clear, the DEO lines are a little wider, so the two are told apart) */
+    seen.forEach(r => { const x = live.R[r.abbr], a = x.inn.v * (0.35 + 0.65 * x.a.v); if (a < 0.03) return; ctx.globalAlpha = a; ctx.lineWidth = (0.8 + (data.muni ? 0.45 * clamp((x.mun.v - T.far) / (MUN - T.far), 0, 1) : 0)) / z; ctx.stroke(r.inner); });
+    ctx.globalAlpha = T.edge; ctx.lineWidth = 1.2 / z; ctx.stroke(data.between);
+    /* a DEO pointed at (its own bright colour, with its cities and municipalities in white on it), the chosen DEO
+       (the portal's orange, lifted off the map by its shadow) */
+    live.S.forEach((x, s) => {
+      const m = x.tint.v * (1 - x.hot.v);
+      if (m < 0.01) return;
+      ctx.globalAlpha = m; ctx.fillStyle = vgrad(s); ctx.fill(s.path);
+      if (s.muni) { ctx.globalAlpha = m * 0.8; ctx.lineWidth = 0.8 / z; ctx.stroke(s.muni); }
+      ctx.globalAlpha = m; ctx.lineWidth = 1.3 / z; ctx.stroke(s.path);
+    });
+    meltOval(ctx, d);
+    ctx.setTransform(z * d, 0, 0, z * d, (w / 2 - c.cx * z) * d, (h / 2 - c.cy * z) * d);
+    ctx.strokeStyle = T.line;
+    live.S.forEach((x, s) => {
+      if (x.hot.v < 0.01) return;
+      ctx.globalAlpha = x.hot.v;
+      const lift = live.lift.v * x.hot.v;                  // at rest the chosen office lifts off the map: a warm shadow under it
+      if (lift > 0.02 && T.lift) { ctx.shadowColor = T.lift + (0.5 * lift).toFixed(3) + ')'; ctx.shadowBlur = 22 * d * lift; ctx.shadowOffsetY = 8 * d * lift; }
+      ctx.fillStyle = grad(s); ctx.fill(s.path);
+      ctx.shadowColor = 'transparent'; ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
+      ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.5 / z; ctx.stroke(s.path);
+      if (s.muni) { ctx.globalAlpha = x.hot.v * 0.86; ctx.lineWidth = 0.9 / z; ctx.stroke(s.muni); }       // its cities and municipalities, white on its colour
+    });
+    meltEdges(ctx, d);
+    /* The first frames after the map is put on the page: every kind of drawing it will need later (a coloured
+       area with its warm shadow, the two melts) is used once here, too faintly to be seen, so the browser has
+       them ready and the first glide does not stop to prepare them. */
+    if (live.warm > 0) {
+      live.warm--;
+      const s0 = data.list[0].shapes[0], v0 = live.vig.v, p0 = live.spot.v;
+      ctx.setTransform(z * d, 0, 0, z * d, (w / 2 - c.cx * z) * d, (h / 2 - c.cy * z) * d);
+      ctx.globalAlpha = 0.004; ctx.shadowColor = 'rgba(190,72,6,.5)'; ctx.shadowBlur = 22 * d; ctx.shadowOffsetY = 8 * d;
+      ctx.fillStyle = grad(s0); ctx.fill(s0.path);
+      ctx.shadowColor = 'transparent'; ctx.shadowBlur = 0; ctx.shadowOffsetY = 0; ctx.globalAlpha = 1;
+      live.vig.v = Math.max(v0, 0.025); live.spot.v = Math.max(p0, 0.025);
+      meltOval(ctx, d); meltEdges(ctx, d);
+      live.vig.v = v0; live.spot.v = p0;
+    }
+    /* the Central Office's mark follows the map */
+    if (live.pin.classList.contains('on')) live.pin.style.transform = 'translate(' + ((HQ[0] - c.cx) * z + w / 2).toFixed(1) + 'px,' + ((HQ[1] - c.cy) * z + h / 2).toFixed(1) + 'px)';
+    live.seen = true;
+  }
+  /* The map melts away toward the edges of its space, so a zoomed view never ends on a hard line; zoomed in,
+     it melts sooner (and more at the top, where the words are). The melt is kept as a small picture and laid
+     over the drawing in one go. */
+  function meltEdges(ctx, d) {
+    const v = Math.round(live.vig.v * 40) / 40, w = live.w, h = live.h;
+    if (v <= 0 && live.sel.mode !== 'central') return;     // the whole country showing: nothing reaches the edges
+    if (live.meltV !== v) {
+      live.meltV = v;
+      const m = live.melt, mx = m.getContext('2d'), W = m.width, H = m.height;
+      const fx = 0.05 + 0.1 * v, fb = 0.035 + 0.085 * v, ft = 0.035 + 0.15 * v;
+      const ramp = (g, a, b) => [[0, 0], [a * 0.3, 0.1], [a * 0.65, 0.6], [a, 1], [1 - b, 1], [1 - b * 0.65, 0.6], [1 - b * 0.3, 0.1], [1, 0]].forEach(q => g.addColorStop(q[0], 'rgba(0,0,0,' + q[1] + ')'));
+      mx.globalCompositeOperation = 'copy';
+      let g = mx.createLinearGradient(0, 0, W, 0); ramp(g, fx, fx); mx.fillStyle = g; mx.fillRect(0, 0, W, H);
+      mx.globalCompositeOperation = 'destination-in';
+      g = mx.createLinearGradient(0, 0, 0, H); ramp(g, ft, fb); mx.fillStyle = g; mx.fillRect(0, 0, W, H);
+    }
+    ctx.setTransform(d, 0, 0, d, 0, 0);
+    ctx.globalAlpha = 1; ctx.shadowColor = 'transparent'; ctx.globalCompositeOperation = 'destination-in';
+    ctx.imageSmoothingEnabled = true;
+    ctx.drawImage(live.melt, 0, 0, w, h);
+    ctx.globalCompositeOperation = 'source-over';
+  }
+  /* An office is chosen: the land around it melts away in an oval centred on it (the chosen area itself is
+     drawn after this, so it stays whole and crisp). */
+  function meltOval(ctx, d) {
+    const v = Math.round(live.spot.v * 40) / 40, w = live.w, h = live.h;
+    if (v <= 0) return;
+    if (live.ovalV !== v) {
+      live.ovalV = v;
+      const m = live.oval, mx = m.getContext('2d'), W = m.width, H = m.height;
+      mx.setTransform(1, 0, 0, 1, 0, 0); mx.globalCompositeOperation = 'copy';
+      mx.setTransform(W / 2, 0, 0, H / 2, W / 2, H / 2 + H * 23 / h);              // the chosen area sits a little below the middle (the words are above it)
+      const g = mx.createRadialGradient(0, 0, 0, 0, 0, 1.04);
+      [[0, 1], [0.5, 1], [0.62, 0.86], [0.74, 0.55], [0.86, 0.22], [0.95, 0.06], [1, 0]].forEach(q => g.addColorStop(q[0], 'rgba(0,0,0,' + (1 - v * (1 - q[1])).toFixed(3) + ')'));
+      mx.fillStyle = g; mx.fillRect(-2, -2, 4, 4);
+    }
+    ctx.setTransform(d, 0, 0, d, 0, 0);
+    ctx.globalAlpha = 1; ctx.shadowColor = 'transparent'; ctx.globalCompositeOperation = 'destination-in';
+    ctx.imageSmoothingEnabled = true;
+    ctx.drawImage(live.oval, 0, 0, w, h);
+    ctx.globalCompositeOperation = 'source-over';
+  }
+  function vgrad(sh) {                                     // the bright colour of a DEO, lit from its top left (as the greys are)
+    let g = live.vgrads.get(sh);
+    if (!g) {
+      const b = sh.box, c = sh.rgb;
+      g = live.ctx.createLinearGradient(b[0], b[1], b[2], b[3]);
+      g.addColorStop(0, blend(c, WHITE, 0.2)); g.addColorStop(0.55, blend(c, WHITE, 0.02)); g.addColorStop(1, blend(c, [0, 0, 0], 0.07));
+      live.vgrads.set(sh, g);
+    }
+    return g;
+  }
+  function grad(o) {                                       // the orange of a shape, lit from its top left
+    let g = live.grads.get(o);
+    if (!g) {
+      const b = o.frame || o.box;
+      g = live.ctx.createLinearGradient(b[0], b[1], b[2], b[3]);
+      g.addColorStop(0, T.hot[0]); g.addColorStop(0.55, T.hot[1]); g.addColorStop(1, T.hot[2]);
+      live.grads.set(o, g);
+    }
+    return g;
+  }
+
+  /* ---------------- the pointer on the map ---------------- */
+  function under(e) {
+    const b = live.canvas.getBoundingClientRect(), c = live.cam;
+    const X = (e.clientX - b.left - live.w / 2) / c.z + c.cx, Y = (e.clientY - b.top - live.h / 2) / c.z + c.cy;
+    for (const r of data.list) {
+      if (X < r.box[0] || X > r.box[2] || Y < r.box[1] || Y > r.box[3]) continue;
+      for (const s of r.shapes) if (X >= s.box[0] && X <= s.box[2] && Y >= s.box[1] && Y <= s.box[3] && live.hit.isPointInPath(s.path, X, Y)) return s;
+    }
+    return null;
+  }
+  function target(s) {                                     // what a click on shape s would pick: a region, or a DEO of the region already open
+    if (!s || !live.pick) return null;
+    const sel = live.sel, wide = sel.mode === 'all' || sel.mode === 'co' || sel.mode === 'central';
+    if (wide || s.abbr !== sel.abbr) return { abbr: s.abbr };
+    return unitOf(s.id) ? { shape: s } : null;
+  }
+  function point(hv, e) {
+    const was = live.hov || {}, now = hv || {};
+    if (was.abbr !== now.abbr || was.shape !== now.shape || was.ro !== now.ro) { live.hov = hv; retarget(); }
+    const tip = live.tip;
+    if (hv && hv.map && e) {
+      const b = live.el.getBoundingClientRect(), text = hv.shape ? hv.shape.name : regionWords(hv.abbr).join(' · ');
+      if (tip.textContent !== text) tip.textContent = text;
+      const x = clamp(e.clientX - b.left + 14, 4, live.w - tip.offsetWidth - 4), y = clamp(e.clientY - b.top + 16, 4, live.h - tip.offsetHeight - 4);
+      tip.style.transform = 'translate(' + x.toFixed(0) + 'px,' + y.toFixed(0) + 'px)';
+      tip.classList.add('on');
+    } else tip.classList.remove('on');
+    live.canvas.style.cursor = hv && hv.map ? 'pointer' : '';
+  }
+  function bindPointer() {
+    const cv = live.canvas;
+    let queued = null;
+    cv.addEventListener('pointermove', e => {
+      if (e.pointerType === 'touch') return;
+      queued = e;
+      if (live.mv) return;
+      live.mv = requestAnimationFrame(() => { if (!live) return; live.mv = 0; const t = target(under(queued)); point(t ? Object.assign({ map: true }, t) : null, queued); });
+    });
+    cv.addEventListener('pointerleave', () => { if (live) point(null); });
+    cv.addEventListener('click', e => {
+      if (!live || !live.pick) return;
+      const t = target(under(e));
+      if (!t) return;
+      point(null);
+      if (t.shape) live.pick.office(t.shape.id); else live.pick.region(t.abbr);
+    });
+  }
+
+  /* ---------------- on the page ---------------- */
+  /* The map takes the height of the space under the header and sits to the right of the card; the pair is
+     centred. It is left out where there is no room for it (a phone, a narrow window). */
+  function place(late) {
+    if (!live) return;
+    const panel = live.panel, card = live.card, el = live.el;
+    const cs = getComputedStyle(panel), W = panel.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight), H = panel.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+    const gap = Math.round(clamp(innerWidth * 0.045, 28, 84)), room = W - 540 - gap - 24;        // what is left beside the card, keeping a little air at the sides
+    let h = Math.min(H, 940), w = Math.min(Math.round(h * 0.62), room);
+    if (w < h * 0.62) h = Math.min(h, Math.round(w / 0.56));          // a narrow space: the map is not left much taller than the country needs
+    const fits = w >= 248 && h >= 400, had = panel.classList.contains('has-map');
+    const x0 = late && fits && !had ? card.getBoundingClientRect().left : 0;
+    panel.classList.toggle('has-map', fits);
+    if (!fits) { live.w = live.h = 0; return; }
+    panel.style.setProperty('--gm-gap', gap + 'px');
+    el.style.width = w + 'px'; el.style.height = h + 'px';
+    el.style.marginRight = -Math.round(Math.min(w * 0.06, Math.max(0, (room - w) / 2))) + 'px';       // the sea at the map's right edge does not count when the pair is centred
+    const d = Math.min(2, window.devicePixelRatio || 1);
+    if (live.w !== w || live.h !== h || live.dpr !== d) {
+      live.w = w; live.h = h; live.dpr = d; live.q = 1; live.px = d;
+      live.canvas.width = live.shc.width = live.nmc.width = Math.round(w * d); live.canvas.height = live.shc.height = live.nmc.height = Math.round(h * d);
+      live.melt.width = live.oval.width = Math.max(64, Math.round(w / 3)); live.melt.height = live.oval.height = Math.max(96, Math.round(h / 3)); live.meltV = live.ovalV = -1;
+      dress();
+      live.key = '';
+      show(held.st, true);                                // the same view, fitted to the new size
+    }
+    /* the shapes arrived after the card was already on the page: the card glides to its place beside the map */
+    if (x0 && !still) {
+      const dx = x0 - card.getBoundingClientRect().left;
+      if (Math.abs(dx) > 2 && card.animate) card.animate([{ transform: 'translateX(' + dx + 'px)' }, { transform: 'none' }], { duration: 760, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'backwards' });
+    }
+  }
+  /* the colours of the look that is on */
+  function dress() {
+    T = LOOK[lookNow()] || LOOK.clean;
+    live.grey = T.greys.map(hex);
+    live.shKey = ''; live.grads = new Map(); live.vgrads = new Map();
+    live.gWorld = live.ctx.createLinearGradient(data.world[0], data.world[1], data.world[2], data.world[3]);
+    live.gWorld.addColorStop(0, T.hot[0]); live.gWorld.addColorStop(0.55, T.hot[1]); live.gWorld.addColorStop(1, T.hot[2]);
+    live.font = getComputedStyle(live.nmc).fontFamily || 'sans-serif';
+  }
+  function theme() { if (!live || !live.w) return; dress(); live.sh.classList.remove('on'); live.shOn = false; retarget(); draw(); kick(); }
+  const roomy = () => innerWidth >= 900 && innerHeight >= 484;           // smaller than this there is no place for the map: its file is not even asked for
+  function mount(gate) {
+    unmount();
+    const panel = gate && gate.querySelector('.lpanel'), card = gate && gate.querySelector('.lcard');
+    if (!panel || !card) return;
+    const make = late => {
+      if (!data || live || !panel.isConnected || gate.hidden) return;
+      try { build(late); } catch (e) { unmount(); const x = panel.querySelector('.gmap'); if (x) x.remove(); panel.classList.remove('has-map'); }
+    };
+    const build = late => {
+      const el = document.createElement('aside');
+      el.className = 'gmap gm-in'; el.setAttribute('aria-hidden', 'true');           // it rises into place once
+      el.addEventListener('animationend', e => { if (e.target === el && e.animationName === 'gmIn') el.classList.remove('gm-in'); });
+      el.innerHTML = '<canvas class="gm-sh"></canvas><canvas class="gm-land"></canvas><canvas class="gm-nm"></canvas><div class="gm-pin"><i></i></div><div class="gm-cap"><span class="gm-k"></span><b class="gm-t"></b></div><div class="gm-tip"></div>';
+      panel.appendChild(el);
+      const canvas = el.querySelector('.gm-land'), shc = el.querySelector('.gm-sh'), nmc = el.querySelector('.gm-nm');
+      live = { el: el, panel: panel, card: card, canvas: canvas, ctx: canvas.getContext('2d'), shc: shc, sh: shc, sctx: shc.getContext('2d'), shOn: false, shKey: '',
+        nmc: nmc, nm: nmc, nctx: nmc.getContext('2d'), nmOn: false, named: [], om: val(T.far), font: getComputedStyle(nmc).fontFamily || 'sans-serif', hit: document.createElement('canvas').getContext('2d'),
+        grey: [], warm: 3, melt: document.createElement('canvas'), meltV: -1, vig: val(0), oval: document.createElement('canvas'), ovalV: -1, spot: val(0), lift: val(0), q: 1, qFly: 1, px: 1, lag: 0,
+        cap: el.querySelector('.gm-cap'), capK: el.querySelector('.gm-k'), capB: el.querySelector('.gm-t'), tip: el.querySelector('.gm-tip'), pin: el.querySelector('.gm-pin'),
+        w: 0, h: 0, dpr: 0, cam: { cx: 0, cy: 0, z: 1 }, fly: null, raf: 0, last: 0, seen: false, key: '', capKey: '', sel: { mode: 'all', abbr: '', shape: null, office: null }, hov: null,
+        R: {}, S: new Map(), oth: val(1), grads: new Map(), vgrads: new Map(), pick: held.pick };
+      data.list.forEach(r => { live.R[r.abbr] = { a: val(1), col: val(0), inn: val(T.inner), mun: val(T.far), hot: val(0) }; });
+      /* the names are written with the page's own lettering: if it arrives after they were written, they are written again */
+      try { const me = live, again = () => { if (live === me) { live.shKey = ''; kick(); } }; document.fonts.load('600 12px ' + live.font.split(',')[0]).then(again, () => {}); document.fonts.ready.then(again); } catch (e) { /* written with the lettering at hand */ }
+      T = LOOK[lookNow()] || LOOK.clean;
+      bindPointer();
+      place(late);
+      if (window.ResizeObserver) { live.ro = new ResizeObserver(() => place(false)); live.ro.observe(panel); }
+      live.onView = () => place(false);
+      window.addEventListener('resize', live.onView);
+    };
+    if (data) make(false);
+    else if (roomy()) load().then(() => make(true));
+    else {                                                // a small window that is made wide later (a tablet turned on its side)
+      let ro = null;                                      // (an iPhone Duo that is opened can say so before the page has its new size: the panel is watched as well)
+      const stop = () => { window.removeEventListener('resize', grown); if (ro) ro.disconnect(); };
+      const grown = () => { if (!panel.isConnected) { stop(); return; } if (roomy()) { stop(); load().then(() => make(true)); } };
+      window.addEventListener('resize', grown);
+      if (window.ResizeObserver) { ro = new ResizeObserver(grown); ro.observe(panel); }
+    }
+  }
+  function unmount() {
+    if (!live) return;
+    cancelAnimationFrame(live.raf); cancelAnimationFrame(live.mv); clearTimeout(live.capT);
+    if (live.ro) live.ro.disconnect();
+    window.removeEventListener('resize', live.onView);
+    if (live.el.isConnected) live.el.remove();
+    live.panel.classList.remove('has-map');
+    live = null;
+  }
+  /* The picker in use says so here: the map then follows its { abbr, officeId } and picks through it.
+     With no picker on the page (the first Register step, the username sign-in) the map only shows. */
+  function use(pick, st) {
+    held = { pick: pick || null, st: st || null };
+    if (live) { live.pick = held.pick; point(null); show(held.st); }
+  }
+  function sync(st) { if (st && st === held.st && live) show(st); }
+  /* pointed at in the card: a region's code or an office */
+  function hover(h) {
+    if (!live || !data || !live.w) return;
+    if (!h) { if (live.hov && !live.hov.map) point(null); return; }
+    if (typeof h === 'string') { point(data.regions[h] ? { abbr: h } : null); return; }
+    if (h.region === 'CO') { point(null); return; }
+    if (h.cat === 'Regional Office') { point(data.regions[h.region] ? { ro: h.region } : null); return; }
+    const s = data.byId[uSlug(h)];
+    point(s ? { shape: s } : null);
+  }
+  const safe = fn => function () { try { return fn.apply(null, arguments); } catch (e) { try { unmount(); } catch (x) { live = null; } } };
+  return { load: load, mount: safe(mount), unmount: safe(unmount), use: safe(use), sync: safe(sync), hover: safe(hover), theme: safe(theme), roomy: roomy,
+    get ready() { return !!data; }, get on() { return !!(live && live.w); },
+    /* for the checks: every shape's id, the shape at a point of the page, and what the map is showing now */
+    get ids() { return data ? Object.keys(data.byId) : []; },
+    at(x, y) { const s = live && live.w ? under({ clientX: x, clientY: y }) : null; return s ? s.id : ''; },
+    get state() { return live ? { mode: live.sel.mode, abbr: live.sel.abbr, shape: live.sel.shape ? live.sel.shape.id : '', cam: [live.cam.cx, live.cam.cy, live.cam.z], w: live.w, h: live.h, busy: !!live.raf, hov: live.hov ? (live.hov.abbr || live.hov.ro || (live.hov.shape && live.hov.shape.id) || '') : '', words: [live.capK.textContent, live.capB.textContent], names: live.named.length, missed: live.nameMissed || 0, pin: live.pin.classList.contains('on') } : null; },
+    mid(id) { const s = data && data.byId[id]; if (!s || !live) return null; const c = live.cam, b = live.canvas.getBoundingClientRect(); return [((s.frame[0] + s.frame[2]) / 2 - c.cx) * c.z + live.w / 2 + b.left, ((s.frame[1] + s.frame[3]) / 2 - c.cy) * c.z + live.h / 2 + b.top]; } };
+})();
+
+/* shared pieces: the region buttons, one region's offices, the chosen office (25 Dec 2026: as on the OKB Portal, beside a map that follows them) */
+const uSlug = u => u && u.cat === 'District Engineering Office' ? (u.region + '-' + u.office.replace(/district engineering office/i, 'DEO')).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase().replace(/[^A-Z0-9]+/g, '-').replace(/^-|-$/g, '') : '';   // the office's own shape on the map
+function unitOf(id) {   // a shape on the map -> its office
+  if (unitOf.d !== DIR) { unitOf.d = DIR; unitOf.m = {}; ((DIR && DIR.units) || []).forEach(u => { const k = uSlug(u); if (k) unitOf.m[k] = u; }); }
+  return unitOf.m[id] || null;
 }
-function wirePicker(S, redraw, onPick) {
+const SHP_ABC = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_', SHP = {};
+const shpPath = c => SHP[c] || (SHP[c] = c.split('.').map(r => { let p = ''; for (let i = 0; i + 1 < r.length; i += 2) p += (i ? 'L' : 'M') + SHP_ABC.indexOf(r[i]) + ' ' + SHP_ABC.indexOf(r[i + 1]); return p + 'Z'; }).join(''));
+function uTile(u) {   // the outline of the office's area; the Central Office keeps a building
+  const ro = u.cat === 'Regional Office', c = ro ? SHAPES.region[u.region] : SHAPES.deo[uSlug(u)];
+  return c ? `<span class="ic shp ${ro ? '' : 'dk'}"><svg viewBox="-3 -3 70 70" aria-hidden="true"><path d="${shpPath(c)}"/></svg></span>`
+    : `<span class="ic ${ro || u.region === 'CO' ? '' : 'dk'}"><i class="ti ti-${ro ? 'building-community' : u.region === 'CO' ? 'building-bank' : 'building'}"></i></span>`;
+}
+const regShort = c => { const n = String(regName(c)).replace(/\s*\([^)]*\)\s*$/, ''), i = n.indexOf(' - '); return i > 0 ? n.slice(0, i) + ' \u00b7 ' + n.slice(i + 3) : n; };
+const lStill = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function lFade() {   // a list longer than its box fades at the edge where it goes on
+  $$('#lBody .ulist').forEach(u => { const set = () => { u.style.setProperty('--ft', Math.min(28, u.scrollTop) + 'px'); u.style.setProperty('--fb', Math.max(0, Math.min(28, u.scrollHeight - u.clientHeight - u.scrollTop - 1)) + 'px'); }; u.onscroll = set; set(); });
+}
+function topColor(again) {   // the colour at the top edge: the GitHub page carries it on to the strip behind the clock of a phone or tablet
+  const l = lookNow(), c = l !== 'modern' ? '#ffffff' : !$('#login').hidden ? '#121214' : innerWidth > 1080 ? '#963c08' : '#1a0f09';
+  if (c === topColor.c && !again) return; topColor.c = c;
+  try { if (window.top !== window) window.top.postMessage({ efleet: 'top', color: c }, '*'); } catch (e) {}
+}
+function loginIn() {   // the sign-in page comes in piece by piece: with the opening on the GitHub page as it lifts, and after signing out
+  const L = $('#login'); if (L.hidden || lStill || isSimple()) return;
+  L.classList.remove('in'); void L.offsetWidth; L.classList.add('in'); clearTimeout(L._in); L._in = setTimeout(() => L.classList.remove('in'), 1700);
+}
+/* One view of the card gives way to the next: the old one slides out, the new one comes in piece by piece, and the card glides to
+   its new height. dir 1 = a step further, -1 = a step back, 0 = the same view, longer or shorter. */
+function lSwap(draw, dir) {
+  const el = $('#lBody');
+  clearTimeout(el._o); clearTimeout(el._t);
+  const clean = () => { el.style.height = ''; el.classList.remove('gl', 'gl-o', 'gl-ob', 'gl-i', 'gl-r'); };
+  if (lStill || isSimple() || !el.childElementCount || $('#login').hidden) { clean(); draw(); fitLogin(); return; }
+  const h0 = el.offsetHeight;
+  const run = () => {
+    const a = document.activeElement, keys = dir && a && a.tagName === 'BUTTON' && el.contains(a) && a.matches(':focus-visible');
+    clean(); draw();
+    el.style.height = 'auto'; fitLogin(); const h1 = el.offsetHeight;
+    el.style.height = h0 + 'px'; void el.offsetHeight;
+    if (dir) {   // the pieces of the new view, a list or the region buttons one by one
+      const P = []; [...el.children].forEach(c => c.matches('.rgrid, .ulist, .bul') ? P.push(...c.children) : P.push(c));
+      P.forEach((x, i) => { x.classList.add('lp'); x.style.setProperty('--n', Math.min(i, 18)); });
+      if (keys) { const f = el.querySelector('.rgb, .li') || el.querySelector('input, .btn.pri, .btn'); if (f) f.focus({ preventScroll: true }); }   // someone using the keyboard goes on from the new view
+    }
+    el.classList.add('gl'); if (dir) el.classList.add(dir > 0 ? 'gl-i' : 'gl-r');
+    el.style.height = h1 + 'px';
+    el._t = setTimeout(() => { clean(); fitLogin(); }, dir ? 1040 : 560);
+  };
+  if (!dir) { run(); return; }
+  el.style.height = h0 + 'px'; el.classList.remove('gl-i', 'gl-r'); el.classList.add('gl', dir > 0 ? 'gl-o' : 'gl-ob');
+  el._o = setTimeout(run, 150);
+}
+/* S holds what is picked: { region, unit, q }. Three views: every region, one region's offices (or what a search finds), the chosen office. */
+function officePicker(S) {
+  const q = S.q.trim().toLowerCase(), u = S.unit;
+  const row = x => `<button class="li" data-u="${esc(uKey(x))}">${uTile(x)}<span class="grow"><b>${esc(x.name)}</b></span>${uPill(x.status)}</button>`;
+  const find = `<label class="lfind"><i class="ti ti-search"></i><input id="pQ" placeholder="Search office" value="${esc(S.q)}" autocomplete="off" aria-label="Search any office"></label>`;
+  if (q) {
+    const hits = DIR.units.filter(x => (x.name + ' ' + x.full + ' ' + x.region + ' ' + regName(x.region)).toLowerCase().indexOf(q) >= 0).slice(0, 40);
+    return `<div class="lrowh"><span class="lbl">${hits.length ? hits.length + ' office' + (hits.length > 1 ? 's' : '') + ' found' : 'No office matches'}</span>${find}</div>${hits.length ? `<div class="ulist">${hits.map(row).join('')}</div>` : ''}`;
+  }
+  if (u) return `<div class="lsel">${uTile(u)}<span class="grow"><b>${esc(u.name)}</b><small>${esc(regShort(u.region))}</small></span><button class="btn sm" id="pChg"><i class="ti ti-arrow-left"></i>Change</button></div>`;
+  if (!S.region) return `<div class="lrowh"><span class="lbl">Choose your region</span>${find}</div><div class="rgrid">${DIR.regions.map(r => {
+    const us = DIR.units.filter(x => x.region === r.code), n = us.filter(x => x.status === 'Registered').length, t = r.name + ' \u00b7 ' + n + ' of ' + us.length + ' registered';
+    return `<button class="rgb ${r.code === 'CO' ? 'co' : ''}" data-r="${r.code}" title="${esc(t)}" aria-label="${esc(r.name)}"><b class="${r.code.length > 5 ? 'sm' : ''}">${esc(r.code)}</b></button>`; }).join('')}</div>`;
+  const us = DIR.units.filter(x => x.region === S.region).sort((a, b) => (a.cat === 'Regional Office' ? 0 : 1) - (b.cat === 'Regional Office' ? 0 : 1) || (a.name < b.name ? -1 : 1)), n = us.filter(x => x.status === 'Registered').length;
+  return `<div class="rban"><span class="cd">${esc(S.region)}</span><span class="grow"><b>${esc(regShort(S.region))}</b><small>${us.length} office${us.length > 1 ? 's' : ''} \u00b7 ${n} registered</small></span><button id="pAll"><i class="ti ti-arrow-left"></i><span>All regions</span></button></div>
+      <div class="ulist">${us.map(row).join('')}</div>`;
+}
+function wirePicker(S, redraw, onPick) {   // the card and the map pick through the same three functions
+  const only = c => { const us = DIR.units.filter(x => x.region === c); return us.length === 1 ? us[0] : null; };
+  const office = u => { S.unit = u; S.region = u.region; S.q = ''; onPick(u); };
+  const region = c => {
+    if (only(c)) { if (S.unit !== only(c)) office(only(c)); return; }   // the Central Office has one office: it is picked at once
+    const back = !!S.unit && S.region === c; if (S.region === c && !S.unit && !S.q) return;
+    S.region = c; S.unit = null; S.q = ''; GMAP.sync(S); lSwap(redraw, back ? -1 : 1);
+  };
+  const back = () => { if (!S.unit || only(S.region)) S.region = ''; S.unit = null; S.q = ''; GMAP.sync(S); lSwap(redraw, -1); };
   const q = $('#pQ');
-  if (q) { q.oninput = () => { S.q = q.value; const pos = q.selectionStart; redraw(); const n = $('#pQ'); if (n) { n.focus(); n.setSelectionRange(pos, pos); } }; }
-  $$('#lBody [data-r]').forEach(b => b.onclick = () => { S.region = b.dataset.r; S.unit = null; redraw(); });
-  const all = $('#pAll'); if (all) all.onclick = () => { S.region = ''; S.unit = null; redraw(); };
-  $$('#lBody [data-u]').forEach(b => b.onclick = () => { const u = findU(b.dataset.u); S.unit = u; if (!S.region && !S.q) S.region = u.region; onPick(u); });
+  if (q) {
+    q.oninput = () => { S.q = q.value; const pos = q.selectionStart; lSwap(redraw, 0); const n = $('#pQ'); if (n) { n.focus(); n.setSelectionRange(pos, pos); } };
+    q.onkeydown = e => { const hit = $$('#lBody [data-u]'); if (e.key === 'Enter' && hit.length === 1) hit[0].click(); else if (e.key === 'Escape' && q.value) { e.stopPropagation(); q.value = ''; q.oninput(); } };
+  }
+  const point = (b, what) => {   // pointing at a button, or reaching it with the keyboard, shows it on the map (a finger only picks)
+    b.onpointerenter = e => { if (e.pointerType === 'mouse') GMAP.hover(what); }; b.onpointerleave = e => { if (e.pointerType === 'mouse') GMAP.hover(null); };
+    b.onfocus = () => { if (b.matches(':focus-visible')) GMAP.hover(what); }; b.onblur = () => GMAP.hover(null);
+  };
+  $$('#lBody [data-r]').forEach(b => { b.onclick = () => region(b.dataset.r); point(b, b.dataset.r); });
+  $$('#lBody [data-u]').forEach(b => { const u = findU(b.dataset.u); b.onclick = () => office(u); point(b, u); });
+  ['#pAll', '#pChg'].forEach(k => { const b = $(k); if (b) b.onclick = back; });
+  GMAP.use({ region, office: id => { const u = unitOf(id); if (u && u !== S.unit) office(u); } }, S);
 }
-function scrollSel() { const s = $('#lBody .ulist .li.sel'); if (s) s.scrollIntoView({ block: 'nearest' }); const w = $('#lWho'); if (w) setTimeout(() => w.scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 60); }
 
 /* sign in */
 function drawIn(el) {
   if (LS.mode === 'code') {
+    const who = LS.accs.find(a => a.id === LS.acc) || {};
     el.innerHTML = `<div class="lt"><span class="ic"><i class="ti ti-mail-opened"></i></span><div><h2>Enter the <em>code</em></h2><p>We sent a 6-digit code to ${esc(LS.to)}. It works for 10 minutes.</p></div></div>
-      <div class="lnote ok"><i class="ti ti-building"></i><div><b>${esc(LS.unit.name)}</b><br>${esc((LS.accs.find(a => a.id === LS.acc) || {}).name || '')} ${esc((LS.accs.find(a => a.id === LS.acc) || {}).role || '')}</div></div>
+      <div class="lsel">${uTile(LS.unit)}<span class="grow"><b>${esc(LS.unit.name)}</b><small>${esc([who.name, who.role].filter(Boolean).join(' \u00b7 '))}</small></span></div>
       <label class="field" style="margin-top:14px"><span>6-digit code</span><input class="inp code" id="iCode" inputmode="numeric" maxlength="6" placeholder="••••••" autocomplete="one-time-code"></label>
       <div class="lrow"><button class="btn back" id="iBack"><i class="ti ti-arrow-left"></i>Back</button><button class="btn pri" id="iGo"><i class="ti ti-login-2"></i>Sign in</button></div>`;
+    GMAP.use(null, LS);
     $('#iCode').focus();
     $('#iCode').onkeydown = e => { if (e.key === 'Enter') $('#iGo').click(); };
-    $('#iBack').onclick = () => { LS.mode = 'office'; lErr(); drawLogin(); };
+    $('#iBack').onclick = () => { LS.mode = 'office'; lErr(); drawLogin(false, -1); };
     $('#iGo').onclick = async () => {
       lErr(); $('#iGo').disabled = true;
       entryStart();
@@ -2763,26 +3798,26 @@ function drawIn(el) {
     };
     return;
   }
-  let h = `<div class="lt"><span class="ic"><i class="ti ti-key"></i></span><div><h2>Office <em>sign-in</em></h2><p>Choose your office. A 6-digit code goes to its registered DPWH e-mail.</p></div></div>` + officePicker(LS, 'in');
-  const u = LS.unit;
+  let h = officePicker(LS);
+  const u = LS.q.trim() ? null : LS.unit;
   if (u && u.status === 'Registered') {
-    h += `<div id="lWho"><div class="lbl">Who is signing in?</div>`;
-    if (!LS.accs) h += '<div class="lspin" style="padding:12px 0"><i class="ti ti-loader-2"></i></div>';
-    else h += `<div class="ulist" style="max-height:30vh">${LS.accs.map(a => `<button class="li ${LS.acc === a.id ? 'sel' : ''}" data-a="${esc(a.id)}"><span class="ic ${a.role === 'Office account' ? '' : 'dk'}"><i class="ti ti-${a.role === 'Office account' ? 'building-bank' : 'user'}"></i></span>
-        <span class="grow"><b>${esc(a.name || a.to)}</b><small>${esc(a.role)}${a.name ? ' · ' + esc(a.to) : ''}</small></span></button>`).join('') || '<div class="cap">No one can sign in for this office yet.</div>'}</div>
-        <button class="btn pri wide" id="iSend" style="margin-top:14px" ${LS.acc ? '' : 'disabled'}><i class="ti ti-send"></i>Send code</button>`;
-    h += '</div>';
+    h += '<div class="lbl">Who is signing in?</div>';
+    if (!LS.accs) h += '<div class="lspin" style="padding:14px 0"><i class="ti ti-loader-2"></i></div>';
+    else if (!LS.accs.length) h += '<div class="lnote"><i class="ti ti-info-circle"></i><div>No one can sign in for this office yet.</div></div>';
+    else h += `<div class="ulist who">${LS.accs.map(a => `<button class="li ${LS.acc === a.id ? 'sel' : ''}" data-a="${esc(a.id)}"><span class="ic ${a.role === 'Office account' ? '' : 'dk'}"><i class="ti ti-${a.role === 'Office account' ? 'building-bank' : 'user'}"></i></span>
+        <span class="grow"><b>${esc(a.name || a.to)}</b><small>${esc(a.role)}${a.name ? ' \u00b7 ' + esc(a.to) : ''}</small></span></button>`).join('')}</div>
+        <button class="btn pri wide" id="iSend" style="margin-top:14px" ${LS.acc ? '' : 'disabled'}><i class="ti ti-send"></i>Send code</button><div class="lcap">A 6-digit code goes to that DPWH e-mail.</div>`;
   } else if (u && u.status === 'Pending') {
-    h += `<div class="lnote" id="lWho"><i class="ti ti-hourglass-high"></i><div><b>${esc(u.name)}</b> has registered and is waiting for BOE approval. You will get an e-mail once it is approved.</div></div>`;
+    h += '<div class="lnote"><i class="ti ti-hourglass-high"></i><div><b>Waiting for BOE approval.</b> You will get an e-mail once the registration is approved.</div></div>';
   } else if (u) {
-    h += `<div class="lnote" id="lWho"><i class="ti ti-info-circle"></i><div><b>${esc(u.name)}</b> has no eFleet account yet.<br><button class="btn sm pri" id="iReg"><i class="ti ti-building-plus"></i>Register this office</button></div></div>`;
-  } else h += `<button class="btn pri wide" style="margin-top:16px" disabled><i class="ti ti-send"></i>Send code</button>`;
+    h += '<div class="lnote"><i class="ti ti-info-circle"></i><div><b>No eFleet account yet.</b> Register this office first; an official letter is needed.</div></div><button class="btn pri wide" id="iReg" style="margin-top:14px"><i class="ti ti-building-plus"></i>Register this office</button>';
+  }
   el.innerHTML = h;
   wirePicker(LS, () => drawIn(el), async u2 => {
-    LS.accs = null; LS.acc = ''; lErr(); drawIn(el); scrollSel();
+    LS.accs = null; LS.acc = ''; lErr(); GMAP.sync(LS); lSwap(() => drawIn(el), 1);
     if (u2.status !== 'Registered') return;
-    try { const a = await call('getAccounts', u2.office, u2.fleet); if (LS.unit && uKey(LS.unit) === uKey(u2)) { LS.accs = a; if (a.length === 1) LS.acc = a[0].id; drawIn(el); scrollSel(); } }
-    catch (x) { lErr(x.message); }
+    try { const a = await call('getAccounts', u2.office, u2.fleet); if (LS.unit && uKey(LS.unit) === uKey(u2)) { LS.accs = a; if (a.length === 1) LS.acc = a[0].id; if ($('#lBody .lspin')) lSwap(() => drawIn(el), 0); } }
+    catch (x) { if (LS.unit && uKey(LS.unit) === uKey(u2)) { LS.accs = []; lErr(x.message); if ($('#lBody .lspin')) lSwap(() => drawIn(el), 0); } }
   });
   $$('#lBody [data-a]').forEach(b => b.onclick = () => { LS.acc = b.dataset.a; $$('#lBody [data-a]').forEach(x => x.classList.toggle('sel', x === b)); $('#iSend').disabled = false; });
   const reg = $('#iReg'); if (reg) reg.onclick = () => { LS.tab = 'reg'; RG.unit = u; RG.region = u.region; RG.q = ''; RG.step = RG.ok ? 1 : 0; lErr(); drawLogin(); };
@@ -2796,6 +3831,7 @@ function drawIn(el) {
 
 /* BOE and Secretariat: sign in by e-mail */
 function drawMail(el) {
+  GMAP.use(null, { region: 'CO' });
   el.innerHTML = `<div class="lt"><span class="ic dk"><i class="ti ti-shield-check"></i></span><div><h2>BOE <em>sign-in</em></h2><p>For the Bureau of Equipment and eFleet administrators. Offices sign in by choosing their region and office.</p></div></div>
     <div id="mA" ${LS.sent ? 'hidden' : ''}><label class="field"><span>Your DPWH e-mail</span><input class="inp" id="mE" type="email" autocomplete="email" placeholder="name@dpwh.gov.ph" value="${esc(LS.email)}"></label>
       <button class="btn pri wide" id="mS"><i class="ti ti-mail-forward"></i>Send me a sign-in code</button></div>
@@ -2805,7 +3841,7 @@ function drawMail(el) {
   $('#mC').onkeydown = e => { if (e.key === 'Enter') $('#mG').click(); };
   $('#mS').onclick = async () => { lErr(); LS.email = $('#mE').value.trim(); $('#mS').disabled = true;
     try { const r = await call('requestCode', LS.email); LS.to = r.to; LS.sent = true; drawLogin(); } catch (x) { lErr(x.message); } finally { const b = $('#mS'); if (b) b.disabled = false; } };
-  $('#mX').onclick = () => { LS.sent = false; lErr(); drawLogin(); };
+  $('#mX').onclick = () => { LS.sent = false; lErr(); drawLogin(false, -1); };
   $('#mG').onclick = async () => { lErr(); $('#mG').disabled = true;
     entryStart();
     try { const r = await call('verifyCode', LS.email, $('#mC').value.trim()); TOKEN = r.token; store.set('efleet.tok', TOKEN); LS.sent = false; entryStep(1, 'Opening your office'); start(); }
@@ -2814,6 +3850,7 @@ function drawMail(el) {
 
 /* trial phase: shared administrator sign-in (Settings "Trial Login" = Off removes it) */
 function drawTrial(el) {
+  GMAP.use(null, null);
   el.innerHTML = `<div class="lt"><span class="ic"><i class="ti ti-flask"></i></span><div><h2>Trial <em>sign-in</em></h2><p>For testing during the trial phase. <b>admin</b> sees and does everything, like the BOE administrator. <b>user</b> is an office account${DIR && DIR.trialOffice ? ' of ' + esc(DIR.trialOffice) : ''} that encodes and submits monthly reports.</p></div></div>
     <label class="field"><span>Username</span><input class="inp" id="tU" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false"></label>
     <label class="field"><span>Password</span><input class="inp" id="tP" type="password" autocomplete="current-password"></label>
@@ -2837,6 +3874,7 @@ function resetReg() { Object.assign(RG, { step: 0, ok: false, unit: null, region
 function drawReg(el) {
   const s = RG.step, u = RG.unit, T = memoTo();
   RG.confirm = RG.confirm || {};
+  GMAP.use(null, RG);
   if (RG.done) {
     el.innerHTML = `<div class="lt"><span class="ic"><i class="ti ti-circle-check"></i></span><div><h2>Registration <em>sent</em></h2><p>The Bureau of Equipment will check the memorandum. You will get an e-mail at ${esc(RG.done.to)} once it is approved.</p></div></div>
       <div class="lnote ok"><i class="ti ti-building"></i><div><b>${esc(RG.done.unit)}</b><br>Reference: ${esc(RG.done.id)}</div></div>
@@ -2862,15 +3900,14 @@ function drawReg(el) {
   }
   if (s === 1) {
     const note = !u ? '' : u.status === 'Registered'
-      ? `<div class="lnote" id="lWho"><i class="ti ti-info-circle"></i><div><b>${esc(u.name)}</b> already has an approved account${u.acct ? ' (' + esc(u.acct) + ')' : ''}. A new memorandum replaces it once it is approved.</div></div>`
-      : u.status === 'Pending' ? `<div class="lnote" id="lWho"><i class="ti ti-hourglass-high"></i><div>A registration for <b>${esc(u.name)}</b> is already waiting. Sending a new one replaces it.</div></div>` : '';
+      ? `<div class="lnote" ><i class="ti ti-info-circle"></i><div><b>${esc(u.name)}</b> already has an approved account${u.acct ? ' (' + esc(u.acct) + ')' : ''}. A new memorandum replaces it once it is approved.</div></div>`
+      : u.status === 'Pending' ? `<div class="lnote" ><i class="ti ti-hourglass-high"></i><div>A registration for <b>${esc(u.name)}</b> is already waiting. Sending a new one replaces it.</div></div>` : '';
     el.innerHTML = prog(1) + `<div class="lt"><span class="ic"><i class="ti ti-building"></i></span><div><h2>Register your <em>office</em></h2><p>One official DPWH e-mail per Regional Office, DEO or the Bureau of Equipment, named in a memorandum to ${esc(T.name)}.</p></div></div>`
-      + officePicker(RG, 'reg') + note
+      + officePicker(RG) + (RG.q.trim() ? '' : note)
       + `<div class="lrow"><button class="btn back" id="rgB"><i class="ti ti-arrow-left"></i>Back</button><button class="btn pri" id="rgN" ${u ? '' : 'disabled'}>Next<i class="ti ti-chevron-right"></i></button></div>`;
-    wirePicker(RG, () => drawReg(el), () => { if (RG.confirmed) { RG.confirmed = false; RG.sent = ''; RG.regToken = ''; } drawReg(el); scrollSel(); });
-    $('#rgB').onclick = () => { RG.step = 0; drawLogin(); };
+    wirePicker(RG, () => drawReg(el), () => { if (RG.confirmed) { RG.confirmed = false; RG.sent = ''; RG.regToken = ''; } GMAP.sync(RG); lSwap(() => drawReg(el), 1); });
+    $('#rgB').onclick = () => { RG.step = 0; drawLogin(false, -1); };
     $('#rgN').onclick = () => { RG.step = 2; drawLogin(); };
-    scrollSel();
     return;
   }
   if (s === 2) {
@@ -2893,7 +3930,7 @@ function drawReg(el) {
         try { const r = await call('verifyRegCode', u.office, u.fleet, RG.email, code); RG.regToken = r.regToken; RG.confirmed = true; toast('E-mail confirmed.'); drawReg(el); } catch (e2) { lErr(e2.message); v.disabled = false; } }; }
     const ch = $('#rgCh'); if (ch) ch.onclick = () => { RG.confirmed = false; RG.sent = ''; RG.regToken = ''; drawReg(el); };
     $('#rgE').oninput = () => { if (RG.sent) { RG.sent = ''; RG.email = $('#rgE').value; drawReg(el); const n = $('#rgE'); n.focus(); n.setSelectionRange(n.value.length, n.value.length); } };
-    $('#rgB').onclick = () => { RG.step = 1; drawLogin(); };
+    $('#rgB').onclick = () => { RG.step = 1; drawLogin(false, -1); };
     $('#rgN').onclick = () => { RG.step = 3; drawLogin(); };
     return;
   }
@@ -2904,7 +3941,7 @@ function drawReg(el) {
       <label class="field"><span>Mobile number</span><input class="inp" id="rgMb" value="${esc(RG.mobile)}" placeholder="0917 123 4567" inputmode="tel" autocomplete="tel"></label>
       <div class="lrow"><button class="btn back" id="rgB"><i class="ti ti-arrow-left"></i>Back</button><button class="btn pri" id="rgN">Next<i class="ti ti-chevron-right"></i></button></div>`;
     const keep = () => { RG.name = $('#rgNm').value.trim(); RG.pos = $('#rgPs').value.trim(); RG.mobile = $('#rgMb').value.trim(); };
-    $('#rgB').onclick = () => { keep(); RG.step = 2; drawLogin(); };
+    $('#rgB').onclick = () => { keep(); RG.step = 2; drawLogin(false, -1); };
     $('#rgN').onclick = () => { keep(); lErr();
       if (RG.name.length < 3) return lErr('Enter the focal person\'s full name.');
       if (RG.pos.length < 2) return lErr('Enter the designation.');
@@ -2944,7 +3981,7 @@ function drawReg(el) {
     const dz = $('#rgDrop'); if (dz) { dz.ondragover = e => { e.preventDefault(); dz.classList.add('on'); }; dz.ondragleave = () => dz.classList.remove('on'); dz.ondrop = e => { e.preventDefault(); dz.classList.remove('on'); take(e.dataTransfer.files[0]); }; }
     const rm = $('#rgRm'); if (rm) rm.onclick = () => { keep(); RG.file = null; drawReg(el); };
     $('#rgSm').onclick = () => { keep(); showMemoSample(() => openMemoMaker({ unit: u, focal: RG.name, designation: RG.pos, email: RG.email })); };
-    $('#rgB').onclick = () => { keep(); RG.step = 3; drawLogin(); };
+    $('#rgB').onclick = () => { keep(); RG.step = 3; drawLogin(false, -1); };
     $('#rgN').onclick = () => { keep(); lErr();
       if (!RG.memoDate) return lErr('Enter the date of the memorandum.');
       if (!RG.file) return lErr('Attach the scanned memorandum.');
@@ -2958,7 +3995,7 @@ function drawReg(el) {
       <div class="review">${rv('Office', u.full)}${rv('Region', regName(u.region))}${rv('Official e-mail', RG.email)}${rv('Focal person', RG.name + ' · ' + RG.pos)}${rv('Mobile', RG.mobile)}
         ${rv('Memorandum', (RG.memoNo ? RG.memoNo + ' · ' : '') + dLabel(RG.memoDate) + ' · ' + (RG.file ? RG.file.name : ''))}</div>
       <div class="lrow"><button class="btn back" id="rgB"><i class="ti ti-arrow-left"></i>Back</button><button class="btn pri" id="rgN"><i class="ti ti-send"></i>Submit registration</button></div>`;
-    $('#rgB').onclick = () => { RG.step = 4; drawLogin(); };
+    $('#rgB').onclick = () => { RG.step = 4; drawLogin(false, -1); };
     $('#rgN').onclick = async () => {
       lErr(); const b = $('#rgN'); b.disabled = true; b.innerHTML = '<i class="ti ti-loader-2"></i>Sending…';
       try {
@@ -3082,7 +4119,7 @@ function entryEnd(ok) {
 }
 async function start() {
   if (!TOKEN) return signedOut();
-  $('#login').hidden = true; $('#app').hidden = false; show('home', true);
+  $('#login').hidden = true; GMAP.unmount(); $('#app').hidden = false; topColor(); show('home', true);
   let hs = null; try { hs = JSON.parse(localStorage.getItem('efleet.h') || 'null'); } catch (e) {}
   const keepH = h => { try { localStorage.setItem('efleet.h', JSON.stringify({ tok: TOKEN, t: Date.now(), d: h })); } catch (e) {} };
   if (hs && hs.tok === TOKEN && hs.d && Date.now() - hs.t < CMAX) {   // same session: open at once, check in the background
@@ -3189,7 +4226,7 @@ const isLight = () => lookNow() !== 'modern';   // Clean and Simple are light: m
 const LOOKS = [['clean', 'Clean', 'sun', 'White cards on a dotted page, menus across the top'], ['modern', 'Modern', 'moon', 'Dark panels, menu on the left'], ['simple', 'Simple', 'layout-list', 'Plain grey desktop-program look']];
 function themeLbl() {   // the button opens the three looks
   $('#themeBtn').innerHTML = '<i class="ti ti-palette"></i><span>Look</span>';
-  $('#lTheme').innerHTML = '<i class="ti ti-palette"></i>Look: ' + LOOKS.find(l => l[0] === lookNow())[1];
+  $('#lTheme').innerHTML = '<i class="ti ti-palette"></i><span>Look</span>'; $('#lTheme').title = 'Look: ' + LOOKS.find(l => l[0] === lookNow())[1];
 }
 function lookPop(anchor) {   // the three looks in a small card beside the button
   let m = $('#lkm'); if (!m) { m = document.createElement('div'); m.id = 'lkm'; m.className = 'lkm'; m.setAttribute('role', 'menu'); document.body.appendChild(m); }
@@ -3203,9 +4240,13 @@ function lookPop(anchor) {   // the three looks in a small card beside the butto
 }
 document.addEventListener('pointerdown', e => { const m = $('#lkm'); if (m && m.classList.contains('on') && !m.contains(e.target) && !e.target.closest('#themeBtn,#lTheme,#clook')) m.classList.remove('on'); });
 let VT_BUSY = false, VT_T = null, VT_CSS = [];
+const vtCut = el => {   // a row of the office list that its box hides (a lifted row would show outside the card)
+  const s = el.closest('#lBody .ulist'); if (!s) return false;
+  const a = el.getBoundingClientRect(), b = s.getBoundingClientRect(); return a.bottom > b.bottom + 3 || a.top < b.top - 3;
+};
 function vtNames_(late) {   // what morphs and when: 1 background, 2 menu and toolbar, 3 panels top to bottom, 4 the rows inside each panel
   const out = [], vh = innerHeight, cap = innerWidth < 760 ? 90 : 160; if (!late) VT_CSS = [];
-  const vis = el => { if (!el) return null; const r = el.getBoundingClientRect(); return r.width && r.height && r.bottom > 0 && r.top < vh * 2.5 ? r : null; };   // also what the denser look brings into view
+  const vis = el => { if (!el) return null; const r = el.getBoundingClientRect(); return r.width && r.height && r.bottom > 0 && r.top < vh * 2.5 && !vtCut(el) ? r : null; };   // also what the denser look brings into view
   const add = (el, n, at, dur) => {
     if (out.length >= cap || !vis(el) || el.style.viewTransitionName) return false;
     el.style.viewTransitionName = n; out.push(el);
@@ -3233,7 +4274,7 @@ function vtNames_(late) {   // what morphs and when: 1 background, 2 menu and to
       P.forEach((e, i) => { const at = 1 + i * step; add(e, 'vt-p' + i, at); inner(e, 'vt-p' + i, at); });
     }
   } else if (!late) {
-    add($('.lcard'), 'vt-lcard', .45); add($('.lhead'), 'vt-lhead', .6); add($('.ltabs'), 'vt-ltabs', .7); add($('#lTheme'), 'vt-ltheme', .76); add($('#lReplay'), 'vt-lreplay', .8);
+    add($('.lgh'), 'vt-lgh', .4); add($('.lcard'), 'vt-lcard', .45); add($('.gmap'), 'vt-gmap', .5, 1.1); add($('.ltabs'), 'vt-ltabs', .7); add($('#lTheme'), 'vt-ltheme', .76); add($('#lReplay'), 'vt-lreplay', .8);
     inner($('.lcard'), 'vt-l', .62);
   }
   let st = $('#vtSeq'); if (!st) { st = document.createElement('style'); st.id = 'vtSeq'; document.head.appendChild(st); }
@@ -3244,7 +4285,7 @@ function setLook(l) {
   if (VT_BUSY) { if (VT_T && VT_T.skipTransition) VT_T.skipTransition(); return; }   // a second click finishes the switch at once
   const was = lookNow(); if (l === was) return;
   const root = document.documentElement; let named = [];
-  const apply = () => { root.classList.toggle('classic', l === 'simple'); root.classList.toggle('clean', l === 'clean'); root.classList.toggle('modern', l === 'modern'); store.set('efleet.look3', l); placeChrome(); themeLbl(); sbar(); cnavSync(); if (VT_BUSY) named = named.concat(vtNames_(true)); };
+  const apply = () => { root.classList.toggle('classic', l === 'simple'); root.classList.toggle('clean', l === 'clean'); root.classList.toggle('modern', l === 'modern'); store.set('efleet.look3', l); placeChrome(); themeLbl(); sbar(); cnavSync(); GMAP.theme(); fitLogin(); topColor(); if (VT_BUSY) { named.forEach(e => { if (vtCut(e)) e.style.viewTransitionName = ''; }); named = named.concat(vtNames_(true)); } };
   const after = () => { if (VIEW === 'dredgers' && !$('#app').hidden && $('#drMap')) vDredgers(); if (VIEW === 'field' && !$('#app').hidden && $('#fuMap')) vField(); if (VIEW === 'home' && !$('#app').hidden && $('#hMap')) quietRedraw('home', vHome); if (VIEW === 'records' && !$('#app').hidden) quietRedraw('records', vRecords); };   // maps change to their light or dark base, charts to the colours of the look
   if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) { apply(); after(); return; }
   VT_BUSY = true;
