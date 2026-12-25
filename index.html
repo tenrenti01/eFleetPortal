@@ -550,9 +550,12 @@ function EFIntro(o){
   let win = null, gate = null, held = [];
   const tell = m => { if (win) try { win.postMessage(m, "*"); } catch (e) {} };
   const aside = () => { if (!done && eng) eng.skip(); }, hand = () => { held.splice(0).forEach(k => tell({ efleet: "type", key: k })); aside(); };
-  const into = () => { try { if (document.activeElement !== frame) frame.focus(); } catch (e) {} };
-  /* the window or the tab is come back to and nothing on this page has the focus: it goes on into eFleet (and there into the search box of the sign-in page) */
-  const back = () => { if (done && loaded && !document.hidden && (!document.activeElement || document.activeElement === document.body)) { into(); tell({ efleet: "focus" }); } };
+  /* The cursor. Chrome lets no framed page take the focus by itself, and Google shows eFleet in a frame within a frame: so this page, which has the focus
+     when it has loaded, hands it straight to eFleet's own window (win), and eFleet puts the cursor in its search box. eFleet can ask for it too ("cursor"). */
+  const into = () => { try { if (win) win.focus(); else if (document.activeElement !== frame) frame.focus(); } catch (e) {} };
+  const free = () => !document.activeElement || document.activeElement === document.body || document.activeElement === frame;
+  /* the window or the tab is come back to */
+  const back = () => { if (done && loaded && !document.hidden && free()) { into(); tell({ efleet: "focus" }); } };
   window.addEventListener("focus", () => setTimeout(back, 0)); document.addEventListener("visibilitychange", () => setTimeout(back, 60));
   /* how much of the page still shows above a phone's keyboard: eFleet's list of offices ends there */
   const see = () => { const v = window.visualViewport; if (v) tell({ efleet: "see", h: Math.round(v.offsetTop + v.height - frame.getBoundingClientRect().top) }); };
@@ -560,7 +563,7 @@ function EFIntro(o){
   window.addEventListener("message", e => {
     const m = e.data && e.data.efleet; if (!m) return;
     if (m === "ready") { win = e.source; gate = !!e.data.gate; see(); if (gate && held.length) hand(); held = []; }
-    else if (e.source && e.source === win) { if (m === "replay") gate = !!e.data.gate; else if (m === "typing" || m === "skip") aside(); }
+    else if (e.source && e.source === win) { if (m === "replay") gate = !!e.data.gate; else if (m === "typing" || m === "skip") aside(); else if (m === "cursor" && done && free()) into(); }
   });
   document.addEventListener("keydown", e => {
     if (gate === false || e.ctrlKey || e.metaKey || e.altKey || !e.key || !(e.key === "Backspace" || (e.key.length === 1 && /[\p{L}\p{N}]/u.test(e.key)) || (e.key === " " && held.length))) return;
@@ -612,7 +615,7 @@ function EFIntro(o){
   let appWin = null;
   window.addEventListener("message", e => {
     if (!e.data) return;
-    if (e.data.efleet === "ready") { appWin = e.source; try { e.source.postMessage({ efleet: "host" }, "*"); if (done) { e.source.postMessage({ efleet: "shown" }, "*"); if (!document.activeElement || document.activeElement === document.body) frame.focus(); e.source.postMessage({ efleet: "focus" }, "*"); } } catch (x) {} }
+    if (e.data.efleet === "ready") { appWin = e.source; try { e.source.postMessage({ efleet: "host" }, "*"); if (done) { win = e.source; into(); e.source.postMessage({ efleet: "shown" }, "*"); } } catch (x) {} }
     else if (e.data.efleet === "top" && e.source && e.source === appWin && /^#[0-9a-f]{6}$/i.test(e.data.color)) { topCol = e.data.color; if (done) tint(topCol); }
     else if (e.data.efleet === "replay" && e.source && e.source === appWin) replay();
   });
