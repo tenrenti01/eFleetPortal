@@ -562,10 +562,11 @@ function buildStats() {   // totals every monthly report into ReportStats: units
   Logger.log(rows.length + ' monthly reports totalled into ReportStats from ' + n + ' unit lines');
   return rows.length;
 }
+const MEM = 'v38:';   // before every name in the script's short-term memory that holds totals: change it when their columns change, so a page still open on an older version cannot leave its own shorter copy here
 function stats_() {   // Report ID -> [units, A, B, C, D, idle units, down units, lines to fix, benefits, disbenefit, net cost, rated units]
-  const c = CacheService.getScriptCache(), n = +(c.get('stats:n') || 0);
+  const c = CacheService.getScriptCache(), n = +(c.get(MEM + 'stats:n') || 0);
   if (n) {
-    const keys = Array.from({ length: n }, (_, i) => 'stats:' + i), got = c.getAll(keys);
+    const keys = Array.from({ length: n }, (_, i) => MEM + 'stats:' + i), got = c.getAll(keys);
     if (keys.every(k => got[k] != null)) return JSON.parse(keys.map(k => got[k]).join(''));
   }
   let s = db_().getSheetByName('ReportStats');
@@ -573,8 +574,8 @@ function stats_() {   // Report ID -> [units, A, B, C, D, idle units, down units
   const m = {}, num = x => x instanceof Date ? Math.round((x.getTime() - new Date(1899, 11, 30).getTime()) / 864e5) : Number(x) || 0;
   if (s.getLastRow() > 1) s.getRange(2, 1, s.getLastRow() - 1, 14).getValues().forEach(r => { if (r[0]) m[r[0]] = r.slice(1, 9).concat(r.slice(10, 14)).map(num); });
   const js = JSON.stringify(m), parts = {}; let k = 0;
-  for (let i = 0; i < js.length; i += 90000) parts['stats:' + k++] = js.slice(i, i + 90000);
-  parts['stats:n'] = String(k);
+  for (let i = 0; i < js.length; i += 90000) parts[MEM + 'stats:' + k++] = js.slice(i, i + 90000);
+  parts[MEM + 'stats:n'] = String(k);
   try { c.putAll(parts, 1800); } catch (e) {}
   return m;
 }
@@ -584,7 +585,7 @@ function ageStats_(want) {   // the By Age column of the wanted reports: { Repor
   for (let i = 0; i < n; i++) if (want[ids[i][0]]) { try { out[ids[i][0]] = JSON.parse(js[i][0] || '{}'); } catch (e) {} }
   return out;
 }
-function statsReset_() { const c = CacheService.getScriptCache(); c.remove('stats:n'); c.put('dashv', String(Date.now()), 21600); }
+function statsReset_() { const c = CacheService.getScriptCache(); c.remove(MEM + 'stats:n'); c.put('dashv', String(Date.now()), 21600); }
 function statUpsert_(rid, lines, years) {
   const s = db_().getSheetByName('ReportStats'); if (!s) return;
   const r = statRow_(rid, lines, years || equipYears_()), hit = rowsFor_('ReportStats', 1, rid)[0];
@@ -608,7 +609,7 @@ function getDashboard(token, scope) {
   const myRegions = w.m.filter(x => ['Approver', 'Validator'].indexOf(x.role) >= 0).map(x => (offs[x.office] || {}).region);
   if (kind === 'region' && !w.national && myRegions.indexOf(scope.region) < 0) throw new Error('You cannot open this region.');
   if (kind === 'nation' && !w.national) throw new Error('Only the Bureau of Equipment and national users can see every office.');
-  const c = CacheService.getScriptCache(), key = 'dash:' + md5_([c.get('dashv') || '0', kind, scope.region || '', scope.office || '', scope.fleet || ''].join('|'));
+  const c = CacheService.getScriptCache(), key = MEM + 'dash:' + md5_([c.get('dashv') || '0', kind, scope.region || '', scope.office || '', scope.fleet || ''].join('|'));
   const hit = c.get(key); if (hit) return JSON.parse(hit);
 
   const st = stats_(), reps = reportList_(() => true);
@@ -895,7 +896,7 @@ function getGlance(token, scope) {
   const myRegions = w.m.filter(x => ['Approver', 'Validator'].indexOf(x.role) >= 0).map(x => (offs[x.office] || {}).region);
   if (kind === 'region' && !w.national && myRegions.indexOf(scope.region) < 0) throw new Error('You cannot open this region.');
   if (kind === 'nation' && !w.national) throw new Error('Only the Bureau of Equipment and national users can see every office.');
-  const c = CacheService.getScriptCache(), key = 'glance:' + md5_([c.get('dashv') || '0', kind, scope.region || '', scope.office || '', scope.fleet || ''].join('|'));
+  const c = CacheService.getScriptCache(), key = MEM + 'glance:' + md5_([c.get('dashv') || '0', kind, scope.region || '', scope.office || '', scope.fleet || ''].join('|'));
   const hit = c.get(key); if (hit) return JSON.parse(hit);
 
   const inScope = o => kind === 'office' ? o === scope.office : kind === 'region' ? (offs[o] || {}).region === scope.region : true;
