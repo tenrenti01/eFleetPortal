@@ -4310,6 +4310,18 @@ const FLOW = (() => {
     try { land(f, ok); } catch (e) { kill(); if (window.console) console.warn('eFleet movement left out:', e); }
     return f.landed;
   }
+  const bez = (a, b, c, d) => { const f = (p, q, t) => 3 * p * t * (1 - t) * (1 - t) + 3 * q * t * t * (1 - t) + t * t * t; return x => { if (x <= 0) return 0; if (x >= 1) return 1; let lo = 0, hi = 1, t = x; for (let i = 0; i < 20; i++) { t = (lo + hi) / 2; if (f(a, c, t) < x) lo = t; else hi = t; } return f(b, d, t); }; };
+  /* the shape goes from one place to a card, and stays with the card when that moves or grows meanwhile: a map that arrives a little later, a list that is still loading */
+  function follow(f, card, from, r0, r1, delay, ms) {
+    const e = bez(.5, 0, .1, 1), t0 = performance.now(), T = Object.assign({}, box(card) || from), K = ['x', 'y', 'w', 'h'], st = f.box.style; let last = t0;
+    const go = now => {
+      if (F !== f || !f.box.isConnected) return;
+      const n = box(card) || T, p = c01((now - t0 - delay) / ms), v = e(p), k = p >= 1 ? 1 : 1 - Math.exp(-Math.max(0, now - last) / 80), at = q => (from[q] + (T[q] - from[q]) * v).toFixed(2) + 'px'; last = now;
+      K.forEach(q => { T[q] += (n[q] - T[q]) * k; }); st.left = at('x'); st.top = at('y'); st.width = at('w'); st.height = at('h'); st.borderRadius = r0 + (r1 - r0) * v + 'px';
+      requestAnimationFrame(go);
+    };
+    go(t0);
+  }
   /* the shape has arrived where the card stands: the card takes over from it. over = the shape moves above the page (Modern and Simple: the app has a ground of its own), and the card shows as it fades; if not, the card fades in above the shape. Only one of the two has a shadow at a time */
   function meet(f, card, over) {
     const w = over ? [690, 360, .14, .17] : [600, 450, .7, .73]; if (over) f.box.style.zIndex = 140;
@@ -4322,14 +4334,14 @@ const FLOW = (() => {
     if (f.calm) { const a = o.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 260 }); f.landed = new Promise(r => { a.onfinish = () => { kill(); r(); }; f.x = setTimeout(() => { if (F === f) kill(); r(); }, 600); }); return; }
     f.go.forEach(a => { try { a.cancel(); } catch (e) {} }); f.go = [];                          // let go, measured and set moving again before the next picture is drawn
     if (ok) quiet(); else { const L = $('#login'); clearTimeout(L._in); L.classList.remove('in'); }
-    const P = ok ? appPage() : signPage(), to = P.logo ? box(P.logo) : P.spot, c = ok ? P.parts.find(p => p.e.matches('.ph, .stat') && p.w * p.h > 9000) : null, first = ok ? c && c.e : P.card, b = box(first);
+    const P = ok ? appPage() : signPage(), to = P.logo ? box(P.logo) : P.spot, c = ok ? P.parts.find(p => p.e.matches('.ph, .stat') && p.w * p.h > 9000) : null, first = ok ? c && c.e : P.card;
     const T = comeIn(f, P, ok ? { first } : { items: 380 });
     if (!ok) run(f, P.map, [{ opacity: 0 }, { opacity: 1 }], { delay: 520, duration: 480, fill: 'backwards', easing: 'ease-in-out' });
     /* the progress line opens into the first card */
     f.box.style.background = '#F2600E'; f.box.style.opacity = 1; if (!first) f.box.style.display = 'none';
     if (first) {
       const k = skin(first); f.box.innerHTML = '<i style="' + k.css + '"></i>';
-      run(f, f.box, [{ left: S.X - S.bw / 2 + 'px', top: S.by + 'px', width: S.bw + 'px', height: '2px', borderRadius: '2px' }, { left: b.x + 'px', top: b.y + 'px', width: b.w + 'px', height: b.h + 'px', borderRadius: k.r + 'px' }], { delay: 40, duration: 700, easing: 'cubic-bezier(.5,0,.1,1)' });
+      follow(f, first, { x: S.X - S.bw / 2, y: S.by, w: S.bw, h: 2 }, 2, k.r, 40, 700);
       run(f, f.box.firstChild, [{ opacity: 0 }, { opacity: 1 }], { delay: 30, duration: 230, easing: 'ease-out' });
       meet(f, first, !!P.sheet);
     }
@@ -4381,7 +4393,7 @@ const FLOW = (() => {
       /* its first card becomes the sign-in card */
       if (c && t) {
         const q = skin(Q.card); f.box = make('ef-box', '<i style="' + k.css + '"></i><i style="' + q.css + '"></i>'); f.box.style.background = 'none'; if (f.gr) f.gr.after(f.box); else document.body.insertBefore(f.box, document.body.firstChild);
-        run(f, f.box, [{ left: c.x + 'px', top: c.y + 'px', width: c.w + 'px', height: c.h + 'px', borderRadius: k.r + 'px' }, { left: t.x + 'px', top: t.y + 'px', width: t.w + 'px', height: t.h + 'px', borderRadius: q.r + 'px' }], { delay: 110, duration: 630, easing: 'cubic-bezier(.5,0,.1,1)' });
+        follow(f, Q.card, c, k.r, q.r, 110, 630);
         run(f, f.box.lastChild, [{ opacity: 0 }, { opacity: 1 }], { delay: 220, duration: 300, easing: 'linear' }); run(f, f.box.firstChild, [{ opacity: 1 }, { opacity: 0 }], { delay: 470, duration: 260, easing: 'linear' });
         if (over) { run(f, f.box, [{ opacity: 0 }, { opacity: 1 }], { duration: 110, easing: 'ease-out' }); run(f, c.e, [{ opacity: 0 }, { opacity: 0 }], { delay: 110, duration: 1, fill: 'forwards' }); }
         else run(f, c.e, [{ opacity: 1, boxShadow: 'none' }, { opacity: 0, boxShadow: 'none' }], { duration: 200, easing: 'ease-out' });
